@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.6.0";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.6.1";</script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
 <meta name="copyright" content="© Bruno Rizzieri — Super 8 Arena">
@@ -1036,6 +1036,41 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 #rankTable .n, #seTable .n { display:flex; align-items:center; gap:2px; }
 #rankTable .trow.flash { filter: saturate(1.55); }
 </style>
+<style>
+.ath-editor{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 28px);padding:22px;border:1px solid var(--line);border-radius:22px;background:var(--night);color:var(--fg);overflow:auto}
+.ath-editor::backdrop{background:rgba(13,24,32,.62)}
+.ath-editor .ath-editor-head,.ath-editor .ath-picture{display:flex;align-items:center;gap:12px}
+.ath-editor .ath-editor-head{justify-content:space-between}
+.ath-editor .ath-editor-head h2{margin:0}
+.ath-editor .ath-editor-head button{font-size:26px;min-width:44px;min-height:44px}
+.ath-editor textarea{width:100%;min-height:85px;resize:vertical;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
+.ath-editor details summary{cursor:pointer;font-weight:700;margin-bottom:8px}
+.ath-editor #aePreview img{object-fit:cover}
+.ath-new-label{display:none}
+@media (min-width: 960px){
+  body{--desktop-nav:clamp(192px,17vw,262px)}
+  .app{max-width:none;margin:0 0 0 var(--desktop-nav);padding-bottom:20px}
+  .app > main.wrap,.top .wrap{padding-inline:clamp(22px,3vw,56px)}
+  .nav{inset:0 auto 0 0;width:var(--desktop-nav);max-width:none;margin:0;border-radius:0;border:0;border-right:1px solid var(--line);padding:24px 14px;overflow-y:auto;box-shadow:none}
+  .nav-in{display:flex;flex-direction:column;align-items:stretch;gap:8px;width:100%;height:auto;padding:0}
+  .nav button{flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:10px 13px;font-size:16px;border-radius:12px;text-align:left}
+  .nav button.on{background:#fff0e2}
+  .nav button.on::before{display:none}
+  .nav .fab{order:-1;align-self:stretch;margin:0 0 14px;background:var(--accent);color:white;justify-content:center}
+  .nav .fab span.ball,.nav .fab.on span.ball{width:24px;height:24px;box-shadow:none;outline:0;background:none}
+  .nav .fab.on{background:var(--accent);color:white}
+  .nav .fab span.ball svg{width:21px;height:21px}
+  .ath-new-label{display:inline}
+  #v-ath .athbar{position:static;margin:0;padding:14px;border:1px solid var(--line);border-radius:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+  #v-ath .athio{grid-column:1/-1;max-width:440px}
+  #aTable:has(.acad),#matches{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:12px}
+  #aTable .acad{min-width:0;border:1px solid var(--line);border-radius:12px;background:white}
+  body:not(.noTs) #v-home.on{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr)}
+  #v-home .hero2,#v-home .hh,#v-home .shortcuts,#v-home .bk-banner,#v-home .empty-state{grid-column:1/-1}
+  #v-home .hero2{min-height:270px}
+  #v-home #homeCard{grid-column:1/-1}
+}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -1053,7 +1088,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
     <section class="view on" id="v-home">
       <div class="empty-state es-home"><div class="es-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg></div><span class="eyebrow">Bem-vindo</span><h2>Vamos montar o seu primeiro torneio</h2><p>O app começa vazio. Em três passos você já está lançando placares:</p>
         <ol class="es-steps"><li><b>Cadastre os atletas</b><small>Crie um grupo (ex.: "Amigos de quinta") e coloque os nomes. Também dá para importar uma planilha.</small></li><li><b>Crie o torneio</b><small>Escolha o formato (Super 8, 10 ou 12), as regras e sorteie.</small></li><li><b>Lance os placares</b><small>O ranking, o pódio e o PDF saem sozinhos.</small></li></ol>
-        <button class="cta" data-go="v-new">Criar meu primeiro torneio</button><div class="row2"><button class="cta ghost" data-go="v-ath">Cadastrar atletas</button><button class="cta ghost" data-act="demo">Ver demonstração</button></div><p class="note" style="text-align:center">A demonstração enche o app com torneios de exemplo para você conhecer. Dá para sair dela depois, em Ajustes.</p></div>
+        <button class="cta" data-go="v-new">Criar meu primeiro torneio</button><div class="row2"><button class="cta ghost" id="homeAddAth">Cadastrar atletas</button><button class="cta ghost" data-act="demo">Ver demonstração</button></div><p class="note" style="text-align:center">A demonstração enche o app com torneios de exemplo para você conhecer. Dá para sair dela depois, em Ajustes.</p></div>
       <div class="hero2">
         <div class="hero-art" aria-hidden="true"></div>
         <div class="hero-logo"><svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#ff6a1f"/><path d="M7 25h26" stroke="#0d1820" stroke-width="3"/><path d="M10 30.5h20" stroke="#0d1820" stroke-width="3"/><text x="20" y="21" text-anchor="middle" font-family="Big Shoulders Display,Impact,sans-serif" font-weight="900" font-size="18" fill="#0d1820">8</text></svg>
@@ -1095,7 +1130,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
     <!-- ATLETAS -->
     <section class="view" id="v-ath">
       <div><div class="eyebrow" id="aSub">Cadastro do grupo</div><h2>Atletas</h2></div>
-      <div class="athbar"><div class="field" style="margin:0;gap:4px"><span class="eyebrow" style="font-size:10.5px">Temporada</span><div class="chips" id="aGrp"></div></div><div class="addcat"><input type="text" id="newAth" placeholder="Novo atleta no grupo" maxlength="16" aria-label="Novo atleta"><button id="addAth">Adicionar</button></div>
+      <div class="athbar"><div class="field" style="margin:0;gap:4px"><span class="eyebrow" style="font-size:10.5px">Temporada</span><div class="chips" id="aGrp"></div></div><button class="cta sm" id="addAth">+ Cadastrar atleta</button>
         <div class="athio"><button id="csvIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Importar planilha</button><button id="csvOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Exportar planilha</button></div></div>
       <div class="table" id="aTable"></div>
       <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden>
@@ -1285,12 +1320,35 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
     <button data-go="v-home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
     <button data-go="v-tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Torneios</button>
     <button data-go="v-games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg>Jogos</button>
-    <button data-go="v-new" class="fab" aria-label="Novo torneio"><span class="ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg></span></button>
+    <button data-go="v-new" class="fab" aria-label="Novo torneio"><span class="ball"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M12 5v14M5 12h14"/></svg></span><span class="ath-new-label">Novo torneio</span></button>
     <button data-go="v-rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21V11M12 21V5M16 21v-7M4 21h16"/></svg>Ranking</button>
     <button data-go="v-season"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg>Temporada</button>
     <button data-go="v-ath"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="7" r="2.6"/><path d="M15.5 13.2c3 .2 5.5 2.6 5.5 5.8"/></svg>Atletas</button>
   </div>
 </nav>
+
+<dialog class="ath-editor" id="athEditor" aria-labelledby="aeTitle">
+  <form id="aeForm" class="au-form" novalidate>
+    <header class="ath-editor-head"><h2 id="aeTitle">Cadastrar atleta</h2><button type="button" id="aeClose" aria-label="Fechar">×</button></header>
+    <p class="note" id="aeGroup"></p>
+    <div class="ath-picture">
+      <span id="aePreview" aria-hidden="true"></span>
+      <button class="cta ghost sm" type="button" id="aeChoose">Selecionar foto</button>
+      <input id="aePhoto" type="file" accept="image/*" hidden>
+      <button type="button" class="linkbtn" id="aeRemove" hidden>Remover</button>
+    </div>
+    <label>Nome do atleta<input id="aeName" maxlength="60" autocomplete="off" required></label>
+    <label>Telefone / WhatsApp<input id="aeTel" type="tel" inputmode="tel" data-mask="phone" maxlength="15" placeholder="(11) 99999-9999"></label>
+    <details id="aeDetails"><summary>Informações opcionais</summary>
+      <div class="two"><label>Apelido<input id="aeNick" maxlength="30"></label>
+      <label>Nível<select id="aeLevel"><option value="">Não informado</option><option>A</option><option>B</option><option>C</option></select></label></div>
+      <label>E-mail<input id="aeEmail" type="email" maxlength="120"></label>
+      <label>Observações<textarea id="aeNotes" maxlength="500"></textarea></label>
+    </details>
+    <p id="aeStatus" class="note" role="status" hidden></p>
+    <div class="row2"><button class="cta ghost" type="button" id="aeCancel">Cancelar</button><button class="cta" id="aeSave">Salvar atleta</button></div>
+  </form>
+</dialog>
 
 <div class="scrim" id="scrim"></div>
 <div class="sheet" id="sheet" role="dialog" aria-label="Placar final">
@@ -1409,7 +1467,7 @@ if(!st.ts)st.ts=[];
 if(!st.demo&&!st.realMark&&st.ts.some(t=>t.code==="MA-4827"))st.demo=true;
 if(!st.season||!G(st.season.gid))st.season={gid:st.groups[0].id,per:"season"};
 CFG=curG().cfg;
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){toast("Atenção: não consegui salvar no aparelho")}onSaved()};
+const save=()=>{let stored=true;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){stored=false;toast("Atenção: não consegui salvar no aparelho")}onSaved();return stored};
 let STUB=null;
 const T=()=>st.ts.find(t=>t.id===st.cur)||st.ts[0]||stubT();
 function stubT(){const gid=(st.groups[0]||{}).id;if(!STUB||STUB.gid!==gid){STUB=mk({name:"Nenhum torneio",gid,date:today(),fmt:8,court:1,code:"—",seed:1,names:Array(8).fill("—")});STUB.pids=STUB.names.map(()=>[]);STUB.stub=true}return STUB}
@@ -1607,7 +1665,7 @@ function renderNew(){
   const duo=draft.mode==="duo";$("fmtInd").hidden=duo;$("fmtDuo").hidden=!duo;$("ndV").textContent=draft.nd;
   $("nPlayersLbl").textContent=duo?"Duplas ("+draft.nd+")":"Atletas ("+draft.fmt+")";$("slots").classList.toggle("duo",duo);
   $("slots").innerHTML=duo?draft.duplas.slice(0,draft.nd).map((n,i)=>'<label class="slot"><em>'+(i+1)+'</em><input id="dp'+i+'" value="'+esc(n)+'" maxlength="34" aria-label="Dupla '+(i+1)+'"></label>').join("")
-    :draft.names.slice(0,draft.fmt).map((n,i)=>'<label class="slot'+(n.trim()&&!g.athletes.some(a=>norm(a.n)===norm(n))?' newp':'')+'"><em>'+(i+1)+'</em><input id="pl'+i+'" list="athList" value="'+esc(n)+'" placeholder="Toque no cadastro ou digite" maxlength="16" aria-label="Atleta '+(i+1)+'"></label>').join("");
+    :draft.names.slice(0,draft.fmt).map((n,i)=>'<label class="slot'+(n.trim()&&!g.athletes.some(a=>norm(a.n)===norm(n))?' newp':'')+'"><em>'+(i+1)+'</em><input id="pl'+i+'" list="athList" value="'+esc(n)+'" placeholder="Toque no cadastro ou digite" maxlength="60" aria-label="Atleta '+(i+1)+'"></label>').join("");
   renderPick();
   renderPreview();
   $("critNew").innerHTML=critHTML(draft.crit,"new");
@@ -1883,7 +1941,7 @@ function renderAth(){const g=curG();
   $("aTable").innerHTML=list.length?list.map(a=>{
     const sub=[a.tel?esc(a.tel):"",a.lv?"Nível "+a.lv:""].filter(Boolean).join(" · ")||"Sem telefone cadastrado";
     return '<div class="acad"><button class="acad-av" data-athphoto="'+a.id+'" aria-label="Foto de '+esc(a.n)+'">'+avImg(a.ph,a.n,46)+'<span class="acad-cam" aria-hidden="true">'+CAMI+'</span></button><button class="acad-main" data-ath="'+a.id+'"><b>'+esc(a.n)+(a.lv?'<span class="lvb">'+a.lv+'</span>':'')+'</b><small>'+sub+'</small></button><span class="acad-chev" aria-hidden="true">'+CHEV+'</span></div>';
-  }).join(""):'<div class="acad-empty">Nenhum atleta no cadastro ainda.<br>Use o campo "Novo atleta" acima ou importe uma planilha.</div>'}
+  }).join(""):'<div class="acad-empty">Nenhum atleta no cadastro ainda.<br>Cadastre um atleta ou importe uma planilha.</div>'}
 function renderCfg(){
   const ae=document.activeElement&&document.activeElement.id;
   const g=curG();if(ae!=="cfgSeason")$("cfgSeason").value=g.name;$("cfgStart").value=g.start;$("cfgEnd").value=g.end;
@@ -1908,7 +1966,100 @@ function addGroup(inp){const v=$(inp).value.trim();if(!v)return fieldError(inp,"
   draft.solo=false;save();renderNew();renderSeason();toast("Temporada "+v+" criada ("+dm(g.start)+" a "+dm(g.end)+"). Ajuste período e pontos na aba Temporada")}
 ["N","S"].forEach(k=>{$("addGrp"+k).addEventListener("click",()=>addGroup("newGrp"+k));$("newGrp"+k).addEventListener("keydown",e=>{if(e.key==="Enter")addGroup("newGrp"+k)})});
 function addCat(inp){inp=typeof inp==="string"?inp:"newCat";const v=$(inp).value.trim();if(!v)return fieldError(inp,"Informe o nome do atleta.");const g=curG();if(g.athletes.some(a=>norm(a.n)===norm(v)))return fieldError(inp,"Este atleta já está no cadastro.");findOrCreate(g,v);$(inp).value="";save();renderSeason();renderNew();toast(v+" entrou no grupo "+g.name)}
-$("addCat").addEventListener("click",()=>addCat("newCat"));$("addAth").addEventListener("click",()=>addCat("newAth"));$("newAth").addEventListener("keydown",e=>{if(e.key==="Enter")addCat("newAth")});$("newCat").addEventListener("keydown",e=>{if(e.key==="Enter")addCat("newCat")});
+$("addCat").addEventListener("click",()=>addCat("newCat"));$("addAth").addEventListener("click",()=>openAthEditor());$("homeAddAth").addEventListener("click",()=>{go("v-ath");openAthEditor()});$("newCat").addEventListener("keydown",e=>{if(e.key==="Enter")addCat("newCat")});
+let athleteDraft;
+function renderAthEditorPhoto(){
+  $("aePreview").innerHTML=avImg(athleteDraft.photo,$("aeName").value||"Atleta",58);
+  $("aeRemove").hidden=!athleteDraft.photo;
+}
+function openAthEditor(id){
+  const group=curG(),athlete=group.athletes.find(a=>a.id===id);
+  athleteDraft={group,athlete,photo:athlete?.ph||""};
+  $("aeForm").reset();
+  $("aeForm").querySelectorAll("[aria-invalid]").forEach(clearFieldError);
+  $("aeTitle").textContent=athlete?"Editar atleta":"Cadastrar atleta";
+  $("aeGroup").textContent="Temporada: "+group.name;
+  $("aeName").value=athlete?.n||"";
+  $("aeName").readOnly=!!athlete&&playedIn(group,athlete.id)>0;
+  $("aeTel").value=athlete?.tel||"";
+  $("aeNick").value=athlete?.nick||"";
+  $("aeLevel").value=athlete?.lv||"";
+  $("aeEmail").value=athlete?.email||"";
+  $("aeNotes").value=athlete?.notes||"";
+  $("aeDetails").open=false;
+  $("aeStatus").hidden=true;
+  $("aeSave").disabled=false;
+  $("aeChoose").disabled=false;
+  $("aeRemove").disabled=false;
+  renderAthEditorPhoto();
+  $("athEditor").showModal();
+}
+for(const id of ["aeCancel","aeClose"]) $(id).addEventListener("click",()=>$("athEditor").close());
+$("aeName").addEventListener("input",renderAthEditorPhoto);
+$("aeChoose").addEventListener("click",()=>$("aePhoto").click());
+$("aeRemove").addEventListener("click",()=>{athleteDraft.photo="";renderAthEditorPhoto()});
+$("aePhoto").addEventListener("change",async e=>{
+  const file=e.target.files[0],draft=athleteDraft;
+  e.target.value="";
+  if(!file)return;
+  const src=URL.createObjectURL(file);
+  const status=$("aeStatus"),saveButton=$("aeSave");
+  saveButton.disabled=true;
+  $("aeChoose").disabled=true;
+  $("aeRemove").disabled=true;
+  status.hidden=false;
+  status.textContent="Preparando foto…";
+  try{
+    const photo=new Image();
+    photo.src=src;
+    await photo.decode();
+    if(athleteDraft!==draft||!$("athEditor").open)return;
+    const side=Math.min(photo.naturalWidth,photo.naturalHeight);
+    const canvas=document.createElement("canvas");
+    canvas.width=canvas.height=224;
+    canvas.getContext("2d").drawImage(photo,(photo.naturalWidth-side)/2,(photo.naturalHeight-side)/2,side,side,0,0,224,224);
+    draft.photo=canvas.toDataURL("image/jpeg",0.82);
+    renderAthEditorPhoto();
+    status.hidden=true;
+  }catch{
+    if(athleteDraft===draft&&$("athEditor").open)status.textContent="Não foi possível abrir essa imagem. Escolha outra foto.";
+  }finally{
+    URL.revokeObjectURL(src);
+    if(athleteDraft===draft){
+      $("aeChoose").disabled=false;
+      $("aeRemove").disabled=false;
+      saveButton.disabled=false;
+    }
+  }
+});
+$("aeForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  if($("aeSave").disabled)return;
+  const {group,athlete,photo}=athleteDraft;
+  const n=$("aeName").value.trim(),tel=$("aeTel").value.trim(),email=$("aeEmail").value.trim();
+  const errors=[];
+  if(!n)errors.push(["aeName","Informe o nome do atleta."]);
+  else if(group.athletes.some(a=>a!==athlete&&norm(a.n)===norm(n)))errors.push(["aeName","Já existe um atleta com este nome na temporada."]);
+  if(tel&&!phoneOk(tel))errors.push(["aeTel","Informe o DDD e o número."]);
+  if(email&&!validEmail(email))errors.push(["aeEmail","Informe um e-mail válido."]);
+  if(fieldErrors(errors))return;
+  const next={...athlete,id:athlete?.id||uid("a"),n,tel,ph:photo,email,nick:$("aeNick").value.trim(),lv:$("aeLevel").value,notes:$("aeNotes").value.trim()};
+  const previous=group.athletes;
+  group.athletes=athlete?previous.map(a=>a===athlete?next:a):[...previous,next];
+  if(!save()){
+    group.athletes=previous;
+    $("aeStatus").hidden=false;
+    $("aeStatus").textContent="Não foi possível salvar. Verifique o espaço disponível e tente novamente.";
+    return;
+  }
+  $("athEditor").close();
+  renderSeason();
+  renderNew();
+  renderRank();
+  if(athlete)openProfile(athlete.id);
+  toast(athlete?"Cadastro atualizado":n+" entrou na temporada "+group.name);
+});
+$("pfCad").addEventListener("click",e=>{if(e.target.closest("#pfEditAth"))openAthEditor(pfCur)});
 function pfRerender(){save();try{renderAth()}catch(e){}try{renderSeason()}catch(e){}try{renderRank()}catch(e){}openProfile(pfCur)}
 if($("pfPhotoFile"))$("pfPhotoFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f||!pfCur)return;openCropper(f,{out:224,title:"Enquadrar a foto",onDone:data=>{const g=curG(),ga=g.athletes.find(x=>x.id===pfCur);if(!ga)return;ga.ph=data;pfRerender();toast("Foto atualizada")}})});
 if($("pfAvBtn"))$("pfAvBtn").addEventListener("click",()=>{if($("pfPhotoFile"))$("pfPhotoFile").click()});
@@ -1925,7 +2076,7 @@ function openProfile(id){pfCur=id;const E=etapas();const tab=seasonTable(E);let 
   $("pfNote").textContent=CFG.best&&a.cnt>CFG.best?"Resultados em cinza ficaram fora da conta dos "+CFG.best+" melhores.":"";
   const g=curG(),ga=g.athletes.find(x=>x.id===id);
   $("pfLv").innerHTML=ga?'<div class="lvrow">Nível do atleta: '+["A","B","C"].map(l=>'<button data-lv="'+l+'" data-lvid="'+id+'" class="'+(ga.lv===l?'on':'')+'">'+l+'</button>').join("")+'<button data-lv="" data-lvid="'+id+'" class="'+(!ga.lv?'on':'')+'">–</button></div>':"";
-  if($("pfCad"))$("pfCad").innerHTML=ga?'<div class="pf-sec"><h4>Dados cadastrais</h4><label class="telrow">Telefone / WhatsApp<input id="pfTel" type="tel" inputmode="tel" data-mask="phone" maxlength="15" placeholder="(11) 99999-9999" value="'+esc(ga.tel||"")+'"></label></div>':"";
+  if($("pfCad"))$("pfCad").innerHTML=ga?'<div class="pf-sec"><h4>Dados cadastrais</h4><label class="telrow">Telefone / WhatsApp<input id="pfTel" type="tel" inputmode="tel" data-mask="phone" maxlength="15" placeholder="(11) 99999-9999" value="'+esc(ga.tel||"")+'"></label><button class="cta ghost sm" id="pfEditAth">Editar cadastro</button></div>':"";
   const R_=a.res.slice().sort((x,y)=>(x.t.date||"").localeCompare(y.t.date||""));
   if(R_.length>1){const W=320,H=120,pl=26,pr=12,pt=14,pb=22,mx=Math.max(...R_.map(r=>r.t.names.length));const X=i=>pl+(W-pl-pr)*(R_.length===1?.5:i/(R_.length-1)),Y=p=>pt+(H-pt-pb)*((p-1)/Math.max(1,mx-1));
     $("pfEvo").innerHTML='<svg class="evo" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Colocação em cada torneio">'+[1,mx].map(v=>'<text x="4" y="'+(Y(v)+4)+'" font-size="10" fill="#7a8a92">'+v+'º</text><line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eadfcb" stroke-dasharray="3 3"/>').join("")+
@@ -1955,7 +2106,7 @@ function renderTV(){const t=T();const P=standings(t);const r=t.round;
   $("tvMatches").innerHTML=SCH(t.fmt)[r].map((m,mi)=>{const sc=t.scores[r][mi];const d=isDone(t,sc);
     const tm=s=>'<div class="team'+(d&&sc[s]>sc[1-s]?' win':'')+'"><div class="names"><b>'+esc(sn(t,m[s]))+'</b></div><span class="score'+(sc[s]===null?' empty':'')+'">'+(sc[s]===null?'–':sc[s])+'</span></div>';
     return '<div class="match" data-final="'+mi+'" role="button" tabindex="0" aria-label="Lançar placar da quadra '+(t.court+mi)+'"><div class="match-head"><span>Quadra '+(t.court+mi)+' · <span class="go">'+(d?'corrigir':'lançar')+'</span></span><span class="st'+(d?' ok':'')+'">'+(d?'Encerrado':has(sc)?'Em jogo':'Aguardando')+'</span></div>'+tm(0)+tm(1)+'</div>'}).join("")+(restOf(t,r)?'<div class="rest">Descanso: '+restTxt(t,restOf(t,r))+'</div>':'')}
-const openTV=()=>{const a=acct();if(!a||LS.get("s8-session")!==a.id)return;renderTV();$("tv").classList.add("on");try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+const openTV=()=>{const a=acct();if(!a||!$("auth").hidden||LS.get("s8-session")!==a.id||!st.ts.length)return;renderTV();$("tv").classList.add("on");try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 $("tvBtn").addEventListener("click",openTV);
 $("bellBtn").addEventListener("click",()=>{const f=feedOf(T())[0];toast(f?"Último: "+f.w+" "+f.a+"×"+f.b+" (Q"+f.q+")":"Nenhum aviso por enquanto")});$("tvBtn2").addEventListener("click",openTV);
 $("tvClose").addEventListener("click",()=>{$("tv").classList.remove("on");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}});
@@ -2441,7 +2592,7 @@ function renderAuth(){const a=acct();$("auTabs").hidden=!!a&&auMode!=="new";
     $("auForm").innerHTML='<div class="au-code" id="auCodeV">'+esc(pendingCode)+'</div><button class="cta ghost sm" id="auCopy">Copiar código</button>';$("auGo").textContent="Já guardei, entrar no app"}pwEyes($("auForm"))}
 let pendingCode="";
 function showAuth(m){auMode=m||(acct()?"in":"new");$("auth").hidden=false;renderAuth()}
-function enterApp(msg){$("auth").hidden=true;renderAcct();if(msg)toast(msg);maybeTour();backupNag()}
+function enterApp(msg){$("auth").hidden=true;renderAcct();if(msg)toast(msg);maybeTour();backupNag();if(location.hash==="#painel")openTV()}
 $("auTabs").addEventListener("click",e=>{const b=e.target.closest("[data-au]");if(!b)return;auMode=b.dataset.au;renderAuth()});
 $("auForgot").addEventListener("click",()=>{auMode="forgot";renderAuth()});
 $("auth").addEventListener("click",e=>{if(e.target.id!=="auReset")return;openM('<h3>Redefinir acesso</h3><p>Sem servidor, não dá para conferir sua identidade. Você pode:</p><p style="margin:8px 0"><b>1.</b> Fechar isto e <b>restaurar um backup</b> que você salvou (traz sua conta de volta).</p><p style="margin:8px 0"><b>2.</b> <b>Redefinir o acesso</b>: apaga só o cadastro de acesso (login e senha) deste aparelho. <b>Seus torneios, atletas e ajustes continuam.</b> Depois você cria uma conta nova.</p><div class="row2"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="resetGo">Redefinir o acesso</button></div>')});
@@ -2495,7 +2646,6 @@ $("msheet").addEventListener("click",async e=>{const a=acct();if(!a)return;const
   if(id==="ncGo"){const o=await pwHash($("ncO").value,a.salt,a.iter);if(o.hash!==a.hash)return fieldError("ncO","Senha incorreta");const c=newCode(),r=await pwHash(c.replace(/-/g,""));Object.assign(a,{rsalt:r.salt,rhash:r.hash});LS.set("s8-user",JSON.stringify(a));
     pendingCode=c;return openM('<h3>Seu novo código</h3><div class="au-code">'+esc(c)+'</div><p>Tire um print ou anote. Ele não aparece de novo.</p><button class="cta" data-mclose="1">Já guardei</button>')}});
 (function(){const a=acct(),sess=LS.get("s8-session");renderAcct();
-  if(location.hash==="#painel")return;
   let live=false;try{live=!!a&&sessionStorage.getItem("s8-live")===a.id}catch(_){}
   const keep=!!a&&LS.get("s8-keep")==="1"&&sess===a.id;
   if(a&&sess===a.id&&(keep||live))return enterApp();
