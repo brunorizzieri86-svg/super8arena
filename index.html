@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.4.0";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.6.0";</script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
 <meta name="copyright" content="© Bruno Rizzieri — Super 8 Arena">
@@ -884,7 +884,44 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .hero-logo .brand-mark { flex: none; }
 .hero-txt { margin-top: 21px; padding: 0 0 2px; }
 .hero-txt .eyebrow { letter-spacing: .13em; }
-.hero-txt h1 { font-size: clamp(31px, 8vw, 51px); white-space: normal; overflow-wrap: anywhere; text-shadow: 0 1px 9px #fff6ec, 0 0 22px #fff6ec; }
+.hero-txt h1 { font-size: 46px; white-space: normal; overflow-wrap: anywhere; word-break: break-word; max-width: 73%; line-height: 1.05; text-shadow: 0 1px 9px #fff6ec, 0 0 22px #fff6ec, 0 0 10px #fff6ec, 0 0 4px #fff6ec; }
+.consent-wrap{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.consent-box{max-height:148px;overflow:auto;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:11px 12px;-webkit-overflow-scrolling:touch}
+.consent-box p{font-size:12.6px;line-height:1.5;color:var(--ink);margin:0 0 8px}
+.consent-box p:last-child{margin-bottom:0}
+.consent-box .lgpd-warn{background:rgba(255,106,31,.10);border:1px solid rgba(255,106,31,.32);border-radius:9px;padding:8px 10px;color:#9a4a12}
+.consent-chk{display:flex;gap:10px;align-items:flex-start;background:var(--deep);border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;cursor:pointer}
+.consent-chk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--sun)}
+.consent-chk span{font-size:13.3px;line-height:1.4;color:var(--ink)}
+.consent-chk.bad{border-color:var(--loss);box-shadow:0 0 0 3px rgba(224,74,74,.12)}
+#consentRev .note{margin:2px 0 0}
+/* lista de cadastro de atletas */
+.acad{display:flex;align-items:center;gap:11px;padding:9px 11px;width:100%;text-align:left}
+.acad+.acad{border-top:1px solid var(--line)}
+.acad-av{position:relative;flex:none;width:46px;height:46px;border-radius:50%;padding:0;background:none;border:none;cursor:pointer}
+.acad-av .s8av{width:46px;height:46px}
+.acad-cam{position:absolute;right:-3px;bottom:-3px;width:20px;height:20px;border-radius:50%;background:var(--sun);color:#fff;display:grid;place-items:center;border:2px solid var(--deep)}
+.acad-cam svg{width:11px;height:11px}
+.acad-main{flex:1;min-width:0;background:none;border:none;text-align:left;padding:3px 0;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.acad-main b{display:flex;align-items:center;gap:7px;font-weight:700;font-size:16px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acad-main small{font-size:12.6px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.acad-chev{flex:none;color:var(--sand-dim);display:grid;place-items:center}
+.acad-chev svg{width:18px;height:18px}
+.acad-empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:14px;line-height:1.5}
+.telrow{display:flex;flex-direction:column;gap:5px;font-family:var(--f-num);font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--sand-dim)}
+.telrow input{font-family:var(--f-body);font-weight:600;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink);background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:12px 13px;box-sizing:border-box;width:100%}
+.keepc{display:flex;align-items:center;justify-content:flex-start;align-self:stretch;gap:9px;margin-top:2px;color:var(--ink);font-size:14px;cursor:pointer}
+.keepc input{width:19px;height:19px;flex:none;accent-color:var(--sun)}
+/* recorte de foto */
+.crop-host{display:flex;flex-direction:column;align-items:center;gap:13px}
+.crop-vp{position:relative;width:268px;height:268px;max-width:72vw;max-height:72vw;border-radius:50%;overflow:hidden;background:#11222c;touch-action:none;cursor:grab;box-shadow:0 0 0 3px var(--sun)}
+.crop-vp:active{cursor:grabbing}
+.crop-vp.sq{border-radius:16px}
+.crop-vp img{position:absolute;left:0;top:0;user-select:none;-webkit-user-drag:none;pointer-events:none;max-width:none}
+.crop-zoom{display:flex;align-items:center;gap:10px;width:100%;max-width:300px;color:var(--sand-dim);font-size:18px}
+.crop-zoom input{flex:1;accent-color:var(--sun)}
+.crop-hint{font-size:12.5px;color:var(--muted);text-align:center;margin:0}
+.hero-txt h1.clip { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .hero-go { min-height: 24px; box-sizing: border-box; background: #fff9f1; }
 .st3 { padding: 10px 7px; justify-content: center; text-align: left; }
 .st3 > svg { width: clamp(20px, 6.3vw, 31px); height: clamp(20px, 6.3vw, 31px); }
@@ -1062,7 +1099,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
         <div class="athio"><button id="csvIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Importar planilha</button><button id="csvOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Exportar planilha</button></div></div>
       <div class="table" id="aTable"></div>
       <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden>
-      <p class="note">Toque em um atleta para ver o histórico. Pontos contam a temporada atual do grupo. A planilha (Excel ou Google Planilhas, salva em CSV) precisa de uma coluna "nome"; quem já está no cadastro não é duplicado.</p>
+      <input type="file" id="athPhotoFile" accept="image/*" hidden>
+      <p class="note">Esta é a lista de cadastro dos atletas (foto, nome, telefone, nível) — não tem relação com o login do app. Toque no atleta para ver o perfil e o histórico; toque na foto para adicionar ou trocar. A planilha (CSV) pode ter colunas "nome" e "telefone"; quem já está no cadastro não é duplicado.</p>
     </section>
 
     <!-- JOGOS -->
@@ -1219,6 +1257,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
           <li><b>Alerta de perda:</b> se o número de torneios ou atletas cair de repente, o app avisa.</li></ol></details>
       </div>
 
+      <div class="card" id="consentRev" hidden>
+        <h3>Termo de consentimento</h3>
+        <p class="note" id="consentRevInfo"></p>
+        <button class="linkbtn" id="consentReadBtn" style="align-self:flex-start">Rever o termo</button>
+      </div>
+
       <div class="card needT">
         <h3>Acompanhar ao vivo</h3>
         <div class="qrbox"><div class="qr" id="qr"></div><div><div class="eyebrow">Código do torneio</div><div class="code" id="tCode">MA-4827</div><p class="note">Os atletas leem o QR e veem jogos e ranking no próprio celular, sem instalar nada.</p></div></div>
@@ -1263,6 +1307,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   <div class="kpis" id="pfKpis"></div>
   <div class="pfact"><button class="cta ghost tap" id="pfCmp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M17 4v16M3 8h8M13 16h8"/></svg>Comparar com…</button><button class="cta ghost tap" id="pfPdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg>PDF do perfil</button></div>
   <div id="pfLv"></div>
+  <div id="pfCad"></div>
   <div class="pf-sec"><h4>Resumo dos jogos</h4><div id="pfStats"></div></div>
   <div class="pf-sec" id="pfEvoS"><h4>Colocação torneio a torneio</h4><div id="pfEvo"></div></div>
   <div class="pf-sec" id="pfAccS"><h4>Pontos acumulados na temporada</h4><div id="pfAcc"></div></div>
@@ -1482,10 +1527,15 @@ function renderRank(flash){
 const fmtDate=d=>{if(!d)return'';const[y,m,dd]=d.split('-');return +dd+' '+MES[+m-1]};
 function tcard(t){const d=doneCount(t),n=nGames(t),fin=d===n&&t.closed,wait=d===n&&!t.closed;
   return '<button class="tcard cat-'+catKey(t.name)+(t.id===st.cur?' on':'')+(fin?' fin':'')+'" data-t="'+t.id+'"><span class="fmt">'+cnt(t.fmt)+'<small>'+(typeof t.fmt==="string"?'DUPLAS':'SUPER')+'</small></span><span class="info"><b>'+esc(t.name)+'</b><span>'+(fin?fmtDate(t.date)+ ' · Campeão: '+esc(champ(t)):wait?'Todos os jogos acabaram · falta encerrar':'Rodada '+Math.min(SCH(t.fmt).filter((r,ri)=>t.scores[ri].every(sc=>isDone(t,sc))).length+1,SCH(t.fmt).length)+' de '+SCH(t.fmt).length)+' · '+courts(t).replace('–','-')+'</span></span><span class="pct">'+d+'/'+n+'<small>Jogos</small></span><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg><span class="bar"><i style="width:'+(d/n*100)+'%"></i></span></button>'}
+function fitHero(){const h=$("heroTitle");if(!h)return;h.classList.remove("clip");let fs=46;h.style.fontSize=fs+"px";
+  const lines=()=>Math.round(h.scrollHeight/(fs*1.05));let guard=0;
+  while(lines()>2&&fs>20&&guard++<40){fs-=2;h.style.fontSize=fs+"px"}
+  if(lines()>2)h.classList.add("clip")}
+window.addEventListener("resize",()=>{try{fitHero()}catch(e){}});
 function renderHome(){
   const t=T();const d=doneCount(t),n=nGames(t);const R=SCH(t.fmt).length;
   const rd=SCH(t.fmt).filter((r,ri)=>t.scores[ri].every(sc=>isDone(t,sc))).length;
-  const wds=t.name.trim().split(" ");$("heroTitle").innerHTML=wds.length>1?esc(wds.slice(0,-1).join(" "))+' <span>'+esc(wds[wds.length-1])+'</span>':esc(t.name);
+  const wds=t.name.trim().split(" ");$("heroTitle").innerHTML=wds.length>1?esc(wds.slice(0,-1).join(" "))+' <span>'+esc(wds[wds.length-1])+'</span>':esc(t.name);fitHero();
   $("homeCard").innerHTML='<div data-go="v-games">'+tcard(t)+'</div>';$("sRound").textContent=Math.min(rd+1,R)+"/"+R;$("sGames").textContent=d+"/"+n;$("sCourts").textContent=courts(t);
 
   $("heroEyebrow").textContent=(t.closed?"Encerrado":d===n?"Falta encerrar":d?"Em andamento":"Pronto para começar")+" · "+label(t);
@@ -1794,14 +1844,46 @@ function renderSeason(){const f=st.season;const g=curG();CFG=g.cfg;
     return '<button class="etapa" data-et="'+t.id+'" style="width:100%;text-align:left"><span class="dt"><b>'+(+d)+'</b><small>'+MES[+m-1].toUpperCase()+'</small></span><span class="info"><b>'+esc(t.name)+'</b><span>'+label(t)+' · campeão '+esc(P[0].n)+'</span></span><span class="linkbtn">Ver</span></button>'}).join("")||'<p class="note" style="padding:14px">Sem etapas.</p>';
   renderCfg();renderAth();
 }
+const CAMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3L8.3 6h7.4L17 8.5h3v10H4z"/><circle cx="12" cy="13" r="3.1"/></svg>';
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+let athPhotoId=null;
+function openAthPhoto(id){const g=curG();const a=g.athletes.find(x=>x.id===id);if(!a)return;athPhotoId=id;
+  openM('<h3>Foto de '+esc(a.n)+'</h3><div class="crop-host"><div style="width:96px;height:96px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 3px var(--line)">'+avImg(a.ph,a.n,96)+'</div></div><div class="row2" style="margin-top:14px"><button class="cta" id="athPhGet">'+(a.ph?"Trocar foto":"Adicionar foto")+'</button>'+(a.ph?'<button class="cta ghost" id="athPhRm">Remover</button>':'')+'</div><button class="linkbtn dim" data-mclose="1" style="margin-top:10px;align-self:center">Cancelar</button>')}
+function openCropper(file,opts){opts=opts||{};const rd=new FileReader();
+  rd.onload=()=>{const img=new Image();img.onload=()=>{try{startCrop(img,opts)}catch(e){toast("Não consegui abrir essa imagem")}};img.onerror=()=>toast("Não consegui abrir essa imagem");img.src=rd.result};
+  rd.onerror=()=>toast("Não consegui ler o arquivo");rd.readAsDataURL(file)}
+function startCrop(img,opts){const out=opts.out||224,white=!!opts.white,square=!!opts.square,V=268;
+  const natW=img.naturalWidth||img.width,natH=img.naturalHeight||img.height;if(!natW||!natH)return toast("Imagem inválida");
+  openM('<h3>'+esc(opts.title||"Enquadrar foto")+'</h3><div class="crop-host"><div class="crop-vp'+(square?' sq':'')+'" id="cropVp"></div><div class="crop-zoom"><span>-</span><input type="range" id="cropZoom" min="100" max="320" value="100" aria-label="Zoom"><span>+</span></div><p class="crop-hint">Arraste para posicionar e use a barra para dar zoom.</p></div><div class="row2" style="margin-top:12px"><button class="cta ghost" data-mclose="1">Cancelar</button><button class="cta" id="cropOk">Usar foto</button></div>');
+  const vp=$("cropVp");const el=document.createElement("img");el.src=img.src;vp.appendChild(el);
+  const s0=Math.max(V/natW,V/natH);let z=1,ox=0,oy=0;
+  const clamp=()=>{const iw=natW*s0*z,ih=natH*s0*z;ox=Math.min(0,Math.max(V-iw,ox));oy=Math.min(0,Math.max(V-ih,oy))};
+  const draw=()=>{const iw=natW*s0*z,ih=natH*s0*z;el.style.width=iw+"px";el.style.height=ih+"px";el.style.left=ox+"px";el.style.top=oy+"px"};
+  ox=(V-natW*s0)/2;oy=(V-natH*s0)/2;clamp();draw();
+  const zm=$("cropZoom");zm.addEventListener("input",()=>{const nz=zm.value/100,cx=V/2,cy=V/2;const fx=(cx-ox)/(natW*s0*z),fy=(cy-oy)/(natH*s0*z);z=nz;ox=cx-fx*natW*s0*z;oy=cy-fy*natH*s0*z;clamp();draw()});
+  let drag=false,px=0,py=0;
+  vp.addEventListener("pointerdown",e=>{drag=true;px=e.clientX;py=e.clientY;try{vp.setPointerCapture(e.pointerId)}catch(_){}});
+  vp.addEventListener("pointermove",e=>{if(!drag)return;ox+=e.clientX-px;oy+=e.clientY-py;px=e.clientX;py=e.clientY;clamp();draw()});
+  const up=()=>{drag=false};vp.addEventListener("pointerup",up);vp.addEventListener("pointercancel",up);
+  $("cropOk").addEventListener("click",()=>{try{const c=document.createElement("canvas");c.width=out;c.height=out;const x=c.getContext("2d");if(white){x.fillStyle="#fff";x.fillRect(0,0,out,out)}
+    const s=s0*z,side=V/s,sx=-ox/s,sy=-oy/s;x.drawImage(img,sx,sy,side,side,0,0,out,out);
+    const data=c.toDataURL(white?"image/png":"image/jpeg",white?undefined:0.82);closeM();opts.onDone&&opts.onDone(data)}catch(e){toast("Não consegui recortar a imagem")}})}
+document.addEventListener("click",e=>{let el;
+  if((el=e.target.closest("[data-athphoto]"))){e.preventDefault();e.stopPropagation();return openAthPhoto(el.dataset.athphoto)}
+  if(e.target.closest("#athPhGet")){if($("athPhotoFile"))$("athPhotoFile").click();return}
+  if(e.target.closest("#athPhRm")){const g=curG(),a=g.athletes.find(x=>x.id===athPhotoId);if(a){delete a.ph;save();try{renderAth()}catch(_){}if(pfCur===athPhotoId){try{openProfile(pfCur)}catch(_){}}}closeM();toast("Foto removida");return}
+},false);
+if($("athPhotoFile"))$("athPhotoFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;openCropper(f,{out:224,title:"Enquadrar a foto",onDone:data=>{const g=curG(),a=g.athletes.find(x=>x.id===athPhotoId);if(!a)return;a.ph=data;save();try{renderAth()}catch(_){}if(pfCur===athPhotoId){try{openProfile(pfCur)}catch(_){}}toast("Foto atualizada")}})});
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="pfTel"&&pfCur){const g=curG(),ga=g.athletes.find(x=>x.id===pfCur);if(ga){const vv=e.target.value.trim();if(vv)ga.tel=vv;else delete ga.tel;save();try{renderAth()}catch(_){}}}});
 function renderAth(){const g=curG();
-  $("aSub").textContent="Cadastro de "+g.name+" · "+g.athletes.length+" atletas";
+  const nA=g.athletes.length;
+  $("aSub").textContent="Cadastro de "+g.name+" · "+nA+" atleta"+(nA===1?"":"s");
   $("aGrp").innerHTML=seasonGroups().map(x=>'<button class="chip'+(x.id===g.id?' on':'')+'" data-gs="'+x.id+'">'+esc(x.name)+'</button>').join("");
-  const tab=seasonTable(etapas());const ids=tab.map(a=>a.id);
-  const rest=g.athletes.filter(a=>!ids.includes(a.id)).sort((x,y)=>x.n.localeCompare(y.n));
-  $("aTable").innerHTML='<div class="srow head"><span>#</span><span>Atleta</span><span class="c">Etapas</span><span class="c">Títulos</span><span style="text-align:right">Pontos</span></div>'+
-    tab.map((a,k)=>'<button class="srow" data-ath="'+a.id+'"><span class="n">'+(k+1)+'</span><span class="p">'+avImg((g.athletes.find(x=>x.id===a.id)||{}).ph,a.n,34)+'<span class="ptxt"><b>'+esc(a.n)+((g.athletes.find(x=>x.id===a.id)||{}).lv?'<span class="lvb">'+g.athletes.find(x=>x.id===a.id).lv+'</span>':'')+'</b><small>'+a.v+' vitórias · '+playedIn(g,a.id)+' torneios no grupo</small></span></span><span class="c">'+a.cnt+'</span><span class="c">'+(a.titles||"–")+'</span><span class="pts">'+a.pts+'</span></button>').join("")+
-    rest.map(a=>'<div class="srow"><span class="n">–</span><span class="p">'+avImg(a.ph,a.n,34)+'<span class="ptxt"><b>'+esc(a.n)+'</b><small>'+(playedIn(g,a.id)?playedIn(g,a.id)+' torneios, fora desta temporada':'Ainda não jogou')+'</small></span></span><span class="c">0</span><span class="c">–</span><span class="pts">0</span></div>').join("")}
+  const list=g.athletes.slice().sort((x,y)=>x.n.localeCompare(y.n,"pt",{sensitivity:"base"}));
+  $("aTable").innerHTML=list.length?list.map(a=>{
+    const sub=[a.tel?esc(a.tel):"",a.lv?"Nível "+a.lv:""].filter(Boolean).join(" · ")||"Sem telefone cadastrado";
+    return '<div class="acad"><button class="acad-av" data-athphoto="'+a.id+'" aria-label="Foto de '+esc(a.n)+'">'+avImg(a.ph,a.n,46)+'<span class="acad-cam" aria-hidden="true">'+CAMI+'</span></button><button class="acad-main" data-ath="'+a.id+'"><b>'+esc(a.n)+(a.lv?'<span class="lvb">'+a.lv+'</span>':'')+'</b><small>'+sub+'</small></button><span class="acad-chev" aria-hidden="true">'+CHEV+'</span></div>';
+  }).join(""):'<div class="acad-empty">Nenhum atleta no cadastro ainda.<br>Use o campo "Novo atleta" acima ou importe uma planilha.</div>'}
 function renderCfg(){
   const ae=document.activeElement&&document.activeElement.id;
   const g=curG();if(ae!=="cfgSeason")$("cfgSeason").value=g.name;$("cfgStart").value=g.start;$("cfgEnd").value=g.end;
@@ -1828,13 +1910,13 @@ function addGroup(inp){const v=$(inp).value.trim();if(!v)return fieldError(inp,"
 function addCat(inp){inp=typeof inp==="string"?inp:"newCat";const v=$(inp).value.trim();if(!v)return fieldError(inp,"Informe o nome do atleta.");const g=curG();if(g.athletes.some(a=>norm(a.n)===norm(v)))return fieldError(inp,"Este atleta já está no cadastro.");findOrCreate(g,v);$(inp).value="";save();renderSeason();renderNew();toast(v+" entrou no grupo "+g.name)}
 $("addCat").addEventListener("click",()=>addCat("newCat"));$("addAth").addEventListener("click",()=>addCat("newAth"));$("newAth").addEventListener("keydown",e=>{if(e.key==="Enter")addCat("newAth")});$("newCat").addEventListener("keydown",e=>{if(e.key==="Enter")addCat("newCat")});
 function pfRerender(){save();try{renderAth()}catch(e){}try{renderSeason()}catch(e){}try{renderRank()}catch(e){}openProfile(pfCur)}
-if($("pfPhotoFile"))$("pfPhotoFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f||!pfCur)return;resizePhoto(f,data=>{if(!data)return toast("Não consegui usar essa imagem");const g=curG(),ga=g.athletes.find(x=>x.id===pfCur);if(!ga)return;ga.ph=data;pfRerender();toast("Foto adicionada")})});
+if($("pfPhotoFile"))$("pfPhotoFile").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];e.target.value="";if(!f||!pfCur)return;openCropper(f,{out:224,title:"Enquadrar a foto",onDone:data=>{const g=curG(),ga=g.athletes.find(x=>x.id===pfCur);if(!ga)return;ga.ph=data;pfRerender();toast("Foto atualizada")}})});
 if($("pfAvBtn"))$("pfAvBtn").addEventListener("click",()=>{if($("pfPhotoFile"))$("pfPhotoFile").click()});
 if($("pfPhoto"))$("pfPhoto").addEventListener("click",()=>{if($("pfPhotoFile"))$("pfPhotoFile").click()});
 if($("pfPhotoRm"))$("pfPhotoRm").addEventListener("click",()=>{if(!pfCur)return;const g=curG(),ga=g.athletes.find(x=>x.id===pfCur);if(!ga||!ga.ph)return;delete ga.ph;pfRerender();toast("Foto removida")});
 $("cfgReset").addEventListener("click",()=>{const g=curG();g.cfg=JSON.parse(JSON.stringify(DEFCFG));CFG=g.cfg;save();renderSeason();toast("Pontuação voltou ao sugerido")});
-function openProfile(id){pfCur=id;const E=etapas();const tab=seasonTable(E);const a=tab.find(x=>x.id===id);if(!a)return;const pos=tab.indexOf(a)+1;
-  $("pfName").textContent=a.n;$("pfSub").textContent=pos+"º · "+curG().name;
+function openProfile(id){pfCur=id;const E=etapas();const tab=seasonTable(E);let a=tab.find(x=>x.id===id);const ranked=!!a;if(!a){const _ga0=curG().athletes.find(x=>x.id===id);if(!_ga0)return;a={id:id,n:_ga0.n,pts:0,cnt:0,titles:0,v:0,j:0,res:[]};}const pos=ranked?tab.indexOf(a)+1:0;
+  $("pfName").textContent=a.n;$("pfSub").textContent=(ranked?pos+"º":"Sem torneios ainda")+" · "+curG().name;
   (function(){var _ga=curG().athletes.find(x=>x.id===id)||{};if($("pfAvBtn"))$("pfAvBtn").innerHTML=avImg(_ga.ph,a.n,58);if($("pfPhoto"))$("pfPhoto").textContent=_ga.ph?"Trocar foto":"Adicionar foto";if($("pfPhotoRm"))$("pfPhotoRm").hidden=!_ga.ph})();
   $("pfKpis").innerHTML='<button class="tap has-chev" data-scroll="pfList"><b>'+a.pts+'</b><small>Pontos</small></button><button class="tap has-chev" data-scroll="pfList"><b>'+a.cnt+'</b><small>Etapas</small></button><button class="tap has-chev" data-scroll="pfList"><b>'+a.titles+'</b><small>Títulos</small></button><button class="tap has-chev" data-scroll="pfPart"><b>'+(a.j?Math.round(a.v/a.j*100):0)+'%</b><small>Vitórias</small></button>';
   const top=a.res.map(r=>r.pts).sort((x,y)=>y-x).slice(0,CFG.best||99);let used=top.slice();
@@ -1843,6 +1925,7 @@ function openProfile(id){pfCur=id;const E=etapas();const tab=seasonTable(E);cons
   $("pfNote").textContent=CFG.best&&a.cnt>CFG.best?"Resultados em cinza ficaram fora da conta dos "+CFG.best+" melhores.":"";
   const g=curG(),ga=g.athletes.find(x=>x.id===id);
   $("pfLv").innerHTML=ga?'<div class="lvrow">Nível do atleta: '+["A","B","C"].map(l=>'<button data-lv="'+l+'" data-lvid="'+id+'" class="'+(ga.lv===l?'on':'')+'">'+l+'</button>').join("")+'<button data-lv="" data-lvid="'+id+'" class="'+(!ga.lv?'on':'')+'">–</button></div>':"";
+  if($("pfCad"))$("pfCad").innerHTML=ga?'<div class="pf-sec"><h4>Dados cadastrais</h4><label class="telrow">Telefone / WhatsApp<input id="pfTel" type="tel" inputmode="tel" data-mask="phone" maxlength="15" placeholder="(11) 99999-9999" value="'+esc(ga.tel||"")+'"></label></div>':"";
   const R_=a.res.slice().sort((x,y)=>(x.t.date||"").localeCompare(y.t.date||""));
   if(R_.length>1){const W=320,H=120,pl=26,pr=12,pt=14,pb=22,mx=Math.max(...R_.map(r=>r.t.names.length));const X=i=>pl+(W-pl-pr)*(R_.length===1?.5:i/(R_.length-1)),Y=p=>pt+(H-pt-pb)*((p-1)/Math.max(1,mx-1));
     $("pfEvo").innerHTML='<svg class="evo" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Colocação em cada torneio">'+[1,mx].map(v=>'<text x="4" y="'+(Y(v)+4)+'" font-size="10" fill="#7a8a92">'+v+'º</text><line x1="'+pl+'" x2="'+(W-pr)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#eadfcb" stroke-dasharray="3 3"/>').join("")+
@@ -2154,10 +2237,11 @@ $("csvIn").addEventListener("click",()=>{$("csvFile").value="";$("csvFile").clic
 $("csvFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;const txt=(await f.text()).replace(/^\uFEFF/,"");const lines=txt.split(/\r?\n/).filter(l=>l.trim());if(!lines.length)return toast("Planilha vazia");
   const sep=(lines[0].match(/;/g)||[]).length>(lines[0].match(/,/g)||[]).length?";":",";const split=l=>l.split(sep).map(x=>x.replace(/^"|"$/g,"").trim());
   const h=split(lines[0]).map(norm);let col=h.findIndex(x=>/^(nome|atleta|jogador|name)/.test(x));const start=col>=0?1:0;if(col<0)col=0;
-  const g=curG();let add=0,dup=0;lines.slice(start).forEach(l=>{const n=cleanName(split(l)[col]||"");if(n.length<2)return;const[,nv]=findOrCreate(g,n.slice(0,16));nv?add++:dup++});
+  const tcol=h.findIndex(x=>/^(tel|fone|celular|whats|phone)/.test(x));
+  const g=curG();let add=0,dup=0;lines.slice(start).forEach(l=>{const parts=split(l);const n=cleanName(parts[col]||"");if(n.length<2)return;const[ao,nv]=findOrCreate(g,n.slice(0,16));if(tcol>=0&&parts[tcol]){const tv=MASKS.phone.f(parts[tcol]);if(tv)ao.tel=tv}nv?add++:dup++});
   save();renderSeason();renderNew();toast(add+" atletas novos em "+g.name+(dup?", "+dup+" já estavam":""))});
 $("csvOut").addEventListener("click",()=>{const g=curG();const tab=seasonTable(etapas());const pts=Object.fromEntries(tab.map(a=>[a.id,a]));
-  const rows=[["nome","torneios no grupo","pontos na temporada","titulos"]].concat(g.athletes.map(a=>[a.n,playedIn(g,a.id),pts[a.id]?pts[a.id].pts:0,pts[a.id]?pts[a.id].titles:0]));
+  const rows=[["nome","telefone","nivel","torneios no grupo","pontos na temporada","titulos"]].concat(g.athletes.map(a=>[a.n,a.tel||"",a.lv||"",playedIn(g,a.id),pts[a.id]?pts[a.id].pts:0,pts[a.id]?pts[a.id].titles:0]));
   saveSmart("Atletas_"+g.name.replace(/\s+/g,"_")+".csv",new Blob(["\uFEFF"+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(";")).join("\r\n")],{type:"text/csv"}),"Atletas "+g.name).then(r=>{if(r!=="cancel")toast("Planilha pronta")})});
 
 // ---------- instalar o app (PWA) ----------
@@ -2225,8 +2309,8 @@ const ownerInfo=()=>{const a=acct();return a?{id:a.id,name:a.name,email:a.email,
 function resizeLogo(file,cb){try{const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{try{const S=256,c=document.createElement("canvas");c.width=S;c.height=S;const x=c.getContext("2d");const sc=Math.min(S/img.width,S/img.height);const w=img.width*sc,hh=img.height*sc;x.drawImage(img,(S-w)/2,(S-hh)/2,w,hh);cb(c.toDataURL("image/png"))}catch(e){cb(null)}};img.onerror=()=>cb(null);img.src=r.result};r.onerror=()=>cb(null);r.readAsDataURL(file)}catch(e){cb(null)}}
 function acctMediaSave(field,data){const a=acct();if(!a)return;if(data)a[field]=data;else delete a[field];LS.set("s8-user",JSON.stringify(a));renderAcct()}
 document.addEventListener("change",e=>{
-  if(e.target.id==="pfLogoFile"){const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;resizeLogo(f,d=>{if(!d)return toast("Não consegui usar essa imagem");acctMediaSave("logo",d);const pv=$("pfLogoPrev");if(pv)pv.innerHTML='<img src="'+d+'">';if($("pfLogoRm"))$("pfLogoRm").hidden=false;if($("pfLogoBtn"))$("pfLogoBtn").textContent="Trocar";toast("Logo adicionado")})}
-  if(e.target.id==="pfPhotoFile2"){const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;resizePhoto(f,d=>{if(!d)return toast("Não consegui usar essa imagem");acctMediaSave("photo",d);const pv=$("pfPhotoPrev");if(pv)pv.innerHTML='<img src="'+d+'">';if($("pfPhotoRm2"))$("pfPhotoRm2").hidden=false;if($("pfPhotoBtn"))$("pfPhotoBtn").textContent="Trocar";toast("Foto adicionada")})}
+  if(e.target.id==="pfLogoFile"){const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;openCropper(f,{out:256,white:true,square:true,title:"Enquadrar o logo",onDone:d=>{acctMediaSave("logo",d);const pv=$("pfLogoPrev");if(pv)pv.innerHTML='<img src="'+d+'">';if($("pfLogoRm"))$("pfLogoRm").hidden=false;if($("pfLogoBtn"))$("pfLogoBtn").textContent="Trocar";toast("Logo atualizado")}})}
+  if(e.target.id==="pfPhotoFile2"){const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;openCropper(f,{out:224,title:"Enquadrar a foto",onDone:d=>{acctMediaSave("photo",d);const pv=$("pfPhotoPrev");if(pv)pv.innerHTML='<img src="'+d+'">';if($("pfPhotoRm2"))$("pfPhotoRm2").hidden=false;if($("pfPhotoBtn"))$("pfPhotoBtn").textContent="Trocar";toast("Foto atualizada")}})}
 });
 document.addEventListener("click",e=>{const id=e.target&&e.target.id;
   if(id==="pfLogoBtn"){if($("pfLogoFile"))$("pfLogoFile").click()}
@@ -2335,18 +2419,24 @@ const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 function pwEyes(root){(root||document).querySelectorAll('input[type=password]').forEach(i=>{if(i.parentElement.classList.contains("pwwrap"))return;const w=document.createElement("span");w.className="pwwrap";i.parentNode.insertBefore(w,i);w.appendChild(i);
   const b=document.createElement("button");b.type="button";b.className="eye";b.setAttribute("aria-label","Mostrar senha");b.innerHTML=EYE;w.appendChild(b)})}
 document.addEventListener("click",e=>{const b=e.target.closest(".eye");if(!b)return;e.preventDefault();const i=b.parentElement.querySelector("input");const show=i.type==="password";i.type=show?"text":"password";b.innerHTML=show?EYEX:EYE;b.setAttribute("aria-label",show?"Ocultar senha":"Mostrar senha");b.classList.toggle("on",show)},true);
+const CONSENT_V=1;
+function consentText(){return '<p><b>Como seus dados são usados no Super 8 Arena</b></p>'+
+'<p>Ao criar a conta, o app guarda <b>neste aparelho</b> os seus dados de organizador: nome, contato (e-mail e WhatsApp), arena/cidade e, se você adicionar, sua foto e seu logo.</p>'+
+'<p>Dos atletas que você cadastrar, ele guarda nome, nível, foto (opcional) e os resultados dos jogos. Esses dados servem só para <b>organizar os torneios</b>: montar as chaves, lançar placares e gerar rankings, pódios e PDFs.</p>'+
+'<p>Nada é enviado para servidores: tudo fica no seu celular até você fazer um backup, que você mesmo guarda. Dá para editar ou apagar um atleta e exportar ou apagar seus dados a qualquer momento, nos Ajustes.</p>'+
+'<p>Você é o responsável pelos dados dos atletas que cadastra. Avise cada um e tenha o consentimento dele, principalmente para a foto.</p>'+
+'<p class="lgpd-warn">Este texto é um <b>modelo</b> para ajudar a começar e não é aconselhamento jurídico. Antes de lançar o app, peça a um advogado para revisar e adaptar o termo à LGPD e à sua realidade.</p>';}
+function consentBlock(){return '<div class="consent-wrap"><span class="eyebrow">Termo de consentimento (LGPD)</span><div class="consent-box">'+consentText()+'</div><label class="consent-chk" id="consentBox"><input type="checkbox" id="auConsent"><span>Li e aceito como meus dados e os dos atletas são usados neste app.</span></label></div>';}
 function renderAuth(){const a=acct();$("auTabs").hidden=!!a&&auMode!=="new";
   document.querySelectorAll("#auTabs button").forEach(b=>b.classList.toggle("on",b.dataset.au===auMode));
   $("auErr").textContent="";$("auForgot").hidden=auMode!=="in"||!a;$("auBack").hidden=auMode!=="forgot";$("auTabs").hidden=auMode==="code"||auMode==="forgot"||(!!a);
-  if(auMode==="new"){$("auTitle").textContent=a?"Nova conta":"Crie sua conta";$("auSub").textContent="Cadastro do organizador. Seu nome e o da arena aparecem nos PDFs, no Painel e nos backups.";
-    $("auForm").innerHTML=auField("auName","Seu nome","text","Ex.: Bruno Rizzieri","","name")+auField("auMail","E-mail","email","voce@email.com","","email")+
-      '<div class="two">'+auField("auPhone","WhatsApp","tel","(11) 99999-9999","","tel","phone")+auField("auCity","Cidade","text","Ex.: São Paulo","","address-level2")+'</div>'+
-      auField("auArena","Arena ou clube","text","Ex.: Arena Sol","","organization")+auField("auP1","Senha","password","Mínimo de 6 caracteres","","new-password")+auField("auP2","Repita a senha","password","","","new-password")+extraFields();
+  if(auMode==="new"){$("auTitle").textContent=a?"Nova conta":"Crie sua conta";$("auSub").textContent="Só o essencial para começar. Depois, em Ajustes › Editar perfil, você completa arena, cidade, telefones, logo e mais.";
+    $("auForm").innerHTML=auField("auName","Seu nome","text","Ex.: Bruno Rizzieri","","name")+auField("auMail","E-mail","email","voce@email.com","","email")+auField("auP1","Senha","password","Mínimo de 6 caracteres","","new-password")+auField("auP2","Repita a senha","password","","","new-password")+consentBlock();
     $("auGo").textContent="Criar conta"}
-  else if(auMode==="in"){$("auTitle").textContent=a?"Olá, "+a.name.split(" ")[0]+"!":"Entrar";$("auSub").textContent=a?"Digite sua senha para abrir seus torneios.":"Ainda não há conta neste aparelho. Crie uma ou restaure um backup depois de entrar.";
-    $("auForm").innerHTML=auField("auMail","E-mail","email","voce@email.com",a?a.email:"","username")+auField("auP1","Senha","password","Sua senha","","current-password");$("auGo").textContent="Entrar"}
+  else if(auMode==="in"){$("auTitle").textContent=a?"Olá, "+a.name.split(" ")[0]+"!":"Entrar";$("auSub").textContent=a?"Digite sua senha para abrir seus torneios neste aparelho.":"Ainda não há conta neste aparelho. Crie uma ou restaure um backup depois de entrar.";
+    $("auForm").innerHTML=auField("auMail","E-mail","email","voce@email.com",a?a.email:"","username")+auField("auP1","Senha","password","Sua senha","","current-password")+(a?'<label class="keepc"><input type="checkbox" id="auKeep"'+(LS.get("s8-keep")?" checked":"")+'><span>Manter conectado neste aparelho</span></label>':"");$("auGo").textContent="Entrar"}
   else if(auMode==="forgot"){$("auTitle").textContent="Recuperar acesso";$("auSub").textContent="Use o código de recuperação que o app mostrou quando você criou a conta.";
-    $("auForm").innerHTML=auField("auRc","Código de recuperação","text","XXXX-XXXX-XXXX","","off","code")+auField("auP1","Nova senha","password","Mínimo de 6 caracteres","","new-password")+auField("auP2","Repita a nova senha","password","","","new-password");$("auGo").textContent="Trocar senha e entrar"}
+    $("auForm").innerHTML=auField("auRc","Código de recuperação","text","XXXX-XXXX-XXXX","","off","code")+auField("auP1","Nova senha","password","Mínimo de 6 caracteres","","new-password")+auField("auP2","Repita a nova senha","password","","","new-password")+'<p class="note" style="font-size:12.3px;margin-top:4px">Como ainda não há servidor, o acesso se recupera só com este código. Sem ele: restaure um backup que você salvou, ou redefina o acesso (apaga só o cadastro de acesso deste aparelho — seus torneios continuam).</p><button type="button" class="linkbtn" id="auReset" style="align-self:flex-start">Não tenho o código — redefinir acesso</button>';$("auGo").textContent="Trocar senha e entrar"}
   else if(auMode==="code"){$("auTitle").textContent="Guarde este código";$("auSub").textContent="Se esquecer a senha, é com ele que você recupera o acesso. Tire um print ou anote. Ele não aparece de novo.";
     $("auForm").innerHTML='<div class="au-code" id="auCodeV">'+esc(pendingCode)+'</div><button class="cta ghost sm" id="auCopy">Copiar código</button>';$("auGo").textContent="Já guardei, entrar no app"}pwEyes($("auForm"))}
 let pendingCode="";
@@ -2354,23 +2444,26 @@ function showAuth(m){auMode=m||(acct()?"in":"new");$("auth").hidden=false;render
 function enterApp(msg){$("auth").hidden=true;renderAcct();if(msg)toast(msg);maybeTour();backupNag()}
 $("auTabs").addEventListener("click",e=>{const b=e.target.closest("[data-au]");if(!b)return;auMode=b.dataset.au;renderAuth()});
 $("auForgot").addEventListener("click",()=>{auMode="forgot";renderAuth()});
+$("auth").addEventListener("click",e=>{if(e.target.id!=="auReset")return;openM('<h3>Redefinir acesso</h3><p>Sem servidor, não dá para conferir sua identidade. Você pode:</p><p style="margin:8px 0"><b>1.</b> Fechar isto e <b>restaurar um backup</b> que você salvou (traz sua conta de volta).</p><p style="margin:8px 0"><b>2.</b> <b>Redefinir o acesso</b>: apaga só o cadastro de acesso (login e senha) deste aparelho. <b>Seus torneios, atletas e ajustes continuam.</b> Depois você cria uma conta nova.</p><div class="row2"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="resetGo">Redefinir o acesso</button></div>')});
+$("auth").addEventListener("click",e=>{if(e.target.id!=="resetGo")return;try{localStorage.removeItem("s8-user")}catch(_){}LS.set("s8-session","");LS.set("s8-keep","");try{sessionStorage.removeItem("s8-live")}catch(_){}closeM();auMode="new";renderAcct();renderAuth();toast("Acesso redefinido. Crie uma conta nova")});
 $("auBack").addEventListener("click",()=>{auMode="in";renderAuth()});
 $("auth").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")$("auGo").click()});
+$("auth").addEventListener("change",e=>{if(e.target.id==="auConsent"){const cb=$("consentBox");if(cb)cb.classList.remove("bad");if(e.target.checked)$("auErr").textContent=""}});
 $("auth").addEventListener("click",e=>{if(e.target.id==="auCopy"){try{navigator.clipboard.writeText(pendingCode).then(()=>toast("Código copiado"),()=>toast("Anote o código"))}catch(_){toast("Anote o código")}}});
 $("auGo").addEventListener("click",async()=>{const err=m=>{$("auErr").textContent=m};const v=id=>($(id)?$(id).value.trim():"");const btn=$("auGo");
   try{
-  if(auMode==="code"){LS.set("s8-session",acct().id);return enterApp("Conta criada. Bem-vindo, "+acct().name.split(" ")[0]+"!")}
+  if(auMode==="code"){LS.set("s8-session",acct().id);try{sessionStorage.setItem("s8-live",acct().id)}catch(_){}return enterApp("Conta criada. Bem-vindo, "+acct().name.split(" ")[0]+"!")}
   if(auMode==="new"){const name=v("auName"),mail=v("auMail").toLowerCase(),p1=$("auP1").value,p2=$("auP2").value;
-    if(fieldErrors([...identityErrors("auName","auMail","auPhone"),...passwordErrors("auP1","auP2",6)]))return;
-    const xx=readExtra();if(!xx)return;
+    if(fieldErrors([["auName",$("auName").value.trim().length<2,"Informe seu nome."],["auMail",!validEmail($("auMail").value.trim()),"Informe um e-mail válido."]].filter(([,b])=>b).map(([i,,m])=>[i,m]).concat(passwordErrors("auP1","auP2",6))))return;
+    if(!$("auConsent")||!$("auConsent").checked){$("auErr").textContent="Para criar a conta, marque que leu e aceita o termo de consentimento.";const cb=$("consentBox");if(cb){cb.classList.add("bad");cb.scrollIntoView({block:"center",behavior:"smooth"})}return}
     btn.disabled=true;btn.textContent="Protegendo…";const h=await pwHash(p1);pendingCode=newCode();const rc=await pwHash(pendingCode.replace(/-/g,""));
-    const old=acct();const a={id:old?old.id:uid("u"),name,email:mail,phone:v("auPhone"),city:v("auCity"),arena:v("auArena"),...xx,created:new Date().toISOString(),salt:h.salt,hash:h.hash,iter:h.iter,rsalt:rc.salt,rhash:rc.hash};
+    const old=acct();const a={id:old?old.id:uid("u"),name,email:mail,consent:{v:CONSENT_V,at:new Date().toISOString()},created:new Date().toISOString(),salt:h.salt,hash:h.hash,iter:h.iter,rsalt:rc.salt,rhash:rc.hash};
     LS.set("s8-user",JSON.stringify(a));btn.disabled=false;auMode="code";return renderAuth()}
   if(auMode==="in"){const a=acct();if(!a)return err("Não há conta neste aparelho. Toque em Criar conta");if(fieldErrors([[ "auMail", !validEmail(v("auMail")), "Informe um e-mail válido." ],["auP1", !$("auP1").value, "Informe a senha."]].filter(([,invalid])=>invalid).map(([id,,msg])=>[id,msg])))return;if(Date.now()<lockUntil)return err("Muitas tentativas. Espere "+Math.ceil((lockUntil-Date.now())/1000)+" segundos");
     if(v("auMail").toLowerCase()!==a.email)return fieldError("auMail","E-mail diferente do cadastrado neste aparelho");btn.disabled=true;btn.textContent="Entrando…";
     const h=await pwHash($("auP1").value,a.salt,a.iter);btn.disabled=false;btn.textContent="Entrar";
     if(h.hash!==a.hash){fails++;if(fails>=5)lockUntil=Date.now()+Math.min(300,15*2**(fails-5))*1000;return fieldError("auP1","Senha incorreta"+(fails>=3?" ("+fails+" tentativas). Esqueceu? Use o código de recuperação":""))}
-    fails=0;LS.set("s8-session",a.id);return enterApp("Bem-vindo de volta, "+a.name.split(" ")[0]+"!")}
+    fails=0;LS.set("s8-session",a.id);try{sessionStorage.setItem("s8-live",a.id)}catch(_){}LS.set("s8-keep",$("auKeep")&&$("auKeep").checked?"1":"");return enterApp("Bem-vindo de volta, "+a.name.split(" ")[0]+"!")}
   if(auMode==="forgot"){const a=acct();if(!a)return err("Não há conta neste aparelho");const rc=v("auRc").toUpperCase().replace(/[^A-Z0-9]/g,""),p1=$("auP1").value,p2=$("auP2").value;
     if(rc.length!==12)return fieldError("auRc","O código tem 12 letras e números");if(fieldErrors(passwordErrors("auP1","auP2",6)))return;
     btn.disabled=true;btn.textContent="Conferindo…";const c=await pwHash(rc,a.rsalt,a.iter);btn.disabled=false;
@@ -2383,24 +2476,29 @@ function renderAcct(){const a=acct();const logged=a&&LS.get("s8-session")===a.id
   $("acMeta").textContent=a?[a.email,a.arena,a.city].filter(Boolean).join(" · "):"Crie sua conta para colocar seu nome e o da arena nos PDFs e backups.";
   $("acEdit").textContent=a?"Editar perfil":"Criar conta";$("acPass").hidden=$("acCode").hidden=!a;$("acOut").textContent=a?"Sair da conta":"Entrar";
   $("acNote").textContent=a?"Conta guardada neste aparelho desde "+new Date(a.created).toLocaleDateString("pt-BR")+". Quando o app tiver sincronização na nuvem, é essa conta que vai levar seus torneios para outro celular.":"";
+  {const cr=$("consentRev");if(cr){if(a&&logged){cr.hidden=false;const c=a.consent;$("consentRevInfo").textContent=c&&c.at?"Você aceitou o termo em "+new Date(c.at).toLocaleDateString("pt-BR")+" às "+new Date(c.at).toTimeString().slice(0,5)+".":"Esta conta foi criada antes do termo. Toque abaixo para lê-lo.";}else{cr.hidden=true}}}
   $("moreTitle").textContent=a&&logged?"Olá, "+a.name.split(" ")[0]:"Ajustes e mais"}
+$("consentReadBtn")&&$("consentReadBtn").addEventListener("click",()=>openM('<h3>Termo de consentimento</h3><div class="consent-box" style="max-height:52vh">'+consentText()+'</div><button class="cta" data-mclose="1" style="margin-top:12px">Fechar</button>'));
 $("acEdit").addEventListener("click",()=>{const a=acct();if(!a)return showAuth("new");
-  openM('<h3>Editar perfil</h3><div class="au-form">'+auField("pfN","Seu nome","text","",a.name)+auField("pfM","E-mail","email","",a.email)+'<div class="two">'+auField("pfP","WhatsApp","tel","(11) 99999-9999",a.phone,"tel","phone")+auField("pfC","Cidade","text","",a.city)+'</div>'+auField("pfA","Arena ou clube","text","",a.arena)+extraFields(a)+'<div class="acct-media"><div class="am"><span class="am-prev" id="pfPhotoPrev">'+(a.photo?'<img src="'+a.photo+'">':esc(initials(a.name)))+'</span><div><b>Sua foto</b><div><button class="linkbtn" id="pfPhotoBtn">'+(a.photo?'Trocar':'Adicionar')+'</button><button class="linkbtn dim" id="pfPhotoRm2"'+(a.photo?'':' hidden')+'>Remover</button></div></div></div><div class="am"><span class="am-prev logo" id="pfLogoPrev">'+(a.logo?'<img src="'+a.logo+'">':'LOGO')+'</span><div><b>Logo (arena/grupo)</b><small>Aparece no topo dos PDFs</small><div><button class="linkbtn" id="pfLogoBtn">'+(a.logo?'Trocar':'Adicionar')+'</button><button class="linkbtn dim" id="pfLogoRm"'+(a.logo?'':' hidden')+'>Remover</button></div></div></div></div><input type="file" id="pfPhotoFile2" accept="image/*" hidden><input type="file" id="pfLogoFile" accept="image/*" hidden>'+'</div><p class="err" id="pfErr"></p><div class="row2"><button class="cta ghost" data-mclose="1">Cancelar</button><button class="cta" id="pfSave">Salvar</button></div>')});
+  openM('<h3>Editar perfil</h3><div class="au-form">'+auField("pfN","Seu nome","text","",a.name)+auField("pfM","E-mail","email","",a.email)+'<div class="two">'+auField("pfP","WhatsApp","tel","(11) 99999-9999",a.phone,"tel","phone")+auField("pfC","Cidade","text","",a.city)+'</div>'+auField("pfA","Arena ou clube","text","",a.arena)+auField("pfAddr","Endereço (arena/equipe)","text","Rua, nº, bairro, cidade",a.addr,"street-address")+auField("pfP2","Outro telefone (recado)","tel","(11) 0000-0000",a.phone2,"tel","phone")+extraFields(a)+'<div class="acct-media"><div class="am"><span class="am-prev" id="pfPhotoPrev">'+(a.photo?'<img src="'+a.photo+'">':esc(initials(a.name)))+'</span><div><b>Sua foto</b><div><button class="linkbtn" id="pfPhotoBtn">'+(a.photo?'Trocar':'Adicionar')+'</button><button class="linkbtn dim" id="pfPhotoRm2"'+(a.photo?'':' hidden')+'>Remover</button></div></div></div><div class="am"><span class="am-prev logo" id="pfLogoPrev">'+(a.logo?'<img src="'+a.logo+'">':'LOGO')+'</span><div><b>Logo (arena/grupo)</b><small>Aparece no topo dos PDFs</small><div><button class="linkbtn" id="pfLogoBtn">'+(a.logo?'Trocar':'Adicionar')+'</button><button class="linkbtn dim" id="pfLogoRm"'+(a.logo?'':' hidden')+'>Remover</button></div></div></div></div><input type="file" id="pfPhotoFile2" accept="image/*" hidden><input type="file" id="pfLogoFile" accept="image/*" hidden>'+'</div><p class="err" id="pfErr"></p><div class="row2"><button class="cta ghost" data-mclose="1">Cancelar</button><button class="cta" id="pfSave">Salvar</button></div>')});
 $("acPass").addEventListener("click",()=>openM('<h3>Trocar senha</h3><div class="au-form">'+auField("cpO","Senha atual","password","","","current-password")+auField("cp1","Nova senha","password","Mínimo de 6 caracteres","","new-password")+auField("cp2","Repita a nova senha","password","","","new-password")+'</div><p class="err" id="cpErr"></p><div class="row2"><button class="cta ghost" data-mclose="1">Cancelar</button><button class="cta" id="cpSave">Trocar</button></div>'));
 $("acCode").addEventListener("click",()=>openM('<h3>Novo código de recuperação</h3><p>O código antigo deixa de valer. Confirme com sua senha.</p><div class="au-form">'+auField("ncO","Senha atual","password","","","current-password")+'</div><p class="err" id="ncErr"></p><div class="row2"><button class="cta ghost" data-mclose="1">Cancelar</button><button class="cta" id="ncGo">Gerar código</button></div>'));
-$("acOut").addEventListener("click",()=>{const a=acct();if(!a)return showAuth("new");LS.set("s8-session","");showAuth("in");toast("Você saiu. Seus torneios continuam guardados")});
+$("acOut").addEventListener("click",()=>{const a=acct();if(!a)return showAuth("new");LS.set("s8-session","");LS.set("s8-keep","");try{sessionStorage.removeItem("s8-live")}catch(_){}showAuth("in");toast("Você saiu. Seus torneios continuam guardados")});
 const WA_NUM="5511953525141";
 function waContactURL(){const a=acct()||{};const L=["Olá! Esta mensagem vem do app *Super 8 Arena* (super8arena.com.br).","","*Meu cadastro:*"];if(a.name)L.push("• Nome: "+a.name);if(a.arena)L.push("• Arena/clube: "+a.arena);if(a.city)L.push("• Cidade: "+a.city);if(a.email)L.push("• E-mail: "+a.email);if(a.phone)L.push("• WhatsApp: "+a.phone);L.push("");L.push("Em que posso ser ajudado:");return "https://wa.me/"+WA_NUM+"?text="+encodeURIComponent(L.join("\n"))}
 if($("contactWa"))$("contactWa").addEventListener("click",()=>{const u=waContactURL();try{window.open(u,"_blank","noopener")}catch(e){location.href=u}});
 $("msheet").addEventListener("click",async e=>{const a=acct();if(!a)return;const id=e.target.id;
   if(id==="pfSave"){const n=$("pfN").value.trim(),m=$("pfM").value.trim().toLowerCase();if(fieldErrors(identityErrors("pfN","pfM","pfP")))return;const xx=readExtra();if(!xx)return;
-    Object.assign(a,{name:n,email:m,phone:$("pfP").value.trim(),city:$("pfC").value.trim(),arena:$("pfA").value.trim(),...xx});LS.set("s8-user",JSON.stringify(a));closeM();renderAcct();return toast("Perfil atualizado")}
+    Object.assign(a,{name:n,email:m,phone:$("pfP").value.trim(),city:$("pfC").value.trim(),arena:$("pfA").value.trim(),addr:$("pfAddr")?$("pfAddr").value.trim():a.addr,phone2:$("pfP2")?$("pfP2").value.trim():a.phone2,...xx});LS.set("s8-user",JSON.stringify(a));closeM();renderAcct();return toast("Perfil atualizado")}
   if(id==="cpSave"){const o=await pwHash($("cpO").value,a.salt,a.iter);if(o.hash!==a.hash)return fieldError("cpO","Senha atual incorreta");const p1=$("cp1").value;if(fieldErrors(passwordErrors("cp1","cp2",6)))return;
     const h=await pwHash(p1);Object.assign(a,{salt:h.salt,hash:h.hash,iter:h.iter});LS.set("s8-user",JSON.stringify(a));closeM();return toast("Senha trocada")}
   if(id==="ncGo"){const o=await pwHash($("ncO").value,a.salt,a.iter);if(o.hash!==a.hash)return fieldError("ncO","Senha incorreta");const c=newCode(),r=await pwHash(c.replace(/-/g,""));Object.assign(a,{rsalt:r.salt,rhash:r.hash});LS.set("s8-user",JSON.stringify(a));
     pendingCode=c;return openM('<h3>Seu novo código</h3><div class="au-code">'+esc(c)+'</div><p>Tire um print ou anote. Ele não aparece de novo.</p><button class="cta" data-mclose="1">Já guardei</button>')}});
 (function(){const a=acct(),sess=LS.get("s8-session");renderAcct();
-  if(a&&sess===a.id)return enterApp();
+  if(location.hash==="#painel")return;
+  let live=false;try{live=!!a&&sessionStorage.getItem("s8-live")===a.id}catch(_){}
+  const keep=!!a&&LS.get("s8-keep")==="1"&&sess===a.id;
+  if(a&&sess===a.id&&(keep||live))return enterApp();
   showAuth(a?"in":"new")})();
 // Painel em outra aba/tela: atualiza sozinho quando outra janela lança placar
 window.addEventListener("storage",e=>{if(e.key!==KEY||!e.newValue)return;try{const n=JSON.parse(e.newValue);st=n;CFG=curG().cfg;renderAll();if($("tv").classList.contains("on"))renderTV()}catch(_){}});
