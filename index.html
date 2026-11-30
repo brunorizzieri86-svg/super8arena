@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.6.1";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.6.2";</script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
 <meta name="copyright" content="© Bruno Rizzieri — Super 8 Arena">
@@ -1046,6 +1046,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .ath-editor textarea{width:100%;min-height:85px;resize:vertical;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px}
 .ath-editor details summary{cursor:pointer;font-weight:700;margin-bottom:8px}
 .ath-editor #aePreview img{object-fit:cover}
+.ath-search{display:flex;align-items:center;gap:8px}
+.ath-search input{width:100%;min-width:0;min-height:44px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+.ath-search .linkbtn{min-height:44px}
 .ath-new-label{display:none}
 @media (min-width: 960px){
   body{--desktop-nav:clamp(192px,17vw,262px)}
@@ -1132,7 +1135,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
       <div><div class="eyebrow" id="aSub">Cadastro do grupo</div><h2>Atletas</h2></div>
       <div class="athbar"><div class="field" style="margin:0;gap:4px"><span class="eyebrow" style="font-size:10.5px">Temporada</span><div class="chips" id="aGrp"></div></div><button class="cta sm" id="addAth">+ Cadastrar atleta</button>
         <div class="athio"><button id="csvIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Importar planilha</button><button id="csvOut"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Exportar planilha</button></div></div>
-      <div class="table" id="aTable"></div>
+      <div class="ath-search"><input type="search" id="aSearch" aria-label="Buscar atleta por nome ou telefone" placeholder="Buscar por nome ou telefone" autocomplete="off"><button type="button" id="aSearchClear" class="linkbtn" hidden>Limpar</button></div><div class="table" id="aTable"></div>
       <input type="file" id="csvFile" accept=".csv,text/csv,text/plain" hidden>
       <input type="file" id="athPhotoFile" accept="image/*" hidden>
       <p class="note">Esta é a lista de cadastro dos atletas (foto, nome, telefone, nível) — não tem relação com o login do app. Toque no atleta para ver o perfil e o histórico; toque na foto para adicionar ou trocar. A planilha (CSV) pode ter colunas "nome" e "telefone"; quem já está no cadastro não é duplicado.</p>
@@ -1183,7 +1186,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
         <p class="note">Cole a lista do jeito que veio no grupo. Números, traços e emojis são ignorados. No modo duplas fixas, use uma dupla por linha, como "Rafa / Thiago".</p>
         <textarea id="pasteTxt" aria-label="Lista colada" placeholder="1. Rafa&#10;2. Thiago 🎾&#10;3. Dudu&#10;..."></textarea>
         <button class="cta ghost" id="pasteBtn">Usar esta lista</button></details>
-      <div class="field" id="pickBox"><span class="eyebrow" id="pickLbl">Cadastro do grupo · toque para escalar</span><div class="pick-grid" id="pick"></div></div><div class="field"><span class="eyebrow" id="nPlayersLbl">Atletas (8)</span><div class="slots" id="slots"></div><p class="note" id="slotNote"></p></div><datalist id="athList"></datalist>
+      <div class="field" id="pickBox"><span class="eyebrow" id="pickLbl">Cadastro do grupo · toque para escalar</span><div class="ath-search"><input type="search" id="pickSearch" aria-label="Buscar atleta por nome ou telefone" placeholder="Buscar por nome ou telefone" autocomplete="off"><button type="button" id="pickSearchClear" class="linkbtn" hidden>Limpar</button></div><div class="pick-grid" id="pick"></div></div><div class="field"><span class="eyebrow" id="nPlayersLbl">Atletas (8)</span><div class="slots" id="slots"></div><p class="note" id="slotNote"></p></div><datalist id="athList"></datalist>
       <div class="field"><span class="eyebrow">Como se vence e desempata</span><div class="crit-list" id="critNew"></div></div>
       <div class="preview" id="preview"></div>
       <button class="cta ghost" id="rulesBtn">Copiar regras para o grupo</button>
@@ -1670,11 +1673,24 @@ function renderNew(){
   renderPreview();
   $("critNew").innerHTML=critHTML(draft.crit,"new");
 }
+function matchesAthlete(a,query){
+  const digits=query.replace(/\D/g,"");
+  const isPhone=digits&&/^[+\d().\s-]+$/.test(query);
+  return !query||norm(a.n).includes(query)||(isPhone&&String(a.tel||"").replace(/\D/g,"").includes(digits));
+}
+for(const [id,render] of [["aSearch",renderAth],["pickSearch",renderPick]]){
+  $(id).addEventListener("input",render);
+  $(id+"Clear").addEventListener("click",()=>{$(id).value="";render();$(id).focus()});
+}
 function renderPick(){const g=G(draft.gid);const duo=draft.mode==="duo";const sel=draft.names.slice(0,draft.fmt).map(norm);
   $("pickBox").hidden=duo;
-  $("pickLbl").textContent="Cadastro de "+g.name+" ("+g.athletes.length+") · toque para escalar";
-  $("pick").innerHTML=g.athletes.slice().sort((x,y)=>x.n.localeCompare(y.n)).map(a=>{const i=sel.indexOf(norm(a.n));return '<button class="pk'+(i>=0?' on':'')+'" data-pk="'+a.id+'">'+(i>=0?'<em>'+(i+1)+'</em>':'')+esc(a.n)+'</button>'}).join("")+
-    '<button class="pk add" data-pkclear="1">Limpar lista</button>';
+  $("pickLbl").textContent="Cadastro de "+g.name+" ("+g.athletes.length+") · toque em um nome para adicionar";
+  const query=norm($("pickSearch").value);
+  $("pickSearchClear").hidden=!query;
+  const list=g.athletes.filter(a=>matchesAthlete(a,query));
+  $("pick").innerHTML=list.sort((x,y)=>x.n.localeCompare(y.n)).map(a=>{const i=sel.indexOf(norm(a.n));return '<button class="pk'+(i>=0?' on':'')+'" data-pk="'+a.id+'">'+(i>=0?'<em>'+(i+1)+'</em>':'')+esc(a.n)+'</button>'}).join("")+
+    (query&&!list.length?'<p class="note" role="status">Nenhum atleta encontrado.</p>':'')+
+    '<button class="pk add" data-pkclear="1">Limpar escalação</button>';
   const names=draft.names.slice(0,draft.fmt).filter(x=>x.trim());const nov=names.filter(x=>!g.athletes.some(a=>norm(a.n)===norm(x)));const empty=draft.fmt-names.length;
   $("slotNote").textContent=duo?"Atletas que não estão no cadastro entram no grupo "+g.name+" ao sortear.":
     (empty?"Faltam "+empty+" atleta"+(empty>1?"s":"")+". ":"")+(nov.length?"Novos no grupo: "+nov.join(", ")+" (entram no cadastro ao sortear).":(empty?"":"Todos reconhecidos no cadastro de "+g.name+"."))}
@@ -1937,11 +1953,13 @@ function renderAth(){const g=curG();
   const nA=g.athletes.length;
   $("aSub").textContent="Cadastro de "+g.name+" · "+nA+" atleta"+(nA===1?"":"s");
   $("aGrp").innerHTML=seasonGroups().map(x=>'<button class="chip'+(x.id===g.id?' on':'')+'" data-gs="'+x.id+'">'+esc(x.name)+'</button>').join("");
-  const list=g.athletes.slice().sort((x,y)=>x.n.localeCompare(y.n,"pt",{sensitivity:"base"}));
+  const query=norm($("aSearch").value);
+  $("aSearchClear").hidden=!query;
+  const list=g.athletes.filter(a=>matchesAthlete(a,query)).sort((x,y)=>x.n.localeCompare(y.n,"pt",{sensitivity:"base"}));
   $("aTable").innerHTML=list.length?list.map(a=>{
     const sub=[a.tel?esc(a.tel):"",a.lv?"Nível "+a.lv:""].filter(Boolean).join(" · ")||"Sem telefone cadastrado";
     return '<div class="acad"><button class="acad-av" data-athphoto="'+a.id+'" aria-label="Foto de '+esc(a.n)+'">'+avImg(a.ph,a.n,46)+'<span class="acad-cam" aria-hidden="true">'+CAMI+'</span></button><button class="acad-main" data-ath="'+a.id+'"><b>'+esc(a.n)+(a.lv?'<span class="lvb">'+a.lv+'</span>':'')+'</b><small>'+sub+'</small></button><span class="acad-chev" aria-hidden="true">'+CHEV+'</span></div>';
-  }).join(""):'<div class="acad-empty">Nenhum atleta no cadastro ainda.<br>Cadastre um atleta ou importe uma planilha.</div>'}
+  }).join(""):query?'<div class="acad-empty" role="status">Nenhum atleta encontrado.</div>':'<div class="acad-empty">Nenhum atleta no cadastro ainda.<br>Cadastre um atleta ou importe uma planilha.</div>'}
 function renderCfg(){
   const ae=document.activeElement&&document.activeElement.id;
   const g=curG();if(ae!=="cfgSeason")$("cfgSeason").value=g.name;$("cfgStart").value=g.start;$("cfgEnd").value=g.end;
