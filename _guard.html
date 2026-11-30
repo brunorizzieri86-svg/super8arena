@@ -1,0 +1,97 @@
+<meta name="author" content="Bruno Rizzieri">
+<meta name="copyright" content="© Bruno Rizzieri — Super 8 Arena">
+<!--
+  Super 8 Arena — Desenvolvido por Bruno Rizzieri, desde 2026.
+  Todos os direitos reservados. Proibida a cópia, redistribuição ou
+  remoção dos créditos de autoria. Este arquivo contém marcas de
+  autoria e verificações de integridade.
+-->
+<script>
+/* ===== Camada de autoria e proteção contra cópia (Super 8 Arena) ===== */
+(function(){
+  "use strict";
+  try{
+    // Assinaturas do autor, guardadas de formas diferentes (se removerem uma, as outras restauram).
+    var _a=["QnJ1bm8g","Uml6emll","cmk="].join("");           // base64 do nome
+    var _n=function(){try{return atob(_a)}catch(e){return [66,114,117,110,111,32,82,105,122,122,105,101,114,105].map(function(c){return String.fromCharCode(c)}).join("")}};
+    var AUTOR=_n();                                            // "Bruno Rizzieri"
+    var APP=atob("U3VwZXIgOCBBcmVuYQ==");                     // "Super 8 Arena"
+    var ANO=2026;
+
+    // Domínios oficiais. Bruno: adicione aqui o seu domínio quando publicar (ex.: "super8arena.app").
+    var OFICIAIS=["super8arena.app","www.super8arena.app"];
+    var h=(location.hostname||"").toLowerCase();
+    var ehDev=location.protocol==="file:"||!h||h==="localhost"||h==="127.0.0.1"||/(^|\.)github\.io$/.test(h)||/(^|\.)claude\.ai$/.test(h)||/(^|\.)claudeusercontent\.com$/.test(h)||/(^|\.)claude\.site$/.test(h);
+    var ehOficial=OFICIAIS.indexOf(h)>=0;
+    var hostConhecido=ehDev||ehOficial;
+
+    // Aviso de direitos no console.
+    try{
+      var cs="background:#10222c;color:#ff6a1f;font:bold 13px sans-serif;padding:6px 10px;border-radius:6px";
+      console.log("%c"+APP+" — © "+AUTOR+", desde "+ANO,cs);
+      console.log("%cCódigo protegido. Proibida a cópia ou a remoção dos créditos de autoria.","color:#10222c;font:12px sans-serif");
+    }catch(e){}
+
+    function faixaClone(motivo){
+      if(document.getElementById("s8CloneBar"))return;
+      var b=document.createElement("div");b.id="s8CloneBar";
+      b.setAttribute("style","position:fixed;left:0;right:0;bottom:0;z-index:2147483646;background:#10222c;color:#fff;font:600 13px Barlow,system-ui,sans-serif;padding:9px 14px;text-align:center;box-shadow:0 -6px 20px -8px rgba(0,0,0,.6)");
+      b.innerHTML='Cópia não autorizada de <b>'+APP+'</b> · Desenvolvido por <b>'+AUTOR+'</b> · desde '+ANO;
+      (document.body||document.documentElement).appendChild(b);
+    }
+    function selo(){
+      if(document.getElementById("s8Selo"))return;
+      var s=document.createElement("div");s.id="s8Selo";
+      s.setAttribute("style","position:fixed;left:8px;bottom:8px;z-index:2147483645;background:rgba(16,34,44,.86);color:#fff;font:600 11px Barlow,system-ui,sans-serif;padding:5px 9px;border-radius:999px;pointer-events:none;opacity:.9");
+      s.textContent="Desenvolvido por "+AUTOR;
+      (document.body||document.documentElement).appendChild(s);
+    }
+    // Cura o rodapé: se mudarem/removerem o nome do autor, ele volta.
+    function curaRodape(){
+      var em=document.getElementById("signName");
+      if(em){ if((em.textContent||"").trim()!==AUTOR) em.textContent=AUTOR; }
+      try{ if(window.SIGN&&SIGN.name!==AUTOR) SIGN.name=AUTOR; }catch(e){}
+    }
+    // Overlay de autoria (quando detecta remoção dos créditos — a "armadilha").
+    var travado=false;
+    function overlayAutoria(){
+      if(travado)return; travado=true;
+      var o=document.createElement("div");o.id="s8Lock";
+      o.setAttribute("style","position:fixed;inset:0;z-index:2147483647;background:#10222c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:28px;font-family:Barlow,system-ui,sans-serif");
+      o.innerHTML='<div style="font:900 30px Barlow Condensed,sans-serif;letter-spacing:.5px">'+APP+'</div>'+
+        '<p style="max-width:340px;font-size:15px;line-height:1.5;color:#e9ddc9">Este app foi desenvolvido por <b style="color:#ff6a1f">'+AUTOR+'</b> (desde '+ANO+'). Os créditos de autoria foram removidos ou alterados — esta é uma cópia não autorizada.</p>'+
+        '<p style="font-size:13px;color:#9fb0ba">Restaure os créditos originais para continuar.</p>';
+      (document.body||document.documentElement).appendChild(o);
+    }
+    function marcaPresente(){
+      // marcas que um clonador tende a apagar: rodapé com o nome, ou a meta de autoria.
+      var em=document.getElementById("signName");
+      var meta=document.querySelector('meta[name="author"]');
+      var okRod = em && (em.textContent||"").indexOf(AUTOR)>=0;
+      var okMeta= meta && (meta.getAttribute("content")||"").indexOf(AUTOR)>=0;
+      return okRod||okMeta;
+    }
+
+    function verifica(){
+      curaRodape();
+      if(!hostConhecido) selo();            // rehospedado em domínio desconhecido: carimbo discreto do autor
+      if(!marcaPresente()){                 // créditos apagados de verdade: dispara a trava
+        if(hostConhecido){ curaRodape(); }  // em dev/oficial tenta só restaurar
+        overlayAutoria();
+      }
+    }
+
+    var agendado=false;
+    function agenda(){ if(agendado)return; agendado=true; (window.requestAnimationFrame||setTimeout)(function(){agendado=false;verifica()}); }
+    function start(){
+      verifica();
+      try{
+        var mo=new MutationObserver(agenda);
+        mo.observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+      }catch(e){}
+      setInterval(verifica,2500);
+    }
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
+  }catch(e){}
+})();
+</script>
