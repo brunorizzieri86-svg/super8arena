@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.6.2";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.6.5";</script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
 <meta name="copyright" content="© Bruno Rizzieri — Super 8 Arena">
@@ -243,7 +243,15 @@ h2{font-size:26px;font-weight:800;letter-spacing:.01em}
 .preview .nstep{background:rgba(255,255,255,.08);border-color:transparent}
 .preview .nstep button{background:rgba(255,255,255,.14);color:#fff}
 .pv-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
-.slots.duo{grid-template-columns:1fr}
+.slots.duo{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.duo-fields{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px}
+.random-duo textarea{width:100%;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.random-duo select{max-width:100%;padding:8px;font:inherit}
+.duo-fields .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.duo-fields legend{font-weight:700}
+.duo-fields .slot{gap:6px}
+.duo-fields .slot em{width:auto;min-width:16px}
+.duo-fields input{min-width:0}
 /* ===== v5 ===== */
 .nstep{display:flex;align-items:center;gap:6px;background:var(--deep);border:1px solid var(--line);border-radius:12px;padding:4px;width:max-content}
 .nstep button{width:40px;height:40px;border-radius:9px;background:var(--deep-2);font-size:20px;font-weight:800}
@@ -1170,12 +1178,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
       <div class="field" id="fmtInd"><span class="eyebrow">Formato</span>
         <div class="seg three" id="segFmt"><button data-f="8">Super 8<small>7 rodadas · 7 jogos</small></button><button data-f="10">Super 10<small>10 rodadas · 8 jogos</small></button><button data-f="12">Super 12<small>11 rodadas · 11 jogos</small></button></div>
         <p class="note" id="fmtHelp" style="margin-top:6px"></p></div>
-      <div class="field" id="fmtDuo" hidden><button class="cta ghost" id="balBtn" style="margin-bottom:10px">Montar duplas equilibradas por nível</button><span class="eyebrow">Quantas duplas</span>
+      <div class="field" id="fmtDuo" hidden><label class="field">Categoria das duplas<select id="duoCategory"><option value="mixed">Mista</option><option value="male">Masculino</option><option value="female">Feminino</option></select></label><label><input type="checkbox" id="directKO"> Mata-mata direto · 8 duplas</label><button class="cta" id="randomDuoBtn">Sortear duplas aleatórias</button><button class="cta ghost" id="balBtn" style="margin-bottom:10px">Montar duplas equilibradas por nível</button><span class="eyebrow">Quantas duplas</span>
         <div class="nstep"><button data-nd="-1" aria-label="Menos duplas">−</button><b id="ndV">6</b><button data-nd="1" aria-label="Mais duplas">+</button></div></div>
       <div class="field"><span class="eyebrow">Como termina cada jogo</span>
         <div class="seg two" id="segSc"><button data-sc2="first">Até X games<small>Quem chegar primeiro vence</small></button><button data-sc2="sum">Soma de games<small>Jogo tem N games no total</small></button></div>
         <p class="note" id="scHelp" style="margin-top:6px"></p></div>
-      <div class="field"><span class="eyebrow">Finais (mata-mata)</span>
+      <div class="field"><span class="eyebrow">Finais após as rodadas</span>
         <div class="seg two" id="segKo"><button data-ko2="none">Sem finais<small>Vale a classificação</small></button><button data-ko2="f4">4 melhores<small id="koF4s">Final</small></button></div>
         <p class="note" id="koHelp" style="margin-top:6px"></p></div>
       <div class="row2">
@@ -1488,13 +1496,33 @@ const hasKO=t=>t.ko&&t.ko!=="none";
 const teamName=(t,a)=>a.map(i=>t.names[i]).join(" / ");
 const koDoneM=(t,sc)=>has(sc)&&sc[0]!==sc[1]&&(isSum(t)?sc[0]+sc[1]>=t.target:Math.max(sc[0],sc[1])>=t.target);
 const koWin=x=>x.sc[0]>x.sc[1]?x.a:x.b,koLose=x=>x.sc[0]>x.sc[1]?x.b:x.a;
-const koLbl=t=>typeof t.fmt==="string"?"semifinal e final dos 4 melhores":t.ko==="f4"?"final dos 4 melhores (1º+4º x 2º+3º)":"semifinal e final dos 8 melhores";
+const koLbl=t=>t.ko==="direct8"?"8 duplas · eliminação direta":typeof t.fmt==="string"?"semifinal e final dos 4 melhores":t.ko==="f4"?"final dos 4 melhores (1º+4º x 2º+3º)":"semifinal e final dos 8 melhores";
 function koBuild(t){const P=standings(t).map(p=>p.i);const duo=typeof t.fmt==="string";let m;
   if(duo)m=[{st:"Semifinal 1",a:[P[0]],b:[P[3]]},{st:"Semifinal 2",a:[P[1]],b:[P[2]]},{st:"Final",a:null,b:null}];
   else if(t.ko==="f4")m=[{st:"Final",a:[P[0],P[3]],b:[P[1],P[2]]}];
   else m=[{st:"Semifinal 1",a:[P[0],P[7]],b:[P[3],P[4]]},{st:"Semifinal 2",a:[P[1],P[6]],b:[P[2],P[5]]},{st:"Final",a:null,b:null}];
   m.forEach(x=>x.sc=[null,null]);t.kos={seed:P,m}}
-function koSync(t){if(!hasKO(t))return false;let ch=false;const anyKo=t.kos&&t.kos.m.some(x=>has(x.sc));
+function syncDirectBracket(t){
+  let changed=false;
+  if(!t.kos){
+    const seed=t.order.slice();
+    const m=Array.from({length:4},(_,i)=>({st:"Quartas · Jogo "+(i+1),a:[seed[2*i]],b:[seed[2*i+1]],sc:[null,null]}));
+    for(const st of ["Semifinal 1","Semifinal 2","Final"])m.push({st,a:null,b:null,sc:[null,null]});
+    t.kos={seed,m};
+    changed=true;
+  }
+  const m=t.kos.m;
+  for(let i=4;i<7;i++){
+    const left=m[(i-4)*2],right=m[(i-4)*2+1],match=m[i];
+    const a=koDoneM(t,left.sc)?koWin(left):null,b=koDoneM(t,right.sc)?koWin(right):null;
+    if(String(a)!==String(match.a)||String(b)!==String(match.b)){
+      Object.assign(match,{a,b,sc:[null,null]});
+      changed=true;
+    }
+  }
+  return changed;
+}
+function koSync(t){if(t.ko==="direct8")return syncDirectBracket(t);if(!hasKO(t))return false;let ch=false;const anyKo=t.kos&&t.kos.m.some(x=>has(x.sc));
   if(!allDone(t)){if(t.kos&&!anyKo){delete t.kos;ch=true}return ch}
   const seed=standings(t).map(p=>p.i).join();if(!t.kos||(!anyKo&&t.kos.seed.join()!==seed)){koBuild(t);ch=true}
   const m=t.kos.m;if(m.length===3){const ok=koDoneM(t,m[0].sc)&&koDoneM(t,m[1].sc);const a=ok?koWin(m[0]):null,b=ok?koWin(m[1]):null;
@@ -1503,7 +1531,7 @@ function koSync(t){if(!hasKO(t))return false;let ch=false;const anyKo=t.kos&&t.k
 const koDone=t=>!hasKO(t)||!!(t.kos&&t.kos.m.every(x=>x.a&&koDoneM(t,x.sc)));
 const finished=t=>allDone(t)&&koDone(t);
 function finalOrder(t){const P=standings(t);if(!hasKO(t)||!t.kos||!koDone(t))return P.map((p,k)=>Object.assign({},p,{pos:k+1}));
-  const m=t.kos.m,fin=m[m.length-1];const groups=[koWin(fin),koLose(fin)];if(m.length===3)groups.push([...koLose(m[0]),...koLose(m[1])]);
+  const m=t.kos.m,fin=m[m.length-1];const groups=[koWin(fin),koLose(fin)];if(m.length===7)groups.push([...koLose(m[4]),...koLose(m[5])],[...koLose(m[0]),...koLose(m[1]),...koLose(m[2]),...koLose(m[3])]);if(m.length===3)groups.push([...koLose(m[0]),...koLose(m[1])]);
   const out=[],used=new Set();groups.forEach(g=>{const pos=out.length+1;P.filter(p=>g.includes(p.i)).forEach(p=>{out.push(Object.assign({},p,{pos}));used.add(p.i)})});
   P.filter(p=>!used.has(p.i)).forEach(p=>out.push(Object.assign({},p,{pos:out.length+1})));return out}
 const champ=t=>hasKO(t)&&t.kos&&koDone(t)?teamName(t,koWin(t.kos.m[t.kos.m.length-1])):standings(t)[0].n;
@@ -1513,9 +1541,9 @@ function podiumOf(t){const P=standings(t);const sub=p=>p.v+"V · "+(p.sg>0?"+":"
     return [{n:teamName(t,koWin(fin)),sub:"Final "+hi+" x "+lo,ids:koWin(fin)},{n:teamName(t,koLose(fin)),sub:"Vice",ids:koLose(fin)},third?{n:teamName(t,third),sub:"Semifinal",ids:third}:null]}
   return P.slice(0,3).map(p=>({n:p.n,sub:sub(p),ids:[p.i]}))}
 function koHTML(t,edit){if(!hasKO(t))return"";if(!allDone(t))return edit?"":'';koSync(t);if(!t.kos)return"";
-  return '<div class="ko"><span class="eyebrow">Mata-mata · '+koLbl(t)+'</span><p class="kp">Classificados pela fase de rodadas. No mata-mata não tem empate'+(isSum(t)?' (empatou na soma, joga-se um game de desempate)':'')+'.</p>'+t.kos.m.map((x,i)=>{const d=x.a&&koDoneM(t,x.sc);const w=d?(x.sc[0]>x.sc[1]?0:1):-1;
+  return '<div class="ko"><span class="eyebrow">Mata-mata · '+koLbl(t)+'</span><p class="kp">'+(t.ko==="direct8"?'As duplas vencedoras avançam. ':'Classificados pela fase de rodadas. ')+'No mata-mata não tem empate'+(isSum(t)?' (empatou na soma, joga-se um game de desempate)':'')+'.</p>'+t.kos.m.map((x,i)=>{const d=x.a&&x.b&&koDoneM(t,x.sc);const w=d?(x.sc[0]>x.sc[1]?0:1):-1;
     const row=(team,s,ph)=>'<div class="kt'+(team?'':' tbd')+(w===s?' w':'')+'"><b>'+(team?esc(teamName(t,team)):ph)+'</b><span>'+(team&&has(x.sc)?x.sc[s]:'–')+'</span></div>';
-    return '<div class="kom"><div class="kst"><span>'+x.st+'</span>'+(edit&&x.a&&!t.closed?'<button class="linkbtn" data-kom="'+i+'">'+(d?'Corrigir':'Lançar placar')+'</button>':'')+'</div>'+row(x.a,0,"Vencedor da Semifinal 1")+row(x.b,1,"Vencedor da Semifinal 2")+'</div>'}).join("")+'</div>'}
+    return '<div class="kom"><div class="kst"><span>'+x.st+'</span>'+(edit&&x.a&&x.b&&!t.closed?'<button class="linkbtn" data-kom="'+i+'">'+(d?'Corrigir':'Lançar placar')+'</button>':'')+'</div>'+row(x.a,0,t.ko==="direct8"?"Aguardando vencedor":"Vencedor da Semifinal 1")+row(x.b,1,t.ko==="direct8"?"Aguardando vencedor":"Vencedor da Semifinal 2")+'</div>'}).join("")+'</div>'}
 let ksh={i:0,a:null,b:null};
 function openKo(i){const t=T();const x=t.kos.m[i];ksh={i,a:x.sc[0],b:x.sc[1]};drawKo()}
 function drawKo(){const t=T();const x=t.kos.m[ksh.i];const mx=t.target+1;const row=(side,v)=>Array.from({length:mx+1},(_,n)=>'<button data-kside="'+side+'" data-kn="'+n+'" class="'+(v===n?'on':'')+'">'+n+'</button>').join("");
@@ -1607,14 +1635,26 @@ function renderHome(){
   $("bellDot").style.display=feedOf(t).length?"block":"none";$("cntDone").textContent=fin.length;
   $("livePill").style.visibility=live.some(x=>doneCount(x)>0)?"visible":"hidden";try{document.querySelector(".app").style.setProperty("--cat",catColor(t.name))}catch(e){}
 }
-function renderTabs(){const t=T();
+function renderTabs(){const t=T();if(t.ko==="direct8"){$("roundTabs").innerHTML="";return}
   $("roundTabs").innerHTML=SCH(t.fmt).map((r,i)=>{const d=t.scores[i].every(sc=>isDone(t,sc)),any=t.scores[i].some(has);
     return '<button class="rtab'+(i===t.round?' on':'')+(d?' done':'')+'" data-r="'+i+'"><b>'+(i+1)+'</b><small>'+(d?'Feita':any?'Em jogo':'Rodada')+'</small></button>'}).join("");
   const on=$("roundTabs").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"center"});
 }
 function teamHTML(t,m,mi,s,sc,done){const win=done&&sc[s]>sc[1-s];const v=sc[s];
   return '<div class="team'+(win?' win':'')+'"><div class="names"><b>'+esc(sn(t,m[s]))+'</b></div><div class="stepper"><button data-m="'+mi+'" data-s="'+s+'" data-d="-1" aria-label="Tirar game">−</button><span class="score'+(v===null?' empty':'')+'">'+(v===null?'–':v)+'</span><button data-m="'+mi+'" data-s="'+s+'" data-d="1" aria-label="Somar game">+</button></div></div>'}
-function renderMatches(){const t=T();const r=t.round;const R=SCH(t.fmt);
+function renderMatches(){const t=T();
+  const direct=t.ko==="direct8";
+  $("pdfGames").hidden=direct;
+  if(direct){
+    $("roundTitle").textContent="Chaveamento";
+    $("gSub").textContent=t.name;
+    $("advBox").innerHTML=$("matches").innerHTML="";
+    if(koSync(t))save();
+    $("roundState").textContent=t.kos.m.filter(x=>koDoneM(t,x.sc)).length+"/7 encerrados";
+    $("koBox").innerHTML=koHTML(t,true);
+    $("nextBox").innerHTML=koDone(t)?(t.closed?'<b>Campeã: '+esc(champ(t))+'</b>':'<button class="cta" id="endT">Encerrar torneio</button>'):"";
+    return;
+  }const r=t.round;const R=SCH(t.fmt);
   $("roundTitle").textContent="Rodada "+(r+1)+" de "+R.length;$("gSub").textContent=t.name+" · "+ruleTxt(t);
   $("roundState").textContent=t.scores[r].filter(sc=>isDone(t,sc)).length+"/"+R[r].length+" encerrados";
   const rdOk=t.scores[r].every(sc=>isDone(t,sc)),nxA=R.findIndex((x,ri)=>ri>r&&!t.scores[ri].every(sc=>isDone(t,sc)));
@@ -1635,7 +1675,7 @@ function renderMore(){pdfLbl();const t=T();$("mSub").textContent=t.stub?"Super 8
   $("tgtCur").textContent=t.target;$("tgtCurLbl").textContent=isSum(t)?"Soma de games por jogo":"Games para vencer";
   $("critCur").innerHTML=critHTML(t.crit,"cur");drawQR(t)}
 function renderAll(){document.body.classList.toggle("noTs",!st.ts.length);document.body.classList.toggle("isDemo",!!st.demo);if($("demoBar"))$("demoBar").hidden=!st.demo;renderDemoCard();renderHome();renderTabs();renderMatches();renderRank();renderMore();renderSeason();try{renderInstall()}catch(e){}}
-const allDone=t=>doneCount(t)===nGames(t);
+const allDone=t=>t.ko==="direct8"||doneCount(t)===nGames(t);
 st.ts.forEach(t=>{if(t.closed===undefined)t.closed=allDone(t)});
 st.groups.forEach(g=>{if(g.cfg&&g.cfg.tie==null)g.cfg.tie=0});
 window.S8_LOGO="data:image/png;base64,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";
@@ -1665,9 +1705,14 @@ function renderNew(){
   $("tgtNew").textContent=draft.target;draft.sc=draft.sc||"first";document.querySelectorAll("#segSc button").forEach(b=>b.classList.toggle("on",b.dataset.sc2===draft.sc));
   $("tgtNewLbl").textContent=draft.sc==="sum"?"Total de games":"Games para vencer";$("scHelp").textContent=ruleHelp(draft);
   document.querySelectorAll("#segMode button").forEach(b=>b.classList.toggle("on",b.dataset.mode===draft.mode));
-  const duo=draft.mode==="duo";$("fmtInd").hidden=duo;$("fmtDuo").hidden=!duo;$("ndV").textContent=draft.nd;
+  const duo=draft.mode==="duo";
+  const direct=duo&&$("directKO").checked;
+  if(direct)draft.nd=8;
+  $("segKo").parentElement.hidden=direct;
+  document.querySelectorAll("[data-nd]").forEach(button=>button.disabled=direct);
+  $("fmtInd").hidden=duo;$("fmtDuo").hidden=!duo;$("ndV").textContent=draft.nd;
   $("nPlayersLbl").textContent=duo?"Duplas ("+draft.nd+")":"Atletas ("+draft.fmt+")";$("slots").classList.toggle("duo",duo);
-  $("slots").innerHTML=duo?draft.duplas.slice(0,draft.nd).map((n,i)=>'<label class="slot"><em>'+(i+1)+'</em><input id="dp'+i+'" value="'+esc(n)+'" maxlength="34" aria-label="Dupla '+(i+1)+'"></label>').join("")
+  $("slots").innerHTML=duo?draftPairs().map((pair,i)=>'<fieldset class="duo-fields"><legend>Dupla '+(i+1)+'</legend><div class="two">'+pair.map((name,j)=>'<label class="slot"><em>'+(j+1)+'</em><input data-duo="'+i+'" data-member="'+j+'" list="athList" value="'+esc(name)+'" maxlength="60" placeholder="'+($("duoCategory").value==="mixed"?["Homem","Mulher"][j]:"Atleta "+(j+1))+'" aria-label="Atleta '+(j+1)+' da dupla '+(i+1)+'"></label>').join("")+'</div></fieldset>').join("")
     :draft.names.slice(0,draft.fmt).map((n,i)=>'<label class="slot'+(n.trim()&&!g.athletes.some(a=>norm(a.n)===norm(n))?' newp':'')+'"><em>'+(i+1)+'</em><input id="pl'+i+'" list="athList" value="'+esc(n)+'" placeholder="Toque no cadastro ou digite" maxlength="60" aria-label="Atleta '+(i+1)+'"></label>').join("");
   renderPick();
   renderPreview();
@@ -1682,21 +1727,54 @@ for(const [id,render] of [["aSearch",renderAth],["pickSearch",renderPick]]){
   $(id).addEventListener("input",render);
   $(id+"Clear").addEventListener("click",()=>{$(id).value="";render();$(id).focus()});
 }
-function renderPick(){const g=G(draft.gid);const duo=draft.mode==="duo";const sel=draft.names.slice(0,draft.fmt).map(norm);
-  $("pickBox").hidden=duo;
+$("directKO").addEventListener("change",renderNew);
+$("duoCategory").addEventListener("change",renderNew);
+function draftPairs(){
+  return Array.from({length:draft.nd},(_,i)=>{
+    const [first="",second=""]=(draft.duplas[i]||"").split("/");
+    return [first.trim(),second.trim()];
+  });
+}
+function pickDuoAthlete(name){
+  const pairs=draftPairs(),members=pairs.flat();
+  const selected=members.findIndex(member=>norm(member)===norm(name));
+  const index=selected>=0?selected:members.indexOf("");
+  if(index<0)return toast("Todas as duplas estão completas. Toque em um atleta selecionado para remover.");
+  const pairIndex=Math.floor(index/2);
+  pairs[pairIndex][index%2]=selected>=0?"":name;
+  draft.duplas[pairIndex]=pairs[pairIndex].join(" / ");
+  renderNew();
+}
+function renderPick(){const g=G(draft.gid);const duo=draft.mode==="duo";const sel=(duo?draftPairs().flat():draft.names.slice(0,draft.fmt)).map(norm);
+  $("pickBox").hidden=false;
   $("pickLbl").textContent="Cadastro de "+g.name+" ("+g.athletes.length+") · toque em um nome para adicionar";
   const query=norm($("pickSearch").value);
   $("pickSearchClear").hidden=!query;
   const list=g.athletes.filter(a=>matchesAthlete(a,query));
-  $("pick").innerHTML=list.sort((x,y)=>x.n.localeCompare(y.n)).map(a=>{const i=sel.indexOf(norm(a.n));return '<button class="pk'+(i>=0?' on':'')+'" data-pk="'+a.id+'">'+(i>=0?'<em>'+(i+1)+'</em>':'')+esc(a.n)+'</button>'}).join("")+
+  $("pick").innerHTML=list.sort((x,y)=>x.n.localeCompare(y.n)).map(a=>{const i=sel.indexOf(norm(a.n));return '<button class="pk'+(i>=0?' on':'')+'" data-pk="'+a.id+'">'+(i>=0?'<em>'+(duo?'Dupla '+(Math.floor(i/2)+1):i+1)+'</em>':'')+esc(a.n)+'</button>'}).join("")+
     (query&&!list.length?'<p class="note" role="status">Nenhum atleta encontrado.</p>':'')+
     '<button class="pk add" data-pkclear="1">Limpar escalação</button>';
   const names=draft.names.slice(0,draft.fmt).filter(x=>x.trim());const nov=names.filter(x=>!g.athletes.some(a=>norm(a.n)===norm(x)));const empty=draft.fmt-names.length;
   $("slotNote").textContent=duo?"Atletas que não estão no cadastro entram no grupo "+g.name+" ao sortear.":
     (empty?"Faltam "+empty+" atleta"+(empty>1?"s":"")+". ":"")+(nov.length?"Novos no grupo: "+nov.join(", ")+" (entram no cadastro ao sortear).":(empty?"":"Todos reconhecidos no cadastro de "+g.name+"."))}
-$("slots").addEventListener("input",e=>{let m=e.target.id.match(/^pl(\d+)$/);if(m){draft.names[+m[1]]=e.target.value;renderPick()}m=e.target.id.match(/^dp(\d+)$/);if(m)draft.duplas[+m[1]]=e.target.value});
+$("slots").addEventListener("input",e=>{
+  const input=e.target;
+  const individual=input.id.match(/^pl(\d+)$/);
+  if(individual)draft.names[+individual[1]]=input.value;
+  if(input.dataset.duo!==undefined){
+    const i=+input.dataset.duo,pair=draftPairs()[i];
+    pair[+input.dataset.member]=input.value.replace(/\//g,"");
+    input.value=pair[+input.dataset.member];
+    draft.duplas[i]=pair.join(" / ");
+  }
+  renderPick();
+});
 const dFmt=()=>draft.mode==="duo"?"D"+draft.nd:draft.fmt;
-function renderPreview(){const f=dFmt();const R_=SCH(f);const rounds=R_.length,per=R_[0].length,games=rounds*per;
+function renderPreview(){
+  if(draft.mode==="duo"&&$("directKO").checked){
+    $("preview").innerHTML='<b>Chaveamento · 8 duplas</b><p>4 quartas de final, 2 semifinais e 1 final.</p>';
+    return;
+  }const f=dFmt();const R_=SCH(f);const rounds=R_.length,per=R_[0].length,games=rounds*per;
   const restN=typeof f==="string"?(draft.nd%2?1:0):(f===10?2:0);const mins=rounds*draft.mpr;
   const end=new Date(Date.now()+mins*60000);const hh=String(end.getHours()).padStart(2,"0")+":"+String(end.getMinutes()).padStart(2,"0");
   const c0=Math.max(1,parseInt($("nCourt").value)||1);
@@ -1709,6 +1787,7 @@ $("pasteBtn").addEventListener("click",()=>{const lines=$("pasteTxt").value.spli
   const uniq=[...new Set(lines)];if(!uniq.length)return toast("Não achei nomes na lista");
   if(draft.mode==="duo"){let ds=uniq.filter(x=>x.includes("/"));if(ds.length<2){ds=[];for(let i=0;i+1<uniq.length;i+=2)ds.push(uniq[i]+" / "+uniq[i+1])}
     if(ds.length<3||ds.length>8)return toast(ds.length+" duplas. O modo aceita de 3 a 8.");
+    if($("directKO").checked&&ds.length!==8)return toast("O mata-mata exige 8 duplas.");
     draft.nd=ds.length;draft.duplas=ds.concat(draft.duplas.slice(ds.length));renderNew();$("pasteBox").open=false;return toast(ds.length+" duplas carregadas")}
   const n=uniq.length;if(![8,10,12].includes(n)){return toast(n+" nomes. Use 8, 10 ou 12, ou troque para duplas fixas.")}
   const g=G(draft.gid);let rec=0;const fixed=uniq.map(x=>{const a=g.athletes.find(y=>norm(y.n)===norm(x));if(a){rec++;return a.n}return x});
@@ -1718,7 +1797,7 @@ $("rulesBtn").addEventListener("click",()=>{const f=dFmt();const R_=SCH(f);const
    "• Jogos: "+ruleTxt(draft)+"\n"+(draft.ko&&draft.ko!=="none"?"• Finais: "+koLbl({fmt:draft.mode==="duo"?"D":8,ko:draft.ko})+"\n":"")+"• Campeão por: "+on[0]+"\n• Desempate: "+(on.slice(1).join(" › ")||"—")+"\n• "+R_.length+" rodadas, "+R_.length*R_[0].length+" jogos, ~"+draft.mpr+" min por rodada\n• Placar lançado logo ao fim de cada jogo\nAcompanhe ao vivo pelo QR na arena.";
   try{navigator.clipboard.writeText(txt).then(()=>toast("Regras copiadas. É só colar no grupo"),()=>toast("No app final isso abre o WhatsApp"))}catch(e){toast("No app final isso abre o WhatsApp")}});
 $("drawBtn").addEventListener("click",()=>{
-  if(draft.mode!=="duo"){
+  {
     const inputs=[...$("slots").querySelectorAll("input")];
     const names=inputs.map(input=>norm(input.value.trim()));
     const errors=[];
@@ -1732,15 +1811,15 @@ $("drawBtn").addEventListener("click",()=>{
   const box=$("slots");box.classList.add("shuffling");let n=0;
   const iv=setInterval(()=>{const ins=[...box.querySelectorAll("input")];const vals=shuffle(ins.map(i=>i.value));ins.forEach((i,k)=>i.value=vals[k]);
     if(++n>9){clearInterval(iv);box.classList.remove("shuffling");
-      const duo=draft.mode==="duo";const names=duo?draft.duplas.slice(0,draft.nd).map((x,i)=>(x||"").trim()||"Dupla "+(i+1)):draft.names.slice(0,draft.fmt).map((x,i)=>(x||"").trim()||"Atleta "+(i+1));
+      const duo=draft.mode==="duo";const names=duo?draftPairs().map(pair=>pair.join(" / ")):draft.names.slice(0,draft.fmt).map((x,i)=>(x||"").trim()||"Atleta "+(i+1));
       const name=$("nName").value.trim()||"Torneio "+(st.ts.length+1);
-      const t=mk({name,gid:draft.gid,solo:!!draft.solo,date:new Date().toISOString().slice(0,10),fmt:dFmt(),mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),target:draft.target,sc:draft.sc||"first",ko:draft.ko||"none",names,crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
+      const t=mk({name,gid:draft.gid,solo:!!draft.solo,date:new Date().toISOString().slice(0,10),fmt:dFmt(),mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),target:draft.target,sc:draft.sc||"first",ko:duo&&$("directKO").checked?"direct8":draft.ko||"none",category:duo?$("duoCategory").value:undefined,names,crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
       t.created=new Date().toISOString();const nov=linkPids(t);learn("sorteio");st.ts.unshift(t);st.cur=t.id;save();renderAll();renderNew();go("v-games");
       toast(nov.length?"Duplas sorteadas. "+nov.length+" atleta"+(nov.length>1?"s novos entraram":" novo entrou")+" no grupo "+G(t.gid).name:"Duplas sorteadas. Bom jogo!")}},90);
 });
 
 // ---------- placar
-function pushUndo(t,label){t.undo.push({r:t.round,s:JSON.stringify(t.scores),label});if(t.undo.length>30)t.undo.shift()}
+function pushUndo(t,label){t.undo.push({r:t.round,s:JSON.stringify(t.scores),kos:t.kos?JSON.stringify(t.kos):null,label});if(t.undo.length>30)t.undo.shift()}
 function afterScore(t,mi,wasDone){
   const m=SCH(t.fmt)[t.round][mi];const sc=t.scores[t.round][mi];const ids=[...m[0],...m[1]].map(p=>t.order[p]);
   save();renderMatches();renderTabs();renderHome();renderRank(ids);
@@ -1811,10 +1890,10 @@ document.addEventListener("click",e=>{const t=T();let el;
   if((el=e.target.closest("[data-ng]"))){draft.gid=el.dataset.ng;return renderNew()}
   if((el=e.target.closest("[data-gs]"))){st.season.gid=el.dataset.gs;CFG=curG().cfg;save();return renderSeason()}
   if((el=e.target.closest("[data-newg]"))){const box=$(el.dataset.newg==="N"?"grpAddN":"grpAddS");box.hidden=!box.hidden;if(!box.hidden)box.querySelector("input").focus();return}
-  if((el=e.target.closest("[data-pk]"))){const g=G(draft.gid);const a=g.athletes.find(x=>x.id===el.dataset.pk);const sel=draft.names.slice(0,draft.fmt);
+  if((el=e.target.closest("[data-pk]"))){const g=G(draft.gid);const a=g.athletes.find(x=>x.id===el.dataset.pk);if(draft.mode==="duo")return pickDuoAthlete(a.n);const sel=draft.names.slice(0,draft.fmt);
     const i=sel.findIndex(x=>norm(x)===norm(a.n));if(i>=0){draft.names[i]="";return renderNew()}
     const j=sel.findIndex(x=>!x.trim());if(j<0)return toast("Já tem "+draft.fmt+" atletas. Toque em um escalado para tirar");draft.names[j]=a.n;return renderNew()}
-  if(e.target.closest("[data-pkclear]")){for(let i=0;i<draft.fmt;i++)draft.names[i]="";return renderNew()}
+  if(e.target.closest("[data-pkclear]")){if(draft.mode==="duo")draft.duplas.fill("",0,draft.nd);else draft.names.fill("",0,draft.fmt);return renderNew()}
   if((el=e.target.closest("[data-per]"))){st.season.per=el.dataset.per;save();return renderSeason()}
   if((el=e.target.closest("[data-best]"))){CFG.best=+el.dataset.best;save();return renderSeason()}
   if((el=e.target.closest("[data-cs]"))){const k=el.dataset.cs;CFG[k]=Math.max(0,Math.min(500,CFG[k]+(+el.dataset.d)));save();return renderSeason()}
@@ -1827,7 +1906,7 @@ document.addEventListener("click",e=>{const t=T();let el;
   if((el=e.target.closest("[data-rkscroll]"))){const b=$("rkBar");b.scrollBy({left:(+el.dataset.rkscroll)*b.clientWidth*.7,behavior:"smooth"});return}
   if((el=e.target.closest("[data-rk]"))){if(el.dataset.rk===st.cur)return;st.cur=el.dataset.rk;save();renderAll();return toast(T().name+(T().closed?" · resultado final":" · ao vivo"))}
   if((el=e.target.closest("[data-et]"))){st.cur=el.dataset.et;save();renderAll();go("v-rank");return}
-    if(e.target.closest("#undoBtn")){if(t.closed)return toast(LOCKMSG);const u=t.undo.pop();if(!u)return;t.scores=JSON.parse(u.s);t.round=u.r;save();renderAll();return toast("Lançamento desfeito")}
+    if(e.target.closest("#undoBtn")){if(t.closed)return toast(LOCKMSG);const u=t.undo.pop();if(!u)return;t.scores=JSON.parse(u.s);if("kos" in u)t.kos=u.kos?JSON.parse(u.kos):undefined;t.round=u.r;save();renderAll();return toast("Lançamento desfeito")}
 });
 
 let tt;function toast(m,undo){const el=$("toast");el.innerHTML=esc(m)+(undo?'<button id="undoBtn">Desfazer</button>':"");el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),undo?4000:2200)}
@@ -1848,8 +1927,83 @@ document.addEventListener("click",e=>{let el;const t=T();
     if(ids.length<6||ids.length>16||ids.length%2)return $("balErr").textContent="Marque um número par de atletas, de 6 a 16 (3 a 8 duplas).";
     const sc=a=>({A:3,B:2,C:1}[a.lv]||2);const L=shuffle(ids.map(id=>g.athletes.find(x=>x.id===id))).sort((x,y)=>sc(y)-sc(x));
     const pairs=[];for(let i=0;i<L.length/2;i++)pairs.push([L[i],L[L.length-1-i]]);
+    if($("directKO").checked&&pairs.length!==8)return $("balErr").textContent="Selecione 16 atletas para o mata-mata.";
     draft.duplas=shuffle(pairs).map(([x,y])=>x.n+" / "+y.n);draft.nd=pairs.length;closeM();renderNew();return toast(pairs.length+" duplas montadas por nível")}
 });
+let randomPairs=[];
+function drawRandomPairs(first,second){
+  const names=[...first,...second||[]];
+  if(names.some(name=>name.includes("/")))throw Error("Digite um nome por linha, sem usar barras.");
+  if(new Set(names.map(norm)).size!==names.length)throw Error("Cada atleta deve aparecer uma única vez nas listas.");
+  if(second){
+    if(first.length!==second.length||first.length<3||first.length>8)throw Error("Informe de 3 a 8 atletas em cada lista, com a mesma quantidade nas duas.");
+    const women=shuffle(second);
+    return shuffle(first).map((name,i)=>[name,women[i]]);
+  }
+  if(first.length<6||first.length>16||first.length%2)throw Error("Informe um número par de atletas, de 6 a 16.");
+  const shuffled=shuffle(first);
+  return Array.from({length:shuffled.length/2},(_,i)=>shuffled.slice(i*2,i*2+2));
+}
+$("randomDuoBtn").addEventListener("click",()=>{
+  randomPairs=[];
+  const category=$("duoCategory").value,mixed=category==="mixed";
+  const options=G(draft.gid).athletes.slice().sort((a,b)=>a.n.localeCompare(b.n,"pt-BR")).map(a=>'<option value="'+esc(a.n)+'">'+esc(a.n)+'</option>').join("");
+  openM('<h3>Sortear duplas aleatórias</h3><div class="au-form random-duo">'+
+    '<p><b>'+({mixed:"Mista",male:"Masculino",female:"Feminino"}[category])+'</b></p><input id="randomMode" type="hidden" value="'+(mixed?"mixed":"single")+'">'+
+    '<p class="note">Digite um nome por linha ou adicione atletas do cadastro. O sorteio aleatório pode juntar atletas de qualquer nível.</p>'+
+    '<label id="randomFirstLabel"><span id="randomFirstTitle">'+(mixed?"Homens":category==="male"?"Homens":"Mulheres")+'</span><textarea id="randomFirst" rows="4"></textarea></label>'+
+    '<label id="randomSecondLabel" '+(mixed?"":"hidden")+'>Mulheres<textarea id="randomSecond" rows="4"></textarea></label>'+
+    '<label>Atleta do cadastro<select id="randomAth"><option value="">Selecione um atleta</option>'+options+'</select></label>'+
+    '<div class="row2"><button class="cta ghost" id="randomAddFirst">'+(mixed?"Adicionar aos homens":"Adicionar à lista")+'</button><button class="cta ghost" id="randomAddSecond" '+(mixed?"":"hidden")+'>Adicionar às mulheres</button></div>'+
+    '<p class="err" id="randomErr" role="status"></p><ol id="randomPreview" aria-live="polite" hidden></ol>'+
+    '<div class="row2"><button class="cta ghost" id="randomDraw">Sortear duplas</button><button class="cta" id="randomApply" disabled>Usar estas duplas</button></div>'+
+    '<button class="linkbtn" data-mclose="1">Cancelar</button></div>');
+});
+function resetRandomPreview(){
+  randomPairs=[];
+  $("randomPreview").hidden=true;
+  $("randomDraw").textContent="Sortear duplas";
+  $("randomApply").disabled=true;
+  $("randomErr").textContent="";
+}
+$("msBody").addEventListener("input",e=>{
+  if(e.target.matches("#randomFirst,#randomSecond"))resetRandomPreview();
+});
+$("msBody").addEventListener("click",e=>{
+  const id=e.target.id;
+  if(id==="randomAddFirst"||id==="randomAddSecond"){
+    const name=$("randomAth").value;
+    if(!name){$("randomErr").textContent="Selecione um atleta do cadastro.";return}
+    const list=$(id==="randomAddFirst"?"randomFirst":"randomSecond");
+    list.value=[list.value.trim(),name].filter(Boolean).join("\n");
+    $("randomAth").value="";
+    resetRandomPreview();
+  }
+  if(id==="randomDraw"){
+    const read=id=>$(id).value.split(/\n/).map(name=>name.trim()).filter(Boolean);
+    const preview=$("randomPreview");
+    try{
+      randomPairs=drawRandomPairs(read("randomFirst"),$("randomMode").value==="mixed"?read("randomSecond"):null);
+      if($("directKO").checked&&randomPairs.length!==8)throw Error("O mata-mata direto exige 8 duplas completas.");
+      preview.innerHTML=randomPairs.map(pair=>"<li>"+esc(pair.join(" + "))+"</li>").join("");
+      preview.hidden=false;
+      $("randomErr").textContent="";
+      $("randomDraw").textContent="Sortear novamente";
+      $("randomApply").disabled=false;
+    }catch(error){
+      resetRandomPreview();
+      $("randomErr").textContent=error.message;
+    }
+  }
+  if(id==="randomApply"&&randomPairs.length){
+    draft.nd=randomPairs.length;
+    draft.duplas.splice(0,draft.nd,...randomPairs.map(pair=>pair.join(" / ")));
+    closeM();
+    renderNew();
+    toast(draft.nd+" duplas preenchidas");
+  }
+});
+
 // ---------- encerrar torneio
 function askClose(){const t=T();if(!allDone(t))return toast("Ainda faltam "+(nGames(t)-doneCount(t))+" jogos");if(!koDone(t))return toast("Falta terminar o mata-mata");
   openM('<h3>Encerrar '+esc(t.name)+'?</h3><p>Os '+nGames(t)+' jogos acabaram. Ao encerrar, os placares ficam travados e o pódio vira oficial (e passa a contar na temporada do grupo). Se precisar corrigir algo depois, dá para reabrir no Ranking.</p><div class="row2"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="endOk">Encerrar torneio</button></div>')}
@@ -2113,7 +2267,15 @@ $("pfClose").addEventListener("click",closeProfile);$("scrim").addEventListener(
 function feedOf(t){if(t.feed&&t.feed.length)return t.feed;const out=[];
   SCH(t.fmt).forEach((r,ri)=>r.forEach((m,mi)=>{const sc=t.scores[ri][mi];if(!isDone(t,sc))return;const w=sc[0]>sc[1]?0:1;out.unshift({w:sn(t,m[w]),l:sn(t,m[1-w]),a:sc[w],b:sc[1-w],tie:sc[0]===sc[1],q:t.court+mi,r:ri+1,ts:0})}));return out}
 setInterval(()=>{if($("tv").classList.contains("on"))renderTV()},30000);
-function renderTV(){const t=T();const P=standings(t);const r=t.round;
+function renderTV(){const t=T();
+  if(t.ko==="direct8"){
+    $("tvTitle").textContent=t.name;
+    $("tvSub").textContent="Chaveamento";
+    $("tvTable").innerHTML=$("tvFeed").innerHTML="";
+    $("tvLast").hidden=true;
+    $("tvMatches").innerHTML=koHTML(t,false);
+    return;
+  }const P=standings(t);const r=t.round;
   $("tvTitle").textContent=t.name;$("tvSub").textContent=label(t)+" · Rodada "+(r+1)+" · "+courts(t);
   $("tvTable").innerHTML=headHTML(t)+P.map((p,k)=>rowHTML(t,p,k,t.prevRank||null)).join("");
   const F=feedOf(t);const L=F[0];const lastEl=$("tvLast");
