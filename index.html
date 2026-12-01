@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.6.5";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="2.6.6";</script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
 <meta name="copyright" content="© Bruno Rizzieri — Super 8 Arena">
@@ -245,8 +245,17 @@ h2{font-size:26px;font-weight:800;letter-spacing:.01em}
 .pv-row{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}
 .slots.duo{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .duo-fields{min-width:0;border:1px solid var(--line);border-radius:12px;padding:10px}
-.random-duo textarea{width:100%;resize:vertical;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit}
-.random-duo select{max-width:100%;padding:8px;font:inherit}
+.draw-catalog{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.draw-catalog button{display:flex;justify-content:space-between;gap:8px;text-align:left;width:100%;min-height:44px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.draw-catalog button:disabled{opacity:.55}
+.draw-catalog button span:last-child{font-weight:700;white-space:nowrap}
+.draw-catalog p{padding:10px}
+#drawManual{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:8px}
+#drawManual input,#drawSearch{min-width:0;font-size:16px}
+#randomPreview{padding:10px 12px 10px 36px;background:white;border-radius:12px}
+#randomPreview li{padding:5px 0}
+#randomApply[hidden],#drawGroups[hidden]{display:none!important}
+#slots{scroll-margin-top:100px}
 .duo-fields .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 .duo-fields legend{font-weight:700}
 .duo-fields .slot{gap:6px}
@@ -1944,63 +1953,95 @@ function drawRandomPairs(first,second){
   const shuffled=shuffle(first);
   return Array.from({length:shuffled.length/2},(_,i)=>shuffled.slice(i*2,i*2+2));
 }
+const drawRoster={groups:[[],[]],active:0,mixed:false,athletes:[]};
 $("randomDuoBtn").addEventListener("click",()=>{
-  randomPairs=[];
-  const category=$("duoCategory").value,mixed=category==="mixed";
-  const options=G(draft.gid).athletes.slice().sort((a,b)=>a.n.localeCompare(b.n,"pt-BR")).map(a=>'<option value="'+esc(a.n)+'">'+esc(a.n)+'</option>').join("");
-  openM('<h3>Sortear duplas aleatórias</h3><div class="au-form random-duo">'+
-    '<p><b>'+({mixed:"Mista",male:"Masculino",female:"Feminino"}[category])+'</b></p><input id="randomMode" type="hidden" value="'+(mixed?"mixed":"single")+'">'+
-    '<p class="note">Digite um nome por linha ou adicione atletas do cadastro. O sorteio aleatório pode juntar atletas de qualquer nível.</p>'+
-    '<label id="randomFirstLabel"><span id="randomFirstTitle">'+(mixed?"Homens":category==="male"?"Homens":"Mulheres")+'</span><textarea id="randomFirst" rows="4"></textarea></label>'+
-    '<label id="randomSecondLabel" '+(mixed?"":"hidden")+'>Mulheres<textarea id="randomSecond" rows="4"></textarea></label>'+
-    '<label>Atleta do cadastro<select id="randomAth"><option value="">Selecione um atleta</option>'+options+'</select></label>'+
-    '<div class="row2"><button class="cta ghost" id="randomAddFirst">'+(mixed?"Adicionar aos homens":"Adicionar à lista")+'</button><button class="cta ghost" id="randomAddSecond" '+(mixed?"":"hidden")+'>Adicionar às mulheres</button></div>'+
+  const category=$("duoCategory").value;
+  Object.assign(drawRoster,{groups:[[],[]],active:0,mixed:category==="mixed",athletes:G(draft.gid).athletes.slice().sort((a,b)=>a.n.localeCompare(b.n,"pt-BR"))});
+  openM('<h3>Sortear duplas · '+({mixed:"Mista",male:"Masculino",female:"Feminino"}[category])+'</h3><div class="au-form random-duo">'+
+    '<div id="drawGroups" class="seg two" '+(drawRoster.mixed?'':'hidden')+'></div>'+
+    '<div><strong id="drawCount"></strong><div class="pick-grid" id="drawSelected"></div></div>'+
+    '<label>Buscar no cadastro<input id="drawSearch" type="search" placeholder="Nome ou telefone" autocomplete="off"></label>'+
+    '<div id="drawCatalog" class="draw-catalog"></div>'+
+    '<form id="drawManual"><label>Novo atleta<input id="drawName" maxlength="60" placeholder="Digite o nome"></label><button class="cta ghost sm">Adicionar</button></form>'+
     '<p class="err" id="randomErr" role="status"></p><ol id="randomPreview" aria-live="polite" hidden></ol>'+
-    '<div class="row2"><button class="cta ghost" id="randomDraw">Sortear duplas</button><button class="cta" id="randomApply" disabled>Usar estas duplas</button></div>'+
+    '<button class="cta" id="randomDraw">Sortear duplas</button><button class="cta ghost" id="randomApply" hidden>Usar estas duplas</button>'+
     '<button class="linkbtn" data-mclose="1">Cancelar</button></div>');
+  renderDrawRoster();
 });
+function renderDrawRoster(){
+  const {groups,active,mixed}=drawRoster;
+  const selected=groups[active],limit=mixed?8:16;
+  $("drawGroups").innerHTML=["Homens","Mulheres"].map((label,i)=>'<button data-draw-group="'+i+'" class="'+(i===active?"on":"")+'" aria-pressed="'+(i===active)+'">'+label+' · '+groups[i].length+'</button>').join("");
+  $("drawCount").textContent=selected.length+" de "+limit+" atletas"+($("directKO").checked?" · mata-mata":" selecionados");
+  $("drawSelected").innerHTML=selected.map((name,i)=>'<button class="pk on" data-draw-remove="'+i+'" aria-label="Remover '+esc(name)+'">'+esc(name)+' ×</button>').join("");
+  const query=norm($("drawSearch").value), used=new Set(groups.flat().map(norm));
+  $("drawCatalog").innerHTML=drawRoster.athletes.map((a,i)=>{
+    if(!matchesAthlete(a,query))return "";
+    const added=used.has(norm(a.n));
+    return '<button data-draw-athlete="'+i+'" '+(added?'disabled':'')+'><span>'+esc(a.n)+'</span><span>'+(added?'✓ Adicionado':'+')+'</span></button>';
+  }).join("")||'<p class="note">Nenhum atleta no cadastro para esta busca.</p>';
+}
 function resetRandomPreview(){
   randomPairs=[];
   $("randomPreview").hidden=true;
   $("randomDraw").textContent="Sortear duplas";
-  $("randomApply").disabled=true;
+  $("randomApply").hidden=true;
   $("randomErr").textContent="";
 }
+function addDrawAthlete(value){
+  const name=value.trim(),{groups,active,mixed}=drawRoster;
+  const selected=groups[active];
+  let error="";
+  if(!name||name.includes("/"))error="Digite o nome de um atleta, sem barras.";
+  else if(groups.flat().some(member=>norm(member)===norm(name)))error="Este atleta já foi adicionado.";
+  else if(selected.length>=(mixed?8:16))error="Esta lista já está completa.";
+  if(error){$("randomErr").textContent=error;return false}
+  selected.push(name);
+  resetRandomPreview();
+  renderDrawRoster();
+  return true;
+}
 $("msBody").addEventListener("input",e=>{
-  if(e.target.matches("#randomFirst,#randomSecond"))resetRandomPreview();
+  if(e.target.id==="drawSearch")renderDrawRoster();
+});
+$("msBody").addEventListener("submit",e=>{
+  if(e.target.id!=="drawManual")return;
+  e.preventDefault();
+  if(addDrawAthlete($("drawName").value))$("drawName").value="";
 });
 $("msBody").addEventListener("click",e=>{
-  const id=e.target.id;
-  if(id==="randomAddFirst"||id==="randomAddSecond"){
-    const name=$("randomAth").value;
-    if(!name){$("randomErr").textContent="Selecione um atleta do cadastro.";return}
-    const list=$(id==="randomAddFirst"?"randomFirst":"randomSecond");
-    list.value=[list.value.trim(),name].filter(Boolean).join("\n");
-    $("randomAth").value="";
+  const button=e.target.closest("button");
+  if(!button)return;
+  const {drawGroup,drawRemove,drawAthlete}=button.dataset;
+  if(drawGroup!==undefined){drawRoster.active=+drawGroup;renderDrawRoster();return}
+  if(drawRemove!==undefined){
+    drawRoster.groups[drawRoster.active].splice(+drawRemove,1);
     resetRandomPreview();
+    renderDrawRoster();
+    return;
   }
-  if(id==="randomDraw"){
-    const read=id=>$(id).value.split(/\n/).map(name=>name.trim()).filter(Boolean);
-    const preview=$("randomPreview");
+  if(drawAthlete!==undefined){addDrawAthlete(drawRoster.athletes[+drawAthlete].n);return}
+  if(button.id==="randomDraw"){
     try{
-      randomPairs=drawRandomPairs(read("randomFirst"),$("randomMode").value==="mixed"?read("randomSecond"):null);
-      if($("directKO").checked&&randomPairs.length!==8)throw Error("O mata-mata direto exige 8 duplas completas.");
-      preview.innerHTML=randomPairs.map(pair=>"<li>"+esc(pair.join(" + "))+"</li>").join("");
-      preview.hidden=false;
+      const [first,second]=drawRoster.groups;
+      randomPairs=drawRandomPairs(first,drawRoster.mixed?second:null);
+      if($("directKO").checked&&randomPairs.length!==8)throw Error("Selecione 16 atletas para montar as 8 duplas do mata-mata.");
+      $("randomPreview").innerHTML=randomPairs.map(pair=>"<li>"+esc(pair.join(" + "))+"</li>").join("");
+      $("randomPreview").hidden=false;
       $("randomErr").textContent="";
       $("randomDraw").textContent="Sortear novamente";
-      $("randomApply").disabled=false;
+      $("randomApply").hidden=false;
     }catch(error){
       resetRandomPreview();
       $("randomErr").textContent=error.message;
     }
   }
-  if(id==="randomApply"&&randomPairs.length){
+  if(button.id==="randomApply"&&randomPairs.length){
     draft.nd=randomPairs.length;
     draft.duplas.splice(0,draft.nd,...randomPairs.map(pair=>pair.join(" / ")));
     closeM();
     renderNew();
-    toast(draft.nd+" duplas preenchidas");
+    $("slots").scrollIntoView({block:"start"});
   }
 });
 
