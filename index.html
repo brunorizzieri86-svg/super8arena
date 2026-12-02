@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="9.3";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="9.4";</script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
 <meta name="copyright" content="© Bruno Rizzieri — Super 8 Arena">
@@ -1653,6 +1653,68 @@ window.s8PodImg=function(L){
 .rst .rsscy svg{left:-4px;top:-2px;width:26px;height:26px;filter:drop-shadow(0 1px 1.5px rgba(20,30,40,.35))}
 .rshl .rst .rsv{display:block;margin-top:3px;color:#13283a!important;font-weight:800!important;font-size:13px!important;line-height:1.3}
 </style>
+<style id="v94Css">
+/* V9.4 · destaques limpos: número em evidência, só navy + laranja */
+.rshl{margin:18px 0 14px;padding:0;background:none;border:0;box-shadow:none}
+.rshh{margin:0 2px 10px}.rshh .eyebrow{font-size:12px;color:#13283a}.rshh small{font-size:11px;color:#8a969e}
+.rshh.rsz{margin-top:18px}
+.rsg{gap:10px}
+.rst{padding:12px 14px 13px;border-radius:14px;background:#fff;border:1px solid #ebe4da;box-shadow:0 1px 2px rgba(19,40,58,.05)}
+.rst::before{display:none}
+.rst small,.rspc small{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#8a969e;margin:0 0 6px}
+.rst b,.rspc b{display:block;font-size:13.5px;font-weight:600;line-height:1.3;color:#4d5d69;overflow-wrap:anywhere}
+.rsn{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:6px;margin-top:4px}
+.rsn strong{font-size:30px;line-height:1.05;font-weight:800;color:#13283a;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.rsn strong i{font-style:normal;font-size:.6em;font-weight:700;margin:0 .18em;color:#8a969e;vertical-align:.18em}
+.rsn span{font-size:12px;line-height:1.3;color:#7a8a94;font-weight:500}
+.rst span{margin:0}
+.rst.hero{grid-column:1/-1;display:grid;grid-template-columns:1fr auto;align-items:end;column-gap:12px}
+.rst.hero small{grid-column:1/-1}.rst.hero b{font-size:16px;color:#13283a;font-weight:700;align-self:center}
+.rst.hero .rsn{margin:0;flex-direction:column;align-items:flex-end}.rst.hero .rsn strong{font-size:38px;color:#e0560b}
+.rsmore{background:#eef1f4;color:#13283a;box-shadow:none;height:20px;font-size:11.5px;min-width:26px}
+.rspz{display:flex;flex-direction:column;gap:10px}
+.rspc{position:relative;display:grid;grid-template-columns:58px 1fr;gap:12px;padding:14px;border-radius:16px;background:#fff;border:1px solid #ebe4da;box-shadow:0 1px 2px rgba(19,40,58,.05)}
+.rspi{position:relative;width:58px;height:62px}
+.rspi>img{position:absolute;left:3px;top:8px;width:52px;height:52px;object-fit:contain}
+.rspi .rsking{position:absolute;inset:0;width:auto;height:auto}
+.rspi .rsking img{position:absolute;left:3px;right:auto;top:10px;width:52px;height:52px}
+.rspi .rsking svg{position:absolute;left:11px;top:0;width:36px;height:24px;filter:drop-shadow(0 1px 1.5px rgba(80,55,0,.35))}
+.rspi .rsscy svg{left:-6px;top:-8px;width:50px;height:50px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))}
+.rspb{min-width:0}
+.rspc .rsn strong{font-size:34px}
+.rspf{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid #f0ebe4}
+.rspf .rsex{margin:0;font-size:12px;font-weight:500;color:#7a8a94}
+.rspf .rsall{margin:0 0 0 auto;height:auto;padding:0;border:0;background:none;color:#e0560b;font-size:12.5px}
+.rspc.ca{background:linear-gradient(160deg,#18324a,#0f2233);border-color:#0f2233;box-shadow:0 10px 24px -14px rgba(15,34,51,.7)}
+.rspc.ca::after{content:"";position:absolute;left:14px;right:14px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,#ff8a3d,#e0560b)}
+.rspc.ca small{color:#ff9a55}.rspc.ca b{color:#c9d4de}.rspc.ca .rsn strong{color:#fff;font-size:40px}.rspc.ca .rsn span{color:#aebbc6}
+.rspc.ca .rspi{background:#f3f5f7;border-radius:50%;width:58px;height:58px;margin-top:2px}
+.rspc.ca .rspi .rsking img{top:4px}.rspc.ca .rspf{border-top-color:rgba(255,255,255,.12)}.rspc.ca .rspf .rsex{color:#aebbc6}.rspc.ca .rspf .rsall{color:#ff9a55}
+@media(min-width:900px){.rspz{display:grid;grid-template-columns:1fr 1fr}.rspc.ca{grid-column:1/-1}}
+</style>
+<style id="v94bCss">
+/* V9.4 r2 · cartões premium + troféus da zueira */
+.rst,.rspc{background:linear-gradient(180deg,#ffffff 0%,#fffaf4 100%);border:1px solid #eee2d4;box-shadow:0 1px 0 #fff inset,0 1px 2px rgba(19,40,58,.06),0 10px 22px -14px rgba(19,40,58,.38)}
+.rst{border:1.5px solid #f1cfb0;box-shadow:0 1px 0 #fff inset,0 8px 20px -14px rgba(196,74,8,.45);padding-top:0;overflow:hidden}
+.rst small{margin:0 -14px 9px;padding:8px 14px 7px;background:linear-gradient(180deg,#fdf3e8,#fbeadb);border-bottom:1px solid #f3dcc6;color:#a0521c}
+.rst.hero small{grid-column:1/-1}
+.rspi{width:auto;height:auto}
+.rspi .rsico{display:block;position:static;width:100%;height:auto}
+.rspc.ca{grid-template-columns:62px 1fr}
+.rspc.ca .rspi{background:none;border-radius:0;width:62px;height:auto;margin-top:0}
+.rspc.king,.rspc.sp{grid-template-columns:96px 1fr;gap:14px;padding:18px 16px 16px;border:2px solid transparent;border-radius:20px}
+.rspc.king{background:linear-gradient(165deg,#fffdf6,#fbefcc) padding-box,linear-gradient(135deg,#f6dc7a,#b8870c 45%,#f3cf55 70%,#9c7409) border-box;box-shadow:0 14px 30px -16px rgba(156,116,9,.7),0 2px 4px rgba(156,116,9,.12)}
+.rspc.sp{background:linear-gradient(165deg,#fffaf5,#f8e4d3) padding-box,linear-gradient(135deg,#f0b98a,#8a4d20 45%,#e8a46b 70%,#5a2f10) border-box;box-shadow:0 14px 30px -16px rgba(138,77,32,.65),0 2px 4px rgba(138,77,32,.12)}
+.rspc.king .rspi,.rspc.sp .rspi{width:96px;align-self:center}
+.rspc.king small{color:#8a6406}.rspc.sp small{color:#8a4d20}
+.rspc.king small,.rspc.sp small{font-size:11px;font-weight:800}
+.rspc.king b,.rspc.sp b{font-size:16px;font-weight:700;color:#13283a}
+.rspc.king .rsn strong,.rspc.sp .rsn strong{font-size:52px}
+.rspc.king .rsn span{color:#7a5a10;font-weight:700}.rspc.sp .rsn span{color:#7a3f18;font-weight:700}
+.rspc.king .rspf{border-top-color:rgba(156,116,9,.22)}.rspc.sp .rspf{border-top-color:rgba(138,77,32,.2)}
+.rspc.king .rspf .rsex{color:#7a5a10}.rspc.sp .rspf .rsex{color:#7a3f18}
+.rspc.king .rspf .rsall{color:#9c5a00}.rspc.sp .rspf .rsall{color:#a0400a}
+</style>
 <style id="v92Css">
 /* V9.2 · cadastro de atleta */
 .ath-editor .seg-src{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
@@ -1808,8 +1870,9 @@ window.s8PodImg=function(L){
       <div class="endbox" id="endBox"></div>
       <div id="koRank" class="tap" data-act="ko" role="button"></div>
       <div class="podium" id="podium"></div><p class="taphint" id="rkTapHint">Toque no pódio ou num nome para ver o perfil do atleta ›</p>
-      <div id="rsHlR"></div><div id="pnFilR"></div><div id="pnPremR"></div><div class="table" id="rankTable"></div>
+      <div id="pnFilR"></div><div id="pnPremR"></div><div class="table" id="rankTable"></div>
       <div class="legend"><span><b>V</b> vitórias</span><span><b>D</b> derrotas</span><span id="legE"><b>E</b> empates</span><span><b>GF</b> games a favor</span><span><b>GC</b> games contra</span><span><b>SG</b> saldo de games</span></div>
+      <div id="rsHlR"></div>
       <div id="pnExpR"></div>
       <p class="note" id="tieNote"></p>
       <button class="cta pdfbtn" id="pdfRank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><span id="pdfRankLbl">PDF do ranking final</span></button>
@@ -1827,7 +1890,7 @@ window.s8PodImg=function(L){
       <div class="stickbar"><div class="field"><span class="eyebrow">Temporada</span><div class="chips" id="fGrp"></div><div class="addcat" id="grpAddS" hidden><input type="text" id="newGrpS" placeholder="Nome do grupo (ex.: Amigos do Bruno)" maxlength="24" aria-label="Nome do novo grupo"><button id="addGrpS">Criar</button></div></div>
       <div class="field"><span class="eyebrow">Período</span><div class="chips" id="fPer"></div><div id="seRange" class="drange" data-dr="se" hidden></div></div></div>
       <details class="howto"><summary>Como funciona o ranking do grupo</summary><ol><li>Cada grupo tem um <b>cadastro fixo de atletas</b>. O app reconhece a pessoa pelo cadastro, então "Rafa", "rafa" e "Rafá" contam como o mesmo atleta.</li><li>Ao criar o torneio, você escolhe o grupo e toca nos atletas do cadastro. Quem é novo é digitado uma vez e já entra no grupo.</li><li>Quando o torneio termina, ele vira uma <b>etapa</b> e soma pontos só no ranking daquele grupo.</li><li>A temporada vai da data de início à data de fim que você define (ex.: 01/12 a 28/02). Torneios fora dessas datas ficam no histórico.</li><li id="howPts"></li></ol></details>
-      <div id="rsHlS"></div><div id="pnFilS"></div><div id="pnPremS"></div><div class="table" id="seTable" role="region" aria-label="Classificação da temporada" tabindex="0"></div><div id="pnExpS"></div>
+      <div id="pnFilS"></div><div id="pnPremS"></div><div class="table" id="seTable" role="region" aria-label="Classificação da temporada" tabindex="0"></div><div id="rsHlS"></div><div id="pnExpS"></div>
       <p class="note">Toque em um atleta para ver o histórico. Atleta novo entra no ranking no primeiro torneio que jogar.</p>
       <button class="cta pdfbtn" id="pdfSeason"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><span>PDF da temporada</span></button>
       <div class="sec-head"><h2 style="font-size:20px">Etapas salvas</h2><span class="eyebrow" id="seEtCnt"></span></div>
@@ -3348,11 +3411,11 @@ function rsSeasonHLItems(tab,D){const it=[];const maxJ=Math.max(0,...D.pl.map(x=
   if((r=rsTop(tab.map(a=>({n:a.n,t:a.titles})),"t")))it.push({l:"Mais títulos",n:r.n,tie:r.L,v:r.val+(r.val===1?" etapa vencida":" etapas vencidas")});
   if((r=rsTop(D.pl,"v")))it.push({l:"Mais vitórias",n:r.n,tie:r.L,v:r.val+" vitórias em "+r.L[0].j+" jogos"});
   if((r=rsTop(D.pl,"gf")))it.push({l:"Mais games feitos",n:r.n,tie:r.L,v:r.val+" games a favor (GF)"});
-  if((r=rsTop(D.pl,"sg")))it.push({l:"Melhor saldo",n:r.n,tie:r.L,v:rsSg(r.val)+" de saldo (SG)"});
-  if((r=rsTop(D.pl,"apr",{min:mn})))it.push({l:"Melhor aproveitamento",n:r.n,tie:r.L,v:r.val+"% dos jogos ("+r.L[0].v+"V em "+r.L[0].j+")"});
+  if((r=rsTop(D.pl,"sg")))it.push({l:"Melhor saldo",n:r.n,tie:r.L,v:rsSg(r.val)+" de saldo de games"});
+  if((r=rsTop(D.pl,"apr",{min:mn})))it.push({l:"Melhor aproveitamento",n:r.n,tie:r.L,v:r.val+"% de aproveitamento · "+r.L[0].v+" vitórias em "+r.L[0].j+" jogos"});
   if((r=rsTop(D.pl,"gcj",{min:mn,asc:true})))it.push({l:"Muralha",n:r.n,tie:r.L,v:r.val.toLocaleString("pt-BR",{maximumFractionDigits:1})+" games sofridos por jogo"});
   if((r=rsTop(D.pl,"st"))&&r.val>1)it.push({l:"Maior sequência",n:r.n,tie:r.L,v:r.val+" vitórias seguidas"});
-  const bp=D.pr.slice().sort(rsBest)[0];if(bp&&bp.v)it.push({l:"Dupla da temporada",n:bp.n,v:bp.v+"V em "+bp.j+" jogos juntos · "+rsSg(bp.sg)+" SG"});
+  const bp=D.pr.slice().sort(rsBest)[0];if(bp&&bp.v)it.push({l:"Dupla da temporada",n:bp.n,v:bp.v+" vitórias em "+bp.j+" jogos juntos · "+rsSg(bp.sg)+" de saldo"});
   return it}
 // ---- dados do torneio (dia)
 function rsDayData(t){const ms=rsMatches(t),P=standings(t);
@@ -3363,16 +3426,17 @@ function rsDayData(t){const ms=rsMatches(t),P=standings(t);
   return {ms,P,pl,pr,big,games:ms.reduce((a,x)=>a+x.sc[0]+x.sc[1],0)}}
 function rsDayHLItems(t,D){const it=[];const maxJ=Math.max(0,...D.pl.map(x=>x.j)),mn=Math.max(1,Math.ceil(maxJ/2));let r;const duo=pnIsDuo(t);
   if(!D.ms.length)return it;
-  if(t.closed)it.push({l:duo?"Campeões do dia":"Campeão do dia",n:champ(t),v:"1º lugar no torneio"});else if(D.P[0])it.push({l:"Lidera agora",n:D.P[0].n,v:D.P[0].v+"V · "+rsSg(D.P[0].sg)+" SG"});
-  const bp=D.pr.slice().sort(rsBest)[0];if(bp&&bp.v)it.push({l:"Melhor dupla do dia",n:bp.n,v:bp.v+"V em "+bp.j+(bp.j===1?" jogo":" jogos")+" · "+rsSg(bp.sg)+" SG"});
-  if((r=rsTop(D.pl,"v")))it.push({l:"Mais vitórias",n:r.n,tie:r.L,v:r.val+" vitórias (V)"});
+  if(t.closed)it.push({l:duo?"Campeões do dia":"Campeão do dia",n:champ(t),v:"1º lugar no torneio"});else if(D.P[0])it.push({l:"Lidera agora",n:D.P[0].n,v:D.P[0].v+(D.P[0].v===1?" vitória":" vitórias")+" · "+rsSg(D.P[0].sg)+" de saldo"});
+  const bp=D.pr.slice().sort(rsBest)[0];if(bp&&bp.v)it.push({l:"Melhor dupla do dia",n:bp.n,v:bp.v+(bp.v===1?" vitória em ":" vitórias em ")+bp.j+(bp.j===1?" jogo":" jogos")+" · "+rsSg(bp.sg)+" de saldo"});
+  if((r=rsTop(D.pl,"v")))it.push({l:"Mais vitórias",n:r.n,tie:r.L,v:r.val+(r.val===1?" vitória":" vitórias")});
   if((r=rsTop(D.pl,"gf")))it.push({l:"Mais games feitos",n:r.n,tie:r.L,v:r.val+" games a favor (GF)"});
-  if((r=rsTop(D.pl,"sg")))it.push({l:"Melhor saldo",n:r.n,tie:r.L,v:rsSg(r.val)+" de saldo (SG)"});
+  if((r=rsTop(D.pl,"sg")))it.push({l:"Melhor saldo",n:r.n,tie:r.L,v:rsSg(r.val)+" de saldo de games"});
   if((r=rsTop(D.pl,"gcj",{min:mn,asc:true})))it.push({l:"Muralha do dia",n:r.n,tie:r.L,v:r.val.toLocaleString("pt-BR",{maximumFractionDigits:1})+" games sofridos por jogo"});
   if(D.big){const x=D.big.x,w=x.sc[0]>x.sc[1]?0:1;it.push({l:"Maior placar",n:x.s[w].map(i=>t.names[i]).join(" / "),v:x.sc[w]+" x "+x.sc[1-w]+" em "+x.s[1-w].map(i=>t.names[i]).join(" / ")})}
   if((r=rsTop(D.pl,"pn")))it.push({l:"Rei do Pneu do dia",n:r.n,tie:r.L,v:rsPnV("pn",r),ic:"pn"});else it.push({l:"Rei do Pneu do dia",n:"Ninguém",v:"nenhum pneu hoje",ic:"pn"});
   if(!duo&&(r=rsTop(D.pl,"sp")))it.push({l:"Saborr Pneu do dia",n:r.n,tie:r.L,v:rsPnV("sp",r),ic:"sp"});
   if((r=rsTop(D.pl,"ap")))it.push({l:"Carrasco do Pneu",n:r.n,tie:r.L,v:rsPnV("ap",r),ic:"pn"});
+  const ca=it.findIndex(x=>/Carrasco/.test(x.l)),re=it.findIndex(x=>/Rei do Pneu/.test(x.l));if(ca>re&&re>=0){const c=it.splice(ca,1)[0];it.splice(re,0,c)}
   return it}
 // ---- legenda
 var RS_LG={"#":"colocação","J":"jogos disputados","V":"vitórias","E":"empates (só no placar por soma de games)","D":"derrotas","GF":"games a favor: games que fez","GC":"games contra: games que sofreu","SG":"saldo de games: GF menos GC","APROV.":"aproveitamento: vitórias ÷ jogos (empate vale meio)","GF/J":"média de games feitos por jogo","PNEU":"perdeu de 7 x 0 (duplas: 6 x 0)","SABORR":"Saborr Pneu: perdeu de 6 x 1","TOTAL":"pneus + Saborr Pneus","TÍT.":"títulos: etapas vencidas","ETAPAS":"torneios disputados no período","MÉDIA":"colocação média nas etapas","PTS":"pontos no ranking do grupo","Q":"quadra do jogo","PLACAR":"games de cada lado","V-E-D":"vitórias, empates e derrotas","COLOC.":"colocação no torneio","V/J":"vitórias sobre jogos","SALDO":"saldo de games no torneio"};
@@ -3385,13 +3449,14 @@ function rsLegend(P,keys,title){const doc=P.doc,M=14,W=210;const L=keys.map(k=>A
 // ---- súmula (texto explicativo da seção)
 function rsNote(P,t){const doc=P.doc;doc.setFont("helvetica","italic");doc.setFontSize(8.8);doc.setTextColor(96,108,116);doc.splitTextToSize(pdfTxt(t),182).forEach(l=>{P.need(5);doc.text(l,14,P.y);P.y+=4.2});P.y+=2.2;doc.setTextColor(16,34,44);doc.setFont("helvetica","normal")}
 // ---- cartões de destaque
-function rsCards(P,items){const doc=P.doc,M=14,n=3,gap=3.5,w=(182-gap*(n-1))/n,h=22;items.forEach((it,i)=>{if(i%n===0){if(i)P.y+=h+gap;P.need(h+2)}const x=M+(i%n)*(w+gap),y=P.y;
+function rsCards(P,items){const doc=P.doc,M=14,n=3,gap=3.5,w=(182-gap*(n-1))/n,h=26;items.forEach((it,i)=>{if(i%n===0){if(i)P.y+=h+gap;P.need(h+2)}const x=M+(i%n)*(w+gap),y=P.y;
   doc.setFillColor(236,226,214);doc.roundedRect(x+.4,y+.7,w,h,2.4,2.4,"F");doc.setFillColor(255,255,255);doc.setDrawColor(234,214,194);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,2.4,2.4,"FD");
   doc.setFillColor(242,96,15);doc.roundedRect(x+4,y+3.2,6,1.1,.5,.5,"F");
   doc.setFont("helvetica","bold");doc.setFontSize(7);doc.setTextColor(196,74,8);doc.text(pdfTxt(it.l).toUpperCase(),x+4,y+8.2);
-  const tw=w-8-(it.ic?9:0);let fs=11.5,nm=pdfTxt(it.n);doc.setFontSize(fs);while(fs>8.5&&doc.getTextWidth(nm)>tw){fs-=.5;doc.setFontSize(fs)}while(nm.length>3&&doc.getTextWidth(nm)>tw)nm=nm.slice(0,-2)+".";
-  doc.setTextColor(12,32,51);doc.text(nm,x+4,y+14);
-  doc.setFont("helvetica","normal");doc.setFontSize(7.8);doc.setTextColor(96,108,116);let vv=pdfTxt(it.v);while(vv.length>3&&doc.getTextWidth(vv)>w-8)vv=vv.slice(0,-2)+".";doc.text(vv,x+4,y+18.6);
+  const tw=w-8-(it.ic?9:0);let fs=10,nm=pdfTxt(it.n);doc.setFont("helvetica","normal");doc.setFontSize(fs);while(fs>8&&doc.getTextWidth(nm)>tw){fs-=.5;doc.setFontSize(fs)}while(nm.length>3&&doc.getTextWidth(nm)>tw)nm=nm.slice(0,-2)+".";
+  doc.setTextColor(70,86,98);doc.text(nm,x+4,y+13.2);
+  const sv=rsNum(it.v);let nx=x+4;if(sv.n){doc.setFont("helvetica","bold");doc.setFontSize(17);doc.setTextColor(12,32,51);const ns=pdfTxt(sv.n);doc.text(ns,nx,y+21.8);nx+=doc.getTextWidth(ns)+1.8}
+  doc.setFont("helvetica","normal");doc.setFontSize(7.6);doc.setTextColor(96,108,116);let vv=pdfTxt(sv.u);if(doc.getTextWidth(vv)>x+w-4-nx&&vv.indexOf(" · ")>0)vv=vv.split(" · ")[0];while(vv.length>3&&doc.getTextWidth(vv)>x+w-4-nx)vv=vv.slice(0,-2)+".";doc.text(vv,nx,y+21.6);
   if(it.ic)pnPdfIcon(P,it.ic,x+w-11,y+3,7.5)});P.y+=h+7;doc.setTextColor(16,34,44)}
 // ---- Zona do Pneu: os troféus são os próprios pneus (coroa só no Rei do Pneu)
 var RS_IMG={pn:new Image(),sp:new Image()};RS_IMG.pn.src=PN_PN;RS_IMG.sp.src=PN_SP;
@@ -3460,9 +3525,9 @@ function rsPnImg(o){const W=1820,H=o.duo?740:1170,cv=document.createElement("can
   c.fillStyle="#fff";c.font="bold 52px "+F;c.fillText(o.head,225,92);c.fillStyle="#c9d2da";c.font="28px "+F;c.fillText(o.sub,225,140);
   const cnt=o.duo?[[o.npn,"PNEUS"]]:[[o.npn,"PNEUS"],[o.nsp,"SABORR"]];cnt.forEach(([v,l],i)=>{const x=W-115-(cnt.length-1-i)*190;c.textAlign="center";c.fillStyle="rgba(255,255,255,.07)";rsRR(c,x-80,38,160,120,20);c.fill();c.fillStyle="#fff";c.font="bold 66px "+F;c.fillText(String(v),x,112);c.fillStyle="#ff9a55";c.font="bold 22px "+F;c.fillText(l,x,144);c.textAlign="left"});
   // cartões
-  const cy=232,ch=490,cw=(W-36)/2;
+  const cy0=232,ch=490,cw=(W-36)/2,cy=o.duo?cy0:cy0+428;
   const cards=[{m:"gold",tot:o.nP,l:o.kingL,p:o.king,d:o.king?"quem mais tomou 7 x 0"+(o.duo?" (6 x 0)":""):"ficou todo mundo de pé",u:"pneus",e:"Ninguém tomou pneu",bg:["#fffdf6","#fbf1d6"],lc:"#9c7409"}];
-  if(o.duo)cards.push({m:"silver",sc:true,tot:o.nA,l:"Carrasco do Pneu",p:o.exec,d:o.exec?"quem mais aplicou pneu":"nenhum pneu aplicado",u:"aplicados",e:"Ninguém",bg:["#ffffff","#eef2f6"],lc:"#5c6873"});
+  if(o.duo)cards.unshift({m:"silver",sc:true,tot:o.nA,l:"Carrasco do Pneu",p:o.exec,d:o.exec?"quem mais aplicou pneu":"nenhum pneu aplicado",u:"aplicados",e:"Ninguém",bg:["#ffffff","#eef2f6"],lc:"#5c6873"});
   else cards.push({m:"bronze",tot:o.nS,l:o.spL,p:o.sab,d:o.sab?"quem mais perdeu de 6 x 1":"ninguém ficou no quase",u:"saborr",e:"Ninguém tomou Saborr",bg:["#fffaf5","#f8e9dc"],lc:"#8a4d20"});
   const drawCard=(k,x,cw,cy,ch)=>{const M=RS_MT[k.m];
     c.save();c.shadowColor="rgba(60,40,20,.18)";c.shadowBlur=30;c.shadowOffsetY=10;const g=c.createLinearGradient(0,cy,0,cy+ch);g.addColorStop(0,k.bg[0]);g.addColorStop(1,k.bg[1]);c.fillStyle=g;rsRR(c,x+6,cy,cw-12,ch-24,34);c.fill();c.restore();
@@ -3472,9 +3537,9 @@ function rsPnImg(o){const W=1820,H=o.duo?740:1170,cv=document.createElement("can
     if(k.sc)rsScythe(c,x+210,cy+(ch>440?250:205),k);else if(k.m==="bronze")rsPnDraw(c,"sp",x+210,cy+250,190);else{rsPnDraw(c,"pn",x+210,cy+268,210);if(k.m==="gold")rsCrownC(c,x+210,cy+168,170)}
     const tx=x+400,tw=cw-440;c.fillStyle=k.lc;c.font="bold 25px "+F;c.fillText(String(k.l).toUpperCase(),tx,cy+92);
     c.fillStyle=M[2];rsRR(c,tx,cy+108,64,6,3);c.fill();
-    c.fillStyle="#13283a";c.font="bold 50px "+F;const tie=k.p?k.p.L.length:0;const sh=k.p?k.p.L.slice(0,4).map(x=>x.n):[];const nm=k.p?(sh.length<2?sh[0]:sh.slice(0,-1).join(", ")+" e "+sh[sh.length-1]):k.e;const L=rsWrap(c,nm,tw).slice(0,3);L.forEach((s,j)=>c.fillText(s,tx,cy+178+j*58));const tot=k.p&&k.tot?k.tot:0;const ex=tot-Math.min(4,tie);if(k.p){const v=k.p.val,pv=String(v),lb=(k.sc?(v===1?"pneu aplicado":"pneus aplicados"):k.m==="bronze"?(v===1?"Saborr Pneu tomado":"Saborr Pneus tomados"):(v===1?"pneu tomado":"pneus tomados"))+(tie>1?" cada":"");c.font="bold 40px "+F;const w1=c.measureText(pv).width;c.font="bold 22px "+F;const w2=c.measureText(lb.toUpperCase()).width;const pw=w1+w2+70,py=cy+178+L.length*58-28;const pg=c.createLinearGradient(0,py,0,py+60);pg.addColorStop(0,M[1]);pg.addColorStop(1,M[3]);c.fillStyle=pg;rsRR(c,tx,py,pw,60,30);c.fill();c.fillStyle="#fff";c.font="bold 40px "+F;c.fillText(pv,tx+26,py+44);c.font="bold 22px "+F;c.fillText(lb.toUpperCase(),tx+26+w1+16,py+40)}if(ex>0){c.save();c.fillStyle="#c44a08";c.font="bold 28px "+F;const vb=k.sc?(ex===1?" também aplicou pneu":" também aplicaram pneu"):(k.m==="bronze"?(ex===1?" também tomou Saborr Pneu":" também tomaram Saborr Pneu"):(ex===1?" também tomou pneu":" também tomaram pneu"));c.fillText("+"+ex+vb,tx,cy+ch-96);c.fillStyle="#6a7a84";c.font="24px "+F;c.fillText("lista completa logo abaixo",tx,cy+ch-60);c.restore()}else{c.fillStyle="#6a7a84";c.font="26px "+F;c.fillText(k.d,tx,cy+ch-70)}};
+    c.fillStyle="#4d5d69";c.font="bold 44px "+F;const tie=k.p?k.p.L.length:0;const sh=k.p?k.p.L.slice(0,4).map(x=>x.n):[];const nm=k.p?(sh.length<2?sh[0]:sh.slice(0,-1).join(", ")+" e "+sh[sh.length-1]):k.e;let L=rsWrap(c,nm,tw);if(L.length>2){c.font="bold 36px "+F;L=rsWrap(c,nm,tw)}L=L.slice(0,2);L.forEach((s,j)=>c.fillText(s,tx,cy+170+j*52));const tot=k.p&&k.tot?k.tot:0;const ex=tot-Math.min(4,tie);if(k.p){const v=k.p.val,pv=String(v),lb=(k.sc?(v===1?"pneu aplicado":"pneus aplicados"):k.m==="bronze"?(v===1?"Saborr Pneu tomado":"Saborr Pneus tomados"):(v===1?"pneu tomado":"pneus tomados"))+(tie>1?" cada":"");const py=cy+192+(L.length-1)*52;c.fillStyle="#13283a";c.font="bold 112px "+F;c.fillText(pv,tx-4,py+88);const w1=c.measureText(pv).width;c.fillStyle=k.lc;c.font="bold 30px "+F;const LL=rsWrap(c,lb,Math.max(180,tw-w1-24)).slice(0,2);LL.forEach((s2,j)=>c.fillText(s2,tx+w1+18,py+(LL.length>1?50:68)+j*36))}if(ex>0){c.save();c.fillStyle="#c44a08";c.font="bold 28px "+F;const vb=k.sc?(ex===1?" também aplicou pneu":" também aplicaram pneu"):(k.m==="bronze"?(ex===1?" também tomou Saborr Pneu":" também tomaram Saborr Pneu"):(ex===1?" também tomou pneu":" também tomaram pneu"));c.fillText("+"+ex+vb,tx,cy+ch-96);c.fillStyle="#6a7a84";c.font="24px "+F;c.fillText("lista completa logo abaixo",tx,cy+ch-60);c.restore()}else{c.fillStyle="#6a7a84";c.font="26px "+F;c.fillText(k.d,tx,cy+ch-70)}};
   cards.forEach((k,i)=>drawCard(k,i*(cw+36),cw,cy,ch));
-  if(!o.duo)drawCard({m:"silver",sc:true,tot:o.nA,l:"Carrasco do Pneu",p:o.exec,d:"quem mais aplicou pneu nos adversários",u:"aplicados",e:"Ninguém aplicou pneu",bg:["#ffffff","#eef1f4"],lc:"#4f5b66"},0,W,cy+ch+8,420);
+  if(!o.duo)drawCard({m:"silver",sc:true,tot:o.nA,l:"Carrasco do Pneu",p:o.exec,d:"quem mais aplicou pneu nos adversários",u:"aplicados",e:"Ninguém aplicou pneu",bg:["#ffffff","#eef1f4"],lc:"#4f5b66"},0,W,cy0,420);
   return {src:cv.toDataURL("image/png"),h:H}}
 function rsPneuZone(P,o){const doc=P.doc,M=14,W=210;P.need(92);P.h2(o.title||"Zona do Pneu");
   try{const im=rsPnImg(o);const hh=(W-2*M)*im.h/1820;doc.addImage(im.src,"PNG",M,P.y,W-2*M,hh);P.y+=hh+6}catch(e){console.warn(e);P.y+=4}}
@@ -3607,7 +3672,19 @@ function rsNameHTML(it){const T=it.tie;
 function rsPnMore(it){if(!it.list||!it.tie)return"";const id="l"+Math.random().toString(36).slice(2,8);window.__rsL[id]={t:it.l,v:it.v,rows:it.list,k:it.ic};
   const ex=it.list.length-Math.min(4,it.tie.length);return (ex>0?'<em class="rsex">+'+ex+(ex===1?' também '+(/Carrasco/.test(it.l)?'aplicou':'tomou'):' também '+(/Carrasco/.test(it.l)?'aplicaram':'tomaram'))+(/Carrasco/.test(it.l)?' pneu':it.ic==="sp"?' Saborr Pneu':' pneu')+'</em>':'')+'<button class="rsall" data-rsl="'+id+'">Ver todos ('+it.list.length+')</button>'}
 function rsTileOpen(it){if(!it.list||!it.list.length)return"";const id="l"+Math.random().toString(36).slice(2,8);window.__rsL[id]={t:it.l,v:it.v,rows:it.list,k:it.ic};return ' data-rsl="'+id+'" role="button" tabindex="0"'}
-function rsTiles(items,title,hint){if(!items.length)return"";return '<div class="rshl"><div class="rshh"><span class="eyebrow">'+esc(title)+'</span><small>'+esc(hint)+'</small></div><div class="rsg">'+items.map(it=>'<div class="rst'+(it.ic?' pn':'')+'"><small>'+esc(it.l)+'</small><b>'+rsNameHTML(it)+'</b><span'+(it.ic?' class="rsv"':'')+'>'+esc(it.v).replace(/(\d) x (\d)/g,'$1&nbsp;x&nbsp;$2')+'</span>'+rsPnMore(it)+(it.ic?rsCupSVG(it):'')+'</div>').join("")+'</div></div>'}
+function rsNum(v){v=String(v);const m=v.match(/^([+\-−]?\d+(?:[.,]\d+)?[%º]?(?: x \d+)?)\s*(.*)$/);return m?{n:m[1],u:m[2]}:{n:"",u:v}}
+function rsNumHTML(v){const s=rsNum(v);return '<div class="rsn">'+(s.n?'<strong>'+esc(s.n).replace(/ x /,'<i>x</i>')+'</strong>':'')+'<span>'+esc(s.u)+'</span></div>'}
+window.__rsIco=window.__rsIco||{};
+function rsIcoURL(k){if(window.__rsIco[k])return window.__rsIco[k];const im=RS_IMG[k==="sp"?"sp":"pn"];if(!im.complete||!im.naturalWidth)return "";
+  const cv=document.createElement("canvas");const c=cv.getContext("2d");
+  if(k==="king"){cv.width=240;cv.height=330;rsPnDraw(c,"pn",120,215,210);rsCrownC(c,120,115,170)}
+  else if(k==="ca"){cv.width=300;cv.height=340;rsScythe(c,195,215,{})}
+  else{cv.width=240;cv.height=240;rsPnDraw(c,"sp",120,120,200)}
+  return window.__rsIco[k]=cv.toDataURL("image/png")}
+function rsFillIco(){document.querySelectorAll("img.rsico:not([src])").forEach(i=>{const u=rsIcoURL(i.dataset.ic);if(u)i.src=u;else{const im=RS_IMG[i.dataset.ic==="sp"?"sp":"pn"];im.addEventListener("load",rsFillIco,{once:true})}})}
+function rsPnCard(it){const ca=/Carrasco/.test(it.l),k=ca?"ca":it.ic==="sp"?"sp":"king";const mo=rsPnMore(it);setTimeout(rsFillIco,0);return '<div class="rspc '+k+'"><div class="rspi"><img class="rsico" data-ic="'+k+'" alt=""></div><div class="rspb"><small>'+esc(it.l)+'</small><b>'+rsNameHTML(it)+'</b>'+rsNumHTML(it.v)+(mo?'<div class="rspf">'+mo+'</div>':'')+'</div></div>'}
+function rsTiles(items,title,hint){if(!items.length)return"";const A=items.filter(x=>!x.ic),Z=items.filter(x=>x.ic).sort((a,b)=>(/Carrasco/.test(b.l)?1:0)-(/Carrasco/.test(a.l)?1:0));
+  return '<div class="rshl"><div class="rshh"><span class="eyebrow">'+esc(title)+'</span><small>'+esc(hint)+'</small></div><div class="rsg">'+A.map((it,i)=>'<div class="rst'+(i===0?' hero':'')+'"><small>'+esc(it.l)+'</small><b>'+rsNameHTML(it)+'</b>'+rsNumHTML(it.v)+'</div>').join("")+'</div>'+(Z.length?'<div class="rshh rsz"><span class="eyebrow">Zona do Pneu</span><small>pneu 7 x 0 · Saborr 6 x 1</small></div><div class="rspz">'+Z.map(rsPnCard).join("")+'</div>':'')+'</div>'}
 document.addEventListener("click",e=>{const el=e.target.closest("[data-rsl]");if(!el)return;const L=window.__rsL[el.dataset.rsl];if(!L)return;e.stopPropagation();
   const has=L.rows.some(x=>x.c!=null);let pos=0,prev=null;
   openM('<h3>'+esc(L.t)+'</h3><p class="note" style="margin:0 0 10px">'+(has?(/Carrasco/.test(L.t)?"Todos que aplicaram pneu nos adversários, de quem mais aplicou para quem menos aplicou.":L.k==="sp"?"Todos que perderam de 6 x 1 no período, de quem mais tomou para quem menos tomou.":"Todos que tomaram pneu no período, de quem mais tomou para quem menos tomou."):"Empatados com "+esc(L.v)+".")+'</p><div class="rslist">'+L.rows.map((x,i)=>{if(x.c!==prev){pos=i+1;prev=x.c}return '<div class="rsli"><i>'+(has?pos+'º':'')+'</i><b>'+esc(x.n)+'</b>'+(has?'<span>'+(L.k?'<img src="'+pnImg(L.k)+'" alt="">':'')+x.c+'</span>':'')+'</div>'}).join("")+'</div><button class="cta ghost" data-mclose="1" style="margin-top:12px">Fechar</button>')});
