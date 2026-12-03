@@ -1,6 +1,6 @@
 // Service worker: deixa o app abrir sem internet e avisa quando sai versão nova.
 // Ao publicar uma nova versão, aumente o número abaixo (v2, v3...). Sem isso, o aviso "Nova versão" não aparece.
-const CACHE = "super8-arena-v58";
+const CACHE = "super8-arena-v60";
 const CORE = ["./", "index.html", "arena-sunset.webp", "manifest.webmanifest", "vendor/jspdf.umd.min.js", "vendor/pdfjs/pdf.min.js", "vendor/pdfjs/pdf.worker.min.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/icon-maskable-512.png"];
 
@@ -14,6 +14,12 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const req = e.request;
   if (req.method !== "GET") return;
+  if (new URL(req.url).pathname.endsWith("/parceiros.json")) {
+    // Lista de parceiros: sempre tenta a versão mais nova; sem internet usa a última guardada.
+    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put("parceiros.json", cp)); return r; })
+      .catch(() => caches.match("parceiros.json")));
+    return;
+  }
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put("index.html", cp)); return r; })
       .catch(() => caches.match("index.html")));

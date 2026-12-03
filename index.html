@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="9.4";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="9.6";</script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
 <meta name="copyright" content="© Bruno Rizzieri — Super 8 Arena">
@@ -1741,14 +1741,175 @@ window.s8PodImg=function(L){
 .mb-chev{flex:none;width:9px;height:9px;border-right:2.4px solid #13283a;border-bottom:2.4px solid #13283a;transform:rotate(45deg);margin:-4px 4px 0}
 .more-box[open] .mb-chev{transform:rotate(-135deg);margin-top:4px}
 </style>
+<style id="s8AdsCss">/* V9.5 · banners de parceiros (faixa no topo, cartão do meio, patrocinadores oficiais, seja parceiro) */
+:root{--s8a-gold:linear-gradient(135deg,#fbe7b0 0%,#e2b65a 45%,#b8860b 100%)}
+.s8a-hide{display:none!important}
+.s8a-tap{box-sizing:border-box;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,filter .12s;text-align:left;font:inherit;color:inherit;border:0;width:100%;display:block}
+.s8a-tap:active{transform:scale(.98);filter:brightness(.97)}
+.s8a-pz{position:relative;overflow:hidden;border-radius:20px;background:radial-gradient(120% 90% at 100% 0%,#2a4a69 0%,rgba(42,74,105,0) 55%),linear-gradient(160deg,#10263a 0%,#0a1b2b 100%);color:#fff;box-shadow:0 0 0 1px rgba(226,182,90,.35) inset,0 18px 34px -20px rgba(10,27,43,.9)}
+.s8a-pz::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 14px);pointer-events:none}
+.s8a-gl{position:absolute;left:18px;right:18px;top:0;height:2px;background:linear-gradient(90deg,transparent,#e9c46a,transparent)}
+.s8a-rel{position:relative}
+.s8a-seal{display:inline-flex;align-items:center;gap:6px;background:var(--s8a-gold);color:#3d2a00;font-size:10px;font-weight:800;letter-spacing:1.3px;padding:5px 10px 5px 8px;border-radius:999px;box-shadow:0 4px 10px -4px rgba(184,134,11,.8),inset 0 1px 0 rgba(255,255,255,.6)}
+.s8a-seal svg{width:13px;height:13px;fill:none;stroke:#3d2a00;stroke-width:2.2}
+.s8a-spon{font-size:9.5px;letter-spacing:1.2px;font-weight:800;color:#e9c46a;border:1px solid rgba(233,196,106,.5);padding:3px 7px;border-radius:6px}
+.s8a-gtxt{background:var(--s8a-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s8a-ring{width:54px;height:54px;border-radius:50%;padding:2px;background:var(--s8a-gold);flex:none;box-shadow:0 6px 14px -6px rgba(184,134,11,.7);box-sizing:border-box}
+.s8a-ring>div{width:100%;height:100%;border-radius:50%;background:linear-gradient(160deg,#173149,#0b1d2e);display:flex;align-items:center;justify-content:center}
+.s8a-ring svg{width:26px;height:26px;fill:none;stroke:#e9c46a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.s8a-wbtn{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#fff;color:#0c2033;font-weight:800;font-size:13.5px;padding:11px 15px;border-radius:13px;box-shadow:0 8px 18px -10px rgba(0,0,0,.6)}
+.s8a-wbtn svg,.s8a-wa svg,.s8a-fbtn svg{width:17px;height:17px;color:#1fa855}
+.s8a-ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#d7e1ea;margin-top:6px;line-height:1.3}
+.s8a-ck i{width:17px;height:17px;border-radius:50%;background:var(--s8a-gold);flex:none;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.s8a-ck i::after{content:"";width:6px;height:3.5px;border-left:2px solid #3d2a00;border-bottom:2px solid #3d2a00;transform:rotate(-45deg) translate(1px,-1px)}
+.s8a-h{font-size:21px;font-weight:800;line-height:1.12;font-family:var(--f-body)}
+.s8a-p{font-size:13px;opacity:.86;margin-top:5px;line-height:1.35}
+/* faixa no topo */
+.s8a-top{position:relative;display:flex;align-items:center;gap:10px;padding:9px max(16px,env(safe-area-inset-left,0px));background:linear-gradient(90deg,#0b1d2e,#173149 60%,#0b1d2e);color:#fff;font-size:12.5px;overflow:hidden;font-family:var(--f-body)}
+.s8a-top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1.5px;background:linear-gradient(90deg,transparent,#e9c46a,transparent)}
+.s8a-top .s8a-tx{flex:1;min-width:0;line-height:1.2}
+.s8a-top .s8a-tx b{font-weight:800}
+.s8a-top .s8a-tx small{display:block;font-size:9px;letter-spacing:1.2px;color:#e9c46a;font-weight:800}
+.s8a-top .s8a-sub{opacity:.8}
+.s8a-crn{width:24px;height:24px;border-radius:50%;background:var(--s8a-gold);display:flex;align-items:center;justify-content:center;flex:none}
+.s8a-crn svg{width:14px;height:14px;fill:none;stroke:#3d2a00;stroke-width:2.2}
+.s8a-th{width:26px;height:26px;border-radius:8px;flex:none;border:1px solid #e9c46a;background:#fff center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#13283a}
+.s8a-th svg{width:16px;height:16px;fill:none;stroke:#13283a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.s8a-more{font-weight:800;font-size:12px;color:#0c2033;background:var(--s8a-gold);padding:5px 10px;border-radius:999px;flex:none;white-space:nowrap}
+.s8a-fbtn{display:flex;align-items:center;gap:4px;font-weight:800;color:#7fe0a5;flex:none}
+.s8a-fbtn svg{width:15px;height:15px;color:#7fe0a5}
+/* cartão compacto */
+.s8a-slot{padding:10px 11px;border-radius:16px}
+.s8a-slot .s8a-gl{left:12px;right:12px}
+.s8a-row{position:relative;display:flex;gap:11px;align-items:center}
+.s8a-k{font-size:9.5px;letter-spacing:1.3px;font-weight:800;color:#e9c46a;text-transform:uppercase}
+.s8a-t{font-size:15px;font-weight:800;line-height:1.15;margin-top:1px}
+.s8a-s{font-size:11.5px;color:#aebdcb;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s8a-img{width:56px;height:56px;border-radius:14px;background:#13283a center/cover no-repeat;flex:none;border:1.5px solid #e2b65a;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.s8a-img.r{border-radius:50%}
+.s8a-img svg{width:28px;height:28px;fill:none;stroke:#e9c46a;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.s8a-wa{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#25c064,#169146);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 6px 12px -6px #169146}
+.s8a-wa svg{width:20px;height:20px;color:#fff}
+.s8a-gbtn{font-weight:800;font-size:12px;color:#2e2000;background:var(--s8a-gold);padding:8px 11px;border-radius:11px;flex:none;white-space:nowrap}
+/* cartão grande: arena com foto */
+.s8a-photo{position:relative;overflow:hidden;border-radius:20px;background:#0c2033;color:#fff;box-shadow:0 0 0 1px rgba(226,182,90,.4) inset,0 18px 30px -18px #0c2033}
+.s8a-photo .s8a-bg{position:absolute;inset:0;background:center 65%/cover no-repeat}
+.s8a-photo .s8a-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,36,.35) 0%,rgba(8,22,36,.55) 45%,rgba(8,22,36,.92) 100%)}
+.s8a-photo .s8a-in{position:relative;padding:15px 15px 14px}
+.s8a-logo{width:34px;height:34px;border-radius:9px;background:#fff center/cover no-repeat;flex:none;display:flex;align-items:center;justify-content:center;color:#13283a;font-size:9px;font-weight:800;line-height:1;text-align:center;overflow:hidden}
+.s8a-logo svg{width:20px;height:20px;fill:none;stroke:#13283a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* cartão grande: professor laranja */
+.s8a-prof{position:relative;overflow:hidden;border-radius:20px;color:#fff;background:linear-gradient(135deg,#ff9a3d 0%,#f06210 45%,#b83a00 100%);box-shadow:0 18px 30px -18px #b83a00,0 0 0 1px rgba(255,255,255,.25) inset}
+.s8a-prof .s8a-bg{position:absolute;inset:0;background:center 70%/cover no-repeat;opacity:.28;mix-blend-mode:multiply}
+.s8a-prof .s8a-glow{position:absolute;right:-40px;top:-40px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,240,200,.55),rgba(255,240,200,0) 65%)}
+.s8a-prof .s8a-in{position:relative;padding:16px}
+.s8a-pk{display:inline-flex;align-items:center;gap:6px;background:rgba(12,32,51,.85);font-size:10px;font-weight:800;letter-spacing:1.3px;padding:5px 10px;border-radius:999px}
+.s8a-pk svg{width:13px;height:13px;fill:none;stroke:#ffcf8a;stroke-width:2.2}
+.s8a-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.s8a-chips span{font-size:11.5px;font-weight:700;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:4px 9px;border-radius:999px}
+.s8a-prof .s8a-h{font-size:22px;text-shadow:0 2px 10px rgba(120,30,0,.35);margin-top:11px}
+/* prêmio do campeão */
+.s8a-prem{border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#fff7df,#fff);border:1.5px solid #e9c46a;box-shadow:0 12px 22px -16px rgba(150,100,20,.7);padding:10px 11px;color:#0c2033}
+.s8a-prem .s8a-k{color:#a87a12}.s8a-prem .s8a-s{color:#5a6b7c}
+.s8a-prem .s8a-img{background-color:#fff}
+.s8a-prem .s8a-img svg{stroke:#13283a}
+/* patrocinadores oficiais */
+.s8a-foot{padding:18px 16px 16px;margin-top:22px;text-align:center}
+.s8a-ft{font-size:10.5px;letter-spacing:2.2px;font-weight:800}
+.s8a-fg{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.s8a-tile{height:62px;border-radius:14px;background:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;color:#13283a;font-size:13px;padding:0 8px;box-sizing:border-box;min-width:0}
+.s8a-tile span.n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s8a-tile.one{grid-column:1/-1}
+.s8a-dash{grid-column:1/-1;height:56px;border-radius:14px;border:1px dashed rgba(233,196,106,.6);display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:#e9c46a;font-weight:700;background:transparent}
+.s8a-dash svg{width:15px;height:15px;fill:none;stroke:#e9c46a;stroke-width:2}
+.s8a-dash em{font-style:normal;color:#7fe0a5}
+/* seja parceiro (Ajustes) */
+.s8a-join{padding:17px 16px 16px}
+.s8a-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}
+.s8a-tl{background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,.02));border:1px solid rgba(233,196,106,.35);border-radius:14px;padding:11px 11px 10px;display:flex;gap:9px;align-items:center;color:#fff}
+.s8a-tl .s8a-ring{width:36px;height:36px;padding:1.5px}
+.s8a-tl .s8a-ring svg{width:18px;height:18px}
+.s8a-tl b{display:block;font-size:13.5px;font-weight:800;line-height:1.15}
+.s8a-tl small{font-size:11px;color:#9fb3c6;display:flex;align-items:center;gap:3px;margin-top:2px}
+.s8a-tl small svg{width:11px;height:11px;color:#3fd07f}
+.s8a-mid{display:block;min-width:0}
+.s8a-topwrap,.s8a-topwrap *,.s8a-mid *,.s8a-foot,.s8a-join{box-sizing:border-box}
+body.noTs #v-home>.s8a-mid,body.noTs #v-home>.s8a-foot{display:block!important}
+@media (min-width:960px){
+  .s8a-top{padding-inline:clamp(22px,3vw,56px)}
+  #v-home>.s8a-mid,#v-home>.s8a-foot{grid-column:1/-1}
+  .s8a-mid,.s8a-foot,.s8a-join{max-width:720px;width:100%;box-sizing:border-box}
+  .s8a-foot{margin-inline:auto}
+}
+@media (max-width:370px){.s8a-h{font-size:19px}.s8a-grid{grid-template-columns:1fr}}
+</style>
+<style id="s8v96Css">/* V9.6 · cabeçalho com rótulos, sininho com número, avisos, WhatsApp verde */
+:root{--wa:#25D366;--wa-d:#128C4A}
+.top .wrap{grid-template-columns:78px 1fr 78px!important}
+.top .hbtn.hcfg,.top .hbtn.bell{width:78px;height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:14px}
+.top .hbtn.hcfg{border:1.5px solid #ecd9c4;background:#fff;box-shadow:0 3px 10px -6px rgba(120,70,20,.45)}
+.top .hbtn.hcfg svg,.top .hbtn.bell svg{width:23px;height:23px}
+.top .hbtn.hcfg svg{color:var(--sun)}
+.top .hbtn.bell{justify-self:end}
+.hlbl{font:700 10.5px var(--f-body);letter-spacing:.01em;color:var(--ink);line-height:1;white-space:nowrap}
+.hcfg .hlbl{font-size:9.6px;letter-spacing:-.01em}
+.bell #bellDot{display:none!important}
+.bnum{position:absolute;top:2px;left:calc(50% + 4px);min-width:19px;height:19px;padding:0 5px;box-sizing:border-box;border-radius:999px;background:linear-gradient(180deg,#ff8c33,#e2540a);color:#fff;font:800 11.5px/19px var(--f-num,system-ui);text-align:center;box-shadow:0 0 0 2px #fffaf4,0 2px 6px rgba(226,84,10,.5)}
+.bnum.hot{background:linear-gradient(180deg,#f05252,#c81e1e);box-shadow:0 0 0 2px #fffaf4,0 2px 6px rgba(200,30,30,.5)}
+.bnum[hidden]{display:none!important}
+@media (max-width:370px){.top .wrap{grid-template-columns:64px 1fr 64px!important}.top .hbtn.hcfg,.top .hbtn.bell{width:64px}.hcfg .hlbl{font-size:8px}.top-title{font-size:20px}}
+
+/* painel de avisos */
+.av-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.av-head h3{margin:0;font-size:22px}
+.av-head .av-n{font:800 12px var(--f-num);background:var(--sun);color:#fff;border-radius:999px;padding:3px 9px}
+.av-head .linkbtn{margin-left:auto}
+.av-list{display:flex;flex-direction:column;gap:10px}
+.av-it{display:flex;gap:12px;padding:12px 13px;border-radius:16px;background:#fff;border:1.5px solid var(--line);border-left-width:5px}
+.av-it.s3{border-left-color:#d0352f;background:#fff7f6}
+.av-it.s2{border-left-color:var(--sun)}
+.av-it.s1{border-left-color:#d9a24a}
+.av-it>i{width:38px;height:38px;border-radius:12px;flex:none;display:grid;place-items:center;background:#fff1e4;color:var(--sun)}
+.av-it.s3>i{background:#fde3e1;color:#d0352f}.av-it.s1>i{background:#fbf1dc;color:#a87a12}
+.av-it>i svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.av-tx{flex:1;min-width:0}
+.av-tx b{display:block;font-size:15px;line-height:1.25;color:var(--ink)}
+.av-tx small{display:block;font-size:13px;color:var(--muted);line-height:1.35;margin-top:2px}
+.av-bt{display:flex;align-items:center;gap:10px;margin-top:9px}
+.av-bt .cta.sm{width:auto;padding:9px 14px;font-size:15px}
+.av-ok{text-align:center;padding:18px 8px 8px}
+.av-ok i{display:grid;place-items:center;width:52px;height:52px;margin:0 auto 8px;border-radius:50%;background:rgba(29,154,91,.12);color:#1d9a5b;font-style:normal;font-size:26px;font-weight:800}
+.av-ok b{display:block;font-size:18px}.av-ok small{display:block;color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.4}
+.av-last{margin:14px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);text-align:center}
+/* backup: "Proteger agora" com cara de botão */
+.bk-banner em.bkgo{flex:none;display:inline-flex;align-items:center;gap:6px;font:800 14px var(--f-body);letter-spacing:0;text-transform:none;color:#fff!important;background:linear-gradient(180deg,#ff8c33,#f06210 55%,#d94c03);padding:10px 13px;border-radius:12px;box-shadow:0 6px 14px -6px rgba(217,76,3,.8),inset 0 1px 0 rgba(255,255,255,.35);white-space:nowrap}
+.bk-banner em.bkgo::before{content:"";width:15px;height:15px;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 6v6c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V6z'/%3E%3Cpath d='M8.5 12l2.5 2.5 4.5-5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3 20 6v6c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V6z'/%3E%3Cpath d='M8.5 12l2.5 2.5 4.5-5'/%3E%3C/svg%3E") center/contain no-repeat}
+.bk-banner.red em.bkgo{background:linear-gradient(180deg,#f05252,#c81e1e)}
+.bk-banner:active em.bkgo{transform:scale(.96)}
+/* WhatsApp sempre verde */
+#contactWa{background:linear-gradient(180deg,#2fd873,#1fb855)!important;color:#fff!important;border:0!important;box-shadow:0 8px 22px -10px rgba(31,184,85,.8)!important}
+#contactWa svg{color:#fff!important}
+#shareBtn,#fWa,#rulesBtn,[data-pnwa]{background:#effcf4!important;color:var(--wa-d)!important;border:1.5px solid var(--wa)!important;box-shadow:none!important}
+#shareBtn::before,#fWa::before,#rulesBtn::before,[data-pnwa]::before{content:"";width:20px;height:20px;flex:none;background:var(--wa);-webkit-mask:var(--wa-ic) center/contain no-repeat;mask:var(--wa-ic) center/contain no-repeat}
+[data-pnwa]{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+#pasteBox summary span{color:var(--wa-d)!important}
+:root{--wa-ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z'/%3E%3C/svg%3E")}
+/* banners de parceiros: botões de WhatsApp verdes */
+.s8a-wbtn{background:linear-gradient(180deg,#2fd873,#1fb855)!important;color:#fff!important;box-shadow:0 8px 18px -10px rgba(10,80,40,.8)!important}
+.s8a-wbtn svg{color:#fff!important}
+.s8a-more,.s8a-gbtn{background:linear-gradient(180deg,#2fd873,#1fb855)!important;color:#fff!important;display:inline-flex;align-items:center;gap:5px}
+.s8a-more::before,.s8a-gbtn::before{content:"";width:13px;height:13px;background:#fff;-webkit-mask:var(--wa-ic) center/contain no-repeat;mask:var(--wa-ic) center/contain no-repeat}
+.s8a-fbtn,.s8a-fbtn svg{color:#3fe08a!important}
+.s8a-dash em{color:#3fe08a!important}
+</style>
 </head>
 <body>
 <div class="app" id="app">
   <header class="top">
     <div class="wrap">
-      <button class="hbtn" data-go="v-more" aria-label="Menu, ajustes e mais"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      <button class="hbtn hcfg" data-go="v-more" aria-label="Configurações"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="hlbl">Configurações</span></button>
       <div class="top-title">Super <span>8</span> Arena</div>
-      <button class="hbtn bell" id="bellBtn" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="bellDot"></i></button>
+      <button class="hbtn bell" id="bellBtn" aria-label="Avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><i id="bellDot" hidden></i><b class="bnum" id="bellNum" hidden>0</b><span class="hlbl">Avisos</span></button>
     </div>
   </header>
 
@@ -1776,7 +1937,7 @@ window.s8PodImg=function(L){
       </div>
       <div class="group-h hh"><h2>Hoje na Arena</h2><span class="cnt tap" id="cntToday" data-go="v-tour" role="button">3</span><button class="seeall" data-go="v-tour">Ver agenda<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
       <div id="homeCard"></div>
-      <button class="bk-banner" id="bkBanner" data-go="v-more" hidden><i></i><span><b id="bkBanTitle">Faça um backup</b><small id="bkBanTxt">Seus torneios estão só neste aparelho.</small></span><em>Proteger</em></button>
+      <button class="bk-banner" id="bkBanner" hidden><i></i><span><b id="bkBanTitle">Faça um backup</b><small id="bkBanTxt">Seus torneios estão só neste aparelho.</small></span><em class="bkgo">Proteger agora</em></button>
       <div class="shortcuts">
         <button data-go="v-tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Torneios</button>
         <button data-go="v-games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16M3 12h18"/></svg>Jogos</button>
@@ -1855,7 +2016,7 @@ window.s8PodImg=function(L){
       <div class="field" id="pickBox"><span class="eyebrow" id="pickLbl">Cadastro do grupo · toque para escalar</span><div class="ath-search"><input type="search" id="pickSearch" aria-label="Buscar atleta por nome ou telefone" placeholder="Buscar por nome ou telefone" autocomplete="off"><button type="button" id="pickSearchClear" class="linkbtn" hidden>Limpar</button></div><div class="pick-grid" id="pick"></div></div><div class="field"><span class="eyebrow" id="nPlayersLbl">Atletas (8)</span><div class="slots" id="slots"></div><p class="note" id="slotNote"></p></div><datalist id="athList"></datalist>
       <div class="field"><span class="eyebrow">Como se vence e desempata</span><div class="crit-list" id="critNew"></div></div>
       <div class="preview" id="preview"></div>
-      <button class="cta ghost" id="rulesBtn">Copiar regras para o grupo</button>
+      <button class="cta ghost" id="rulesBtn">Copiar regras para o grupo do WhatsApp</button>
       <button class="cta" id="drawBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Sortear e começar</button>
       <p class="note">Combine as regras antes do primeiro saque: o botão acima copia tudo pronto para colar no grupo. Tabelas equilibradas. Duplas, todos contra todos: cada dupla enfrenta todas as outras uma vez. Duplas no chaveamento: quem vence avança até a final. Super 8 e Super 12: cada atleta faz dupla uma vez com cada um e enfrenta cada adversário duas vezes. Super 10: 2 quadras, 2 atletas descansam por rodada, todos jogam 8 jogos, nunca repetem parceiro e enfrentam todos os outros.</p>
     </section>
@@ -1914,7 +2075,7 @@ window.s8PodImg=function(L){
 
     <!-- MAIS -->
     <section class="view" id="v-more">
-      <div><div class="eyebrow" id="mSub">Masculino A</div><h2 id="moreTitle">Ajustes e mais</h2></div>
+      <div><div class="eyebrow" id="mSub">Masculino A</div><h2 id="moreTitle">Configurações</h2></div>
       <div class="row2"><button class="cta ghost" data-go="v-games">Jogos</button><button class="cta ghost" data-go="v-ath">Atletas</button></div>
 
       <div class="card" id="demoCard"></div>
@@ -1949,7 +2110,7 @@ window.s8PodImg=function(L){
       <div class="card" id="protCard">
         <h3>Proteção dos dados</h3>
         <div class="shield" id="shield"></div>
-        <div class="row2"><button class="cta" id="bkExport">Fazer backup</button><button class="cta ghost" id="bkRestore">Restaurar</button></div>
+        <div class="row2"><button class="cta" id="bkExport">Fazer backup</button><button class="cta ghost" id="bkRestore">Restaurar backup</button></div>
         <button class="linkbtn" id="bkVerify" style="align-self:flex-start">Verificar um arquivo sem restaurar</button>
         <input type="file" id="bkFile" accept=".json,application/json" hidden>
         <div class="eyebrow" style="margin-top:6px">Pontos de restauração neste aparelho</div>
@@ -3192,7 +3353,7 @@ function renderTV(){const t=T();
     return '<div class="match" data-final="'+mi+'" role="button" tabindex="0" aria-label="Lançar placar da quadra '+(t.court+mi)+'"><div class="match-head"><span>Quadra '+(t.court+mi)+' · <span class="go">'+(d?'corrigir':'lançar')+'</span></span><span class="st'+(d?' ok':'')+'">'+(d?'Encerrado':has(sc)?'Em jogo':'Aguardando')+'</span></div>'+tm(0)+tm(1)+'</div>'}).join("")+(restOf(t,r)?'<div class="rest">Descanso: '+restTxt(t,restOf(t,r))+'</div>':'')}
 const openTV=()=>{const a=acct();if(!a||!$("auth").hidden||LS.get("s8-session")!==a.id||!st.ts.length)return;renderTV();$("tv").classList.add("on");try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 $("tvBtn").addEventListener("click",openTV);
-$("bellBtn").addEventListener("click",()=>{const f=feedOf(T())[0];toast(f?"Último: "+f.w+" "+f.a+"×"+f.b+" (Q"+f.q+")":"Nenhum aviso por enquanto")});$("tvBtn2").addEventListener("click",openTV);
+$("tvBtn2").addEventListener("click",openTV);
 $("tvClose").addEventListener("click",()=>{$("tv").classList.remove("on");try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}});
 
 // ---------- QR + card campeão
@@ -3750,7 +3911,7 @@ const TOUR=[
  ["v-rank","#rankTable","Ranking ao vivo","A classificação muda a cada game. No fim, gere o PDF do ranking para mandar no grupo."],
  ["v-season","#seTable","Temporada do grupo","Cada torneio concluído vira etapa e soma pontos aqui. As regras de pontuação são todas editáveis."],
  ["v-more","#protCard","Proteja seus torneios","Faça backup (pode ser com senha) e guarde fora do celular. O app também guarda pontos de restauração sozinho."],
- ["v-home",".top .hbtn","Pronto!","Este menu abre Ajustes e mais. O tour e os primeiros passos ficam lá para quando quiser rever."]];
+ ["v-home",".top .hbtn","Pronto!","Aqui ficam as Configurações. O tour e os primeiros passos ficam lá para quando quiser rever."]];
 let tourI=-1;
 function tourShow(){const[v,sel,t,txt]=TOUR[tourI];go(v);const el=document.querySelector(sel);
   $("tourN").textContent=(tourI+1)+" de "+TOUR.length;$("tourT").textContent=t;$("tourP").textContent=txt;$("tourPrev").style.visibility=tourI?"visible":"hidden";$("tourNext").textContent=tourI===TOUR.length-1?"Concluir":"Próximo";
@@ -3955,7 +4116,7 @@ function renderAcct(){const a=acct();const logged=a&&LS.get("s8-session")===a.id
   $("acEdit").textContent=a?"Editar perfil":"Criar conta";$("acPass").hidden=$("acCode").hidden=!a;$("acOut").textContent=a?"Sair da conta":"Entrar";
   $("acNote").textContent=a?"Conta guardada neste aparelho desde "+new Date(a.created).toLocaleDateString("pt-BR")+". Quando o app tiver sincronização na nuvem, é essa conta que vai levar seus torneios para outro celular.":"";
   {const cr=$("consentRev");if(cr){if(a&&logged){cr.hidden=false;const c=a.consent;$("consentRevInfo").textContent=c&&c.at?"Você aceitou o termo em "+new Date(c.at).toLocaleDateString("pt-BR")+" às "+new Date(c.at).toTimeString().slice(0,5)+".":"Esta conta foi criada antes do termo. Toque abaixo para lê-lo.";}else{cr.hidden=true}}}
-  $("moreTitle").textContent=a&&logged?"Olá, "+a.name.split(" ")[0]:"Ajustes e mais"}
+  $("moreTitle").textContent=a&&logged?"Olá, "+a.name.split(" ")[0]:"Configurações"}
 $("consentReadBtn")&&$("consentReadBtn").addEventListener("click",()=>openM('<h3>Termo de consentimento</h3><div class="consent-box" style="max-height:52vh">'+consentText()+'</div><button class="cta" data-mclose="1" style="margin-top:12px">Fechar</button>'));
 $("acEdit").addEventListener("click",()=>{const a=acct();if(!a)return showAuth("new");
   openM('<h3>Editar perfil</h3><div class="au-form">'+auField("pfN","Seu nome","text","",a.name)+auField("pfM","E-mail","email","",a.email)+'<div class="two">'+auField("pfP","WhatsApp","tel","(11) 99999-9999",a.phone,"tel","phone")+auField("pfC","Cidade","text","",a.city)+'</div>'+auField("pfA","Arena ou clube","text","",a.arena)+auField("pfAddr","Endereço (arena/equipe)","text","Rua, nº, bairro, cidade",a.addr,"street-address")+auField("pfP2","Outro telefone (recado)","tel","(11) 0000-0000",a.phone2,"tel","phone")+extraFields(a)+'<div class="acct-media"><div class="am"><span class="am-prev" id="pfPhotoPrev">'+(a.photo?'<img src="'+a.photo+'">':esc(initials(a.name)))+'</span><div><b>Sua foto</b><div><button class="linkbtn" id="pfPhotoBtn">'+(a.photo?'Trocar':'Adicionar')+'</button><button class="linkbtn dim" id="pfPhotoRm2"'+(a.photo?'':' hidden')+'>Remover</button></div></div></div><div class="am"><span class="am-prev logo" id="pfLogoPrev">'+(a.logo?'<img src="'+a.logo+'">':'LOGO')+'</span><div><b>Logo (arena/grupo)</b><small>Aparece no topo dos PDFs</small><div><button class="linkbtn" id="pfLogoBtn">'+(a.logo?'Trocar':'Adicionar')+'</button><button class="linkbtn dim" id="pfLogoRm"'+(a.logo?'':' hidden')+'>Remover</button></div></div></div></div><input type="file" id="pfPhotoFile2" accept="image/*" hidden><input type="file" id="pfLogoFile" accept="image/*" hidden>'+'</div><p class="err" id="pfErr"></p><div class="row2"><button class="cta ghost" data-mclose="1">Cancelar</button><button class="cta" id="pfSave">Salvar</button></div>')});
@@ -4333,6 +4494,56 @@ document.addEventListener("click",e=>{let el;const stop=()=>{e.preventDefault();
 document.addEventListener("input",e=>{if(!ED)return;if(e.target.id==="tmName"){ED.name=e.target.value;tmWarnRefresh()}else if(e.target.id==="tmDate"){ED.date=e.target.value;tmWarnRefresh()}},true);
 document.addEventListener("change",e=>{if(e.target.id==="tmDelOk"){const b=$("tmDelGo");if(b)b.disabled=!e.target.checked}},true);
 document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwapIn"){e.preventDefault();tmSwapOk()}},true);
+// ---------- V9.6 · avisos do sininho
+(function(){
+  const DISK="s8-av-dis";
+  const dis=()=>{try{return JSON.parse(LS.get(DISK)||"{}")||{}}catch(e){return {}}};
+  const dismissed=k=>{const d=dis()[k];return d&&Date.now()-d<7*864e5};
+  const IC={
+    bk:'<svg viewBox="0 0 24 24"><path d="M12 3 20 6v6c0 5-3.5 8.5-8 9.5C7.5 20.5 4 17 4 12V6z"/><path d="M12 8v5M12 16.5v.5"/></svg>',
+    end:'<svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>',
+    stop:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.9 3.1-6.5 7-6.5s7 2.6 7 6.5"/></svg>',
+    app:'<svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg>',
+    learn:'<svg viewBox="0 0 24 24"><path d="M4 6.5 12 3l8 3.5-8 3.5z"/><path d="M7 8v5c0 1.7 2.2 3 5 3s5-1.3 5-3V8"/></svg>'
+  };
+  function list(){const A=[];
+    try{const r=risk();if(r.lv>=1)A.push({k:"bk",sev:r.lv>=3?3:r.lv>=2?2:1,ic:"bk",t:r.t,d:r.d,btn:"Proteger agora",act:"bk"})}catch(e){}
+    const hoje=today();
+    (st.ts||[]).forEach(x=>{if(!x||x.closed)return;let fin=false,ad=false;try{fin=finished(x);ad=allDone(x)}catch(e){}
+      if(fin)A.push({k:"end:"+x.id,sev:2,ic:"end",t:"Falta encerrar “"+x.name+"”",d:"Todos os jogos acabaram. Encerre para fechar o pódio e o torneio contar na temporada.",btn:"Encerrar agora",act:"end",id:x.id});
+      else if(x.date&&x.date<hoje)A.push({k:"stop:"+x.id,sev:2,ic:"stop",t:"“"+x.name+"” ficou sem terminar",d:"Começou em "+fmtDate(x.date)+" e ainda tem "+(ad?"finais":"jogos")+" sem placar. Termine ou apague o torneio.",btn:"Ver jogos",act:"games",id:x.id})});
+    try{const a=acct();if(a){const f=[];if(!a.phone)f.push("WhatsApp");if(!a.city)f.push("cidade");if(!a.arena)f.push("arena ou clube");
+      if(f.length&&!dismissed("perfil"))A.push({k:"perfil",sev:1,ic:"user",t:"Complete seu cadastro",d:"Falta"+(f.length>1?"m":"")+": "+f.join(", ")+". Seu nome e sua arena saem nos PDFs.",btn:"Completar",act:"perfil",dis:1})}}catch(e){}
+    try{if(!isStandalone()&&!dismissed("app"))A.push({k:"app",sev:1,ic:"app",t:"Instale o app no celular",d:"Abre em tela cheia, com ícone próprio, e funciona sem internet.",btn:"Como instalar",act:"app",dis:1})}catch(e){}
+    try{const l=learned();if(LS.get("s8-last-export"))l.backup=1;const n=LEARN.filter(x=>l[x[0]]).length;
+      if(n<LEARN.length&&!dismissed("learn"))A.push({k:"learn",sev:1,ic:"learn",t:"Primeiros passos: "+n+" de "+LEARN.length,d:"Falta: "+LEARN.filter(x=>!l[x[0]]).map(x=>x[1].toLowerCase()).slice(0,2).join("; ")+".",btn:"Continuar",act:"learn",dis:1})}catch(e){}
+    return A.sort((a,b)=>b.sev-a.sev)}
+  function badge(){let A=[];try{A=list()}catch(e){}const n=A.length,b=$("bellNum");if(!b)return;
+    b.hidden=!n;b.textContent=n>9?"9+":String(n);b.classList.toggle("hot",A.some(x=>x.sev>=3));
+    $("bellBtn").setAttribute("aria-label",n?"Avisos: "+n+(n>1?" avisos":" aviso"):"Avisos: nenhum")}
+  function html(){const A=list();let last="";try{const f=feedOf(T())[0];if(f&&st.ts.length)last='<p class="av-last">Último placar: <b>'+esc(f.w)+'</b> '+f.a+'×'+f.b+' (Q'+f.q+')</p>'}catch(e){}
+    return '<div class="av-head"><h3>Avisos</h3>'+(A.length?'<span class="av-n">'+A.length+'</span>':'')+'<button class="linkbtn" data-mclose="1">Fechar</button></div>'+
+    (A.length?'<div class="av-list">'+A.map(x=>'<div class="av-it s'+x.sev+'"><i>'+IC[x.ic]+'</i><div class="av-tx"><b>'+esc(x.t)+'</b><small>'+esc(x.d)+'</small><div class="av-bt"><button class="cta sm" data-avgo="'+x.act+'"'+(x.id?' data-avid="'+esc(x.id)+'"':'')+'>'+x.btn+'</button>'+(x.dis?'<button class="linkbtn dim" data-avdis="'+x.k+'">Agora não</button>':'')+'</div></div></div>').join("")+'</div>'
+      :'<div class="av-ok"><i>✓</i><b>Tudo em dia</b><small>Nenhum aviso por enquanto. Quando faltar backup, encerrar um torneio ou completar algo, aparece aqui.</small></div>')+last}
+  function openAv(){openM(html());$("msheet").setAttribute("aria-label","Avisos")}
+  const scrollTo_=id=>setTimeout(()=>{const e=$(id);if(e)e.scrollIntoView({behavior:"smooth",block:"start"})},250);
+  $("bellBtn").addEventListener("click",openAv);
+  $("bkBanner").addEventListener("click",()=>$("bkExport").click());
+  document.addEventListener("click",e=>{let el;
+    if((el=e.target.closest("[data-avdis]"))){const d=dis();d[el.dataset.avdis]=Date.now();LS.set(DISK,JSON.stringify(d));badge();openAv();return}
+    if(!(el=e.target.closest("[data-avgo]")))return;const a=el.dataset.avgo,id=el.dataset.avid;closeM();
+    if(id&&st.ts.some(x=>x.id===id)){st.cur=id;save();renderAll()}
+    if(a==="end")go("v-rank");
+    else if(a==="games")go("v-games");
+    else if(a==="bk"){setTimeout(()=>$("bkExport").click(),120)}
+    else if(a==="perfil"){go("v-more");scrollTo_("acctCard");setTimeout(()=>{const b=$("acEdit");if(b)b.click()},450)}
+    else if(a==="app"){go("v-more");scrollTo_("installCard")}
+    else if(a==="learn"){go("v-more");scrollTo_("learnCard")}
+    setTimeout(badge,400)});
+  document.addEventListener("click",()=>setTimeout(badge,350),true);
+  setInterval(badge,5000);setTimeout(badge,600);badge();
+})();
 })();
 </script>
 <div id="upd" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:100;max-width:440px;margin:0 auto;background:#10222c;color:#fff;border-radius:16px;padding:12px 14px;align-items:center;gap:10px;font:600 14px Barlow,sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)"><span style="flex:1">Nova versão do Super 8 Arena</span><button id="updGo" style="background:#ff6a1f;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800">Atualizar agora</button></div>
@@ -4431,6 +4642,181 @@ if("serviceWorker" in navigator){window.addEventListener("load",()=>{navigator.s
     }
     if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",start); else start();
   }catch(e){}
+})();
+</script>
+<script id="s8Ads">/* V9.5 · Banners de parceiros
+   - Faixa no topo (troca de anunciante a cada abertura da tela)
+   - UM cartão no meio, alternando GRANDE e COMPACTO de propósito
+   - "Patrocinadores oficiais" no final das telas
+   - "Faça parte do Super 8 Arena" fixo em Ajustes
+   Os parceiros ficam no arquivo parceiros.json (editável no GitHub, sem mexer no código).
+   Sem parceiros cadastrados, só aparecem os banners de captação (WhatsApp do Super 8 Arena).
+   Placar, jogos e painel ao vivo ficam sem banner. Nenhum preço aparece no app. */
+(function(){
+"use strict";
+var DEF={whatsapp_captacao:"11953525141",selo:"PARCEIRO · VAGAS LIMITADAS",parceiros:[]};
+var CFG=DEF;
+var TOPV=["v-home","v-tour","v-new","v-rank","v-season","v-more"];
+var MIDV={"v-home":"after:#bkBanner","v-new":"first","v-rank":"after:#v-rank .legend","v-season":"after:#pnExpS"};
+var BIGV={"v-home":1,"v-rank":1,"v-season":1};
+var OFF={"v-home":0,"v-tour":1,"v-new":2,"v-rank":3,"v-season":1,"v-more":2};
+var SUNSET="arena-sunset.webp";
+var IC={
+ crown:'<svg viewBox="0 0 24 24"><path d="M3 18h18M5 18l-1.5-10 5 4L12 5l3.5 7 5-4L19 18"/></svg>',
+ pin:'<svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>',
+ bag:'<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12.5H6.2zM9 8V6.5a3 3 0 016 0V8"/></svg>',
+ star:'<svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-2.9-5.4 2.9 1.1-6L3.2 9.4l6.1-.8z"/></svg>',
+ prof:'<svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.3"/><path d="M5.5 20.5c0-3.7 2.9-6.5 6.5-6.5s6.5 2.8 6.5 6.5"/><path d="M17.5 3.5l2.5 2.5"/></svg>',
+ trophy:'<svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 01-8 0zM8 6H4.5a3 3 0 003.2 4M16 6h3.5a3 3 0 01-3.2 4M12 13v4M8.5 21h7M10 17h4v4h-4z"/></svg>',
+ wa:'<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1112 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 01-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 1.9s.8 2.2.9 2.4c.1.1 1.6 2.5 4 3.5 1.5.6 2.1.7 2.8.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3z"/></svg>'
+};
+IC.marca=IC.star;IC.arena=IC.pin;IC.loja=IC.bag;IC.professor=IC.prof;
+var TIPOS={arena:1,loja:1,professor:1,marca:1};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function img(u){u=String(u||"").trim();if(!u)return"";if(!/^(https:\/\/|[a-z0-9_\-.\/]+$)/i.test(u)||/^javascript:/i.test(u))return"";return"url('"+u.replace(/['"()\\\s]/g,function(c){return encodeURIComponent(c)})+"')"}
+function digits(s){var d=String(s||"").replace(/\D/g,"");if(d.length===10||d.length===11)d="55"+d;return d}
+function waURL(num,msg){return"https://wa.me/"+digits(num)+"?text="+encodeURIComponent(msg)}
+var CAPMSG={
+ arena:"Olá! Vim através do app Super 8 Arena e quero divulgar a minha arena no app. Pode me passar os detalhes?",
+ loja:"Olá! Vim através do app Super 8 Arena e quero divulgar a minha loja no app. Pode me passar os detalhes?",
+ marca:"Olá! Vim através do app Super 8 Arena e quero divulgar a minha marca no app. Pode me passar os detalhes?",
+ professor:"Olá! Vim através do app Super 8 Arena. Sou professor(a) de beach tênis e quero aparecer no app para captar alunos. Pode me passar os detalhes?",
+ geral:"Olá! Vim através do app Super 8 Arena e quero ser parceiro do app. Pode me passar os detalhes?",
+ oficial:"Olá! Vim através do app Super 8 Arena e quero ser patrocinador oficial do app. Pode me passar os detalhes?",
+ premio:"Olá! Vim através do app Super 8 Arena e quero oferecer o prêmio do campeão nos torneios. Pode me passar os detalhes?"
+};
+function capURL(k){return waURL(CFG.whatsapp_captacao||DEF.whatsapp_captacao,CAPMSG[k]||CAPMSG.geral)}
+var ASSUNTO={arena:"sediar um Super 8 na arena",loja:"os produtos da loja",professor:"as suas aulas",marca:"a marca"};
+function pURL(p){var a=String(p.assunto||"").trim()||ASSUNTO[p.tipo]||"vocês";return waURL(p.whatsapp,"Olá! Vim através do Super 8 Arena e gostaria de saber mais sobre "+a+".")}
+function today(){var d=new Date();return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+function partners(){var t=today();return(CFG.parceiros||[]).filter(function(p){
+  return p&&p.ativo!==false&&TIPOS[p.tipo]&&String(p.nome||"").trim()&&digits(p.whatsapp).length>=12&&(!p.ate||String(p.ate)>=t)})}
+function pool(){var ps=partners().map(function(p){return{p:p,tipo:p.tipo}});
+  return ps.concat([{cap:"arena",tipo:"arena"},{cap:"professor",tipo:"professor"},{cap:"loja",tipo:"loja"},{cap:"marca",tipo:"marca"}])}
+function attr(u){return' role="button" tabindex="0" data-s8a-wa="'+esc(u)+'"'}
+function seal(){return'<span class="s8a-seal">'+IC.crown+esc(CFG.selo||DEF.selo)+'</span>'}
+function thumbSmall(p){var u=img(p.logo||p.foto)||(p.tipo==="arena"?img(SUNSET):"");return'<span class="s8a-th"'+(u?' style="background-image:'+u+'"':'')+'>'+(u?"":IC[p.tipo])+'</span>'}
+function thumbBig(p,round){var u=img(p.foto||p.logo)||(p.tipo==="arena"?img(SUNSET):"");return'<div class="s8a-img'+(round?" r":"")+'"'+(u?' style="background-image:'+u+'"':'')+'>'+(u?"":IC[p.tipo])+'</div>'}
+var WAR='<span class="s8a-wa">'+IC.wa+'</span>';
+var KIND={arena:"ARENA",loja:"LOJA",professor:"PROFESSOR",marca:"MARCA"};
+
+/* ---------- faixa no topo */
+var FXCAP={
+ arena:'Tem uma arena? <b class="s8a-gtxt">Divulgue aqui</b>',
+ professor:'Professor de beach tênis? <b class="s8a-gtxt">Apareça aqui</b>',
+ loja:'Tem uma loja? <b class="s8a-gtxt">Seu produto aqui</b>',
+ marca:'Arenas, lojas e professores: <b class="s8a-gtxt">seja nosso parceiro</b>'};
+function faixa(it){
+  if(it.cap)return'<div class="s8a-top s8a-tap"'+attr(capURL(it.cap==="marca"?"geral":it.cap))+' aria-label="Seja parceiro do Super 8 Arena: falar no WhatsApp"><span class="s8a-crn">'+IC.crown+'</span><span class="s8a-tx">'+FXCAP[it.cap]+'</span><span class="s8a-more">Saiba mais</span></div>';
+  var p=it.p;return'<div class="s8a-top s8a-tap"'+attr(pURL(p))+' aria-label="'+esc(p.nome)+': falar no WhatsApp">'+thumbSmall(p)+'<span class="s8a-tx"><small>PATROCINADO</small><b>'+esc(p.nome)+'</b>'+(p.detalhe?' <span class="s8a-sub">· '+esc(p.detalhe)+'</span>':'')+'</span><span class="s8a-fbtn">'+IC.wa+'Falar</span></div>'}
+
+/* ---------- cartão compacto */
+var CPCAP={
+ arena:["Divulgue sua arena","Jogadores da região encontram você"],
+ professor:["Sou professor, quero aparecer","Seus próximos alunos estão jogando aqui"],
+ loja:["Sua loja aqui","Raquetes, bolas, roupas e acessórios"],
+ marca:["Sua marca aqui","Arenas, lojas e professores"]};
+function compact(it){
+  if(it.cap){var c=CPCAP[it.cap];return'<div class="s8a-pz s8a-slot s8a-tap"'+attr(capURL(it.cap))+'><div class="s8a-gl"></div><div class="s8a-row"><div class="s8a-ring" style="width:56px;height:56px"><div>'+IC[it.cap]+'</div></div><div style="flex:1;min-width:0"><div class="s8a-k">'+esc(CFG.selo||DEF.selo)+'</div><div class="s8a-t">'+c[0]+'</div><div class="s8a-s">'+c[1]+'</div></div><span class="s8a-gbtn">Saiba mais</span></div></div>'}
+  var p=it.p;return'<div class="s8a-pz s8a-slot s8a-tap"'+attr(pURL(p))+'><div class="s8a-gl"></div><div class="s8a-row">'+thumbBig(p,p.tipo==="professor")+'<div style="flex:1;min-width:0"><div class="s8a-k">PATROCINADO · '+KIND[p.tipo]+'</div><div class="s8a-t">'+esc(p.nome)+'</div><div class="s8a-s">'+esc(p.detalhe||p.chamada||"Fale direto pelo WhatsApp")+'</div></div>'+WAR+'</div></div>'}
+
+/* ---------- cartão grande */
+function navyBig(icon,title,checks,btn,url,top){
+  return'<div class="s8a-pz s8a-tap"'+attr(url)+' style="padding:16px 16px 15px"><div class="s8a-gl"></div>'+
+  '<div style="position:absolute;right:-30px;bottom:-26px;width:190px;height:150px;opacity:.22;background:'+img(SUNSET)+' center/cover;border-radius:50%;-webkit-mask-image:radial-gradient(circle,#000 30%,transparent 70%);mask-image:radial-gradient(circle,#000 30%,transparent 70%)"></div>'+
+  '<div class="s8a-rel">'+top+'<div style="display:flex;gap:12px;align-items:center;margin-top:12px">'+icon+'<div class="s8a-h">'+title+'</div></div>'+
+  (checks.length?'<div style="margin-top:10px">'+checks.map(function(c){return'<div class="s8a-ck"><i></i>'+c+'</div>'}).join("")+'</div>':'')+
+  '<div style="margin-top:14px"><span class="s8a-wbtn">'+IC.wa+btn+'</span></div></div></div>'}
+function profBig(url,kick,title,chips,btn,photo){
+  return'<div class="s8a-prof s8a-tap"'+attr(url)+'><div class="s8a-bg" style="background-image:'+img(SUNSET)+'"></div><div class="s8a-glow"></div><div class="s8a-in">'+
+  '<div style="display:flex;align-items:center;gap:10px">'+(photo||'')+'<span class="s8a-pk">'+IC.prof+kick+'</span></div>'+
+  '<div class="s8a-h">'+title+'</div>'+(chips.length?'<div class="s8a-chips">'+chips.map(function(c){return'<span>'+c+'</span>'}).join("")+'</div>':'')+
+  '<div style="margin-top:13px"><span class="s8a-wbtn">'+IC.wa+btn+'</span></div></div></div>'}
+function big(it){
+  var ring=function(k){return'<div class="s8a-ring"><div>'+IC[k]+'</div></div>'};
+  if(it.cap==="arena")return navyBig(ring("arena"),'Sua arena na tela de quem joga Super 8',["Jogadores da sua região encontram você","Receba pedidos para sediar torneios","Sua arena em destaque no app"],"Quero divulgar minha arena",capURL("arena"),seal());
+  if(it.cap==="loja")return navyBig(ring("loja"),'Seu produto na mão de quem joga',["Cartão da sua loja dentro do app","Desconto ou cupom para os jogadores","Prêmio do campeão com o nome da loja"],"Quero divulgar minha loja",capURL("loja"),seal());
+  if(it.cap==="marca")return navyBig(ring("marca"),'Sua marca para quem joga toda semana',["Faixa no topo das telas","Patrocinadores oficiais no app","Quem organiza e quem joga vê você"],"Quero patrocinar",capURL("marca"),seal());
+  if(it.cap==="professor")return profBig(capURL("professor"),"PARA PROFESSORES","Seus próximos alunos estão jogando aqui",["Perfil com foto","Seu bairro","Níveis que ensina","WhatsApp direto"],"Sou professor, quero aparecer");
+  var p=it.p,u=pURL(p);
+  if(p.tipo==="professor"){var ph=img(p.foto||p.logo);
+    return profBig(u,"PATROCINADO · PROFESSOR",esc(p.chamada||("Aulas com "+p.nome)),[esc(p.nome)].concat(p.detalhe?[esc(p.detalhe)]:[]),"Falar com o professor",ph?'<span class="s8a-img r" style="width:46px;height:46px;border:2px solid #fff;background-image:'+ph+'"></span>':'')}
+  if(p.tipo==="arena"){var bg=img(p.foto)||img(SUNSET),lg=img(p.logo);
+    return'<div class="s8a-photo s8a-tap"'+attr(u)+'><div class="s8a-bg" style="background-image:'+bg+'"></div><div class="s8a-sh"></div><div class="s8a-in">'+
+    '<div style="display:flex;align-items:center;gap:8px"><span class="s8a-logo"'+(lg?' style="background-image:'+lg+'"':'')+'>'+(lg?'':IC.pin)+'</span><div style="font-size:12.5px;font-weight:700;min-width:0">'+esc(p.nome)+(p.detalhe?'<div style="font-size:11px;opacity:.75;font-weight:500">'+esc(p.detalhe)+'</div>':'')+'</div><span class="s8a-spon" style="margin-left:auto;align-self:flex-start">PATROCINADO</span></div>'+
+    '<div class="s8a-h" style="margin-top:11px;max-width:300px">'+esc(p.chamada||"Quer sediar seu Super 8 aqui conosco?")+'</div>'+
+    '<div class="s8a-p" style="max-width:300px">'+esc(p.texto||"Fale direto com a arena pelo WhatsApp.")+'</div>'+
+    '<div style="margin-top:12px"><span class="s8a-wbtn">'+IC.wa+'Falar com a arena</span></div></div></div>'}
+  var top='<div style="display:flex;align-items:center;gap:8px"><span class="s8a-k">'+KIND[p.tipo]+'</span><span class="s8a-spon" style="margin-left:auto">PATROCINADO</span></div>';
+  return navyBig(thumbBig(p),esc(p.chamada||p.nome),[esc(p.nome)+(p.detalhe?" · "+esc(p.detalhe):"")].concat(p.texto?[esc(p.texto)]:[]),p.tipo==="loja"?"Falar com a loja":"Falar no WhatsApp",u,top)}
+
+/* ---------- prêmio do campeão (Ranking) */
+function premio(p){return'<div class="s8a-prem s8a-tap"'+attr(pURL(p))+'><div class="s8a-row">'+thumbBig(p)+'<div style="flex:1;min-width:0"><div class="s8a-k">PRÊMIO DO CAMPEÃO</div><div class="s8a-t">'+esc(p.premio)+'</div><div class="s8a-s">oferecido por <b style="color:#0c2033">'+esc(p.nome)+'</b></div></div>'+WAR+'</div></div>'}
+
+/* ---------- patrocinadores oficiais */
+function rodape(){var of=partners().filter(function(p){return p.oficial});
+  var tiles=of.map(function(p,i){var u=img(p.logo||p.foto)||(p.tipo==="arena"?img(SUNSET):"");
+    return'<div class="s8a-tile s8a-tap'+(of.length%2&&i===of.length-1?" one":"")+'"'+attr(pURL(p))+'><span class="s8a-logo"'+(u?' style="background-image:'+u+'"':'')+'>'+(u?'':IC[p.tipo])+'</span><span class="n">'+esc(p.nome)+'</span></div>'}).join("");
+  return'<div class="s8a-pz s8a-foot"><div class="s8a-gl"></div><div class="s8a-rel"><div class="s8a-ft s8a-gtxt">PATROCINADORES OFICIAIS</div><div class="s8a-fg">'+tiles+
+  '<div class="s8a-dash s8a-tap"'+attr(capURL("oficial"))+'>'+IC.crown+(of.length?'Sua marca aqui · <em>fale com a gente</em>':'Seja um patrocinador oficial · <em>fale com a gente</em>')+'</div></div></div></div>'}
+
+/* ---------- seja parceiro (Ajustes, fixo) */
+function join(){var tl=function(k,t,s){return'<div class="s8a-tl s8a-tap"'+attr(capURL(k))+'><div class="s8a-ring"><div>'+IC[k]+'</div></div><div><b>'+t+'</b><small>'+IC.wa+s+'</small></div></div>'};
+  return'<div class="s8a-pz s8a-join" id="s8aJoin"><div class="s8a-gl"></div><div class="s8a-rel">'+seal()+
+  '<div class="s8a-h" style="font-size:22px;margin-top:12px">Faça parte do <span class="s8a-gtxt">Super 8 Arena</span></div>'+
+  '<div class="s8a-p" style="color:#c9d5e0">Apareça para quem organiza e joga Super 8 toda semana. Escolha seu perfil e fale com a gente.</div>'+
+  '<div class="s8a-grid">'+tl("arena","Tenho uma arena","Divulgar arena")+tl("loja","Tenho uma loja","Exibir produtos")+tl("marca","Sou uma marca","Patrocinar")+tl("professor","Sou professor","Captar alunos")+'</div></div></div>'}
+
+/* ---------- montagem */
+var RK="s8-adrot",rot={};try{rot=JSON.parse(localStorage.getItem(RK)||"{}")||{}}catch(_){rot={}}
+function bump(v){rot[v]=(+rot[v]||0)+1;try{localStorage.setItem(RK,JSON.stringify(rot))}catch(_){}return rot[v]-1}
+function $(s){return document.querySelector(s)}
+function el(cls,html){var d=document.createElement("div");d.className=cls;d.innerHTML=html;return d}
+var topBox=null;
+function ensureTop(){if(topBox&&topBox.isConnected)return topBox;topBox=el("s8a-topwrap s8a-hide","");topBox.id="s8aTop";
+  var db=document.getElementById("demoBar");var main=document.querySelector("#app > main");
+  if(db&&db.parentNode)db.parentNode.insertBefore(topBox,db.nextSibling);else if(main)main.parentNode.insertBefore(topBox,main);return topBox}
+function place(v,node){var sec=document.getElementById(v);if(!sec)return;var spec=MIDV[v];
+  var old=sec.querySelector(":scope > .s8a-mid");if(old)old.remove();if(!node)return;
+  if(spec==="first"){var f=sec.firstElementChild;if(f&&f.nextSibling)sec.insertBefore(node,f.nextSibling);else sec.appendChild(node);return}
+  var ref=document.querySelector(spec.slice(6));if(ref&&ref.parentNode===sec)sec.insertBefore(node,ref.nextSibling);else{var ft=sec.querySelector(":scope > .s8a-foot");sec.insertBefore(node,ft||null)}}
+function foot(v){var sec=document.getElementById(v);if(!sec)return;var o=sec.querySelector(":scope > .s8a-foot");if(o)o.remove();
+  var d=el("","");d.innerHTML=rodape();sec.appendChild(d.firstChild)}
+function joinCard(){var sec=document.getElementById("v-more");if(!sec)return;var o=document.getElementById("s8aJoin");if(o)o.remove();
+  var d=el("",join()).firstChild;var r=sec.querySelector(":scope > .row2");if(r)sec.insertBefore(d,r.nextSibling);else sec.insertBefore(d,sec.children[1]||null)}
+function render(v,n){
+  var tb=ensureTop();
+  if(TOPV.indexOf(v)<0){tb.classList.add("s8a-hide");return}
+  var P=pool(),L=P.length,fi=(n+(OFF[v]||0))%L,fx=P[fi];
+  tb.innerHTML=faixa(fx);tb.classList.remove("s8a-hide");
+  if(MIDV[v]){var mid=null;
+    var prem=v==="v-rank"?partners().filter(function(p){return String(p.premio||"").trim()}):[];
+    if(prem.length)mid=premio(prem[n%prem.length]);
+    else{var mi=(fi+1)%L;for(var k=0;k<L&&(P[mi].tipo===fx.tipo||(P[mi].p&&P[mi].p===fx.p));k++)mi=(mi+1)%L;
+      var isBig=BIGV[v]&&n%2===0;mid=isBig?big(P[mi]):compact(P[mi])}
+    var box=el("s8a-mid",mid);box.setAttribute("data-s8a-size",prem.length?"premio":(BIGV[v]&&n%2===0?"grande":"compacto"));place(v,box)}
+  if(TOPV.indexOf(v)>=0&&!document.querySelector("#"+v+" > .s8a-foot"))foot(v);
+}
+function curView(){var on=document.querySelector("main .view.on");return on?on.id:""}
+function refreshAll(){TOPV.forEach(function(v){var sec=document.getElementById(v);if(sec){var o=sec.querySelector(":scope > .s8a-foot");if(o)o.remove()}});
+  TOPV.forEach(foot);joinCard();var v=curView();render(v,Math.max(0,(+rot[v]||1)-1))}
+function open(v){render(v,bump(v))}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("[data-s8a-wa]");if(!t)return;e.preventDefault();e.stopPropagation();
+  var u=t.getAttribute("data-s8a-wa");try{var w=window.open(u,"_blank","noopener");if(!w)location.href=u}catch(_){location.href=u}},true);
+document.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.closest&&e.target.closest("[data-s8a-wa]")){e.preventDefault();e.target.click()}});
+function start(){
+  TOPV.forEach(foot);joinCard();
+  var last=curView();open(last);
+  var mo=new MutationObserver(function(){var v=curView();if(v&&v!==last){last=v;open(v)}});
+  document.querySelectorAll("main .view").forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:["class"]})});
+}
+function norm(j){if(!j||typeof j!=="object")return DEF;var o={whatsapp_captacao:j.whatsapp_captacao||DEF.whatsapp_captacao,selo:j.selo||DEF.selo,parceiros:Array.isArray(j.parceiros)?j.parceiros:[]};
+  o.parceiros=o.parceiros.map(function(p){if(!p||typeof p!=="object")return null;var q={};for(var k in p)q[k]=p[k];q.tipo=String(q.tipo||"").toLowerCase().trim();return q}).filter(Boolean);return o}
+try{var c=localStorage.getItem("s8-parceiros");if(c)CFG=norm(JSON.parse(c))}catch(_){}
+function load(){try{fetch("parceiros.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var n=norm(j);
+  var same=JSON.stringify(n)===JSON.stringify(CFG);CFG=n;try{localStorage.setItem("s8-parceiros",JSON.stringify(n))}catch(_){}if(!same)refreshAll()}).catch(function(){})}catch(_){}}
+window.S8Ads={refresh:refreshAll,config:function(){return CFG},open:open};
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){start();load()});else{start();load()}
 })();
 </script>
 </body>

@@ -1,0 +1,54 @@
+{
+  "_leia_me": [
+    "PARCEIROS DO SUPER 8 ARENA (V9.5). Edite este arquivo no GitHub e salve: o app pega a lista nova sozinho.",
+    "Sem parceiros com \"ativo\": true, o app mostra só os banners de captação (que abrem o seu WhatsApp).",
+    "tipo: arena, loja, professor ou marca.",
+    "whatsapp: o número DO PARCEIRO, com DDD (ex.: 11999998888). O jogador fala direto com ele.",
+    "detalhe: uma linha curta (bairro, quadras, desconto). chamada e texto: só para o cartão grande (opcionais).",
+    "foto e logo: link https de uma imagem, ou um arquivo que você subir na pasta parceiros/ (ex.: parceiros/arena.jpg). Opcionais.",
+    "assunto: completa a mensagem 'Olá! Vim através do Super 8 Arena e gostaria de saber mais sobre ...'. Opcional.",
+    "oficial: true coloca o parceiro em 'Patrocinadores oficiais' no final das telas (plano Master).",
+    "premio: preencha (ex.: Camiseta UV Pro) para a loja aparecer como 'Prêmio do campeão' no Ranking.",
+    "ate: data em que o anúncio sai do ar sozinho, no formato AAAA-MM-DD (ex.: 2027-01-31). Opcional.",
+    "ativo: true mostra no app; false esconde (os exemplos abaixo estão desligados).",
+    "Cuidado com as vírgulas: cada parceiro fica entre { } e há uma vírgula entre um parceiro e o próximo."
+  ],
+  "whatsapp_captacao": "11953525141",
+  "selo": "PARCEIRO · VAGAS LIMITADAS",
+  "parceiros": [
+    {
+      "ativo": false,
+      "tipo": "arena",
+      "nome": "Arena Exemplo",
+      "detalhe": "Moema · 6 quadras",
+      "whatsapp": "11999998888",
+      "chamada": "Quer sediar seu Super 8 aqui conosco?",
+      "texto": "Quadras reservadas e preço especial para grupos.",
+      "foto": "",
+      "logo": "",
+      "assunto": "sediar um Super 8 na arena",
+      "oficial": false,
+      "ate": ""
+    },
+    {
+      "ativo": false,
+      "tipo": "loja",
+      "nome": "Loja Exemplo",
+      "detalhe": "Raquetes, bolas e roupas · 10% para jogadores",
+      "whatsapp": "11999997777",
+      "logo": "",
+      "premio": "Camiseta UV Pro",
+      "oficial": false,
+      "ate": ""
+    },
+    {
+      "ativo": false,
+      "tipo": "professor",
+      "nome": "Prof. Exemplo",
+      "detalhe": "Aulas em Moema · iniciante ao avançado",
+      "whatsapp": "11999996666",
+      "foto": "",
+      "ate": ""
+    }
+  ]
+}

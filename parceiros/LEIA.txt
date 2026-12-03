@@ -1,0 +1,2 @@
+Coloque aqui as fotos e logos dos parceiros (JPG, PNG ou WEBP, de preferência até 300 KB).
+Depois, no parceiros.json, use o caminho do arquivo, por exemplo: "logo": "parceiros/ponto-beach.png"
