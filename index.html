@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="9.7";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="9.7.3";</script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
 <meta name="copyright" content="© Bruno Rizzieri — Super 8 Arena">
@@ -2058,7 +2058,23 @@ body.noTs #v-home>.s8a-mid,body.noTs #v-home>.s8a-foot{display:block!important}
 .rshl .rst.hero small,.rshl .rst.zo small{background:linear-gradient(180deg,#ef6a1f,#cf4f0a)!important;border-bottom:0!important;color:#fff!important;letter-spacing:.08em}
 .rshl .rst.zo{border:1.5px solid #e9c3a4!important}
 </style>
-</head>
+<style id="v971Css">.pnfnote{grid-column:1/-1;margin:0;padding:9px 12px;background:#132f4c;color:#dbe4ec;font-size:12px;line-height:1.4}.pnfnote b{color:#ff9a55}.pnfnote .linkbtn{padding:0;margin-left:4px;color:#fff;font-weight:800;text-decoration:underline;font-size:12px}</style><style id="v972Css">.crit.lock{grid-template-columns:28px 1fr auto;background:#132f4c;border-color:#132f4c}.crit.lock b{color:#fff}.crit.lock small{color:#a9bccd}.crit.lock .k{color:#ff9a55}.crit.lock .lockt{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#a9bccd}</style><style id="s973css">
+.s973rules{background:#fff;border:1px solid #d5dde6;border-radius:18px;padding:16px 14px 12px;box-shadow:0 2px 10px rgba(15,42,68,.06);display:flex;flex-direction:column;gap:12px}
+.s973rules .s973h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-16px -14px 0;padding:12px 14px;background:#0f2a44;border-radius:17px 17px 0 0}
+.s973rules .s973h h3{margin:0;color:#fff;font-size:17px}
+.s973tag{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f2a44;background:#fff;border-radius:999px;padding:4px 9px}
+.s973rules>.note{margin:0}
+.s973rules .field{margin:0}
+.s973leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:#4a5a6b;border-top:1px solid #e3e8ee;padding-top:9px}
+.s973leg b{width:100%;color:#0f2a44;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase}
+.s973leg i{font-style:normal;font-weight:800;color:#1d3f60;margin-right:3px}
+</style><style id="s973css2">
+.s973how{margin:0}
+.s973how .s973hh{margin:10px 0 2px;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#0f2a44}
+.s973how ol{margin:4px 0 4px 18px;padding:0}
+.s973how li{margin:3px 0;line-height:1.45}
+.card .s973leg{margin-top:6px}
+</style></head>
 <body>
 <div class="app" id="app">
   <header class="top">
@@ -2160,9 +2176,9 @@ body.noTs #v-home>.s8a-mid,body.noTs #v-home>.s8a-foot{display:block!important}
         <p class="note" id="scHelp" style="margin-top:6px"></p></div>
       <div class="field"><span class="eyebrow">Finais após as rodadas</span>
         <div class="seg two" id="segKo"><button data-ko2="none">Sem finais<small>Vale a classificação</small></button><button data-ko2="f4">4 melhores<small id="koF4s">Final</small></button></div>
-        <p class="note" id="koHelp" style="margin-top:6px"></p></div>
+        <p class="note" id="koHelp" style="margin-top:6px"></p></div><div class="s973rules" id="newRules"><div class="s973h"><h3>Regras deste torneio</h3><span class="s973tag">só deste torneio</span></div><p class="note">Já vem com as regras do último torneio que você criou. Mude se quiser: dá para ajustar depois dentro do torneio.</p><div class="field"><span class="eyebrow" id="tgtNewLbl">Games para vencer</span><div class="nstep"><button data-tgt="new" data-d="-1" aria-label="Menos games">−</button><b id="tgtNew">6</b><button data-tgt="new" data-d="1" aria-label="Mais games">+</button></div></div><div class="field"><span class="eyebrow">Ordem de desempate</span><div class="crit-list" id="critNew"></div></div><div class="s973leg"><b>Legenda</b><span><i>fixo</i> Vitórias é sempre o 1º</span><span><i>↑ ↓</i> muda a ordem</span><span><i>chave</i> liga ou desliga</span><span><i>Confronto direto</i> quem ganhou o jogo entre os empatados</span></div><details class="howto s973how"><summary>Como funciona e como mudar</summary><p class="s973hh">Como o ranking decide a ordem</p><ol><li>Quem vence mais jogos fica na frente. <b>Vitórias</b> é sempre o 1º e não muda.</li><li>Empatou em vitórias? Vale o próximo critério da lista, <b>na ordem</b>.</li><li><b>Confronto direto</b> com 3 ou mais empatados: contam só os jogos entre eles. Quem ganhou mais desses jogos fica na frente.</li><li><b>Ao vivo:</b> cada placar lançado já muda o ranking. A vitória conta quando o jogo termina. A temporada soma quando o torneio é encerrado.</li></ol><p class="s973hh">Como mudar</p><ol><li><b>− +</b> muda os games para vencer.</li><li><b>↑ ↓</b> sobe ou desce um critério.</li><li><b>Chave</b> liga ou desliga o critério (cinza = não conta).</li><li>Vale só para este torneio. Dá para mudar depois em <b>Ajustes do torneio › Regras deste torneio</b>.</li></ol></details></div>
       <div class="row2">
-        <div class="field"><span class="eyebrow" id="tgtNewLbl">Games por jogo</span><div class="nstep"><button data-tgt="new" data-d="-1" aria-label="Menos games">−</button><b id="tgtNew">6</b><button data-tgt="new" data-d="1" aria-label="Mais games">+</button></div></div>
+        
         <div class="field"><label class="eyebrow" for="nCourt">Primeira quadra</label><input type="text" id="nCourt" value="8" inputmode="numeric" pattern="[0-9]*" maxlength="2"></div>
       </div>
       <details class="paste" id="pasteBox"><summary>Colar a lista do grupo<span>WhatsApp</span></summary>
@@ -2170,7 +2186,7 @@ body.noTs #v-home>.s8a-mid,body.noTs #v-home>.s8a-foot{display:block!important}
         <textarea id="pasteTxt" aria-label="Lista colada" placeholder="1. Rafa&#10;2. Thiago 🎾&#10;3. Dudu&#10;..."></textarea>
         <button class="cta ghost" id="pasteBtn">Usar esta lista</button></details>
       <div class="field" id="pickBox"><span class="eyebrow" id="pickLbl">Cadastro do grupo · toque para escalar</span><div class="ath-search"><input type="search" id="pickSearch" aria-label="Buscar atleta por nome ou telefone" placeholder="Buscar por nome ou telefone" autocomplete="off"><button type="button" id="pickSearchClear" class="linkbtn" hidden>Limpar</button></div><div class="pick-grid" id="pick"></div></div><div class="field"><span class="eyebrow" id="nPlayersLbl">Atletas (8)</span><div class="slots" id="slots"></div><p class="note" id="slotNote"></p></div><datalist id="athList"></datalist>
-      <div class="field"><span class="eyebrow">Como se vence e desempata</span><div class="crit-list" id="critNew"></div></div>
+      
       <div class="preview" id="preview"></div>
       <button class="cta ghost" id="rulesBtn">Copiar regras para o grupo do WhatsApp</button>
       <button class="cta" id="drawBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Sortear e começar</button>
@@ -2206,7 +2222,7 @@ body.noTs #v-home>.s8a-mid,body.noTs #v-home>.s8a-foot{display:block!important}
       </div>
       <div class="stickbar"><div class="field"><span class="eyebrow">Temporada</span><div class="chips" id="fGrp"></div><div class="addcat" id="grpAddS" hidden><input type="text" id="newGrpS" placeholder="Nome do grupo (ex.: Amigos do Bruno)" maxlength="24" aria-label="Nome do novo grupo"><button id="addGrpS">Criar</button></div></div>
       <div class="field"><span class="eyebrow">Período</span><div class="chips" id="fPer"></div><div id="seRange" class="drange" data-dr="se" hidden></div></div></div>
-      <details class="howto"><summary>Como funciona o ranking do grupo</summary><ol><li>Cada grupo tem um <b>cadastro fixo de atletas</b>. O app reconhece a pessoa pelo cadastro, então "Rafa", "rafa" e "Rafá" contam como o mesmo atleta.</li><li>Ao criar o torneio, você escolhe o grupo e toca nos atletas do cadastro. Quem é novo é digitado uma vez e já entra no grupo.</li><li>Quando o torneio termina, ele vira uma <b>etapa</b> e soma pontos só no ranking daquele grupo.</li><li>A temporada vai da data de início à data de fim que você define (ex.: 01/12 a 28/02). Torneios fora dessas datas ficam no histórico.</li><li id="howPts"></li></ol></details>
+      <details class="howto"><summary>Como funciona o ranking do grupo</summary><ol><li>Cada grupo tem um <b>cadastro fixo de atletas</b>. O app reconhece a pessoa pelo cadastro, então "Rafa", "rafa" e "Rafá" contam como o mesmo atleta.</li><li>Ao criar o torneio, você escolhe o grupo e toca nos atletas do cadastro. Quem é novo é digitado uma vez e já entra no grupo.</li><li>Quando o torneio termina, ele vira uma <b>etapa</b> e soma pontos só no ranking daquele grupo.</li><li>A temporada vai da data de início à data de fim que você define (ex.: 01/12 a 28/02). Torneios fora dessas datas ficam no histórico.</li><li>O ranking do torneio muda a cada placar. A temporada recebe o resultado quando o torneio é <b>encerrado</b>, e a ordem é sempre pelos <b>pontos</b>.</li><li id="howPts"></li></ol></details>
       <div id="pnFilS"></div><div id="pnPremS"></div><div class="table" id="seTable" role="region" aria-label="Classificação da temporada" tabindex="0"></div><div id="rsHlS"></div><div id="pnExpS"></div>
       <p class="note">Toque em um atleta para ver o histórico. Atleta novo entra no ranking no primeiro torneio que jogar.</p>
       <button class="cta pdfbtn" id="pdfSeason"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></svg><span>PDF da temporada</span></button>
@@ -2294,7 +2310,7 @@ body.noTs #v-home>.s8a-mid,body.noTs #v-home>.s8a-foot{display:block!important}
       <div class="card needT">
         <h3>Regras deste torneio</h3>
         <div class="field"><span class="eyebrow" id="tgtCurLbl">Games por jogo</span><div class="nstep"><button data-tgt="cur" data-d="-1" aria-label="Menos games">−</button><b id="tgtCur">6</b><button data-tgt="cur" data-d="1" aria-label="Mais games">+</button></div></div>
-        <div class="field"><span class="eyebrow">Ordem de desempate</span><div class="crit-list" id="critCur"></div></div>
+        <div class="field"><span class="eyebrow">Ordem de desempate</span><div class="crit-list" id="critCur"></div></div><div class="s973leg"><b>Legenda</b><span><i>fixo</i> Vitórias é sempre o 1º</span><span><i>↑ ↓</i> muda a ordem</span><span><i>chave</i> liga ou desliga</span><span><i>Confronto direto</i> quem ganhou o jogo entre os empatados</span></div><details class="howto s973how"><summary>Como funciona e como mudar</summary><p class="s973hh">Como o ranking decide a ordem</p><ol><li>Quem vence mais jogos fica na frente. <b>Vitórias</b> é sempre o 1º e não muda.</li><li>Empatou em vitórias? Vale o próximo critério da lista, <b>na ordem</b>.</li><li><b>Confronto direto</b> com 3 ou mais empatados: contam só os jogos entre eles. Quem ganhou mais desses jogos fica na frente.</li><li><b>Ao vivo:</b> cada placar lançado já muda o ranking. A vitória conta quando o jogo termina. A temporada soma quando o torneio é encerrado.</li></ol><p class="s973hh">Como mudar</p><ol><li><b>− +</b> muda os games para vencer.</li><li><b>↑ ↓</b> sobe ou desce um critério.</li><li><b>Chave</b> liga ou desliga o critério (cinza = não conta).</li><li>Vale só para este torneio e muda o ranking na hora.</li></ol></details>
       </div>
 
 
@@ -2557,7 +2573,7 @@ const nGames=t=>isDirect(t)?cnt(t.fmt)-1:SCH(t.fmt).length*SCH(t.fmt)[0].length;
 const doneCount=t=>isDirect(t)?(t.kos?t.kos.m.filter(x=>x.a&&x.b&&koDoneM(t,x.sc)).length:0):t.scores.flat().filter(sc=>isDone(t,sc)).length;
 const courts=t=>{const n=SCH(t.fmt)[0].length;return "Q"+t.court+"–"+(t.court+n-1)};
 
-function critOn(t){const k=t.crit.filter(c=>c.on).map(c=>c.k);if(isSum(t)&&!t.crit.some(c=>c.k==="e")){const i=k.indexOf("v");k.splice(i<0?0:i+1,0,"e")}if(!isSum(t))return k.filter(x=>x!=="e");return k}
+function critOn(t){const k=["v"].concat(t.crit.filter(c=>c.on&&c.k!=="v").map(c=>c.k));if(isSum(t)&&!t.crit.some(c=>c.k==="e")){const i=k.indexOf("v");k.splice(i<0?0:i+1,0,"e")}if(!isSum(t))return k.filter(x=>x!=="e");return k}
 function standings(t){
   const P=t.names.map((n,i)=>({i,n,v:0,e:0,gf:0,gc:0,sg:0,j:0}));const h={};
   if(isDirect(t))(t.kos?t.kos.m:[]).forEach(x=>{if(!(x.a&&x.b&&koDoneM(t,x.sc)))return;[[x.a,x.b,0],[x.b,x.a,1]].forEach(([me,op,s])=>me.forEach(i=>{const p=P[i];p.gf+=x.sc[s];p.gc+=x.sc[1-s];p.j++;if(x.sc[s]>x.sc[1-s]){p.v++;op.forEach(o=>{const k=p.i+">"+o;h[k]=(h[k]||0)+1})}}))});
@@ -2566,8 +2582,10 @@ function standings(t){
       if(d){p.j++;if(sc[s]===sc[1-s])p.e++;if(sc[s]>sc[1-s]){p.v++;m[1-s].forEach(o=>{const k=p.i+">"+t.order[o];h[k]=(h[k]||0)+1})}}}))}));
   P.forEach(p=>p.sg=p.gf-p.gc);
   {const pc=pnCount(t);P.forEach(p=>{const o=pc[p.i]||{};p.pn=o.pn||0;p.sp=o.sp||0})}
-  const keys=critOn(t);
-  P.sort((a,b)=>{for(const k of keys){if(k==="h2h"){const d=(h[b.i+">"+a.i]||0)-(h[a.i+">"+b.i]||0);if(d)return d}else if(b[k]!==a[k])return b[k]-a[k]}return a.n.localeCompare(b.n)});
+  const keys=critOn(t);const hi=keys.indexOf("h2h");const hw={};
+  if(hi>=0){const pre=keys.slice(0,hi),sig=p=>pre.map(k=>p[k]).join("|"),grp={};P.forEach(p=>(grp[sig(p)]=grp[sig(p)]||[]).push(p.i));
+    P.forEach(p=>{hw[p.i]=grp[sig(p)].reduce((s,o)=>s+(o!==p.i?(h[p.i+">"+o]||0):0),0)})}
+  P.sort((a,b)=>{for(const k of keys){if(k==="h2h"){const d=(hw[b.i]||0)-(hw[a.i]||0);if(d)return d}else if(b[k]!==a[k])return b[k]-a[k]}return a.n.localeCompare(b.n)});
   return P;
 }
 
@@ -2608,8 +2626,8 @@ document.addEventListener("click",e=>{
   const pd=e.target.closest("[data-pnpdf]");if(pd){const P=window.__pnPrem&&window.__pnPrem[pd.dataset.pnpdf];if(P)pnPremPDF(P);return}
 });
 // filtro e premiação
-let pnF={r:"all",s:"all"};try{Object.assign(pnF,JSON.parse(localStorage.getItem("s8-pnf")||"{}"))}catch(e){}
-function pnSaveF(){try{localStorage.setItem("s8-pnf",JSON.stringify(pnF))}catch(e){}}
+let pnF={r:"all",s:"all"};try{localStorage.removeItem("s8-pnf");Object.assign(pnF,JSON.parse(sessionStorage.getItem("s8-pnf")||"{}"))}catch(e){}
+function pnSaveF(){try{sessionStorage.setItem("s8-pnf",JSON.stringify(pnF))}catch(e){}}
 function pnFilterHTML(scope,on,nP,nS,label,duo){return '<div class="pnfil"><span class="lab">'+label+'</span><div class="chips"><button class="chip t'+(on==="all"?' on':'')+'" data-pnf="all" data-pnscope="'+scope+'">Todos</button><button class="chip'+(on==="pn"?' on':'')+'" data-pnf="pn" data-pnscope="'+scope+'"><img src="'+PN_PN+'" alt="">Tomaram Pneu <b>'+nP+'</b></button>'+(duo?'':'<button class="chip sp'+(on==="sp"?' on':'')+'" data-pnf="sp" data-pnscope="'+scope+'"><img src="'+PN_SP+'" alt="">Tomaram Saborr <b>'+nS+'</b></button>')+'</div></div>'}
 function pnGroups(list,k){const L=list.filter(x=>x[k]>0).slice().sort((a,b)=>b[k]-a[k]||String(a.n).localeCompare(String(b.n)));const out=[];let pos=0;
   L.forEach((x,i)=>{const last=out[out.length-1];if(last&&last.c===x[k])last.names.push(x.n);else{pos=i+1;out.push({pos,c:x[k],names:[x.n]})}});return out}
@@ -2628,7 +2646,7 @@ function pnRank(t,P){const on=pnF.r||"all";const duo=pnIsDuo(t);const k=duo&&on=
   if($("pnFilR"))$("pnFilR").innerHTML=pnFilterHTML("r",k,nP,nS,"Mostrar atletas",duo);
   if($("pnExpR"))$("pnExpR").innerHTML=pnExpHTML(duo);
   if(k==="all"){if($("pnPremR"))$("pnPremR").innerHTML="";return null}
-  const L=P.filter(p=>p[k]>0).slice().sort((a,b)=>b[k]-a[k]||P.indexOf(a)-P.indexOf(b));
+  const L=P.filter(p=>p[k]>0);
   const G_=pnGroups(P.map(p=>({n:p.n,pn:p.pn,sp:p.sp})),k);
   if($("pnPremR"))$("pnPremR").innerHTML=pnPremHTML("r",{k,duo,groups:G_,where:t.name,title:k==="sp"?"Troféu Saborr Pneu":"Rei do Pneu",note:"Lista de quem mais "+(k==="sp"?"tomou Saborr Pneu":"tomou Pneu")+" neste torneio."});
   return L}
@@ -2639,7 +2657,7 @@ function pnSeason(tab,g,f){const on=pnF.s||"all";const nP=tab.filter(a=>a.pn>0).
   if(on==="all"){if($("pnPremS"))$("pnPremS").innerHTML="";return null}
   const where=g.name+" · "+(f.per==="all"?"todo o histórico":f.per==="range"?perLbl(f,g,dm):"temporada "+dm(g.start)+" a "+dm(g.end));
   if($("pnPremS"))$("pnPremS").innerHTML=pnPremHTML("s",{k:on,duo:false,groups:pnGroups(tab,on),where,title:on==="sp"?"Troféu Saborr Pneu da temporada":"Rei do Pneu da temporada",note:"No fim da temporada esta é a lista pronta para a premiação."});
-  return tab.filter(a=>a[on]>0).slice().sort((a,b)=>b[on]-a[on]||tab.indexOf(a)-tab.indexOf(b))}
+  return tab.filter(a=>a[on]>0)}
 // perfil do atleta
 function pnAth(id,E){const g=curG();const out=[];E.forEach(t=>{const idx=athIdx(t,id);if(idx<0)return;const duo=pnIsDuo(t);
   pnEvents(t).forEach(e=>{if(!e.team.includes(idx))return;const mate=duo?(t.pids[idx]||[]).filter(x=>x!==id).map(x=>athName(g,x)).join(" / "):e.team.filter(x=>x!==idx).map(x=>t.names[x]).join(" / ");
@@ -2691,11 +2709,11 @@ function rkEdges(){const b=$("rkBar");if(!b)return;const max=b.scrollWidth-b.cli
 $("rkBar").addEventListener("scroll",rkEdges,{passive:true});window.addEventListener("resize",rkEdges);
 function renderRank(flash){
   const t=T();renderRkBar();const P=standings(t);const prev=lastOrder[t.id];lastOrder[t.id]=P.map(p=>p.i);
-  const PF=pnRank(t,P);$("rankTable").innerHTML=headHTML(t)+(PF?(PF.length?PF.map((p,k)=>rowHTML(t,p,k,null,flash)).join(""):'<div class="pnempty">Ninguém tomou '+(pnF.r==="sp"?"Saborr Pneu":"Pneu")+' neste torneio.</div>'):P.map((p,k)=>rowHTML(t,p,k,prev,flash)).join(""));
+  const PF=pnRank(t,P);$("rankTable").innerHTML=headHTML(t)+(PF?(PF.length?'<div class="pnfnote">Filtro <b>'+(pnF.r==="sp"?"Saborr Pneu":"Pneu")+'</b> ligado: mostra só quem tomou. A posição (#) é a do ranking. <button class="linkbtn" data-pnoff="r">Mostrar todos</button></div>'+PF.map(p=>rowHTML(t,p,P.indexOf(p),null,flash)).join(""):'<div class="pnempty">Ninguém tomou '+(pnF.r==="sp"?"Saborr Pneu":"Pneu")+' neste torneio.</div>'):P.map((p,k)=>rowHTML(t,p,k,prev,flash)).join(""));
   const pd=(p,c,pl)=>window.s8PodHTML(p,c,pl,t.id);
   const PO=podiumOf(t);$("podium").innerHTML=pd(PO[1],"p2",2)+pd(PO[0],"p1",1)+pd(PO[2],"p3",3);if(koSync(t))save();$("koRank").innerHTML=koHTML(t,false);try{rsRankHL(t)}catch(e){console.warn(e)}
   const ks=critOn(t);
-  $("tieNote").className="tiebox";$("tieNote").innerHTML='<b class="tt">Como funciona a classificação</b><ol>'+ks.map((k,i)=>'<li>'+(k==="h2h"?'Empatou? Vale o <b>confronto direto</b> (quem venceu o jogo entre eles)':(i?'Empatou? Vale quem tem mais ':'Fica na frente quem tem mais ')+'<b>'+CRIT[k][0].toLowerCase()+'</b>')+'</li>').join("")+'</ol>'+(isSum(t)?'<p>Placar por soma de '+t.target+' games: empate não conta como vitória para ninguém, mas os games entram no saldo. A ordem pode ser mudada em Ajustes do torneio.</p>':'<p>A ordem pode ser mudada em Ajustes do torneio.</p>');
+  $("tieNote").className="tiebox";$("tieNote").innerHTML='<b class="tt">Como funciona a classificação</b><ol>'+ks.map((k,i)=>'<li>'+(k==="h2h"?'Empatou? Vale o <b>confronto direto</b> (quem venceu o jogo entre eles)':(i?'Empatou? Vale quem tem mais ':'Fica na frente quem tem mais ')+'<b>'+CRIT[k][0].toLowerCase()+'</b>')+'</li>').join("")+'</ol>'+s973TieExtra(t)+(isSum(t)?'<p>Placar por soma de '+t.target+' games: empate não conta como vitória para ninguém, mas os games entram no saldo. Para mudar: <b>Ajustes do torneio › Regras deste torneio</b> (setas mudam a ordem, chave liga ou desliga).</p>':'<p>Para mudar: <b>Ajustes do torneio › Regras deste torneio</b> (setas mudam a ordem, chave liga ou desliga).</p>');
   $("rSub").textContent=t.name+" · "+(t.closed?"resultado final":finished(t)?"falta encerrar":allDone(t)?"mata-mata":"atualiza a cada game");
   $("endBox").innerHTML=t.closed?'<div class="ok"><span><b>Torneio encerrado</b>'+(t.closedAt?' em '+new Date(t.closedAt).toLocaleDateString("pt-BR"):'')+'. Placares travados.</span><button class="linkbtn" id="reopenT">Reabrir</button></div>':finished(t)?'<div class="next end"><span class="eyebrow">Todos os jogos acabaram</span><div class="l">Encerre o torneio para fechar o pódio e liberar o PDF final.</div><button class="cta" id="endT2">Encerrar torneio</button></div>':'';
   if(flash)setTimeout(()=>document.querySelectorAll(".trow.flash").forEach(e=>e.classList.remove("flash")),900);
@@ -2758,7 +2776,8 @@ function renderMatches(){const t=T();
   $("nextBox").classList.toggle("end",allDone(t));
   $("nextBox").innerHTML=allDone(t)&&!koDone(t)?'<span class="eyebrow">Fase de rodadas acabou</span><div class="l">Agora é o mata-mata acima. Lance os placares e depois encerre o torneio.</div>':allDone(t)?(t.closed?'<span class="eyebrow">Torneio encerrado</span><div class="l">Campeão: <b>'+esc(champ(t))+'</b>. O pódio e o PDF estão no Ranking.</div><button class="cta" id="seeFinal">Ver pódio e gerar PDF</button>':'<span class="eyebrow">Todos os jogos acabaram</span><div class="l">Confira os placares e encerre para sair o pódio oficial.</div><button class="cta" id="endT">Encerrar torneio</button>'):nx===null?'<span class="eyebrow">Última rodada</span><div class="l">Quando acabar, aparece o botão Encerrar torneio.</div>':'<div class="nxh"><span><span class="eyebrow">Próxima rodada</span><b>Rodada '+(nx+1)+' de '+R.length+'</b></span><button class="nxgo tap" data-nxr="'+nx+'">Ver rodada ›</button></div><div class="nxl">'+R[nx].map((m,mi)=>'<div class="nxc"><span class="nxq"><small>Quadra</small>'+(t.court+mi)+'</span><span class="nxt"><b>'+esc(sn(t,m[0]))+'</b><i>x</i><b>'+esc(sn(t,m[1]))+'</b></span></div>').join("")+'</div>'+(restOf(t,nx)?'<div class="nxr">Descansam nesta rodada: <b>'+restTxt(t,restOf(t,nx))+'</b></div>':'');
 }
-function critHTML(list,scope){return list.map((c,i)=>'<div class="crit'+(c.on?'':' off')+'"><span class="k">'+(c.on?list.filter((x,j)=>x.on&&j<=i).length:'–')+'</span><span><b>'+CRIT[c.k][0]+'</b><small>'+CRIT[c.k][1]+'</small></span><span style="display:flex;gap:4px"><button class="mini" data-up="'+i+'" data-sc="'+scope+'" '+(i===0?'disabled':'')+' aria-label="Subir">↑</button><button class="mini" data-dn="'+i+'" data-sc="'+scope+'" '+(i===list.length-1?'disabled':'')+' aria-label="Descer">↓</button></span><button class="tog'+(c.on?' on':'')+'" data-tg="'+i+'" data-sc="'+scope+'" aria-label="Ativar critério"></button></div>').join("")}
+function critHTML(list,scope){const vi=list.findIndex(c=>c.k==="v");if(vi>0){list.unshift(list.splice(vi,1)[0])}if(list[0]&&list[0].k==="v")list[0].on=1;
+  return list.map((c,i)=>c.k==="v"?'<div class="crit lock"><span class="k">1</span><span><b>Vitórias</b><small>Sempre o 1º critério: quem vence mais fica na frente</small></span><span class="lockt">fixo</span></div>':'<div class="crit'+(c.on?'':' off')+'"><span class="k">'+(c.on?list.filter((x,j)=>x.on&&j<=i).length:'–')+'</span><span><b>'+CRIT[c.k][0]+'</b><small>'+CRIT[c.k][1]+'</small></span><span style="display:flex;gap:4px"><button class="mini" data-up="'+i+'" data-sc="'+scope+'" '+(i<=1?'disabled':'')+' aria-label="Subir">↑</button><button class="mini" data-dn="'+i+'" data-sc="'+scope+'" '+(i===list.length-1?'disabled':'')+' aria-label="Descer">↓</button></span><button class="tog'+(c.on?' on':'')+'" data-tg="'+i+'" data-sc="'+scope+'" aria-label="Ativar critério"></button></div>').join("")}
 function pdfLbl(){const t=T();if($("pdfRankLbl"))$("pdfRankLbl").textContent=t.closed?"PDF do ranking final com pódio":allDone(t)?"PDF do ranking (falta encerrar)":"PDF do ranking parcial"}
 function renderMore(){pdfLbl();const t=T();$("mSub").textContent=t.stub?"Super 8 Arena":t.name+" · "+label(t);$("tCode").textContent=t.code;
   $("tgtCur").textContent=t.target;$("tgtCurLbl").textContent=isSum(t)?"Soma de games por jogo":"Games para vencer";
@@ -2774,6 +2793,8 @@ const LOCKMSG="Torneio encerrado. Para corrigir, reabra no Ranking.";
 
 // ---------- novo torneio
 const draft={mode:"ind",nd:6,mpr:15,duplas:Array(8).fill(""),cat:"",how:"",dfmt:"rr",fmtOk:false,pool:[[],[]],drawn:false,bal:false,wgrp:0,wq:"",gid:"",solo:false,fmt:8,target:6,crit:[{k:"v",on:1},{k:"sg",on:1},{k:"gf",on:1},{k:"h2h",on:1}],names:Array(12).fill("")};
+(function(){try{const r=JSON.parse(localStorage.getItem("s8-regras")||"null");if(r&&r.target)draft.target=Math.max(1,Math.min(15,+r.target));if(r&&Array.isArray(r.crit)&&r.crit.length){const c=r.crit.filter(x=>x&&x.k!=="e"&&["v","sg","gf","h2h"].includes(x.k));if(c.length===4)draft.crit=c.map(x=>({k:x.k,on:x.k==="v"?1:(x.on?1:0)}))}}catch(e){}})();
+function s973SaveRegras(){try{localStorage.setItem("s8-regras",JSON.stringify({target:draft.target,crit:draft.crit.filter(c=>c.k!=="e")}))}catch(e){}}
 function renderNew(){
   document.querySelectorAll("#segFmt button").forEach(b=>b.classList.toggle("on",+b.dataset.f===draft.fmt));
   $("fmtHelp").textContent={8:"8 atletas em 2 quadras. Cada um joga 7 vezes, uma com cada parceiro, sem folga.",10:"10 atletas em 2 quadras: a cada rodada 8 jogam e 2 folgam. Cada um joga 8 vezes, folga 2 e faz dupla com 8 parceiros diferentes. São 10 rodadas para todos jogarem o mesmo número de vezes.",12:"12 atletas em 3 quadras. Cada um joga 11 vezes, uma com cada parceiro, sem folga."}[draft.fmt]||"";
@@ -2918,7 +2939,7 @@ $("drawBtn").addEventListener("click",()=>{
     if(++n>9){clearInterval(iv);box.classList.remove("shuffling");
       const duo=draft.mode==="duo";const names=duo?draftPairs().map(pair=>pair.join(" / ")):draft.names.slice(0,draft.fmt).map((x,i)=>(x||"").trim()||"Atleta "+(i+1));
       const name=$("nName").value.trim()||"Torneio "+(st.ts.length+1);
-      const t=mk({name,gid:draft.gid,solo:!!draft.solo,date:new Date().toISOString().slice(0,10),fmt:dFmt(),mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),target:draft.target,sc:draft.sc||"first",ko:duo&&$("directKO").checked?"direct8":draft.ko||"none",category:duo?$("duoCategory").value:undefined,names,crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
+      s973SaveRegras();const t=mk({name,gid:draft.gid,solo:!!draft.solo,date:new Date().toISOString().slice(0,10),fmt:dFmt(),mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),target:draft.target,sc:draft.sc||"first",ko:duo&&$("directKO").checked?"direct8":draft.ko||"none",category:duo?$("duoCategory").value:undefined,names,crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
       t.created=new Date().toISOString();const nov=linkPids(t);learn("sorteio");st.ts.unshift(t);st.cur=t.id;save();renderAll();renderNew();go("v-games");
       toast(nov.length?"Duplas sorteadas. "+nov.length+" atleta"+(nov.length>1?"s novos entraram":" novo entrou")+" no grupo "+G(t.gid).name:"Duplas sorteadas. Bom jogo!")}},90);
 });
@@ -3039,7 +3060,7 @@ document.addEventListener("click",e=>{let el;const t=T();
 // ---------- duplas em passos (V8.9): tipo › como formar › formato e quantidade › atletas › duplas
 var DRAW_SVG_=null;
 function drawSvg(){if(DRAW_SVG_===null){const s=$("drawBtn").querySelector("svg");DRAW_SVG_=s?s.outerHTML:""}return DRAW_SVG_}
-function afterDuoEls(){return [$("segSc").parentElement,$("nCourt").closest(".row2"),$("critNew").parentElement,$("preview"),$("rulesBtn"),$("drawBtn"),$("drawBtn").nextElementSibling]}
+function afterDuoEls(){return [$("segSc").parentElement,$("nCourt").closest(".row2"),$("newRules"),$("preview"),$("rulesBtn"),$("drawBtn"),$("drawBtn").nextElementSibling]}
 var DCATS={male:["Masculina","2 homens por dupla","m","♂♂"],female:["Feminina","2 mulheres por dupla","f","♀♀"],mixed:["Mista","1 homem + 1 mulher","o","♂♀"]};
 var SEXW={male:"Homem",female:"Mulher"};
 function duoMixed(){return draft.cat==="mixed"}
@@ -3176,7 +3197,7 @@ function startDuo(){
   setTimeout(()=>{
     $("drawBtn").disabled=false;
     const name=$("nName").value.trim()||"Torneio "+(st.ts.length+1);
-    const t=mk({name,gid:draft.gid,solo:!!draft.solo,date:new Date().toISOString().slice(0,10),fmt:"D"+draft.nd,mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),target:draft.target,sc:draft.sc||"first",ko:draft.dfmt==="ko"?"direct":draft.ko||"none",category:draft.cat,names:P.map(p=>p.join(" / ")),crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
+    s973SaveRegras();const t=mk({name,gid:draft.gid,solo:!!draft.solo,date:new Date().toISOString().slice(0,10),fmt:"D"+draft.nd,mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),target:draft.target,sc:draft.sc||"first",ko:draft.dfmt==="ko"?"direct":draft.ko||"none",category:draft.cat,names:P.map(p=>p.join(" / ")),crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
     t.created=new Date().toISOString();const nov=linkPids(t);const tg=G(t.gid);
     (t.pids||[]).forEach(pair=>pair.forEach((id,j)=>{const a=tg&&tg.athletes.find(x=>x.id===id);if(a&&!a.sex)a.sex=sexForSlot(t.category,j)}));
     learn("sorteio");st.ts.unshift(t);st.cur=t.id;
@@ -3267,7 +3288,7 @@ function seasonTable(list){const A={};const g=curG();
     }
   }
   finalOrder(t).forEach(p=>{const k=p.pos-1;const ko=finals.get(p.i);(t.pids[p.i]||[]).forEach(pid=>{const a=A[pid]||(A[pid]={id:pid,n:athName(g,pid),res:[],v:0,j:0,titles:0,resultWins:0,draws:0,losses:0,pn:0,sp:0});{const o=pc[p.i]||{};a.pn+=o.pn||0;a.sp+=o.sp||0}
-    a.res.push({t,pos:k+1,pts:(+CFG.pts[k]||0)+CFG.win*p.v+(CFG.tie||0)*(p.e||0)+CFG.part+(k===0?CFG.champ:0),v:p.v,resultWins:p.v+(ko?.wins||0),j:p.j,sg:p.sg});a.v+=p.v;a.j+=p.j;a.resultWins+=p.v+(ko?.wins||0);a.draws+=p.e||0;a.losses+=p.j-p.v-(p.e||0)+(ko?.losses||0);if(k===0)a.titles++})})});
+    a.res.push({t,pos:k+1,pts:(+CFG.pts[k]||0)+CFG.win*(p.v+(ko?.wins||0))+(CFG.tie||0)*(p.e||0)+CFG.part+(k===0?CFG.champ:0),v:p.v,resultWins:p.v+(ko?.wins||0),j:p.j,sg:p.sg});a.v+=p.v;a.j+=p.j;a.resultWins+=p.v+(ko?.wins||0);a.draws+=p.e||0;a.losses+=p.j-p.v-(p.e||0)+(ko?.losses||0);if(k===0)a.titles++})})});
   return Object.values(A).map(a=>{const sorted=a.res.map(r=>r.pts).sort((x,y)=>y-x);
     const use=CFG.best?sorted.slice(0,CFG.best):sorted;a.pts=use.reduce((x,y)=>x+y,0);a.n=a.n;a.cnt=a.res.length;
     a.avg=(a.res.reduce((x,r)=>x+r.pos,0)/a.res.length);a.first=a.res[0].t.id;return a})
@@ -3283,7 +3304,7 @@ function renderSeason(){const f=st.season;const g=curG();CFG=g.cfg;
   const SF=pnSeason(tab,g,f);const TB=SF||tab;
   $("seTable").innerHTML='<div class="srow head"><span>#</span><span>Atleta</span><span class="c">Etapas</span><span class="c">Títulos</span>'+pnHeadCells()+'<span>Pontos</span></div>'+
     (SF&&!SF.length?'<div class="pnempty">Ninguém tomou '+(pnF.s==="sp"?"Saborr Pneu":"Pneu")+' neste período.</div>':'')+
-    (TB.length?TB.map((a,k)=>{let mv="";if(prevTab){const w=prevTab.indexOf(a.id);if(w<0)mv='<span class="badge-new">NOVO</span>';else if(w>k)mv=' <span class="mv up">▲'+(w-k)+'</span>';else if(w<k)mv=' <span class="mv dn">▼'+(k-w)+'</span>'}
+    (SF&&SF.length?'<div class="pnfnote">Filtro <b>'+(pnF.s==="sp"?"Saborr Pneu":"Pneu")+'</b> ligado: mostra só quem tomou. A posição (#) é a do ranking por pontos. <button class="linkbtn" data-pnoff="s">Mostrar todos</button></div>':'')+(TB.length?TB.map((a,k0)=>{const k=tab.indexOf(a);let mv="";if(prevTab){const w=prevTab.indexOf(a.id);if(w<0)mv='<span class="badge-new">NOVO</span>';else if(w>k)mv=' <span class="mv up">▲'+(w-k)+'</span>';else if(w<k)mv=' <span class="mv dn">▼'+(k-w)+'</span>'}
       const games=a.resultWins+a.draws+a.losses;
       const average=a.avg.toLocaleString("pt-BR",{maximumFractionDigits:1})+"º";
       return '<button class="srow" data-ath="'+a.id+'"><span class="n">'+(k+1)+(k===0?rankTrophy:'')+'</span><span class="p">'+avImg((g.athletes.find(x=>x.id===a.id)||{}).ph,a.n,30)+'<span class="ptxt"><b>'+esc(a.n)+mv+'</b></span></span><span class="c">'+a.cnt+'</span><span class="c">'+a.titles+'</span>'+pnCell(a.pn,"pn")+pnCell(a.sp,"sp")+'<span class="pts">'+a.pts+'</span>'+
@@ -3764,6 +3785,7 @@ function rsDayHLItems(t,D){const it=[];const maxJ=Math.max(0,...D.pl.map(x=>x.j)
   return it}
 // ---- legenda
 var RS_LG={"#":"colocação","J":"jogos disputados","V":"vitórias","E":"empates (só no placar por soma de games)","D":"derrotas","GF":"games a favor: games que fez","GC":"games contra: games que sofreu","SG":"saldo de games: GF menos GC","APROV.":"aproveitamento: vitórias ÷ jogos (empate vale meio)","GF/J":"média de games feitos por jogo","PNEU":"perdeu de 7 x 0 (duplas: 6 x 0)","SABORR":"Saborr Pneu: perdeu de 6 x 1","TOTAL":"pneus + Saborr Pneus","TÍT.":"títulos: etapas vencidas","ETAPAS":"torneios disputados no período","MÉDIA":"colocação média nas etapas","PTS":"pontos no ranking do grupo","Q":"quadra do jogo","PLACAR":"games de cada lado","V-E-D":"vitórias, empates e derrotas","COLOC.":"colocação no torneio","V/J":"vitórias sobre jogos","SALDO":"saldo de games no torneio"};
+function s973TieExtra(t){return (critOn(t).includes("h2h")?'<p><b>3 ou mais empatados no confronto direto?</b> Contam só os jogos entre eles: quem ganhou mais desses jogos fica na frente.</p>':'')+'<p><b>Ao vivo:</b> cada placar lançado já muda a classificação. A vitória conta quando o jogo termina; a temporada soma quando o torneio é encerrado.</p>'}
 function rsLegend(P,keys,title){const doc=P.doc,M=14,W=210;const L=keys.map(k=>Array.isArray(k)?k:[k,RS_LG[k]||""]);const rows=Math.ceil(L.length/2),h=rows*5.4+11;P.need(h+4);const y=P.y;
   doc.setFillColor(248,246,242);doc.setDrawColor(226,218,206);doc.setLineWidth(.3);doc.roundedRect(M,y,W-2*M,h,2.4,2.4,"FD");
   doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(12,32,51);doc.text(pdfTxt(title||"Legenda das siglas"),M+4,y+5.6);
@@ -3919,7 +3941,7 @@ $("pdfRank").addEventListener("click",()=>{const t=T();const P_=finalOrder(t);co
     const _PNc=[{h:"PNEU",w:16,r:1,bold:true},{h:"SABORR",w:19,r:1,bold:true,color:[146,83,45]}];const _pnv=p=>[p.pn||"-",duo?"":(p.sp||"-")];
     if(isSum(t))P.table([{h:"#",w:10},{h:duo?"DUPLA":"ATLETA",w:47,bold:true},{h:"J",w:13,r:1},{h:"V",w:13,r:1},{h:"E",w:13,r:1},{h:"GF",w:15,r:1},{h:"GC",w:15,r:1},{h:"SG",w:16,r:1}].concat(_PNc),P_.map((p,k)=>[p.pos+"º",p.n,p.j,p.v,p.e,p.gf,p.gc,rsSg(p.sg)].concat(_pnv(p))),fin,{fit:true});
     else P.table([{h:"#",w:10},{h:duo?"DUPLA":"ATLETA",w:56,bold:true},{h:"J",w:14,r:1},{h:"V",w:14,r:1},{h:"GF",w:16,r:1},{h:"GC",w:16,r:1},{h:"SG",w:17,r:1}].concat(_PNc),P_.map((p,k)=>[p.pos+"º",p.n,p.j,p.v,p.gf,p.gc,rsSg(p.sg)].concat(_pnv(p))),fin,{fit:true});
-    rsLegend(P,["#","J","V"].concat(isSum(t)?["E"]:[]).concat(["GF","GC","SG","PNEU"]).concat(duo?[]:["SABORR"]).concat(s97PdfLegExtra()));
+    rsLegend(P,["#","J","V"].concat(isSum(t)?["E"]:[]).concat(["GF","GC","SG","PNEU"]).concat(duo?[]:["SABORR"]).concat(s97PdfLegExtra()).concat([["ORDEM","vitórias primeiro; empatou, vale o próximo critério"],["DIRETO","confronto direto: jogos entre empatados (3+: só eles)"]]));
     if(!duo&&D.pr.length){const B=D.pr.slice().sort(rsBest).slice(0,3);P.need(40);P.h2("Melhores duplas do dia");rsNote(P,"No Super, as duplas mudam a cada rodada. Aqui estão as parcerias que mais venceram juntas hoje; empatou, vale a vitória mais folgada (saldo).");rsPairTable(P,B)}
     {const ev=pnEvents(t);const kP=rsTop(D.pl,"pn"),kS=duo?null:rsTop(D.pl,"sp"),kA=rsTop(D.pl,"ap");
       rsPneuZone(P,{nA:D.pl.filter(x=>x.ap>0).length,nP:D.pl.filter(x=>x.pn>0).length,nS:D.pl.filter(x=>x.sp>0).length,title:"Zona do Pneu do dia",head:ev.length?"Teve pneu na quadra!":"Dia sem pneu",sub:ev.length?"Todos os pneus e Saborr Pneus do torneio estão listados abaixo.":"Ninguém perdeu de "+(duo?"6 x 0":"7 x 0 nem de 6 x 1")+" hoje.",npn:ev.filter(e=>e.k==="pn").length,nsp:ev.filter(e=>e.k==="sp").length,duo,king:kP,sab:kS,exec:kA,kingL:"Rei do Pneu do dia",spL:"Saborr Pneu do dia"});
@@ -3948,7 +3970,7 @@ $("pdfSeason").addEventListener("click",()=>{const g=curG(),f=st.season,E=etapas
       {h:"MÉDIA",w:16,r:1},{h:"PNEU",w:14,r:1,bold:true},{h:"SABORR",w:17,r:1,bold:true,color:[146,83,45]},{h:"PTS",w:18,r:1,bold:true,color:[174,66,12]}];
     if(tab.length)P.table(cols,tab.map((a,k)=>[(k+1)+"º",a.n,a.cnt,a.titles,a.resultWins+a.losses+a.draws,a.resultWins,a.losses,a.draws,a.avg.toLocaleString("pt-BR",{maximumFractionDigits:1})+"º",a.pn||"-",a.sp||"-",a.pts]),true,{rowHeight:9,fit:true});
     else P.p("Nenhuma etapa concluída neste período.");
-    rsLegend(P,["#","ETAPAS","TÍT.","J","V","D","E","MÉDIA","PNEU","SABORR","PTS"].concat(s97PdfLegExtra()));
+    rsLegend(P,["#","ETAPAS","TÍT.","J","V","D","E","MÉDIA","PNEU","SABORR","PTS"].concat(s97PdfLegExtra()).concat([["ORDEM","sempre pelos pontos (PTS)"],["SOMA","quando o torneio é encerrado"]]));
     const byId=Object.fromEntries(D.pl.map(o=>[o.k,o]));const PL=tab.map(a=>byId[a.id]).filter(Boolean);
     if(PL.length){P.h2("Contabilidade dos games");rsNote(P,"Quantos games cada atleta fez e sofreu na temporada. Mesma ordem do ranking. GF/J mostra a média de games feitos por jogo.");
       P.table([{h:"#",w:10},{h:"ATLETA",w:40,bold:true},{h:"J",w:14,r:1},{h:"V-E-D",w:24,r:1},{h:"GF",w:16,r:1},{h:"GC",w:16,r:1},{h:"SG",w:17,r:1,bold:true},{h:"GF/J",w:19,r:1},{h:"APROV.",w:26,r:1,bold:true}],PL.map((o,k)=>[(k+1)+"º",o.n,o.j,o.v+"-"+o.e+"-"+o.d,o.gf,o.gc,rsSg(o.sg),(o.j?o.gf/o.j:0).toLocaleString("pt-BR",{maximumFractionDigits:1}),o.apr+"%"]),false,{fit:true});
@@ -4656,6 +4678,9 @@ function s97PdfLegExtra(){return [["NOTA","0 a 10: vitórias 50%, saldo 30%, GF 
 function S97_LG(){return {"#":"colocação","J":"jogos","V":"vitórias","E":"empates","D":"derrotas","V-D":"vitórias e derrotas","V-E-D":"vitórias, empates e derrotas","GF":"games feitos (a favor)","GC":"games sofridos (contra)","SG":"saldo de games (GF − GC)","Saldo":"games feitos menos sofridos","Aproveit.":"jogos vencidos ÷ jogos (empate vale meio)","%":"aproveitamento","Nota":"0 a 10: vitórias 50%, saldo 30%, games feitos 20%","Craque":"melhor nota","Lanterna":"pior nota","Xº":"posição no ranking","Apertado":"jogo decidido por até 2 games","PNEU":"perdeu de 7 x 0 (duplas 6 x 0)","SABORR":"perdeu de 6 x 1","7 x 0":"placar: games de cada lado","Etapas":"torneios disputados","Títulos":"etapas vencidas","Pontos":"pontos do grupo","Média":"colocação média nas etapas","Tracinho":"média do grupo"}}
 function s97Leg(keys,extra){const L=S97_LG();return '<div class="s97leg"><div class="s97legh">Legenda</div><div class="s97legg">'+keys.map(k=>Array.isArray(k)?k:[k,L[k]||""]).map(([k,v])=>'<span><b>'+esc(k)+'</b>'+esc(v)+'</span>').join("")+'</div>'+(extra?'<p>'+extra+'</p>':'')+'</div>'}
 
+
+/* V9.7.1 · botão "Mostrar todos" do aviso de filtro */
+document.addEventListener("click",e=>{const el=e.target.closest("[data-pnoff]");if(!el)return;e.stopPropagation();pnF[el.dataset.pnoff]="all";pnSaveF();try{renderRank()}catch(_){}try{renderSeason()}catch(_){}});
 /* ===== Modo demonstração ===== */
 const REALK=KEY+"-real";
 function renderDemoCard(){const c=$("demoCard");if(!c)return;c.className="card democard";
