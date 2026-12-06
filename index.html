@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.9";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.10";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -2837,6 +2837,31 @@ body.ws-mes:not(.perm-editar) [data-athphoto],body.ws-mes:not(.perm-editar) #pfA
 .v9-demo .eyebrow{color:#b3261e}.v9-demob{background:#b3261e!important;color:#fff!important}
 .v9-demon{background:#fdecea;border:1px solid #f3c9c3;border-radius:12px;padding:10px 12px;color:#7a1d16}
 .v7-err{background:#fdecea;border:1px solid #f3c9c3;border-radius:12px;padding:10px 12px;color:#7a1d16;margin:8px 0}
+</style>
+<style id="s110">/* V10.10 · torcida do dia + painel na TV */
+.v10-diabtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid #14233d;background:#14233d;color:#fff;border-radius:14px;padding:11px 12px;margin:4px 0 10px}
+.v10-diabtn span{flex:1;min-width:0}.v10-diabtn b{display:block;font-size:14.5px}.v10-diabtn small{display:block;font-size:12px;opacity:.8;margin-top:2px}
+.v10-diabtn em{font-style:normal;background:#e2540a;color:#fff;border-radius:10px;padding:7px 12px;font-weight:800;font-size:13px}
+.v10-tl{border:1px solid #dde4ef;border-radius:12px;background:#fff;padding:8px 10px;margin:8px 0}
+.v10-tl label{display:flex;align-items:center;gap:10px;padding:8px 2px;border-top:1px solid #edf1f7}
+.v10-tl .eyebrow+label{border-top:0}
+.v10-tl input{width:20px;height:20px;accent-color:#14233d;flex:0 0 auto}
+.v10-tl span b{display:block;font-size:14px;color:#14233d}.v10-tl span small{display:block;font-size:12px;color:#5b6b85}
+.v10-dica{display:block;font-size:11.5px;color:#5b6b85;margin-top:4px}
+.v10-tabs{position:relative;z-index:5;background:#0f1b30;padding:8px 10px 10px;display:flex;flex-direction:column;gap:6px}
+.v10-tl2{color:#9fb0cc;font:800 11px/1 inherit;letter-spacing:.08em;text-transform:uppercase}
+.v10-tw{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.v10-tw::-webkit-scrollbar{display:none}
+.v10-tw button{flex:0 0 auto;border:1.5px solid #2c4166;background:#16264a;color:#e8eefb;border-radius:22px;padding:8px 14px;font:800 13.5px/1.1 inherit;white-space:nowrap}
+.v10-tw button.on{background:#e2540a;border-color:#e2540a;color:#fff}
+.v10-tw button small{display:block;font-size:10px;font-weight:600;opacity:.75}
+.v10-fiml{display:flex;flex-direction:column;gap:8px;width:100%;margin:8px 0}
+.v10-fimr{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #d9b45a;border-radius:12px;padding:10px 12px;text-align:left}
+.v10-fimr span{font-size:22px}.v10-fimr small{display:block;font-size:12px;color:#5b6b85}.v10-fimr b{display:block;font-size:16px;color:#14233d}
+.v10-tvs{display:flex;gap:10px;align-items:flex-start;border:1px solid #dde4ef;background:#fff;border-radius:12px;padding:10px 12px;margin:6px 0}
+.v10-tvs i{flex:0 0 26px;height:26px;border-radius:50%;background:#14233d;color:#fff;font-style:normal;font-weight:800;display:grid;place-items:center;font-size:13px}
+.v10-tvs b{display:block;color:#14233d;font-size:14.5px}.v10-tvs small{display:block;color:#3c4a63;font-size:12.5px;line-height:1.4;margin-top:2px}
+body.ao-on .v10-tvaj{display:none!important}
+.v7-aohd small{display:block}
 </style>
 </head>
 <body>
@@ -5965,7 +5990,7 @@ document.addEventListener("click",e=>{
 function s97DemoAbrir(){if(!st.demo)return;openM('<div class="s97dm"><div class="s97dmi" aria-hidden="true">!</div><h3>Modo Demonstração ligado</h3><p>O app está mostrando torneios, atletas e ranking <b>de exemplo</b>. O que você fizer aqui não vale de verdade.</p><p class="s97dmq">Deseja continuar na demonstração?</p><div class="row2"><button class="cta ghost" data-act="demoexit">Não, desligar</button><button class="cta tm-red" data-act="s97demofica">Sim, continuar</button></div></div>')}
 setTimeout(s97DemoAbrir,900);
 /* resgate de torneios criados na demonstração que ficaram para trás (pontos de restauração) */
-function resgateBusca(){return IDB.all().then(all=>{const visto=JSON.parse(LS.get("s8-resgate-visto")||"[]"),dm=demoData(),ja=new Set([...st.ts.map(t=>t.id),...((dm&&dm.ts)||[]).map(t=>t.id),...visto]);const achou=new Map();
+function resgateBusca(){return IDB.all().then(all=>{const visto=JSON.parse(LS.get("s8-resgate-visto")||"[]"),dm=demoData(),ja=new Set([...st.ts.map(t=>t.id),...((dm&&dm.ts)||[]).map(t=>t.id),...visto,...(()=>{try{return tmTrash().map(x=>x&&x.t&&x.t.id).filter(Boolean)}catch(_){return []}})()]);const achou=new Map();
   all.sort((a,b)=>b.at.localeCompare(a.at)).forEach(x=>{let p;try{p=JSON.parse(x.data)}catch(e){return}const d=p&&p.data;if(!d||!Array.isArray(d.ts))return;
     const ehDemo=d.demo||(!d.realMark&&d.ts.some(t=>t.code==="MA-4827"));if(!ehDemo)return;
     demoNovos(d).forEach(t=>{if(!ja.has(t.id)&&!achou.has(t.id)&&!st.ts.some(r=>r.name===t.name&&r.date===t.date))achou.set(t.id,{t,src:d})})});
@@ -5977,6 +6002,7 @@ document.addEventListener("click",e=>{const el=e.target.closest("[data-rsg]");if
   const ch=lista.filter(x=>{const c=document.querySelector('[data-dmk="'+x.t.id+'"]');return c&&c.checked});
   if(el.dataset.rsg==="nao"){const v=JSON.parse(LS.get("s8-resgate-visto")||"[]");lista.forEach(x=>v.push(x.t.id));LS.set("s8-resgate-visto",JSON.stringify(v));closeM();return toast("Tudo bem. Se mudar de ideia, os pontos de restauração continuam em Configurações")}
   if(!ch.length)return toast("Marque pelo menos um torneio");
+  {const v=JSON.parse(LS.get("s8-resgate-visto")||"[]");lista.forEach(x=>{if(!v.includes(x.t.id))v.push(x.t.id)});LS.set("s8-resgate-visto",JSON.stringify(v))}
   let nomes=[];ch.forEach(x=>{nomes=nomes.concat(levarTorneios(x.src,[x.t]))});CFG=curG().cfg;STUB=null;save();closeM();renderNew();renderAll();
   toast(nomes.length===1?"Torneio \""+nomes[0]+"\" de volta":nomes.length+" torneios de volta")},true);
 window.__s8Resgate=m=>{if(st.demo)return toast("Saia da demonstração para procurar");resgateBusca().then(l=>resgateAbrir(l,m))};
@@ -6305,8 +6331,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       (r.conflitos||[]).forEach(c=>confs.push(c));(r.negados||[]).forEach(c=>negs.push(c));
       salvaMap();prog9(i,fila.length);lote.forEach(x=>done[x.tipo]++);if(prog)lote.forEach(x=>prog(x.tipo,done[x.tipo],tot[x.tipo]))}
     if(confs.length){nconf=confs.length;try{await writeSnaps(["pre:"+new Date().toISOString()])}catch(_){}
-      const m=ents(st);confs.forEach(c=>{const k=c.tipo+":"+c.id;if(c.apagado){m.delete(k);delete map[k]}else{m.set(k,c.dados);map[k]={rev:c.rev,h:WS?hOf(c.dados):c.h}}});salvaMap();
-      aplicar(build(m),nconf===1?"Um item foi alterado em outro aparelho e a versão da nuvem foi usada. A deste aparelho ficou em Pontos de restauração.":nconf+" itens foram alterados em outro aparelho. A versão deste aparelho ficou em Pontos de restauração.")}
+      const m=ents(st);let ress10=0;confs.forEach(c=>{const k=c.tipo+":"+c.id;if(c.apagado&&!WS&&m.has(k)){map[k]={rev:c.rev,h:"apagado"};ress10++}else if(c.apagado){m.delete(k);delete map[k]}else{m.set(k,c.dados);map[k]={rev:c.rev,h:WS?hOf(c.dados):c.h}}});salvaMap();if(ress10)again=true;nconf-=ress10;
+      if(nconf)aplicar(build(m),nconf===1?"Um item foi alterado em outro aparelho e a versão da nuvem foi usada. A deste aparelho ficou em Pontos de restauração.":nconf+" itens foram alterados em outro aparelho. A versão deste aparelho ficou em Pontos de restauração.")}
     if(negs.length){const m=ents(st);negs.forEach(c=>{const k=c.tipo+":"+c.id;if(c.existe&&!c.apagado&&c.dados){m.set(k,c.dados);map[k]={rev:c.rev,h:hOf(c.dados)}}else{m.delete(k);delete map[k]}});salvaMap();
       aplicar(build(m),WS&&WS.papel==="atleta"?"Algumas mudanças não fazem parte do que o organizador liberou para você e foram desfeitas.":"Algumas mudanças não fazem parte do seu acesso de mesário e foram desfeitas.")}
     return {enviados:fila.length,conflitos:nconf}}
@@ -6950,7 +6976,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     try{const P=await NV.rpcAnon("s8_torcida_previa",{p_codigo:cod});if(P.encerrado)return aoTela('<h2>'+esc(P.torneio_nome||"Torneio")+'</h2><p class="note">Este torneio já terminou e o acompanhamento ao vivo foi encerrado.</p>');aoForm(cod,P)}
     catch(e){aoForm(cod,null,amig(e))}}
   function aoForm(cod,P,erro){
-    aoTela('<div class="v7-aohd"><span class="v7-live">AO VIVO</span><div><b>'+esc(P&&P.torneio_nome||"Super 8 Arena")+'</b><small>'+esc(P?(P.org_nome||"")+(P.dono_nome?" · organizado por "+P.dono_nome:""):"Acompanhe o torneio em tempo real")+'</small></div></div>'+
+    aoTela('<div class="v7-aohd"><span class="v7-live">AO VIVO</span><div><b>'+esc(P&&P.dia?"Torneios do dia "+P.dia.slice(8,10)+"/"+P.dia.slice(5,7):(P&&P.torneio_nome||"Super 8 Arena"))+'</b><small>'+esc(P&&P.dia?P.torneio_nome+" · você escolhe qual ver":"")+'</small><small>'+esc(P?(P.org_nome||"")+(P.dono_nome?" · organizado por "+P.dono_nome:""):"Acompanhe o torneio em tempo real")+'</small></div></div>'+
       '<h2>Acompanhar ao vivo</h2><p class="note">Preencha e entre. Sem senha.</p>'+
       '<label class="v7-f">Código do convite<input id="aoCod" value="'+esc(cod||"")+'" autocapitalize="characters" placeholder="AO-XXXXXX">'+(P?'<small class="ok">✓ veio no link</small>':'')+'</label>'+
       '<label class="v7-f">Seu nome<input id="aoNome" autocomplete="name" maxlength="60"></label>'+
@@ -6978,12 +7004,12 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       aoTela('<div class="v7-aohd fim"><span class="v7-live off">ENCERRADO</span><div><b>'+esc(t.name||"")+'</b><small>'+esc(org||"")+'</small></div></div><div class="v7-fim"><div class="tr">🏆</div><span class="eyebrow">Campeão</span><h2>'+esc(c)+'</h2>'+(pod?'<div class="v7-pods">'+pod+'</div>':'')+
         '<p class="note">Este torneio terminou e o acompanhamento ao vivo foi encerrado. Obrigado por acompanhar!</p><button class="cta eq-wa" id="aoQuero">'+WA_IC+'Quero o Super 8 Arena na minha arena</button><button class="cta ghost" id="aoInst">Instalar o app</button></div>');
       $("aoQuero").onclick=()=>{try{const u=waContactURL();window.open(u,"_blank","noopener")}catch(_){}};$("aoInst").onclick=()=>{try{doInstall()}catch(_){}}};
-    const puxa=async()=>{try{const r=await NV.rpcAnon("s8_torcida_ver",{p_token:S.tok,p_rev:rev});if(r.mesmo)return;
-        const t=r.torneio;gid=t.gid||gid;(r.atletas||[]).forEach(a=>{if(a.ph)fotos[a.id]=a.ph});const M=Object.assign({},AO_PAD,r.mostrar||{});if(!M.fotos)fotos={};
+    const puxa=async()=>{try{const r=await NV.rpcAnon("s8_torcida_ver",Object.assign({p_token:S.tok,p_rev:rev},S.sel?{p_torneio:S.sel}:{}));if(r.mesmo)return;
+        const t=r.torneio;gid=t.gid||gid;try{window.__aoTabs&&window.__aoTabs(r,S,()=>{rev=-1;puxa()})}catch(_){}(r.atletas||[]).forEach(a=>{if(a.ph)fotos[a.id]=a.ph});const M=Object.assign({},AO_PAD,r.mostrar||{});if(!M.fotos)fotos={};
         const g=Object.assign({id:gid,name:"",cfg:JSON.parse(JSON.stringify(DEFCFG))},r.grupo||{});if(!g.cfg)g.cfg=JSON.parse(JSON.stringify(DEFCFG));
         g.athletes=(r.atletas||[]).map(a=>({id:a.id,n:a.n,sex:a.sex||undefined,ph:fotos[a.id]}));
         st={ts:[t],groups:[g],season:{gid:g.id,per:"season"},cur:t.id,realMark:true,trash:[]};CFG=g.cfg;rev=r.rev;
-        if(r.encerrado)return fim(t,r.org_nome);
+        if(r.encerrado){if(r.dia&&window.__aoFimDia){clearInterval(aoTimer);localStorage.removeItem("s8-ao");return window.__aoFimDia(r)}return fim(t,r.org_nome)}
         const b=document.querySelector("#tvBrand .tvb-l small");if(b)b.textContent=(r.org_nome?r.org_nome+" · ":"")+"ao vivo";
         renderTV();tv.classList.add("on");tv.classList.toggle("ao-sem-rank",!M.ranking);tv.classList.toggle("ao-sem-jogos",!M.jogos);
         const eb=document.querySelector("#tv .tvm>.eyebrow");if(eb)eb.textContent="Jogos da rodada"}
@@ -7026,6 +7052,78 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       box.querySelectorAll("[data-v8cp]").forEach(b=>b.onclick=()=>{const x=R.find(y=>y.k===b.dataset.v8cp);if(x)copia(msgUm(x.a))})};
     desenha()}
   window.__s8ConvidarLista=convidarLista;
+  // ================= V10.10 · torcida do dia (um link para todos os torneios do dia) + painel na TV =================
+  const diaBR=d=>{const s=String(d||"");return s.length>=10?s.slice(8,10)+"/"+s.slice(5,7):s};
+  const SEM05="Falta rodar o arquivo 05_torcida_do_dia.sql no Supabase (SQL Editor › New query › cole tudo › Run).";
+  const amig10=e=>{const m=String(e&&e.message||e||"");if(/dia_invalido|s8_torcida_dia|PGRST202|Could not find the function/i.test(m))return SEM05;return amig(e)};
+  async function torcidaDia(dia){
+    if(st.demo)return demoAviso("código nem QR para a torcida assistir");
+    if(!cfgOk()||!logado()||!NV.org())return window.__s8Torcida(T().id);
+    const doDia=()=>(st.ts||[]).filter(t=>t&&t.date===dia&&!t.deleted);
+    openM('<div class="nv-m eq-m v7-ao v10-dia"><span class="eyebrow">Torcida ao vivo · um link para o dia todo</span><h3>Torneios do dia '+diaBR(dia)+'</h3><div id="v10Ao"><p class="note">Carregando…</p></div><button class="linkbtn" data-mclose="1">Fechar</button></div>');
+    let R=null;const alvo="dia:"+dia;
+    const acao=async(a,mostrar)=>{const box=$("v10Ao");try{
+        if(a==="ligar"||a==="trocar"){for(const t of doDia())await garantirNaNuvem(t.id,box)}else if(a!=="ver")await NV.sync("torcida");
+        R=await NV.rpc("s8_torcida_config",{p_org:NV.org(),p_torneio:alvo,p_acao:a,p_mostrar:mostrar||null});desenha()}
+      catch(e){if(!box)return;box.innerHTML='<div class="v7-err"><b>Não deu certo</b><br>'+esc(amig10(e))+'</div><button class="cta" id="v10DeNovo">Tentar de novo</button>';$("v10DeNovo").onclick=()=>{box.innerHTML='<p class="note">Tentando de novo…</p>';acao(a,mostrar)}}};
+    const desenha=()=>{const box=$("v10Ao");if(!box)return;const L=doDia();const M=Object.assign({ranking:true,jogos:true,fotos:true},R.mostrar||{});
+      const marc=Array.isArray(M.torneios)?new Set(M.torneios):null;
+      const lista='<div class="v10-tl"><span class="eyebrow">Torneios no link</span>'+L.map(t=>'<label><input type="checkbox" data-v10t="'+esc(t.id)+'"'+(!marc||marc.has(t.id)?" checked":"")+'><span><b>'+esc(t.name)+'</b><small>'+(t.closed?"Encerrado":"Em andamento")+'</small></span></label>').join("")+'<small class="v10-dica">Torneio novo criado neste dia entra sozinho no mesmo link.</small></div>';
+      if(!R.ativo){box.innerHTML='<p class="note">Um link e um QR Code só para <b>todos os torneios de '+diaBR(dia)+'</b>. A pessoa se cadastra uma vez (nome, e-mail e WhatsApp) e escolhe qual acompanhar: Feminino, Masculino… trocando quando quiser.</p>'+lista+
+        '<ul class="v7-ul"><li>Sem senha e sem aprovação: o convite já libera.</li><li>Quando todos os torneios do dia forem encerrados, o acesso termina sozinho.</li><li>O link de um torneio só continua existindo, dentro de cada torneio.</li></ul><button class="cta" id="v10Ligar">Gerar link e QR do dia</button>';
+        $("v10Ligar").onclick=e=>{e.target.disabled=true;e.target.textContent="Gerando…";acao("ligar",mostrarAtual())};liga();return}
+      const url=baseURL()+"#ao="+R.codigo;const nomes=(R.torneios||[]).filter(x=>(R.no_link||[]).includes(x.id)).map(x=>x.nome);
+      const msg="🔴 *AO VIVO HOJE* · "+diaBR(dia)+(acct()&&acct().arena?" na "+acct().arena:"")+"\n"+nomes.map(n=>"🎾 "+n).join("\n")+"\n\nAcompanhe o ranking e os placares em tempo real e troque de torneio quando quiser:\n👉 "+url+"\n\nÉ só abrir, colocar nome, e-mail e WhatsApp e pronto. Sem senha.\nCódigo do convite: *"+R.codigo+"*\n\nApp: "+baseURL();
+      box.innerHTML='<div class="v7-qr"><div id="v10Qr"></div><b class="v7-cod">'+R.codigo+'</b><small>'+esc(url)+'</small></div>'+
+        '<div class="row2"><button class="cta eq-wa" id="v10Wa">'+WA_IC+'Enviar no WhatsApp</button><button class="cta ghost" id="v10Cp">Copiar convite</button></div>'+
+        '<div class="v7-stat"><div><b>'+R.total+'</b><small>cadastros</small></div><div><b>'+R.agora+'</b><small>vendo agora</small></div><div><b>'+nomes.length+'</b><small>torneios no link</small></div></div>'+lista+
+        '<div class="v7-tg"><span class="eyebrow">O que a torcida vê</span>'+[["ranking","Ranking ao vivo","Classificação e pódio"],["jogos","Jogos e placares","Rodada atual e resultados"],["fotos","Fotos dos atletas","Só o nome quando desligado"]].map(([k,a,b])=>'<label><span><b>'+a+'</b><small>'+b+'</small></span><input type="checkbox" data-v10m="'+k+'"'+(M[k]?' checked':'')+'></label>').join("")+'</div>'+
+        ((R.lista||[]).length?'<div class="eq-list v7-lst"><span class="eyebrow">Quem se cadastrou</span>'+R.lista.slice(0,30).map(x=>'<div class="eq-row">'+AV_SVG+'<div><b>'+esc(x.nome)+'</b><small>'+esc(x.email)+' · '+esc(fmtTel(x.tel))+(x.novidades?' · quer novidades':'')+'</small></div></div>').join("")+'</div>':'')+
+        '<button class="cta ghost" id="v10Troca">Trocar o código</button><button class="cta ghost v7-off" id="v10Off">Desligar a torcida do dia</button>';
+      const qr=()=>{const q=$("v10Qr");if(!q)return;if(window.QRCode){try{q.innerHTML="";new QRCode(q,{text:url,width:190,height:190,correctLevel:QRCode.CorrectLevel.M});return}catch(e){}}q.innerHTML='<div class="v7-qrno">Sem internet para desenhar o QR agora. O link e o convite funcionam normalmente.</div>'};
+      if(window.QRCode)qr();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=qr;sc.onerror=qr;document.head.appendChild(sc)}
+      $("v10Wa").onclick=()=>wa(msg);$("v10Cp").onclick=()=>copia(msg);$("v10Troca").onclick=()=>acao("trocar",mostrarAtual());$("v10Off").onclick=()=>acao("desligar");
+      box.querySelectorAll("[data-v10m],[data-v10t]").forEach(i=>i.onchange=()=>{const m=mostrarAtual();if(Array.isArray(m.torneios)&&!m.torneios.length){i.checked=true;return toast("Deixe pelo menos um torneio no link.")}acao("mostrar",m)});liga()};
+    const liga=()=>{};
+    const mostrarAtual=()=>{const box=$("v10Ao");const m=Object.assign({ranking:true,jogos:true,fotos:true},(R&&R.mostrar)||{});delete m.torneios;
+      box.querySelectorAll("[data-v10m]").forEach(x=>m[x.dataset.v10m]=x.checked);const ts=[...box.querySelectorAll("[data-v10t]")];
+      if(ts.length&&ts.some(x=>!x.checked))m.torneios=ts.filter(x=>x.checked).map(x=>x.dataset.v10t);return m};
+    acao("ver")}
+  window.__s8TorcidaDia=torcidaDia;
+  // dentro da Torcida de um torneio: atalho para o link do dia
+  {const _t=window.__s8Torcida;const novo=async function(tid){if(st.demo)return demoAviso("código nem QR para a torcida assistir");const r=await _t.apply(this,arguments);try{const t=st.ts.find(x=>x.id===tid);const box=$("v7Ao");
+      if(t&&t.date&&box&&!$("v10DiaBtn")){const n=(st.ts||[]).filter(x=>x.date===t.date&&!x.deleted).length;const d=document.createElement("button");d.id="v10DiaBtn";d.className="v10-diabtn";
+        d.innerHTML='<span><b>'+(n>1?n+" torneios em "+diaBR(t.date)+"? Um link só":"Link do dia "+diaBR(t.date))+'</b><small>Um QR para todos os torneios do dia. A torcida escolhe qual ver.</small></span><em>Usar</em>';d.onclick=()=>torcidaDia(t.date);box.parentNode.insertBefore(d,box)}}catch(e){}return r};
+    window.__s8Torcida=novo;try{torcida=novo}catch(e){}
+    const ab=$("aoBtn");if(ab)ab.onclick=()=>novo(T().id);const at=$("aoTvBtn");if(at)at.onclick=()=>novo(T().id)}
+
+  // quem acompanha pelo link do dia: abas para trocar de torneio
+  window.__aoTabs=(r,S,refresh)=>{let b=$("aoTabs");const L=r.torneios||[];
+    if(L.length<2){if(b)b.remove();return}
+    if(!b){b=document.createElement("div");b.id="aoTabs";b.className="v10-tabs";const bar=$("aoBar");if(bar)bar.insertAdjacentElement("afterend",b);else return}
+    b.innerHTML='<span class="v10-tl2">Hoje '+diaBR(r.dia)+'</span><div class="v10-tw">'+L.map(x=>'<button data-v10ao="'+esc(x.id)+'" class="'+(x.id===r.torneio_id?"on":"")+(x.encerrado?" fim":"")+'">'+esc(x.nome)+(x.encerrado?'<small>encerrado</small>':'')+'</button>').join("")+'</div>';
+    b.querySelectorAll("[data-v10ao]").forEach(x=>x.onclick=()=>{if(x.dataset.v10ao===r.torneio_id)return;S.sel=x.dataset.v10ao;try{const o=JSON.parse(LS.get("s8-ao")||"{}");o.sel=S.sel;LS.set("s8-ao",JSON.stringify(o))}catch(_){}
+      b.querySelectorAll("button").forEach(y=>y.classList.toggle("on",y===x));refresh()})};
+  window.__aoFimDia=r=>{const L=r.todos||[];let h="";const st0=st;
+    L.forEach(t=>{let c="";try{st=Object.assign({},st0,{ts:[t],cur:t.id});c=champ(t)}catch(_){}h+='<div class="v10-fimr"><span>🏆</span><div><small>'+esc(t.name||"")+'</small><b>'+esc(c||"")+'</b></div></div>'});st=st0;
+    const tv=$("tv");if(tv)tv.classList.remove("on");const tb=$("aoTabs");if(tb)tb.remove();
+    let o=$("aoF");if(!o){o=document.createElement("div");o.id="aoF";o.className="v7-aof";document.body.appendChild(o)}
+    o.innerHTML='<div class="v7-aoin"><div class="v7-aohd fim"><span class="v7-live off">ENCERRADO</span><div><b>Torneios do dia '+diaBR(r.dia)+'</b><small>'+esc(r.org_nome||"")+'</small></div></div><div class="v7-fim"><span class="eyebrow">Campeões do dia</span><div class="v10-fiml">'+h+'</div><p class="note">Os torneios do dia terminaram e o acompanhamento ao vivo foi encerrado. Obrigado por acompanhar!</p><button class="cta eq-wa" id="aoQuero3">'+WA_IC+'Quero o Super 8 Arena na minha arena</button></div></div>';o.hidden=false;
+    $("aoQuero3").onclick=()=>{try{window.open(waContactURL(),"_blank","noopener")}catch(_){}}};
+
+  // ---------- Como levar o painel para a TV
+  function tvAjuda(){openM('<div class="nv-m eq-m v10-tvh"><span class="eyebrow">Painel na TV</span><h3>Como levar o painel para a TV</h3>'+
+    '<p class="note"><b>Dica:</b> use o <b>link do painel</b> (botão "Abrir em outra tela" / "Link do painel"). A TV atualiza sozinha a cada placar e o seu celular fica livre.</p>'+
+    [["1","Smart TV com navegador","Abra o navegador da TV (Samsung Internet, LG Web Browser, Chrome da Android TV), digite o link do painel e deixe em tela cheia."],
+     ["2","Chromecast, Fire TV Stick ou TV Box","Chromecast: no Chrome do celular ou do computador, abra o link e toque em ⋮ › Transmitir. Fire Stick ou TV Box: abra o navegador (Silk ou Chrome) e digite o link."],
+     ["3","Espelhar o celular","Android: Transmitir / Smart View / Espelhar tela. iPhone: Espelhamento de Tela (precisa de Apple TV ou TV compatível com AirPlay). Celular e TV no mesmo Wi-Fi; deixe o celular deitado e com a tela sempre ligada."],
+     ["4","Cabo HDMI","Ligue o notebook na TV com o cabo, abra o link do painel e aperte F11 para tela cheia."]].map(([n,a,b])=>'<div class="v10-tvs"><i>'+n+'</i><div><b>'+a+'</b><small>'+b+'</small></div></div>').join("")+
+    '<div class="v9-pbox no"><span class="eyebrow">Não funciona</span><p>Bluetooth da TV: ele só leva som e controle, não a imagem do painel.</p></div>'+
+    '<button class="cta" data-mclose="1">Entendi</button></div>')}
+  window.__s8TvAjuda=tvAjuda;
+  {const tb=document.querySelector("#tv .tv-btns");if(tb&&!$("v10TvAj")){const b=document.createElement("button");b.id="v10TvAj";b.className="close tv-link v10-tvaj";b.textContent="Como levar para a TV";b.onclick=tvAjuda;tb.insertBefore(b,tb.firstChild)}}
+  {const _lt=linkTV;linkTV=async function(){const r=await _lt.apply(this,arguments);try{const m=document.querySelector("#msheet.on #msBody .nv-m");if(m&&$("tvAbrirL")&&!$("v10TvAj2")){const b=document.createElement("button");b.id="v10TvAj2";b.className="cta ghost";b.textContent="Como levar para a TV (passo a passo)";b.onclick=tvAjuda;$("tvWaL").insertAdjacentElement("afterend",b)}}catch(e){}return r};window.__s8LinkTV=linkTV}
+
   // ================= V10.9 · barra de envio para a nuvem + avisos do Modo Demonstração =================
   function demoAviso(oque){openM('<div class="nv-m v9-demo"><div class="v9-demoi" aria-hidden="true">!</div><span class="eyebrow">Modo Demonstração ligado</span><h3>A demonstração não gera '+oque+'</h3>'+
     '<p class="note">O Modo Demonstração mostra torneios <b>de exemplo</b> e fica separado: nada dele vai para a nuvem. Por isso não dá para gerar '+oque+' aqui.</p>'+
