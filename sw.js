@@ -1,6 +1,6 @@
 // Service worker: deixa o app abrir sem internet e avisa quando sai versão nova.
 // Ao publicar uma nova versão, aumente o número abaixo (v2, v3...). Sem isso, o aviso "Nova versão" não aparece.
-const CACHE = "super8-arena-v67-976";
+const CACHE = "super8-arena-v74-108";
 const CORE = ["./", "index.html", "arena-sunset.webp", "manifest.webmanifest", "vendor/jspdf.umd.min.js", "vendor/pdfjs/pdf.min.js", "vendor/pdfjs/pdf.worker.min.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/icon-maskable-512.png"];
 
@@ -20,6 +20,13 @@ self.addEventListener("fetch", e => {
       .catch(() => caches.match("parceiros.json")));
     return;
   }
+  if (new URL(req.url).pathname.endsWith("/nuvem-config.js")) {
+    // Ligação com a nuvem: sempre a versão mais nova; sem internet usa a última guardada.
+    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put("nuvem-config.js", cp)); return r; })
+      .catch(() => caches.match("nuvem-config.js").then(r => r || new Response("", { headers: { "content-type": "text/javascript" } }))));
+    return;
+  }
+  if (new URL(req.url).origin !== self.location.origin && /supabase/.test(req.url)) return;
   if (req.mode === "navigate") {
     e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put("index.html", cp)); return r; })
       .catch(() => caches.match("index.html")));
