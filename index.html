@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.11";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.12";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -3090,6 +3090,47 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;height:
 .v11-tutav .go{flex:none;background:#ff6a1f;color:#fff;border:0;border-radius:11px;padding:9px 14px;font:800 13.5px var(--f-body);box-shadow:0 3px 0 #b94a0e}
 .v11-tutav .fx{flex:none;background:none;border:0;color:#9fb3c6;font-size:15px;padding:4px}
 body.ws .v11-tutav{display:none}
+</style>
+<style id="s112">#v12Hist{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.v12-hrow{display:flex;justify-content:space-between;gap:8px;background:#fff;border:1px solid #ece1d3;border-radius:10px;padding:8px 10px}.v12-hrow b{font:800 13.5px var(--f-num)}.v12-hrow small{color:#6b7a82;font-size:12.5px}
+.v12-venc{display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:12px;margin:4px 0 12px;box-shadow:0 10px 20px -16px rgba(16,35,58,.8)}
+.v12-venc.al{background:#fff4ea;border:1.5px solid #f0a46c}.v12-venc.vc{background:#fdecec;border:1.5px solid #e59a9a}
+.v12-venc .i{font-size:24px}.v12-venc .x{flex:1}.v12-venc b{display:block;font-size:15px;color:#16283a}.v12-venc small{display:block;font-size:13px;color:#5d4a38;margin-top:2px}
+.v12-venc .b{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.v12-venc .go{background:#25D366;color:#fff;border:0;border-radius:11px;padding:9px 12px;font:800 13px var(--f-body);box-shadow:0 2px 0 #1a9e4b}
+.v12-venc .cod{background:#fff;color:#16283a;border:1px solid #e4d8c9;border-radius:11px;padding:9px 12px;font:800 13px var(--f-body);box-shadow:0 2px 0 #e6dbcc}
+.v12-venc .fx{background:none;border:0;color:#8a6a4a;font-size:15px}
+body.ws .v12-venc{display:none}
+body.noTs #v-home>.v12-venc{display:flex!important}body.ws #v-home>.v12-venc{display:none!important}
+.v12p .v12p-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-2px 0 10px}.v12p .v12p-h h3{margin:0;font-size:21px;color:#16283a}
+.v12p .x{width:38px;height:38px;border-radius:50%;border:1px solid #e4d8c9;background:#fff;color:#16283a;font-size:16px;box-shadow:0 2px 0 #e6dbcc}
+.v12p-fx{display:flex;gap:8px;align-items:flex-start;border-radius:14px;padding:11px 13px;font-size:13.5px;line-height:1.45;margin-bottom:12px;border:1.5px solid}
+.v12p-fx.al{background:#fff4ea;border-color:#f0a46c;color:#8a3f0e}.v12p-fx.vc{background:#fdecec;border-color:#e59a9a;color:#8c2222}.v12p-fx.te{background:#eef3f8;border-color:#b9cbdc;color:#16283a}.v12p-fx.ok{background:#eaf6ef;border-color:#9fd3b4;color:#185c38}.v12p-fx.il{background:#fff8e1;border-color:#e3c45a;color:#6d5000}
+.v12p-t{margin:4px 0 8px;font:800 16px var(--f-body);color:#16283a}
+.v12p-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}.v12p-l li{display:flex;gap:9px;font-size:13.5px;line-height:1.42;color:#3a4a53}.v12p-l li b{color:#16283a}
+.v12p-l li i{flex:none;width:20px;height:20px;border-radius:6px;background:#16283a;color:#fff;font-style:normal;font-weight:900;font-size:12px;display:grid;place-items:center;margin-top:1px}
+.v12p-off{margin:10px 0 0;font-size:12.5px;color:#5d6b74;background:#f3f6f9;border-radius:11px;padding:8px 11px}
+.v12p-k{margin:16px 0 7px;font:800 11px/1 var(--f-num);letter-spacing:.1em;text-transform:uppercase;color:#6b7a82}
+.v12p-pl{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.v12p-pl button{border-radius:13px;border:1.5px solid #e4d8c9;background:#fff;color:#16283a;padding:9px 4px;font:800 14px var(--f-body);box-shadow:0 2px 0 #e6dbcc}
+.v12p-pl button small{display:block;font:700 11.5px var(--f-body);color:#6b7a82;margin-top:2px}.v12p-pl button.on{background:linear-gradient(180deg,#22405e,#16283a);border-color:#16283a;color:#fff;box-shadow:0 3px 0 #0b1724}.v12p-pl button.on small{color:#ffb27a}
+.v12p-pl button:disabled{opacity:.55;box-shadow:none}
+.v12p-id{margin-top:12px;border:2px dashed #f26a1b;border-radius:16px;background:#fff8f2;padding:11px 13px}.v12p-id .l{font:800 11px/1 var(--f-num);letter-spacing:.08em;text-transform:uppercase;color:#c4520f}
+.v12p-id .r{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.v12p-id b{font:800 28px/1 var(--f-num);color:#16283a;letter-spacing:.14em}.v12p-id b i{display:inline-block;width:1px}
+.v12p-id button{border:0;border-radius:11px;background:linear-gradient(180deg,#22405e,#16283a);color:#fff;font:800 13px var(--f-body);padding:9px 12px;box-shadow:0 3px 0 #0b1724}
+.v12p-id small{display:block;margin-top:7px;font-size:12px;line-height:1.4;color:#6b5a4a}.v12p-id.sm b{font-size:21px}.v12p-id.sm{margin:10px 0 4px}
+.v12p-wa{margin-top:12px!important;width:100%}
+.v12p-como{margin-top:10px;background:#f3f6f9;border-radius:14px;padding:10px 13px;font-size:13px;color:#3a4a53}.v12p-como b{color:#16283a}.v12p-como ol{margin:5px 0 4px;padding-left:18px;display:flex;flex-direction:column;gap:3px}.v12p-como small{font-size:12px;color:#6b7a82}
+.v12p-ft{display:grid;grid-template-columns:1fr 1.25fr;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid #eee3d5}.v12p-ft .cta{margin:0}
+.v12p-in{display:flex;flex-direction:column;gap:6px;margin-top:12px;font:800 11px/1 var(--f-num);letter-spacing:.08em;text-transform:uppercase;color:#6b7a82}
+.v12p-in input{height:58px;border-radius:15px;border:1.5px solid #d6dee6;background:#fbfcfd;text-align:center;font:800 22px var(--f-num);letter-spacing:.12em;color:#16283a;text-transform:uppercase}.v12p-in input:focus{border-color:#f26a1b;outline:0}
+.v12p-fmt{margin:6px 0 0;font-size:12px;color:#6b7a82;text-align:center}
+.v12p-card .v12p-st{display:flex;align-items:center;gap:12px;margin:8px 0 4px}.v12p-card .ic{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;font-size:25px;background:#eef3f8;flex:none}
+.v12p-card .v12p-st b{display:block;font:800 18px var(--f-body);color:#16283a}.v12p-card .v12p-st small{display:block;font-size:13.5px;color:#5d6b74;margin-top:2px}.v12p-card .v12p-st small b{display:inline;font-size:13.5px;color:#16283a}
+.v12p-card .v12p-st.ok .ic{background:#eaf6ef}.v12p-card .v12p-st.al .ic{background:#fff4ea}.v12p-card .v12p-st.al b{color:#c4520f}.v12p-card .v12p-st.vc .ic{background:#fdecec}.v12p-card .v12p-st.vc b{color:#a02222}.v12p-card .v12p-st.il .ic{background:#fff8e1}
+.v12p-mini{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#6b7a82;margin:8px 0 4px}.v12p-mini b{font:800 15px var(--f-num);letter-spacing:.1em;color:#16283a}.v12p-mini button{margin-left:auto;border:1px solid #d9e2ea;background:#fff;border-radius:9px;padding:6px 10px;font:800 12px var(--f-body);color:#16283a;box-shadow:0 2px 0 #e3e9ef}
+.v12p-card .cta{width:100%;margin-top:8px}.v12p-card .linkbtn{display:block;margin:8px auto 0}
+body.ws .v12p-card{display:none}
+.v12p-id small b{font:inherit;font-weight:800;letter-spacing:0;color:#16283a}
 </style>
 </head>
 <body>
@@ -6512,7 +6553,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     if(m.includes("rate limit")||e.status===429)return "Muitas tentativas. Aguarde alguns minutos.";
     if(m.includes("plano_vencido"))return "O período online desta conta acabou. Seus dados continuam no aparelho.";
     if(m.includes("sem_permissao"))return "Esta conta não tem permissão para isso.";
-    if(m.includes("codigo_invalido"))return "Código inválido, vencido ou já usado.";
+    if(m.includes("codigo_outro_id"))return "Este código foi gerado para outro ID de conta. Confira o ID e peça o código certo.";if(m.includes("codigo_invalido"))return "Código inválido, vencido ou já usado.";
     if(m.includes("aceite_pendente"))return "Aceite o termo de privacidade para continuar.";
     if(m.includes("torneio_encerrado"))return "Este torneio já foi encerrado. Peça um código novo ao organizador.";
     if(m.includes("desligado"))return "O organizador desligou este acesso.";
@@ -6615,11 +6656,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     if(!ses||!org){c.innerHTML='<h3>Nuvem · acesso de qualquer lugar</h3><p class="note">Ligue a nuvem para abrir seus torneios em outro celular ou no computador. Os dados que já estão neste aparelho <b>continuam aqui</b>: antes de enviar, o app faz uma cópia de segurança e depois confere tudo.</p><button class="cta" id="nvLigar">Ligar a nuvem</button>';return}
     const mig=LS.get(NVK.mig),pl=info&&info.org;
     c.innerHTML='<h3>Nuvem</h3>'+chip()+(lastErr?'<p class="note" style="color:var(--loss)">'+esc(lastErr)+'</p>':'')+
-      '<p class="note">Conta online: <b>'+esc(ses.email||"")+'</b>'+(pl?'<br>'+esc(pl.nome||"")+' · '+(pl.plano==="online"?"plano online":"período de teste")+(pl.plano_ate?" até "+fmtDia(pl.plano_ate):""):"")+'</p>'+
+      '<p class="note">Conta online: <b>'+esc(ses.email||"")+'</b>'+(pl?'<br>'+esc(pl.nome||"")+' · '+(pl.plano==="ilimitado"?"plano ilimitado (parceiro)":(pl.plano==="online"?"plano online":"período de teste")+(pl.plano_ate?" até "+fmtDia(pl.plano_ate):""))+(window.__s8MeuId?'<br>ID da conta: <b>'+esc(window.__s8MeuId)+'</b>':""):"")+'</p>'+
       (mig==="enviando"?'<p class="note"><b>Envio em andamento.</b> Continua sozinho quando houver internet.</p>':'')+
       '<div class="row2"><button class="cta sm" id="nvAgora">Sincronizar agora</button><button class="cta ghost sm" id="nvSair">Sair da nuvem neste aparelho</button></div>'+
       (stat==="login"?'<button class="cta sm" id="nvLigar">Entrar de novo</button>':'')+
-      (stat==="vencido"||(pl&&!pl.plano_ativo)?'<div class="nv-box"><b>Continuar online</b><p class="note">Fale com a equipe do Super 8 Arena para liberar o plano online. Depois digite o código de liberação aqui.</p><button class="cta sm nv-wa" id="nvWa">Falar no WhatsApp</button><button class="linkbtn" id="nvCod">Tenho um código de liberação</button></div>':'<button class="linkbtn" id="nvCod" style="align-self:flex-start">Tenho um código de liberação</button>')+
+      (stat==="vencido"||(pl&&!pl.plano_ativo)?'<div class="nv-box"><b>Continuar online</b><p class="note">Fale com a equipe do Super 8 Arena para liberar o plano online. Depois digite o código de liberação aqui.</p>'+(window.__s8MeuId?'<p class="v12-id">Seu ID: <b>'+esc(window.__s8MeuId)+'</b> · vai junto na mensagem, para a equipe achar sua conta.</p>':'')+'<button class="cta sm nv-wa" id="nvWa">Falar no WhatsApp</button><button class="linkbtn" id="nvCod">Tenho um código de liberação</button></div>':'<button class="linkbtn" id="nvCod" style="align-self:flex-start">Tenho um código de liberação</button>')+
       '<details class="howto"><summary>Como a nuvem funciona</summary><ol><li><b>O aparelho continua sendo a casa dos dados.</b> Tudo é salvo aqui primeiro e enviado logo depois.</li><li><b>Sem internet</b> o app funciona igual; o que ficou pendente sobe sozinho quando o sinal voltar.</li><li><b>Outro celular ou computador:</b> entre com o mesmo e-mail e senha e seus torneios aparecem.</li><li><b>Se dois aparelhos mexerem no mesmo item</b>, vale o que chegou primeiro na nuvem e a versão do outro aparelho fica guardada em Pontos de restauração.</li></ol></details>'+
       '<button class="linkbtn dim" id="nvDesfazer" style="align-self:flex-start">Desfazer o envio (apagar a cópia na nuvem)</button>'}
 
@@ -6690,7 +6731,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   function desligar(apagouNuvem){ses=null;org="";map={};seq=0;info=null;[NVK.ses,NVK.org,NVK.map,NVK.seq,NVK.mig,NVK.info,NVK.last].forEach(k=>jset(k,null));lastErr="";setStat("off");closeM();
     toast(apagouNuvem?"Cópia na nuvem apagada. Seus dados continuam neste aparelho, como antes.":"Nuvem desligada neste aparelho. Seus dados continuam aqui e na nuvem.")}
   function telaDesfazer(){openM('<div class="nv-m"><h3>Desfazer o envio?</h3><p class="note">Isto <b>apaga a cópia na nuvem</b> desta conta e desliga a nuvem neste aparelho. Os torneios e atletas <b>deste aparelho não mudam</b>. A cópia de segurança “Antes da nuvem” continua em Pontos de restauração.</p><p class="note">Se você usa a mesma conta em outro aparelho, ele vai parar de receber atualizações.</p><p class="note" id="nvErr" style="color:var(--loss)"></p><div class="row2"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="nvDesfazerOk" style="background:var(--loss)">Apagar a cópia na nuvem</button></div></div>')}
-  function telaCodigo(){openM('<div class="nv-m"><h3>Código de liberação</h3><p class="note">Digite o código que a equipe do Super 8 Arena mandou para você.</p><div class="au-form"><label>Código<input id="nvCodIn" autocomplete="off" style="text-transform:uppercase"></label></div><p class="note" id="nvErr" style="color:var(--loss)"></p><div class="row2"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="nvCodOk">Liberar</button></div></div>')}
+  function telaCodigo(){if(window.__s8TelaCodigo)return window.__s8TelaCodigo();openM('<div class="nv-m"><h3>Código de liberação</h3><p class="note">Digite o código que a equipe do Super 8 Arena mandou para você.</p><div class="au-form"><label>Código<input id="nvCodIn" autocomplete="off" style="text-transform:uppercase"></label></div><p class="note" id="nvErr" style="color:var(--loss)"></p><div class="row2"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="nvCodOk">Liberar</button></div></div>')}
 
   // ---------- cliques
   document.addEventListener("click",async e=>{const el=e.target.closest&&e.target.closest("#nvLigar,#nvGo,#nvTrocaIn,#nvTrocaNew,#nvNao,#nvEnviar,#nvArquivo,#nvAgora,#nvSair,#nvDesfazer,#nvDesfazer2,#nvDesfazerOk,#nvJuntar,#nvSoNuvem,#nvCod,#nvCodOk,#nvWa,#nvTermo");if(!el)return;const id=el.id;
@@ -6708,8 +6749,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     else if(id==="nvJuntar"){closeM();baixarTudo(false)}
     else if(id==="nvSoNuvem"){closeM();baixarTudo(true)}
     else if(id==="nvCod")telaCodigo();
-    else if(id==="nvCodOk"){const v=($("nvCodIn").value||"").trim();if(!v)return;el.disabled=true;try{info=await rpc("s8_liberar",{p_org:org,p_codigo:v});jset(NVK.info,info);closeM();toast("Plano online liberado até "+fmtDia(info.org.plano_ate));sync("liberou")}catch(x){const er=$("nvErr");if(er)er.textContent=amigavel(x);el.disabled=false}}
-    else if(id==="nvWa"){const a=acct()||{};const msg="Olá! Quero liberar o plano online do Super 8 Arena."+(a.name?" Nome: "+a.name+".":"")+(ses&&ses.email?" E-mail da conta: "+ses.email+".":"");window.open("https://wa.me/5511953525141?text="+encodeURIComponent(msg),"_blank")}});
+    else if(id==="nvCodOk"){const v=($("nvCodIn").value||"").trim();if(!v)return;el.disabled=true;try{info=await rpc("s8_liberar",{p_org:org,p_codigo:v});jset(NVK.info,info);closeM();toast(info.org.plano==="ilimitado"?"Plano ilimitado liberado. Bem-vindo, parceiro!":"Plano online liberado até "+fmtDia(info.org.plano_ate));sync("liberou")}catch(x){const er=$("nvErr");if(er)er.textContent=amigavel(x);el.disabled=false}}
+    else if(id==="nvWa"){if(window.__s8TelaPlano)return window.__s8TelaPlano();const a=acct()||{};const msg="Olá! Quero assinar o plano online do Super 8 Arena (R$ 39,90 por mês)."+(a.name?" Nome: "+a.name+".":"")+(ses&&ses.email?" E-mail da conta: "+ses.email+".":"")+(window.__s8MeuId?" ID da conta: "+window.__s8MeuId+".":"");window.open("https://wa.me/5511953525141?text="+encodeURIComponent(msg),"_blank")}});
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&(e.target.id==="nvPass"||e.target.id==="nvPass2")){const b=$("nvGo");if(b)b.click()}});
 
   // ---------- aviso no sininho e convite na primeira abertura
@@ -7319,6 +7360,83 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       if(ts.length&&ts.some(x=>!x.checked))m.torneios=ts.filter(x=>x.checked).map(x=>x.dataset.v10t);return m};
     acao("ver")}
   window.__s8TorcidaDia=torcidaDia;
+  // ================= V10.12 · plano online (estilo Vetflow Care) + ID da conta =================
+  const fmtD=d=>{if(!d)return "";const x=new Date(d);return x.getFullYear()>=9999?"sem vencimento":x.toLocaleDateString("pt-BR")};
+  const copiaTxt=t=>{try{navigator.clipboard.writeText(t);toast("Copiado")}catch(e){prompt("Copie:",t)}};
+  // ID curto da conta (S8-XXXXX)
+  async function meuId(){try{const N=window.__nv;if(!N||!N.configured()||!N.ses()||!N.org()||NV.WS)return;const r=await N.rpc("s8_meu_id",{p_org:N.org()});let mud=false;if(r&&r.cod&&window.__s8MeuId!==r.cod){window.__s8MeuId=r.cod;LS.set("s8-meu-id",r.cod);mud=true}
+      const i=N.info&&N.info();if(r&&i&&i.org&&r.plano_ate&&(i.org.plano!==r.plano||+new Date(i.org.plano_ate)!==+new Date(r.plano_ate))){i.org.plano=r.plano;i.org.plano_ate=r.plano_ate;try{localStorage.setItem("s8-nv-info",JSON.stringify(i))}catch(e){}mud=true}
+      if(mud){try{N.pinta()}catch(e){}try{planoCard();avisoVenc()}catch(e){}}}catch(e){}}
+  window.__s8MeuId=LS.get("s8-meu-id")||"";
+  setTimeout(meuId,1500);setInterval(meuId,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)meuId()});
+  // ----- plano: janela "Super 8 Arena Online", janela do código, cartão em Configurações, aviso de vencimento
+  const PRECO="R$ 39,90 por mês";
+  function plano(){const N=window.__nv;if(!N||!N.configured()||!N.ses()||!N.org()||NV.WS)return null;const i=N.info&&N.info();const o=i&&i.org;if(!o||!o.plano_ate)return null;
+    const ate=new Date(o.plano_ate),ilim=o.plano==="ilimitado"||ate.getFullYear()>=9999,dias=Math.ceil((ate-Date.now())/864e5);
+    return {o,ate,ilim,dias,teste:o.plano==="teste",venc:!ilim&&dias<=0}}
+  const dt=d=>d.toLocaleDateString("pt-BR");
+  const diasTx=n=>n<=0?"hoje":n===1?"amanhã":"em "+n+" dias";
+  const restam=n=>n<=0?"vence hoje":(n===1?"Resta <b>1 dia</b>":"Restam <b>"+n+" dias</b>");
+  function waAssinar(P){const a=acct()||{},N=window.__nv,s=N&&N.ses&&N.ses();
+    const m="Olá! Quero assinar o *Super 8 Arena Online* (plano de 1 mês, "+PRECO+")."+(window.__s8MeuId?"\n*ID da conta: "+window.__s8MeuId+"*":"")+(a.name?"\nNome: "+a.name:"")+(s&&s.email?"\nE-mail: "+s.email:"")+(P&&!P.ilim?(P.venc?"\nMeu plano venceu em "+dt(P.ate)+".":"\nMeu plano vence em "+dt(P.ate)+"."):"");
+    window.open("https://wa.me/5511953525141?text="+encodeURIComponent(m),"_blank")}
+  const idCard=(grande)=>window.__s8MeuId?'<div class="v12p-id'+(grande?"":" sm")+'"><span class="l">🔑 ID da sua conta</span><div class="r"><b>'+esc(window.__s8MeuId).split("").join("<i></i>")+'</b><button data-v12cpid="1">📋 Copiar</button></div>'+(grande?'<small>O código de ativação é gerado para <b>este ID</b> e só funciona nesta conta (em qualquer aparelho em que você entrar com ela).</small>':'')+'</div>':'';
+  function faixa(P){if(P.ilim)return '<div class="v12p-fx il">♾️ <span><b>Plano ilimitado de parceiro.</b> Sua conta não vence. Obrigado pela parceria!</span></div>';
+    if(P.venc)return '<div class="v12p-fx vc">⛔ <span><b>Seu plano online venceu em '+dt(P.ate)+'.</b> Seus dados continuam salvos neste aparelho, mas a nuvem parou de sincronizar.</span></div>';
+    if(P.dias<=5)return '<div class="v12p-fx al">🔒 <span><b>Seu plano online vence '+diasTx(P.dias)+'</b> ('+dt(P.ate)+'). Renove para a nuvem não parar.</span></div>';
+    if(P.teste)return '<div class="v12p-fx te">🎁 <span><b>Você está na cortesia de 30 dias.</b> Faltam '+P.dias+' dias (até '+dt(P.ate)+'). Depois, '+PRECO+'.</span></div>';
+    return '<div class="v12p-fx ok">✅ <span><b>Plano online ativo até '+dt(P.ate)+'.</b> Faltam '+P.dias+' dias.</span></div>'}
+  const LIB=[["Backup automático na nuvem","cada placar, torneio e cadastro é copiado para um servidor seguro, fora do celular. Trocou ou perdeu o aparelho, entra na conta e está tudo lá."],
+    ["Vários aparelhos na mesma conta","celular, tablet e computador sincronizados em tempo real."],
+    ["Mesários com acesso próprio","lançam os placares do celular deles, só no torneio que você liberar."],
+    ["Atletas no app","cada atleta entra com o código do grupo e acompanha ranking, temporada e a própria ficha, sem poder mexer no que não é dele."],
+    ["Torcida ao vivo","link e QR Code para quem está assistindo ver jogos e ranking mudando a cada placar."],
+    ["Painel na TV","o placar ao vivo na Smart TV, Chromecast ou TV Box da arena."],
+    ["Todas as futuras atualizações","do Super 8 Arena Online, sem custo a mais."]];
+  function telaPlano(){const P=plano();if(!P)return toast("Ligue a nuvem para ver o plano online.");
+    openM('<div class="nv-m v12p"><div class="v12p-h"><h3>✨ Super 8 Arena Online</h3><button class="x" data-mclose="1" aria-label="Fechar">✕</button></div>'+faixa(P)+
+      '<p class="v12p-t">O que o plano online libera:</p><ul class="v12p-l">'+LIB.map(([b,t])=>'<li><i>✓</i><span><b>'+b+'</b>: '+t+'</span></li>').join("")+'</ul>'+
+      '<p class="v12p-off">Sem o plano, o app continua funcionando completo <b>neste aparelho</b> (modo offline). Nada se perde.</p>'+
+      (P.ilim?idCard(true)+'<button class="cta ghost" data-mclose="1">Fechar</button></div>':
+      '<p class="v12p-k">Escolha seu plano</p><div class="v12p-pl"><button class="on">1 mês<small>R$ 39,90</small></button><button disabled>6 meses<small>em breve</small></button><button disabled>12 meses<small>em breve</small></button></div>'+
+      idCard(true)+
+      '<button class="cta eq-wa v12p-wa" data-v12ass="1">'+WA_IC+'Assinar pelo WhatsApp do Super 8 Arena</button>'+
+      '<div class="v12p-como"><b>Como funciona</b><ol><li>Toque no botão verde e envie a mensagem. Ela já vai com o seu ID.</li><li>Depois do pagamento, a equipe manda o <b>código de ativação</b> no seu WhatsApp.</li><li>Toque em <b>Ativar plano</b> e digite o código.</li></ol><small>O tempo do plano começa a contar na ativação. Os dias que faltam aparecem em Configurações.</small></div>'+
+      '<div class="v12p-ft"><button class="cta ghost" data-mclose="1">Agora não</button><button class="cta" data-v12cod="1">🔑 Ativar plano</button></div></div>'))}
+  // janela separada para digitar o código
+  const mascaraCod=v=>{let c=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(c&&!/^S(8|$)/.test(c))return String(v||"").toUpperCase().replace(/\s+/g,"");if(c==="S")return "S";if(c.startsWith("S8"))c=c.slice(2);let pre="S8-";if(c.startsWith("ILIM")){pre="S8-ILIM-";c=c.slice(4)}c=c.slice(0,8);return c?pre+(c.length>4?c.slice(0,4)+"-"+c.slice(4):c):(String(v||"").trim()?pre:"")};
+  async function telaCodigo2(){const P=plano();
+    openM('<div class="nv-m v12p"><div class="v12p-h"><h3>🔑 Ativar plano online</h3><button class="x" data-mclose="1" aria-label="Fechar">✕</button></div>'+
+      '<p class="note">Digite o <b>código de ativação</b> que a equipe do Super 8 Arena mandou no seu WhatsApp.</p>'+idCard(false)+
+      '<label class="v12p-in"><span>Código de ativação</span><input id="nvCodIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="S8-XXXX-XXXX"></label>'+
+      '<p class="v12p-fmt">Formato: S8-XXXX-XXXX · parceiros: S8-ILIM-XXXX-XXXX. Os traços entram sozinhos.</p><p class="note" id="nvErr" style="color:var(--loss)"></p>'+
+      '<div class="v12p-ft"><button class="cta ghost" data-v12plano="1">Voltar</button><button class="cta" id="nvCodOk">Ativar plano</button></div>'+
+      (P&&!P.ilim?'<button class="linkbtn" data-v12ass="1">Ainda não tenho código: pedir pelo WhatsApp</button>':'')+
+      '<div id="v12Hist"></div></div>');
+    const i=$("nvCodIn");i.oninput=()=>{const v=mascaraCod(i.value);if(v!==i.value)i.value=v;const er=$("nvErr");if(er)er.textContent=""};i.focus();
+    try{const N=window.__nv;const L=await N.rpc("s8_meus_codigos",{p_org:N.org()})||[];const hb=$("v12Hist");if(hb&&L.length)hb.innerHTML='<p class="v12p-k">Códigos já usados nesta conta</p>'+L.map(x=>'<div class="v12-hrow"><b>'+esc(x.codigo)+'</b><small>'+(x.ilimitado?"♾️ ilimitado":"+"+x.dias+" dias")+' · '+fmtD(x.usado_em)+'</small></div>').join("")}catch(e){}}
+  window.__s8TelaCodigo=telaCodigo2;window.__s8TelaPlano=telaPlano;
+  // cartão "Super 8 Arena Online" em Configurações
+  let idT=0;function planoCard(){const c=$("nvCard"),P=plano();if(P&&!window.__s8MeuId&&Date.now()-idT>8000){idT=Date.now();meuId()}const old=$("v12Plano");if(!c||!P||c.hidden){if(old)old.remove();return}
+    let b=old;if(!b){b=document.createElement("div");b.id="v12Plano";b.className="card v12p-card"}
+    if(b.nextElementSibling!==c)c.parentNode.insertBefore(b,c);
+    const st=P.ilim?["il","♾️","Ilimitado · parceiro","Sua conta não vence"]:P.venc?["vc","⛔","Plano vencido","Venceu em "+dt(P.ate)+" · a nuvem está pausada"]:
+      [P.dias<=5?"al":P.teste?"te":"ok",P.teste?"🎁":"✨",P.teste?"Cortesia ativa · 30 dias":"Online ativo · 1 mês","⏳ "+restam(P.dias)+" · expira "+dt(P.ate)];
+    const h='<span class="eyebrow">✨ Super 8 Arena Online</span><div class="v12p-st '+st[0]+'"><span class="ic">'+st[1]+'</span><div><b>'+st[2]+'</b><small>'+st[3]+'</small></div></div>'+
+      (window.__s8MeuId?'<div class="v12p-mini">ID da conta <b>'+esc(window.__s8MeuId)+'</b><button data-v12cpid="1">Copiar</button></div>':'')+
+      (P.ilim?'<button class="cta ghost" data-v12plano="1">Ver o que o plano libera</button>':'<button class="cta" data-v12plano="1">🔄 '+(P.venc?"Reativar plano":P.teste?"Assinar plano":"Renovar plano")+'</button><button class="linkbtn" data-v12cod="1">Já tenho um código</button>');
+    if(b.dataset.h!==h){b.dataset.h=h;b.innerHTML=h}}
+  document.addEventListener("click",e=>{const t=e.target;if(t.closest("[data-v12ass]"))waAssinar(plano());if(t.closest("[data-v12cod]"))telaCodigo2();if(t.closest("[data-v12plano]"))telaPlano();if(t.closest("[data-v12cpid]"))copiaTxt(window.__s8MeuId)});
+  {const mv=$("v-more");if(mv)new MutationObserver(()=>{try{const c=$("nvCard"),b=$("v12Plano");if(c&&(!b||b.nextElementSibling!==c))planoCard()}catch(e){}}).observe(mv,{childList:true,subtree:true})}
+  setInterval(()=>{try{planoCard();avisoVenc()}catch(e){}},30000);setTimeout(()=>{try{planoCard();avisoVenc()}catch(e){}},2200);
+  // aviso no Início: faltando 5 dias, no dia e depois de vencido (fecha por hoje)
+  function avisoVenc(){const P=plano(),h=$("v-home");const old=$("v12Venc");if(!P||P.ilim||P.dias>5||!h){if(old)old.remove();return}
+    const k="s8-venc-fechado",hoje=new Date().toISOString().slice(0,10);if(LS.get(k)===hoje){if(old)old.remove();return}
+    let d=old;if(!d){d=document.createElement("div");d.id="v12Venc";h.insertAdjacentElement("afterbegin",d)}
+    d.className="v12-venc "+(P.venc?"vc":"al");
+    const h2='<span class="i">'+(P.venc?"⛔":"⏰")+'</span><div class="x"><b>'+(P.venc?"Seu plano online venceu":"Seu plano online vence "+diasTx(P.dias))+'</b><small>'+(P.venc?"Seus dados estão salvos neste aparelho. Para a nuvem voltar: ":"Quer continuar? ")+PRECO+'.</small><div class="b"><button class="go" data-v12plano="1">'+(P.venc?"Reativar plano":"Renovar plano")+'</button><button class="cod" data-v12cod="1">Tenho um código</button></div></div><button class="fx" aria-label="Fechar">✕</button>';
+    if(d.dataset.h!==h2){d.dataset.h=h2;d.innerHTML=h2;d.querySelector(".fx").onclick=()=>{LS.set(k,hoje);d.remove()}}}
+
   // ================= V10.11 · botão de permissões claro + enviar para todos que faltam (em fila) =================
   const ICO_PERM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6z"/><path d="M9 12l2 2 4-4"/></svg>';
   const ICO_SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
