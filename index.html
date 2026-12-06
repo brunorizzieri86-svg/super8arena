@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.8";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.9";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -2630,7 +2630,7 @@ body.ws #protCard,body.ws #demoCard,body.ws #acctCard,body.ws [data-act="demoexi
 body.ws [data-tmdel],body.ws [data-tmdelcur],body.ws [data-tmdup],body.ws [data-tmpurge],body.ws #reopenT,body.ws [data-cen="mes"]{display:none!important}
 body.ws-mes:not(.perm-editar) [data-tmedit],body.ws-mes:not(.perm-editar) [data-tmeditcur],body.ws-mes:not(.perm-editar) .athbar{display:none!important}
 body.ws-mes:not(.perm-criar) [data-go="v-new"]{display:none!important}
-body.ws-atl [data-go="v-new"],body.ws-atl .stepper,body.ws-atl [data-final],body.ws-atl [data-kom],body.ws-atl #advBox,body.ws-atl .tm-gbar,body.ws-atl [data-tmenu],body.ws-atl .athbar,body.ws-atl #endBox .cta,body.ws-atl [data-cen="games"],body.ws-atl #nextBox .cta,body.ws-atl #v-home [data-go="v-games"].cta{display:none!important}
+body.ws-atl [data-go="v-new"],body.ws-atl:not(.atl-placar) .stepper,body.ws-atl:not(.atl-placar) [data-final],body.ws-atl:not(.atl-placar) [data-kom],body.ws-atl:not(.atl-placar) #advBox,body.ws-atl .tm-gbar,body.ws-atl [data-tmenu],body.ws-atl .athbar,body.ws-atl #endBox .cta,body.ws-atl:not(.atl-placar) [data-cen="games"],body.ws-atl:not(.atl-placar) #nextBox .cta,body.ws-atl:not(.atl-placar) #v-home [data-go="v-games"].cta{display:none!important}
 body.painel-on .tv-btns,body.painel-on .tv-hint{display:none!important}
 body.painel-on .tv .match{pointer-events:none}
 body.painel-on .tv .match-head .go{display:none}
@@ -2642,7 +2642,7 @@ body.ws .dk-cfg,body.ws #wsCard,body.ws #eqCard{display:none!important}
 .ws-conta .ws-lst button small{font-weight:500;font-size:12.5px;color:var(--mut,#6b7d86)}
 .ws-conta .ws-lst button[data-wsvoltar]{background:#fbf3e3}
 body.ws #rulesCard,body.ws #s974PzGrp,body.ws #cfgReset,body.ws #addCat,body.ws #grpAddS,body.ws [data-newg],body.ws .s975strip,body.ws [data-pzon],body.ws [data-pzadd],body.ws [data-pzdel],body.ws [data-pzlogo],body.ws [data-delcat],body.ws [data-s974s8],body.ws [data-cs]{display:none!important}
-body.ws-atl [data-lvid],body.ws-atl [data-athphoto] .cami,body.ws-atl [data-tgt]{display:none!important}
+body.ws-atl:not(.atl-atletas) [data-lvid],body.ws-atl:not(.atl-atletas) [data-athphoto] .cami,body.ws-atl:not(.atl-placar) [data-tgt]{display:none!important}
 body.ws .s974pz input{pointer-events:none;border-color:transparent;background:transparent}
 </style>
 <style id="s978-wai">.wai{display:flex;flex-direction:column;gap:12px}
@@ -2778,6 +2778,65 @@ body.ws #v8CvBtn,body.ws #eqAtLista{display:none!important}
 #v8CvBtn{flex:1 1 100%;height:42px;font-size:14.5px;background:#16283a!important;border-color:#16283a!important;color:#fff!important}
 #v8CvBtn svg{width:20px;height:20px;color:#25D366;margin-right:6px}
 .v8-seg button{white-space:nowrap;font-size:12px;padding:9px 2px}
+</style>
+<style id="s109sec">/* V10.9 · permissões dos atletas */
+body.ws-atl:not(.atl-atletas) #pfEditAth,body.ws-atl #pfCad .telrow,body.ws-atl:not(.atl-atletas) [data-athphoto] .acad-cam,body.ws-atl .athio,body.ws-atl #addAth,body.ws-atl #homeAddAth,body.ws-atl #v8CvBtn{display:none!important}
+body.ws-atl:not(.atl-atletas) [data-athphoto],body.ws-atl:not(.atl-atletas) #pfAvBtn{pointer-events:none}
+body.ws-atl:not(.atl-atletas) #pfPhoto,body.ws-atl:not(.atl-atletas) #pfPhotoRm,body.ws-mes:not(.perm-editar) #pfEditAth,body.ws-mes:not(.perm-editar) #pfPhoto,body.ws-mes:not(.perm-editar) #pfPhotoRm,body.ws-mes #pfCad .telrow{display:none!important}
+body.ws-mes:not(.perm-editar) [data-athphoto],body.ws-mes:not(.perm-editar) #pfAvBtn{pointer-events:none}
+.ws-conta input:disabled,.eq-m input:disabled,.eq-m select:disabled,.eq-m input[readonly]:not([type=checkbox]){background:#eef1f5!important;color:#6b7689!important}
+.v9-perm .v9-pre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:4px 0 10px}
+.v9-perm .v9-pre button{border:1.5px solid #c9d3e3;background:#fff;color:#14233d;border-radius:10px;padding:9px 4px;font:700 12.5px/1.15 inherit;white-space:nowrap}
+.v9-perm .v9-pre button:active{background:#14233d;color:#fff}
+.v9-pbox{border-radius:12px;background:#eef3fa;border:1px solid #d5dfee;padding:9px 12px;margin:8px 0}
+.v9-pbox p{margin:3px 0 0;font-size:13px;color:#2b3a55;line-height:1.35}
+.v9-pbox.no{background:#fff4f1;border-color:#f3d2c7}.v9-pbox.no p{color:#7a2e1a}
+.v9-pgrp{border:1px solid #dde4ef;border-radius:12px;background:#fff;padding:8px 10px;margin:8px 0}
+.v9-pgrp.aj{border-color:#f0c9a8;background:#fffaf5}
+.v9-sw{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid #edf1f7;cursor:pointer}
+.v9-pgrp .eyebrow+.v9-sw{border-top:0}
+.v9-sw input{position:absolute;opacity:0;width:1px;height:1px}
+.v9-sw .t{flex:1;min-width:0}.v9-sw .t b{display:block;font-size:14px;color:#14233d;line-height:1.25}.v9-sw .t small{display:block;font-size:12px;color:#5b6b85;margin-top:2px;line-height:1.3}
+.v9-sw i{flex:0 0 44px;height:26px;border-radius:20px;background:#c9d1de;position:relative;transition:.15s}
+.v9-sw i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:.15s}
+.v9-sw input:checked+.t+i{background:#14233d}.v9-sw input:checked+.t+i:after{left:21px}
+.v9-pgrp.aj .v9-sw input:checked+.t+i{background:#e2540a}
+.v9-tag{font-style:normal;display:inline-block;border-radius:20px;padding:3px 9px;font:800 11px/1.3 inherit;white-space:nowrap;background:#e7edf6;color:#14233d}
+.v9-tag.sm{padding:1px 7px;font-size:10.5px}
+.v9-tag.sv{background:#eceff3;color:#4a5568}.v9-tag.pd{background:#e3ebf7;color:#14233d}.v9-tag.ps{background:#14233d;color:#fff}.v9-tag.aj{background:#e2540a;color:#fff}
+.v9-pbtn{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1.5px solid #c9d3e3;background:#fff;border-radius:14px;padding:11px 12px;margin:8px 0}
+.v9-pbtn span{flex:1;min-width:0}.v9-pbtn b{display:block;color:#14233d;font-size:14.5px}.v9-pbtn small{display:block;color:#5b6b85;font-size:12px;margin-top:2px}
+.v9-cvtopo{display:flex;flex-direction:column;gap:6px;margin:2px 0 6px}
+.v9-fl{display:flex;flex-direction:column;gap:4px;font:700 12.5px/1.3 inherit;color:#14233d}
+.v9-fl small{font-weight:500;color:#5b6b85;font-size:12px}
+.v9-in{display:flex;gap:6px}.v9-in input{flex:1;min-width:0}
+.v9-fl select,.v9-in input{border:1.5px solid #c9d3e3;border-radius:10px;padding:9px 10px;font:600 14px inherit;background:#fff;color:#14233d}
+.v9-pnota{background:#eef3fa;border-radius:10px;padding:8px 10px;color:#14233d!important}
+.wai-dddn{margin:-4px 0 8px!important;font-size:12.5px!important;line-height:1.35;color:#2b3a55!important}
+</style>
+<style id="s109">/* V10.9 · barra de envio para a nuvem */
+.v9-up{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:58;width:min(440px,calc(100% - 20px));display:flex;align-items:center;gap:10px;background:#16283a;color:#fff;border-radius:16px;padding:10px 12px;box-shadow:0 12px 28px -10px rgba(10,20,30,.6)}
+.v9-up[hidden]{display:none}
+.v9-up .ic{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:900;background:rgba(255,255,255,.12)}
+.v9-up .tx{flex:1;min-width:0}.v9-up b{display:block;font-size:14px}.v9-up small{display:block;font-size:12px;color:#c9d6e2;line-height:1.35}
+.v9-up button{background:#fff;color:#16283a;border:0;border-radius:10px;padding:7px 10px;font-weight:800;font-size:12.5px;cursor:pointer;white-space:nowrap}
+.v9-up button.x{background:transparent;color:#c9d6e2;font-size:20px;padding:0 4px}
+.v9-up.ok{background:#1f7a5c}.v9-up.ok .ic{background:#fff;color:#1f7a5c}.v9-up.ok small{color:#dff5ea}
+.v9-up.bad{background:#b3261e}.v9-up.bad .ic{background:#fff;color:#b3261e}.v9-up.bad small{color:#ffe1dc}
+.v9-up.off{background:#8a5a00}.v9-up.off .ic{background:#fff;color:#8a5a00}.v9-up.off small{color:#fff0d1}
+.v9-up .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.3);border-top-color:#ffb36b;animation:v9s .8s linear infinite}
+@keyframes v9s{to{transform:rotate(360deg)}}
+.v9-bar{height:6px;border-radius:9px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:6px}.v9-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9a3d,#f56a12);transition:width .35s}
+.v9-up.ok .v9-bar i{background:#fff}
+.v9-bar.big{height:10px;background:#f1e4d4;margin:8px 0}
+.v9-wait{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}.v9-wait small{color:var(--muted)}
+.v9-eta{margin-top:6px;font-weight:700;color:#33475a}
+@media (min-width:1024px){.v9-up{left:auto;right:20px;transform:none;bottom:20px}}
+/* aviso do Modo Demonstração */
+.v9-demo{text-align:left}.v9-demoi{width:46px;height:46px;border-radius:50%;background:#b3261e;color:#fff;font:900 26px inherit;display:flex;align-items:center;justify-content:center;margin:2px 0 8px}
+.v9-demo .eyebrow{color:#b3261e}.v9-demob{background:#b3261e!important;color:#fff!important}
+.v9-demon{background:#fdecea;border:1px solid #f3c9c3;border-radius:12px;padding:10px 12px;color:#7a1d16}
+.v7-err{background:#fdecea;border:1px solid #f3c9c3;border-radius:12px;padding:10px 12px;color:#7a1d16;margin:8px 0}
 </style>
 </head>
 <body>
@@ -4833,7 +4892,7 @@ function waiOpen(prefill){WAI.ddd=WAI.ddd||waiDDD();const g=curG();
   '<div class="wai-src"><button type="button" class="on" data-waisrc="paste">Colar lista</button><button type="button" data-waisrc="file">Arquivo</button></div>'+
   '<div data-waipane="paste"><textarea id="waiTxt" placeholder="Cole aqui. Exemplos:&#10;Rafa Souza 11 97349-5205&#10;+55 11 98888-1234&#10;Thiago - (11) 99111-2233&#10;Dudu">'+esc(prefill||"")+'</textarea></div>'+
   '<div data-waipane="file" hidden><button type="button" class="wai-file" id="waiFileBtn">'+WAI_UP+'<span><b>Escolher arquivo</b><small>Conversa exportada (.txt), contatos (.vcf) ou planilha (.csv)</small></span></button><p class="wai-fname" id="waiFname"></p></div>'+
-  '<div class="wai-ddd"><label for="waiDdd">DDD para números sem DDD</label><input id="waiDdd" inputmode="numeric" maxlength="2" placeholder="11" value="'+esc(WAI.ddd)+'"></div>'+
+  '<div class="wai-ddd"><label for="waiDdd">DDD só para números sem DDD</label><input id="waiDdd" inputmode="numeric" maxlength="2" placeholder="--" value="'+esc(WAI.ddd)+'"></div><p class="note wai-dddn">Qualquer DDD é aceito: número que já tem DDD de outro estado (21, 31, 85…) entra do jeito que veio. Este campo só completa quem veio sem DDD (vazio = esses ficam sem telefone para você conferir).</p>'+
   '<details class="wai-how"><summary>Como pegar a lista do grupo</summary><ol>'+
   '<li><b>Lista colada:</b> no grupo, peça "manda nome e telefone" ou copie a lista de confirmados e cole aqui. Cada linha com nome, telefone ou os dois.</li>'+
   '<li><b>Conversa exportada:</b> no grupo, toque no nome do grupo › Exportar conversa › Sem mídia. Salve o arquivo e escolha em Arquivo. Vem quem falou, entrou ou foi adicionado.</li>'+
@@ -6189,7 +6248,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
 
   // ---------- conexão
   class NvErr extends Error{constructor(code,msg,status){super(msg);this.code=code;this.status=status||0}}
-  function amigavel(e){const c=String(e&&e.code||""),m=String(e&&e.message||"").toLowerCase();
+  function amigavel(e){const c=String(e&&e.code||""),m=String(e&&e.message||"").toLowerCase();if(m.includes("sem_permissao_campo"))return "O organizador não liberou essa mudança para você. Fale com ele.";if(m.includes("nome_curto"))return "Digite um nome com pelo menos 2 letras.";
     if(c==="offline")return "Sem internet agora. Tudo continua salvo no aparelho.";
     if(c==="invalid_credentials"||m.includes("invalid login"))return "E-mail ou senha incorretos.";
     if(c==="email_not_confirmed"||m.includes("not confirmed"))return "Confirme seu e-mail antes de entrar (veja também o spam).";
@@ -6222,7 +6281,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
 
   // ---------- estado no aparelho
   const salvaMap=()=>{jset(NVK.map,map);LS.set(NVK.seq,String(seq))};
-  const podeEnviar=(k,v)=>{if(!WS)return true;if(WS.papel!=="mesario")return false;const tp=k.slice(0,k.indexOf(":"));return tp==="torneio"||(tp==="atleta"&&!map[k])};
+  let atlRev9=0;const podeEnviar=(k,v)=>{if(!WS)return true;const tp=k.slice(0,k.indexOf(":"));if(WS.papel==="atleta"){const P=window.__atlPerm||{};return (tp==="torneio"&&!!P.placar&&!!map[k])||(tp==="atleta"&&!!P.atletas)}if(WS.papel!=="mesario")return false;return tp==="torneio"||(tp==="atleta"&&!map[k])};
   function pendentes(){if(!org||!ses||st.demo)return 0;let n=0;const e=ents(st);e.forEach((v,k)=>{const m=map[k];if((!m||m.h!==hOf(v))&&podeEnviar(k,v))n++});if(!WS)Object.keys(map).forEach(k=>{if(!e.has(k))n++});return n}
   function aplicar(novo,msg){if(!novo||!Array.isArray(novo.groups)||!novo.groups.length)return false;
     applying=true;try{st=novo;if(!st.ts)st.ts=[];if(!st.season||!G(st.season.gid))st.season={gid:st.groups[0].id,per:"season"};if(st.cur&&!st.ts.some(t=>t.id===st.cur))st.cur=st.ts[0]?st.ts[0].id:null;
@@ -6230,25 +6289,26 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     try{renderAll();if($("tv").classList.contains("on"))renderTV()}catch(e){}if(msg)toast(msg);return true}
 
   // Envia o que mudou. prog(tipo,feitos,total) mostra o andamento.
-  async function enviar(prog){if(WS&&WS.papel!=="mesario")return {enviados:0,conflitos:0};const e=ents(st),fila=[],negs=[];
+  const prog9=(a,b)=>{try{window.__nvProgEv&&window.__nvProgEv(a,b)}catch(_){}};
+  async function enviar(prog){if(WS&&WS.papel!=="mesario"&&WS.papel!=="atleta")return {enviados:0,conflitos:0};const e=ents(st),fila=[],negs=[];
     e.forEach((v,k)=>{const h=hOf(v),m=map[k];if(!m||m.h!==h){const [tp,id]=split(k);fila.push({k,tipo:tp,id,dados:v,h,base:m?m.rev:0})}});
     if(!WS)Object.keys(map).forEach(k=>{if(!e.has(k)){const [tp,id]=split(k);fila.push({k,tipo:tp,id,h:"apagado",apagado:true,base:map[k].rev})}});
-    if(WS){for(let i=fila.length-1;i>=0;i--)if(!podeEnviar(fila[i].k))fila.splice(i,1)}
+    if(WS){for(let i=fila.length-1;i>=0;i--)if(!podeEnviar(fila[i].k)){if(WS.papel==="atleta"){const kk=fila[i].k,tp9=kk.slice(0,kk.indexOf(":"));(window.__atlRevKeys=window.__atlRevKeys||[]).push(kk);if(tp9==="atleta"||tp9==="torneio")atlRev9=Math.max(atlRev9,kk==="atleta:"+WS.aid?1:tp9==="atleta"?2:1)}fila.splice(i,1)}}
     if(!fila.length)return {enviados:0,conflitos:0};
-    fila.sort((a,b)=>KIND_ORDER[a.tipo]-KIND_ORDER[b.tipo]);
+    fila.sort((a,b)=>KIND_ORDER[a.tipo]-KIND_ORDER[b.tipo]);prog9(0,fila.length);
     const tot={},done={};fila.forEach(x=>{tot[x.tipo]=(tot[x.tipo]||0)+1;done[x.tipo]=0});
     let i=0,nconf=0;const confs=[];
     while(i<fila.length){const lote=[];let bytes=0;
-      while(i<fila.length&&lote.length<150){const it=fila[i],sz=it.dados?JSON.stringify(it.dados).length:50;if(lote.length&&bytes+sz>600000)break;lote.push(it);bytes+=sz;i++}
+      while(i<fila.length&&lote.length<25){const it=fila[i],sz=it.dados?JSON.stringify(it.dados).length:50;if(lote.length&&bytes+sz>300000)break;lote.push(it);bytes+=sz;i++}
       const r=await rpc("s8_enviar",{p_org:org,p_itens:lote.map(x=>({tipo:x.tipo,id:x.id,dados:x.dados,h:x.h,base:x.base,apagado:!!x.apagado}))});
       (r.ok||[]).forEach(o=>{const k=o.tipo+":"+o.id;if(o.h==="apagado")delete map[k];else map[k]={rev:o.rev,h:o.h}});
       (r.conflitos||[]).forEach(c=>confs.push(c));(r.negados||[]).forEach(c=>negs.push(c));
-      salvaMap();lote.forEach(x=>done[x.tipo]++);if(prog)lote.forEach(x=>prog(x.tipo,done[x.tipo],tot[x.tipo]))}
+      salvaMap();prog9(i,fila.length);lote.forEach(x=>done[x.tipo]++);if(prog)lote.forEach(x=>prog(x.tipo,done[x.tipo],tot[x.tipo]))}
     if(confs.length){nconf=confs.length;try{await writeSnaps(["pre:"+new Date().toISOString()])}catch(_){}
       const m=ents(st);confs.forEach(c=>{const k=c.tipo+":"+c.id;if(c.apagado){m.delete(k);delete map[k]}else{m.set(k,c.dados);map[k]={rev:c.rev,h:WS?hOf(c.dados):c.h}}});salvaMap();
       aplicar(build(m),nconf===1?"Um item foi alterado em outro aparelho e a versão da nuvem foi usada. A deste aparelho ficou em Pontos de restauração.":nconf+" itens foram alterados em outro aparelho. A versão deste aparelho ficou em Pontos de restauração.")}
     if(negs.length){const m=ents(st);negs.forEach(c=>{const k=c.tipo+":"+c.id;if(c.existe&&!c.apagado&&c.dados){m.set(k,c.dados);map[k]={rev:c.rev,h:hOf(c.dados)}}else{m.delete(k);delete map[k]}});salvaMap();
-      aplicar(build(m),"Algumas mudanças não fazem parte do seu acesso de mesário e foram desfeitas.")}
+      aplicar(build(m),WS&&WS.papel==="atleta"?"Algumas mudanças não fazem parte do que o organizador liberou para você e foram desfeitas.":"Algumas mudanças não fazem parte do seu acesso de mesário e foram desfeitas.")}
     return {enviados:fila.length,conflitos:nconf}}
   const argsRec=desde=>{const a={p_org:org,p_desde:desde,p_limite:200};if(WS)a.p_papel=WS.papel;return a};
   // Recebe o que mudou na nuvem desde a última vez.
@@ -6270,17 +6330,20 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     return {ok:!faltam.length&&!diferentes.length&&!sobrando.length,faltam,diferentes,sobrando,itens:e.size,res:r,jogos,placares}}
 
   // ---------- ciclo de sincronização
-  function setStat(s,err){stat=s;if(err!==undefined)lastErr=err;pinta()}
-  async function sync(motivo){if(!configured()||!ses||!org)return;if(busy){again=true;return}
+  function setStat(s,err){stat=s;if(err!==undefined)lastErr=err;pinta();try{window.__nvStatEv&&window.__nvStatEv(s,lastErr)}catch(_){}}
+  const espera9=[];
+  async function sync(motivo){if(!configured()||!ses||!org)return;if(busy){again=true;return new Promise(r=>espera9.push(r))}
     if(st.demo){setStat("demo");return}
     if(!termoOk()){setStat("termo","");return}
     if(!navigator.onLine){pend=pendentes();setStat("offline");return}
     busy=true;setStat("sync");
-    try{await enviar(null);const r=await receber(null,WS&&WS.papel==="atleta"?{nuvemVence:true}:undefined);if(r.mudou)aplicar(build(r.m),motivo==="abrir"||WS?null:"Atualizado com o que mudou em outro aparelho");
+    try{if(WS&&WS.papel==="atleta"){try{const pp=await rpc("s8_atleta_perm_ver",{p_org:org});if(pp&&pp.minhas&&window.__atlAplica)window.__atlAplica(pp.minhas)}catch(_){if(window.__atlAplica&&!window.__atlPerm)window.__atlAplica({})}}
+      await enviar(null);const r=await receber(null,WS&&WS.papel==="atleta"?{nuvemVence:true}:undefined);if(r.mudou)aplicar(build(r.m),motivo==="abrir"||WS?null:"Atualizado com o que mudou em outro aparelho");
+      if(atlRev9){const av=atlRev9===2;atlRev9=0;map={};seq=0;const r2=await receber(new Map(),{desde:0,nuvemVence:true});aplicar(build(r2.m),av?"Você não tem permissão para editar outros atletas. A mudança foi desfeita.":null)}
       if(!WS&&LS.get(NVK.mig)==="enviando"){const c=await conferir();if(c.ok){LS.set(NVK.mig,"feito");toast("Envio para a nuvem concluído e conferido")}}
       lastOk=Date.now();LS.set(NVK.last,String(lastOk));pend=pendentes();setStat(pend?"pend":"ok","")}
     catch(e){if(e.code==="sessao"){setStat("login",amigavel(e))}else if(WS&&String(e.message).includes("sem_permissao")){setStat("semacesso",WS.papel==="mesario"?"Seu acesso de mesário terminou (o torneio foi encerrado ou o organizador desligou o acesso). Obrigado pela ajuda!":"Seu acesso a este grupo está pausado ou aguardando aprovação do organizador.")}else if(e.code==="offline"){pend=pendentes();setStat("offline")}else if(String(e.message).includes("plano_vencido")){setStat("vencido",amigavel(e))}else setStat("erro",amigavel(e))}
-    finally{busy=false;if(again){again=false;setTimeout(()=>sync("de novo"),400)}}}
+    finally{busy=false;if(again){again=false;setTimeout(()=>sync("de novo"),400)}else{espera9.splice(0).forEach(f=>{try{f()}catch(_){}})}}}
   function kick(){if(applying||!ses||!org)return;clearTimeout(kickT);kickT=setTimeout(()=>sync("salvou"),1500);if(stat==="ok"){pend=1;setStat("pend")}}
   window.__nvKick=kick;
 
@@ -6338,25 +6401,26 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       '<button class="cta" id="nvEnviar" disabled>Enviar meus dados</button><button class="cta ghost" id="nvArquivo">Baixar a cópia de segurança (arquivo)</button><button class="linkbtn" data-mclose="1">Agora não</button></div>');
     writeSnaps(["nuvem:"+new Date().toISOString()]).catch(()=>{}).then(()=>{const b=$("nvBk");if(b)b.innerHTML='<span class="nv-ck">'+IC_OK+'</span><div><b>Cópia de segurança feita</b><small>Salva neste aparelho em Pontos de restauração (“Antes da nuvem”). Se algo der errado, você volta exatamente para como estava.</small></div>';const e=$("nvEnviar");if(e)e.disabled=false})}
   function telaProgresso(){const r=resumo(st);const tipos=[["grupo","Grupos e temporadas"],["atleta","Atletas"+(r.ph?" e fotos":"")+" ("+r.ath+")"],["torneio","Torneios ("+r.ts+")"],["conf","Conferência final"]];
-    openM('<div class="nv-m"><h3 id="nvPct">Enviando… 0%</h3><div class="nv-bar"><i id="nvBar" style="width:0%"></i></div><div class="nv-list ck">'+tipos.map(t=>'<div id="nvL-'+t[0]+'"><span class="nv-ck wait"></span><b>'+t[1]+'</b><span class="nv-n"></span></div>').join("")+'</div>'+
+    openM('<div class="nv-m"><h3 id="nvPct">Enviando… 0%</h3><div class="nv-bar"><i id="nvBar" style="width:0%"></i></div><p class="note v9-eta" id="nvEta">Preparando…</p><div class="nv-list ck">'+tipos.map(t=>'<div id="nvL-'+t[0]+'"><span class="nv-ck wait"></span><b>'+t[1]+'</b><span class="nv-n"></span></div>').join("")+'</div>'+
       '<div class="nv-box"><b>Se a internet cair</b><small>O que já subiu fica guardado e o envio continua sozinho quando o sinal voltar. Pode usar o app normalmente.</small></div>'+
       '<div class="nv-box"><b>Conferência final</b><small>O app baixa de volta o que está na nuvem e compara com o aparelho, item por item (torneios, jogos, placares, atletas). Só conclui se tudo bater.</small></div>'+
       '<p class="note" id="nvMsg"></p><button class="cta ghost" id="nvDesfazer2">Desfazer e voltar como estava</button></div>')}
   async function fazerEnvio(){LS.set(NVK.mig,"enviando");telaProgresso();const tot=ents(st).size+1;let feitos=0;
     const marca=(id,st_,n)=>{const el=$("nvL-"+id);if(!el)return;const c=el.querySelector(".nv-ck");c.className="nv-ck"+(st_==="ok"?"":st_==="run"?" run":" wait");c.innerHTML=st_==="ok"?IC_OK:"";if(n!=null)el.querySelector(".nv-n").textContent=n};
-    const pct=()=>{const p=Math.min(99,Math.round(feitos/tot*100));if($("nvPct"))$("nvPct").textContent="Enviando… "+p+"%";if($("nvBar"))$("nvBar").style.width=p+"%"};
+    const t9=Date.now();const pct=()=>{const p=Math.min(99,Math.round(feitos/tot*100));const el=(Date.now()-t9)/1000,eta=feitos>2&&el>1?Math.max(1,Math.round(el/feitos*(tot-feitos))):null;if($("nvPct"))$("nvPct").textContent="Enviando… "+p+"%";if($("nvEta"))$("nvEta").textContent=eta?"Falta cerca de "+(eta<60?eta+" s":Math.round(eta/60)+" min")+" · "+feitos+" de "+tot+" itens":feitos+" de "+tot+" itens · calculando o tempo…";if($("nvBar"))$("nvBar").style.width=p+"%"};
     busy=true;setStat("sync");
     try{const res=await enviar((tp,d,t)=>{feitos++;pct();if(tp==="geral"||tp==="lixeira")return;marca(tp,d>=t?"ok":"run",d+" de "+t)});
       ["grupo","atleta","torneio"].forEach(id=>marca(id,"ok"));marca("conf","run");if($("nvPct"))$("nvPct").textContent="Conferindo…";
       const c=await conferir();
       if(!c.ok){await enviar(null);const c2=await conferir();if(!c2.ok)throw new NvErr("conf","A conferência encontrou "+(c2.faltam.length+c2.diferentes.length+c2.sobrando.length)+" item(ns) diferente(s). Seus dados continuam no aparelho; toque em Sincronizar agora para tentar de novo.")}
       marca("conf","ok");LS.set(NVK.mig,"feito");seq=0;await receber();lastOk=Date.now();LS.set(NVK.last,String(lastOk));
-      if($("nvPct"))$("nvPct").textContent="Pronto: 100%";if($("nvBar"))$("nvBar").style.width="100%";
+      window.__nvTent9=0;if($("nvEta"))$("nvEta").textContent="Concluído e conferido";if($("nvPct"))$("nvPct").textContent="Pronto: 100%";if($("nvBar"))$("nvBar").style.width="100%";
       const m=$("nvMsg");if(m)m.innerHTML='<b style="color:var(--win,#1d9a5b)">Tudo conferido.</b> '+c.res.ts+' torneios, '+c.jogos+' jogos ('+c.placares+' com placar), '+c.res.ath+' atletas e '+c.res.gr+' grupos estão na nuvem, iguais ao aparelho.';
       const d=$("nvDesfazer2");if(d){d.outerHTML='<button class="cta" data-mclose="1">Concluir</button><button class="linkbtn dim" id="nvDesfazer">Desfazer e voltar como estava</button>'}
       busy=false;pend=0;setStat("ok","")}
     catch(e){busy=false;const m=$("nvMsg");const off=e.code==="offline";if(m)m.innerHTML=off?'<b>Sem internet.</b> O envio parou em '+(($("nvPct")||{}).textContent||"").replace("Enviando… ","")+' e continua sozinho quando o sinal voltar. Pode fechar esta tela.':esc(e.code==="conf"?e.message:amigavel(e));
-      pend=pendentes();setStat(off?"offline":"erro",off?"":amigavel(e))}}
+      pend=pendentes();setStat(off?"offline":"erro",off?"":amigavel(e));if($("nvEta"))$("nvEta").textContent=off?"Parado: sem internet":"Falhou";
+      if(!off&&e.code!=="conf"&&e.code!=="sessao"){const n=(window.__nvTent9=(window.__nvTent9||0)+1);if(n<=3&&m){m.innerHTML+='<br><b>Tentando de novo em 10 s</b> (tentativa '+n+' de 3). O que já subiu não é enviado de novo.';setTimeout(()=>{if($("nvPct"))fazerEnvio()},10000)}else if(m)m.innerHTML+='<br>Tentei 3 vezes. Seus dados continuam no aparelho. Confira a internet e toque em Sincronizar agora em Configurações.'}}}
   async function baixarTudo(substitui){busy=true;setStat("sync");
     try{if(!localVazio(st))await writeSnaps(["nuvem:"+new Date().toISOString()]).catch(()=>{});
       map={};seq=0;const r=await receber(substitui?new Map():ents(st),{desde:0,nuvemVence:true});
@@ -6417,7 +6481,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     const suf="@"+w.papel+"-"+w.org;
     localStorage.setItem("super8-ws-"+w.papel+"-"+w.org,JSON.stringify(s));localStorage.setItem("s8-nv-map"+suf,JSON.stringify(mp));localStorage.setItem("s8-nv-seq"+suf,String(desde));
     localStorage.setItem("s8-ws",JSON.stringify(w));try{localStorage.setItem("s8-tour-done","1")}catch(e){}}
-  window.__nv={rpc,rpcAnon:(fn,x)=>req("/rest/v1/rpc/"+fn,x||{},false),configured,WS,ses:()=>ses,org:()=>org,info:()=>info,sync:m=>sync(m||"manual"),autentica,baixarPara,amigavel,hOf,ents,build,termoOk,ORG_V,stat:()=>stat,pinta};
+  window.__nv={rpc,rpcAnon:(fn,x)=>req("/rest/v1/rpc/"+fn,x||{},false),configured,WS,ses:()=>ses,org:()=>org,info:()=>info,sync:m=>sync(m||"manual"),autentica,baixarPara,amigavel,hOf,ents,build,termoOk,ORG_V,stat:()=>stat,pinta,pend:()=>pendentes(),erro:()=>lastErr,noar:k=>{const v=ents(st).get(k),m=map[k];return !!(v!==undefined&&m&&m.h===hOf(v))}};
 
   // ---------- começo
   const sec=$("protCard");if(sec&&!$("nvCard")){const c=document.createElement("div");c.className="card nv-card";c.id="nvCard";c.hidden=true;sec.parentNode.insertBefore(c,sec)}
@@ -6586,7 +6650,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     const proib=WS.papel==="atleta"
       ?'[data-tmdel],[data-tmdelcur],[data-tmdup],[data-tmpurge],[data-tmpurgego],[data-tmrest],[data-tmedit],[data-tmeditcur],[data-tmenu],[data-tmscore],[data-go="v-new"],.stepper button,[data-final],[data-kom],[data-adv],[data-advgo],#endT2,#endOk,#reopenT,#undoBtn,[data-tmt],[data-tmc],#athPhotoFile,.athbar,[data-cen="games"],[data-cen="mes"],[data-tgt],[data-kside],#kOk,[data-lvid],[data-athphoto],[data-s974s8],[data-cs],[data-delcat],[data-newg],[data-pzon],[data-pzadd],[data-pzdel],[data-pzlogo],[data-s975tofin],[data-s975new],[data-s975gen],[data-s975next],[data-s975put],[data-s975rm],[data-s975slot],[data-s975addath],#cfgReset,#addCat,#addGrpS'
       :'[data-s974s8],[data-cs],[data-delcat],[data-newg],[data-pzon],[data-pzadd],[data-pzdel],[data-pzlogo],[data-s975tofin],[data-s975new],[data-s975gen],[data-s975next],[data-s975put],[data-s975rm],[data-s975slot],[data-s975addath],#cfgReset,#addCat,#addGrpS,[data-tmdel],[data-tmdelcur],[data-tmdup],[data-tmpurge],[data-tmpurgego],[data-tmrest],#reopenT,[data-cen="mes"]'+(per.editar?'':',[data-tmedit],[data-tmeditcur],.athbar')+(per.criar?'':',[data-go="v-new"]');
-    window.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest(proib);if(!el)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    window.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest(window.__s8Proib?window.__s8Proib(proib):proib);if(!el)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
       toast(WS.papel==="atleta"?"Você não tem permissão para editar. Aqui é só para acompanhar (e editar o seu cadastro em Minha conta).":"Seu convite de mesário não inclui isso. Fale com o organizador.")},true)}
 
   // ---------- faixa do espaço (mesário/atleta)
@@ -6635,7 +6699,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     const nome=m.papel==="atleta"?(m.atleta_nome||m.email):m.email;
     const sub=m.papel==="atleta"?esc(m.email||""):'Mesário · '+esc(m.torneio_nome||"torneio")+(m.permissoes&&m.permissoes.editar?' · editar':'')+(m.permissoes&&m.permissoes.criar?' · criar':'');
     const bt=m.status==="pendente"?'<button class="cn-mini ok" data-eqst="ativo" data-m="'+m.membro+'">Aprovar</button><button class="cn-mini" data-eqst="desligado" data-m="'+m.membro+'">Recusar</button>':m.status==="ativo"?'<button class="cn-mini" data-eqst="desligado" data-m="'+m.membro+'">Desligar</button>':m.status==="desligado"?'<button class="cn-mini" data-eqst="ativo" data-m="'+m.membro+'">Religar</button>':'';
-    return '<div class="eq-row"><span class="dk-av sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 21c1.2-4.3 4.6-6.6 8.5-6.6s7.3 2.3 8.5 6.6"/></svg></span><div><b>'+esc(nome||"")+'</b><small>'+sub+'</small></div><span class="eq-st '+st_[0]+'">'+st_[1]+'</span><div class="eq-bt">'+bt+'</div></div>'}
+    return '<div class="eq-row"><span class="dk-av sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 21c1.2-4.3 4.6-6.6 8.5-6.6s7.3 2.3 8.5 6.6"/></svg></span><div><b>'+esc(nome||"")+'</b><small>'+sub+'</small></div><span class="eq-st '+st_[0]+'">'+st_[1]+'</span><div class="eq-bt">'+bt+(m.papel==="atleta"&&m.atleta_id&&m.status==="ativo"?'<button class="cn-mini" data-v9perm="'+esc(m.atleta_id)+'" data-nome="'+esc(nome||"")+'">Permissões</button>':'')+'</div></div>'}
   document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-eqst]");if(!b)return;b.disabled=true;
     try{await NV.rpc("s8_membro_status",{p_org:NV.org(),p_membro:b.dataset.m,p_status:b.dataset.eqst});toast(b.dataset.eqst==="ativo"?"Acesso liberado":"Acesso desligado");cardEquipe(true);const l=$("eqLista");if(l&&$("eqGerar"))$("eqGerar").closest(".eq-m")&&l.querySelectorAll("[data-m='"+b.dataset.m+"']").forEach(x=>x.closest(".eq-row").querySelector(".eq-st").textContent=b.dataset.eqst==="ativo"?"Ativo":"Desligado")}catch(x){toast(NV.amigavel(x));b.disabled=false}});
   document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#eqLigar")){closeM();go("v-more");setTimeout(()=>window.__nvAbrir&&window.__nvAbrir(),300)}});
@@ -6661,11 +6725,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     const {cod,L}=eqCache;const pend=L.filter(m=>m.status==="pendente").length;LS.set("s8-eq-pend",String(pend));
     const nome=(NV.info()&&NV.info().org&&NV.info().org.nome)||"meu grupo";
     const msg="Olá! Agora você pode acompanhar seus resultados no Super 8 Arena: todos os torneios, rankings e temporadas de *"+nome+"*.\n\n1. Abra "+baseURL()+"#convite="+cod+"\n2. Crie seu acesso com e-mail e senha\n3. Código: *"+cod+"*\n\nPara instalar o app no celular: abra o link e, no menu do navegador, toque em *Adicionar à tela inicial*.\nSeu acesso não expira: acompanhe sempre que quiser. Você edita só o seu cadastro e telefones nunca aparecem para os outros atletas.\n\nApp: "+baseURL();
-    c.innerHTML='<h3>Atletas e mesários</h3><p class="note">Com o código da sua conta, cada atleta cria o próprio acesso e acompanha <b>todos</b> os seus torneios, rankings e temporadas. Ele edita só o próprio cadastro e nunca vê telefones dos outros.</p>'+
+    c.innerHTML='<h3>Atletas e mesários</h3><p class="note">Com o código da sua conta, cada atleta cria o próprio acesso e acompanha <b>todos</b> os seus torneios, rankings e temporadas. Ele vê tudo, edita só o que você liberar e nunca vê telefones dos outros.</p>'+
       '<div class="eq-code"><span>Código dos atletas</span><b>'+esc(cod)+'</b><small>vale para todos os torneios da conta</small></div><div class="row2"><button class="cta eq-wa sm" id="eqAtWa">'+WA_IC+'Enviar no WhatsApp</button><button class="cta ghost sm" id="eqAtCp">Copiar convite</button></div>'+
       '<button class="linkbtn" id="eqAtNovo" style="align-self:flex-start">Gerar outro código (o atual para de valer)</button>'+
       (L.length?'<div class="eq-list">'+(pend?'<p class="eq-pend">'+pend+(pend===1?' pedido aguardando':' pedidos aguardando')+' sua aprovação</p>':'')+L.map(linhaMembro).join("")+'</div>':'<p class="note">Ninguém entrou ainda. Mesários são convidados dentro de cada torneio, no botão Mesário.</p>');
-    $("eqAtWa").onclick=()=>wa(msg);$("eqAtCp").onclick=()=>copia(msg);$("eqAtNovo").onclick=async()=>{try{await NV.rpc("s8_codigo_atleta",{p_org:NV.org(),p_novo:true});eqCache=null;cardEquipe(true);toast("Código novo gerado. O anterior parou de valer.")}catch(e){toast(NV.amigavel(e))}}}
+    $("eqAtWa").onclick=()=>wa(window.__s8MsgAtleta?window.__s8MsgAtleta(null,cod):msg);$("eqAtCp").onclick=()=>copia(window.__s8MsgAtleta?window.__s8MsgAtleta(null,cod):msg);$("eqAtNovo").onclick=async()=>{try{await NV.rpc("s8_codigo_atleta",{p_org:NV.org(),p_novo:true});eqCache=null;cardEquipe(true);toast("Código novo gerado. O anterior parou de valer.")}catch(e){toast(NV.amigavel(e))}}}
   async function cardAcessos(){const c=$("wsCard");if(!c)return;if(!cfgOk()){c.hidden=true;return}c.hidden=false;
     let A=[];try{A=JSON.parse(LS.get("s8-nv-acessos")||"[]")}catch(e){}
     const linha=a=>{const ativo=a.status==="ativo",cur=WS&&WS.org===a.org&&WS.papel===a.papel;
@@ -6786,7 +6850,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   const AOMSG={codigo_invalido:"Este convite não vale mais. Peça um novo ao organizador.",torneio_encerrado:"Este torneio já terminou.",acesso_encerrado:"O acompanhamento deste torneio terminou.",
     nome_invalido:"Digite seu nome (2 letras ou mais).",email_invalido:"Confira o e-mail.",telefone_invalido:"Confira o WhatsApp com DDD.",limite_torcida:"Este torneio atingiu o limite de pessoas acompanhando.",
     torneio_nao_sincronizado:"Este torneio ainda não subiu para a nuvem. Espere alguns segundos e tente de novo."};
-  const amig=e=>{const m=String(e&&e.message||e||"");for(const k in AOMSG)if(m.includes(k))return AOMSG[k];return NV.amigavel?NV.amigavel(e):m};
+  const amig=e=>{const m=String(e&&e.message||e||"");if(/PGRST202|Could not find the function|42883|does not exist/i.test(m))return "Falta rodar o arquivo 03_torcida_e_pedidos.sql no Supabase (SQL Editor › New query › cole tudo › Run).";for(const k in AOMSG)if(m.includes(k))return AOMSG[k];return NV.amigavel?NV.amigavel(e):m};
   const soDig=s=>String(s||"").replace(/\D/g,"");
   const fmtTel=s=>{let d=soDig(s);if(d.length>11&&d.startsWith("55"))d=d.slice(2);return d.length===11?"("+d.slice(0,2)+") "+d.slice(2,7)+"-"+d.slice(7):d.length===10?"("+d.slice(0,2)+") "+d.slice(2,6)+"-"+d.slice(6):s||""};
   const waNum=(n,txt)=>{let d=soDig(n);if(d.length<=11)d="55"+d;window.open("https://wa.me/"+d+"?text="+encodeURIComponent(txt),"_blank")};
@@ -6849,7 +6913,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     if(!logado()||!NV.org())return openM('<div class="nv-m"><div class="nv-ic">'+(IC.tv||'')+'</div><h3>Torcida ao vivo</h3><p class="note">Para a torcida acompanhar este torneio pelo celular, ligue a nuvem primeiro. Seus dados continuam no aparelho.</p><button class="cta" id="eqLigar">Ligar a nuvem</button><button class="linkbtn" data-mclose="1">Agora não</button></div>');
     openM('<div class="nv-m eq-m v7-ao"><span class="eyebrow">Torcida ao vivo · só este torneio</span><h3>'+esc(t.name)+'</h3><div id="v7Ao"><p class="note">Carregando…</p></div><button class="linkbtn" data-mclose="1">Fechar</button></div>');
     let R=null;
-    const acao=async(a,mostrar)=>{try{if(a!=="ver")await NV.sync("torcida");R=await NV.rpc("s8_torcida_config",{p_org:NV.org(),p_torneio:tid,p_acao:a,p_mostrar:mostrar||null});desenha()}catch(e){const b=$("v7Ao");if(b)b.insertAdjacentHTML("afterbegin",'<p class="note" style="color:var(--loss)">'+esc(amig(e))+'</p>')}};
+    const acao=async(a,mostrar)=>{try{if(a==="ligar"||a==="trocar")await garantirNaNuvem(tid,$("v7Ao"));else if(a!=="ver")await NV.sync("torcida");R=await NV.rpc("s8_torcida_config",{p_org:NV.org(),p_torneio:tid,p_acao:a,p_mostrar:mostrar||null});desenha()}catch(e){const b=$("v7Ao");if(!b)return;b.innerHTML='<div class="v7-err"><b>Não deu certo</b><br>'+esc(amig(e))+'</div><button class="cta" id="v7DeNovo">Tentar de novo</button>';$("v7DeNovo").onclick=()=>{b.innerHTML='<p class="note">Tentando de novo…</p>';acao(a==="ver"?"ver":a,mostrar)}}};
     const desenha=()=>{const box=$("v7Ao");if(!box)return;
       if(!R.ativo){box.innerHTML='<p class="note">Gere um link e um QR Code para quem quiser acompanhar o ranking e os placares em tempo real. Sem senha e sem aprovação: o convite já libera. A pessoa só coloca nome, e-mail e WhatsApp.</p>'+
         '<ul class="v7-ul"><li>Só vê ranking e jogos deste torneio, nunca dados de ninguém.</li><li>Quando você encerra o torneio, o acesso termina sozinho.</li><li>Dá para trocar o código ou desligar a qualquer hora.</li></ul>'+
@@ -6939,8 +7003,8 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     let cod="",L=[];try{const [c,l]=await Promise.all([NV.rpc("s8_codigo_atleta",{p_org:NV.org()}),NV.rpc("s8_membros_lista",{p_org:NV.org()})]);cod=c.codigo;L=l||[]}catch(e){const b=$("v8Cv");if(b)b.innerHTML='<p class="note" style="color:var(--loss)">'+esc(amig(e))+'</p>';return}
     const dentro={};L.filter(m=>m.papel==="atleta"&&m.atleta_id).forEach(m=>{const k=String(m.atleta_id);dentro[k]=m.status;dentro[k.split("|").pop()]=dentro[k.split("|").pop()]||m.status});
     const nomeOrg=(NV.info()&&NV.info().org&&NV.info().org.nome)||"";const url=baseURL()+"#convite="+cod;
-    const msgUm=a=>"Fala, *"+a.n.split(" ")[0]+"*! 🎾 Você foi convidado para acompanhar"+(nomeOrg?" *"+nomeOrg+"*":" os torneios")+" no Super 8 Arena: temporada, rankings, jogos e o seu desempenho.\n\n👉 "+url+"\nCódigo: *"+cod+"*\n\nEntre usando *este número de WhatsApp*: o app te reconhece na hora, sem precisar esperar aprovação.\nSeu acesso não expira. No celular dá para instalar: no menu do navegador, toque em *Adicionar à tela inicial*.\n\nApp: "+baseURL();
-    const msgGrupo="🎾 Pessoal, agora dá para acompanhar"+(nomeOrg?" *"+nomeOrg+"*":" nossos torneios")+" no Super 8 Arena: temporada, rankings, jogos e o desempenho de cada um.\n\n👉 "+url+"\nCódigo: *"+cod+"*\n\nEntre com o mesmo número de WhatsApp que está no grupo: o app reconhece cada um na hora.\nO acesso não expira. No celular dá para instalar: no menu do navegador, toque em *Adicionar à tela inicial*.\n\nApp: "+baseURL();
+    const msgUm=a=>window.__s8MsgAtleta?window.__s8MsgAtleta(a.n,cod):"Fala, *"+a.n.split(" ")[0]+"*! 🎾 Você foi convidado para acompanhar"+(nomeOrg?" *"+nomeOrg+"*":" os torneios")+" no Super 8 Arena: temporada, rankings, jogos e o seu desempenho.\n\n👉 "+url+"\nCódigo: *"+cod+"*\n\nEntre usando *este número de WhatsApp*: o app te reconhece na hora, sem precisar esperar aprovação.\nSeu acesso não expira. No celular dá para instalar: no menu do navegador, toque em *Adicionar à tela inicial*.\n\nApp: "+baseURL();
+    const msgGrupo=window.__s8MsgAtleta?window.__s8MsgAtleta(null,cod,"grupo"):"🎾 Pessoal, agora dá para acompanhar"+(nomeOrg?" *"+nomeOrg+"*":" nossos torneios")+" no Super 8 Arena: temporada, rankings, jogos e o desempenho de cada um.\n\n👉 "+url+"\nCódigo: *"+cod+"*\n\nEntre com o mesmo número de WhatsApp que está no grupo: o app reconhece cada um na hora.\nO acesso não expira. No celular dá para instalar: no menu do navegador, toque em *Adicionar à tela inicial*.\n\nApp: "+baseURL();
     const vistos=new Set(),A=[];(st.groups||[]).forEach(g=>(g.athletes||[]).forEach(a=>{if(!a||!a.n||vistos.has(g.id+"|"+a.id))return;vistos.add(g.id+"|"+a.id);A.push({a,g,k:g.id+"|"+a.id})}));
     const desenha=()=>{const box=$("v8Cv");if(!box)return;const E=enviados();
       const est=x=>dentro[x.k]==="ativo"||dentro[x.a.id]==="ativo"?"in":dentro[x.k]==="pendente"?"pend":E[x.k]?"env":soDig(x.a.tel).length>=10?"falta":"sem";
@@ -6962,6 +7026,172 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       box.querySelectorAll("[data-v8cp]").forEach(b=>b.onclick=()=>{const x=R.find(y=>y.k===b.dataset.v8cp);if(x)copia(msgUm(x.a))})};
     desenha()}
   window.__s8ConvidarLista=convidarLista;
+  // ================= V10.9 · barra de envio para a nuvem + avisos do Modo Demonstração =================
+  function demoAviso(oque){openM('<div class="nv-m v9-demo"><div class="v9-demoi" aria-hidden="true">!</div><span class="eyebrow">Modo Demonstração ligado</span><h3>A demonstração não gera '+oque+'</h3>'+
+    '<p class="note">O Modo Demonstração mostra torneios <b>de exemplo</b> e fica separado: nada dele vai para a nuvem. Por isso não dá para gerar '+oque+' aqui.</p>'+
+    '<div class="nv-box"><b>Como fazer</b><small>Desligue a demonstração, abra o seu torneio de verdade e toque de novo no botão.</small></div>'+
+    '<button class="cta v9-demob" id="v9DemoOff">Desligar a demonstração</button><button class="linkbtn" data-mclose="1">Agora não</button></div>');
+    $("v9DemoOff").onclick=()=>{closeM();const b=document.querySelector('#demoBar [data-act="demoexit"]');if(b)setTimeout(()=>b.click(),250)}}
+  window.__s8DemoAviso=demoAviso;
+  {const _t=torcida;torcida=function(tid){if(st.demo)return demoAviso("código nem QR para a torcida assistir");return _t.apply(this,arguments)}}
+  {const _m=mesario;mesario=function(){if(st.demo)return demoAviso("código de mesário");return _m.apply(this,arguments)};window.__s8Mesario=mesario}
+  {const _l=linkTV;linkTV=function(){if(st.demo)return demoAviso("link do painel para outra tela");return _l.apply(this,arguments)}}
+  {const _c=convidarLista;convidarLista=function(){if(st.demo)return demoAviso("convite para os atletas");return _c.apply(this,arguments)};window.__s8ConvidarLista=convidarLista}
+  {const _ce=cardEquipe;cardEquipe=async function(){if(st.demo){const c=$("eqCard");if(c&&cfgOk()&&logado()&&!WS){c.hidden=false;c.innerHTML='<h3>Atletas e mesários</h3><p class="note v9-demon"><b>Modo Demonstração ligado:</b> a demonstração não gera convites nem códigos. Desligue a demonstração para convidar atletas e mesários.</p>'}return}return _ce.apply(this,arguments)}}
+
+  // ---------- barra de envio (aparece quando o envio passa de meio segundo, ou quando dá problema)
+  const UP={t0:0,done:0,tot:0,vis:false,timer:null,hide:null,retry:null,fase:""};
+  function upEl(){let e=$("v9Up");if(!e){e=document.createElement("div");e.id="v9Up";e.className="v9-up";e.hidden=true;e.setAttribute("role","status");e.setAttribute("aria-live","polite");document.body.appendChild(e)}return e}
+  function upShow(kind,tit,sub,pct,btn){const e=upEl();clearTimeout(UP.hide);
+    e.className="v9-up "+kind;e.innerHTML='<span class="ic">'+(kind==="ok"?"✓":kind==="bad"?"!":kind==="off"?"⌁":'<i class="spin"></i>')+'</span><div class="tx"><b>'+tit+'</b><small>'+sub+'</small>'+(pct!=null?'<div class="v9-bar"><i style="width:'+pct+'%"></i></div>':'')+'</div>'+(btn?'<button id="v9UpBtn">'+btn+'</button>':'')+'<button class="x" id="v9UpX" aria-label="Fechar">×</button>';
+    e.hidden=false;UP.vis=true;const x=$("v9UpX");if(x)x.onclick=()=>{e.hidden=true;UP.vis=false};
+    const bb=$("v9UpBtn");if(bb)bb.onclick=()=>{clearInterval(UP.retry);upShow("run","Enviando para a nuvem","Tentando agora…",null);NV.sync("manual")}}
+  function upHide(ms){clearTimeout(UP.hide);UP.hide=setTimeout(()=>{const e=$("v9Up");if(e)e.hidden=true;UP.vis=false},ms||0)}
+  const fmtEta=s=>s<60?s+" s":Math.round(s/60)+" min";
+  function upRun(){const p=UP.tot?Math.min(99,Math.round(UP.done/UP.tot*100)):0;const el=(Date.now()-UP.t0)/1000;
+    const eta=UP.done>0&&el>.8?Math.max(1,Math.round(el/UP.done*(UP.tot-UP.done))):null;
+    upShow("run","Enviando para a nuvem · "+p+"%",UP.done+" de "+UP.tot+(UP.tot===1?" item":" itens")+" · "+(eta!=null&&UP.done<UP.tot?"falta cerca de "+fmtEta(eta):UP.done>=UP.tot?"conferindo…":"calculando o tempo…"),p)}
+  if(!WS||WS.papel==="mesario"){
+    window.__nvProgEv=(d,t)=>{if(st.demo||window.__s8Painel)return;if(d===0){UP.t0=Date.now();UP.done=0;UP.tot=t;UP.fase="run";clearTimeout(UP.timer);UP.timer=setTimeout(()=>{if(UP.fase==="run")upRun()},600)}else{UP.done=d;UP.tot=t;if(UP.vis)upRun()}
+      try{window.__v9Ouvir&&window.__v9Ouvir(d,t)}catch(_){}};
+    window.__nvStatEv=(s,err)=>{if(st.demo||window.__s8Painel)return;clearTimeout(UP.timer);
+      if(s==="ok"){const was=UP.vis&&UP.fase==="run";UP.fase="";clearInterval(UP.retry);if(was){upShow("ok","Tudo salvo na nuvem",UP.tot+(UP.tot===1?" item enviado":" itens enviados")+" e conferido"+(UP.tot===1?"":"s")+" · em "+fmtEta(Math.max(1,Math.round((Date.now()-UP.t0)/1000))),100);upHide(2600)}else if(UP.vis&&$("v9Up").classList.contains("bad"))upHide(0)}
+      else if(s==="pend"&&UP.fase!=="run"){/* salvando: some sozinho quando enviar */}
+      else if(s==="offline"){UP.fase="";const n=(NV.pend&&NV.pend())||0;if(n)upShow("off","Sem internet agora",n+(n===1?" alteração aguardando":" alterações aguardando")+". Tudo fica salvo no aparelho e sobe sozinho quando o sinal voltar.",null)}
+      else if(s==="erro"){UP.fase="";let k=15;const pinta=()=>upShow("bad","Não consegui enviar para a nuvem",(err?err+" ":"")+"Seus dados continuam no aparelho. Tentando de novo em "+k+" s.",null,"Tentar agora");pinta();clearInterval(UP.retry);
+        UP.retry=setInterval(()=>{k--;if(k<=0){clearInterval(UP.retry);upShow("run","Enviando para a nuvem","Tentando de novo…",null);NV.sync("de novo")}else if(UP.vis&&$("v9Up").classList.contains("bad"))pinta()},1000)}
+      else if(s==="login"){UP.fase="";upShow("bad","Entre de novo na nuvem",err||"Sua sessão terminou. Abra Configurações › Nuvem e entre de novo. Os dados continuam no aparelho.",null)}
+      else if(s==="vencido"){UP.fase="";upShow("bad","Parte online pausada",err||"",null)}};
+    window.addEventListener("online",()=>{setTimeout(()=>{try{NV.sync("voltou")}catch(_){}},800)})}
+
+  // ---------- torcida: espera o torneio subir para a nuvem (com barra) antes de gerar o link
+  async function garantirNaNuvem(tid,box){const k="torneio:"+tid;if(NV.noar&&NV.noar(k))return;
+    const pinta=(p,tx)=>{if(box)box.innerHTML='<div class="v9-wait"><b>Enviando este torneio para a nuvem…</b><div class="v9-bar big"><i style="width:'+p+'%"></i></div><small>'+tx+'</small></div>'};
+    pinta(5,"Preparando…");const t0=Date.now();window.__v9Ouvir=(d,t)=>{const p=t?Math.max(5,Math.round(d/t*100)):5;const el=(Date.now()-t0)/1000,eta=d>0&&d<t?Math.max(1,Math.round(el/d*(t-d))):null;pinta(p,d+" de "+t+(t===1?" item":" itens")+(eta?" · falta cerca de "+fmtEta(eta):d>=t?" · conferindo…":""))};
+    try{for(let i=0;i<12;i++){await NV.sync("torcida");if(NV.noar&&NV.noar(k))return;const s=NV.stat&&NV.stat();
+        if(s==="offline")throw new Error("Sem internet agora. Conecte e tente de novo.");if(s==="login")throw new Error("Sua sessão na nuvem terminou. Entre de novo em Configurações › Nuvem.");
+        if(s==="erro")throw new Error((NV.erro&&NV.erro())||"Não consegui enviar o torneio para a nuvem.");if(s==="vencido")throw new Error((NV.erro&&NV.erro())||"A parte online está pausada.");
+        pinta(Math.min(95,20+i*7),"Conferindo se chegou…");await new Promise(r=>setTimeout(r,900))}
+      throw new Error("O torneio ainda não chegou na nuvem. Confira a internet e tente de novo.")}
+    finally{window.__v9Ouvir=null}}
+  window.__v9Garantir=garantirNaNuvem;
+
+  // ================= V10.9 · segurança do atleta + permissões por atleta + convite único =================
+  const PERM_PAD={nome:true,foto:true,tel:true,placar:false,atletas:false};
+  const PERM_TX={nome:["Editar o próprio nome e a mão",""],foto:["Trocar a própria foto",""],tel:["Trocar o próprio WhatsApp",""],
+    placar:["Lançar placar dos torneios em andamento","Para quem vai ajudar na mesa. Não cria, não apaga e não encerra torneio."],
+    atletas:["Editar o cadastro dos outros atletas","Nome, sexo, mão, nível e foto. Telefone nunca."]};
+  const permCompleta=p=>Object.assign({},PERM_PAD,p||{});
+  // --- lado do atleta: aplica as permissões que vieram da nuvem
+  function atlAplica(P){if(!WS||WS.papel!=="atleta")return;P=permCompleta(P);window.__atlPerm=P;
+    document.body.classList.toggle("atl-placar",!!P.placar);document.body.classList.toggle("atl-atletas",!!P.atletas);
+    try{LS.set("s8-atlperm:"+WS.org,JSON.stringify(P))}catch(e){}}
+  window.__atlAplica=atlAplica;
+  if(WS&&WS.papel==="atleta"){let c=null;try{c=JSON.parse(LS.get("s8-atlperm:"+WS.org)||"null")}catch(e){}atlAplica(c||{})}
+  // seletores que o atleta não pode tocar (além da lista da V10.2), conforme as permissões
+  const ATL_CAD='#pfEditAth,#pfPhoto,#pfPhotoRm,#pfAvBtn,#athPhGet,#athPhRm,[data-athphoto],#athPhotoFile,[data-lvid],#aeSave,#aeChoose,#aeRemove,#addAth,#homeAddAth,#addCat,#newCat';
+  const ATL_SEMPRE='#pfTel,#waiOpen,#csvIn,#v8CvBtn,.athio button,#cfgReset,#endT2,#endOk,#reopenT';
+  const ATL_PLACAR='[data-tmscore],.stepper button,[data-final],[data-kom],[data-adv],[data-advgo],[data-kside],#kOk,#undoBtn,[data-tgt],[data-cen="games"]';
+  window.__s8Proib=base=>{if(!WS||WS.papel!=="atleta")return base;const P=window.__atlPerm||PERM_PAD;
+    let L=base.split(",").map(s=>s.trim()).filter(Boolean);
+    if(P.placar){const rm=new Set(ATL_PLACAR.split(","));L=L.filter(s=>!rm.has(s))}
+    if(P.atletas){const rm=new Set(ATL_CAD.split(","));L=L.filter(s=>!rm.has(s))}else L=L.concat(ATL_CAD.split(","));
+    return L.concat(ATL_SEMPRE.split(",")).join(",")};
+  if(WS&&WS.papel==="atleta"){
+    // telefone de outro atleta nunca muda pelo aparelho do atleta
+    window.addEventListener("change",e=>{if(e.target&&e.target.id==="pfTel"){e.stopImmediatePropagation();e.preventDefault();toast("Telefone só o organizador muda.")}},true);
+    new MutationObserver(()=>{const t=$("pfTel");if(t&&!t.readOnly){t.readOnly=true;t.disabled=true}const a=$("aeTel");if(a&&!a.disabled){a.disabled=true;a.placeholder="Só o organizador muda"}}).observe(document.body,{childList:true,subtree:true});
+    // Meu cadastro respeita o que o dono liberou
+    document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest('[data-atl="edit"]'))return;setTimeout(async()=>{
+      const pinta=P=>{if(!$("atlN"))return;P=permCompleta(P);
+        $("atlN").readOnly=!P.nome;$("atlHand").disabled=!P.nome;$("atlTel").disabled=!P.tel;
+        const fl=document.querySelector(".atl-fe label");if(fl)fl.hidden=!P.foto;if($("atlSemFoto"))$("atlSemFoto").hidden=!P.foto;
+        const nada=!P.nome&&!P.foto&&!P.tel;$("atlSalvar").hidden=nada;
+        let n=$("v9PermNota");if(!n){n=document.createElement("p");n.id="v9PermNota";n.className="note v9-pnota";$("atlErr").insertAdjacentElement("beforebegin",n)}
+        const tr=[!P.nome&&"nome e mão",!P.foto&&"foto",!P.tel&&"WhatsApp"].filter(Boolean);
+        n.textContent=nada?"O organizador deixou seu acesso só para ver. Para mudar algo no seu cadastro, fale com ele.":tr.length?"Travado pelo organizador: "+tr.join(", ")+".":"";n.hidden=!n.textContent};
+      pinta(window.__atlPerm);
+      try{const r=await NV.rpc("s8_atleta_perm_ver",{p_org:WS.org});if(r&&r.minhas){atlAplica(r.minhas);pinta(r.minhas)}}catch(x){}},60)});
+    try{NV.rpc("s8_atleta_perm_ver",{p_org:WS.org}).then(r=>{if(r&&r.minhas)atlAplica(r.minhas)}).catch(()=>{})}catch(e){}
+  }
+
+  // --- convite único (aba Atletas, Configurações e um por um)
+  const TEMPK="s8-conv-temp";
+  const grupoNome=()=>((NV.info()&&NV.info().org&&NV.info().org.nome)||"").trim();
+  const tempConv=()=>{const id=LS.get(TEMPK);return (st.groups||[]).find(g=>g.id===id)||curG()||(st.groups||[])[0]||{name:""}};
+  function msgAtleta(nome,cod,modo){const url=baseURL()+"#convite="+cod,gn=grupoNome(),tp=tempConv().name||"";
+    const quem=gn?"o *"+gn+"*":"o organizador",oque=tp?"a temporada *"+tp+"*":"os torneios";
+    const fim="\n\n👉 "+url+"\nCódigo: *"+cod+"*\n\n";
+    if(modo==="grupo")return "🎾 Pessoal, "+quem+" convida vocês para acompanhar "+oque+" no Super 8 Arena: rankings, jogos, comparativos e o desempenho de cada um."+fim+
+      "Entre com o *mesmo número de WhatsApp que está no grupo*: o app reconhece cada um na hora, sem esperar aprovação.\nO acesso não expira. No celular dá para instalar: no menu do navegador, toque em *Adicionar à tela inicial*.\n\nApp: "+baseURL();
+    return (nome?"Fala, *"+String(nome).split(" ")[0]+"*!":"Olá!")+" 🎾 "+(gn?"O *"+gn+"*":"O organizador")+" te convidou para acompanhar "+oque+" no Super 8 Arena: rankings, jogos, comparativos e o seu desempenho."+fim+
+      "Entre usando *"+(nome?"este número de WhatsApp":"o seu número de WhatsApp")+"*: o app te reconhece na hora, sem precisar esperar aprovação.\nSeu acesso não expira. No celular dá para instalar: no menu do navegador, toque em *Adicionar à tela inicial*.\n\nApp: "+baseURL()}
+  window.__s8MsgAtleta=msgAtleta;
+
+  // --- módulo de permissões (dono)
+  let PERMS=null;
+  async function permCarrega(f){if(PERMS&&!f)return PERMS;try{const r=await NV.rpc("s8_atleta_perm_ver",{p_org:NV.org()});PERMS={padrao:permCompleta(r.padrao),atletas:r.atletas||{},ok:true}}catch(e){PERMS={padrao:permCompleta(),atletas:{},ok:false,erro:amig(e)}}return PERMS}
+  const permDe=k=>PERMS?permCompleta(Object.assign({},PERMS.padrao,PERMS.atletas[k]||{})):permCompleta();
+  const permRotulo=P=>{P=permCompleta(P);if(P.placar||P.atletas)return ["aj","Ajudante"];if(!P.nome&&!P.foto&&!P.tel)return ["sv","Só ver"];if(P.nome&&P.foto&&P.tel)return ["pd","Próprio cadastro"];return ["ps","Personalizado"]};
+  const PRESETS={so:{nome:false,foto:false,tel:false,placar:false,atletas:false},pad:{nome:true,foto:true,tel:true,placar:false,atletas:false},aj:{nome:true,foto:true,tel:true,placar:true,atletas:true}};
+  function permForm(P){P=permCompleta(P);const ck=k=>'<label class="v9-sw"><input type="checkbox" data-v9p="'+k+'"'+(P[k]?" checked":"")+'><span class="t"><b>'+PERM_TX[k][0]+'</b>'+(PERM_TX[k][1]?'<small>'+PERM_TX[k][1]+'</small>':'')+'</span><i></i></label>';
+    return '<div class="v9-pre"><button data-v9pre="so">Só ver</button><button data-v9pre="pad">Próprio cadastro</button><button data-v9pre="aj">Ajudante</button></div>'+
+      '<div class="v9-pbox"><span class="eyebrow">Sempre liberado</span><p>Ver temporada, rankings, jogos, comparativos entre atletas e o próprio desempenho.</p></div>'+
+      '<div class="v9-pgrp"><span class="eyebrow">O próprio cadastro</span>'+ck("nome")+ck("foto")+ck("tel")+'</div>'+
+      '<div class="v9-pgrp aj"><span class="eyebrow">Para ajudar você (deixe desligado se não for ajudar)</span>'+ck("placar")+ck("atletas")+'</div>'+
+      '<div class="v9-pbox no"><span class="eyebrow">Nunca</span><p>Ver telefones dos outros, apagar, criar ou encerrar torneio, mexer em temporada e configurações.</p></div>'}
+  const permLe=box=>{const P={};box.querySelectorAll("[data-v9p]").forEach(i=>P[i.dataset.v9p]=i.checked);return P};
+  const permLiga=box=>box.querySelectorAll("[data-v9pre]").forEach(b=>b.onclick=()=>{const P=PRESETS[b.dataset.v9pre];box.querySelectorAll("[data-v9p]").forEach(i=>i.checked=!!P[i.dataset.v9p])});
+  const igual=(a,b)=>["nome","foto","tel","placar","atletas"].every(k=>!!a[k]===!!b[k]);
+  async function permSalvar(k,P){const pad=PERMS.padrao;await NV.rpc("s8_atleta_perm_salvar",{p_org:NV.org(),p_atleta:k,p_perm:k&&igual(P,pad)?null:P});
+    if(k){if(igual(P,pad))delete PERMS.atletas[k];else PERMS.atletas[k]=P}else PERMS.padrao=permCompleta(P)}
+  const semSql=e=>/PGRST202|Could not find the function|42883|does not exist/i.test(String(e&&e.message||e||""));
+  const MSG04="Falta rodar o arquivo 04_permissoes_atleta.sql no Supabase (SQL Editor › New query › cole tudo › Run).";
+  async function permTela(k,nome,depois){await permCarrega(true);const P=k?permDe(k):PERMS.padrao;
+    openM('<div class="nv-m eq-m v9-perm"><span class="eyebrow">'+(k?"Permissões deste atleta":"Permissões padrão dos atletas")+'</span><h3>'+(k?esc(nome||"Atleta"):"O que os atletas podem fazer")+'</h3>'+
+      '<p class="note">'+(k?"Vale só para este atleta. O que você marcar aqui passa na frente do padrão.":"Vale para todos os atletas convidados. Dá para mudar um por um depois.")+'</p>'+
+      (PERMS.ok?'':'<div class="v7-err">'+esc(MSG04)+'</div>')+'<div id="v9PF">'+permForm(P)+'</div>'+
+      '<p class="note" id="v9PErr" style="color:var(--loss)"></p><button class="cta" id="v9PSalvar">Salvar permissões</button>'+
+      (k&&PERMS.atletas[k]?'<button class="linkbtn" id="v9PPad">Voltar ao padrão de todos</button>':'')+'<button class="linkbtn" data-mclose="1">Cancelar</button></div>');
+    permLiga($("v9PF"));
+    const fim=()=>{closeM();toast("Permissões salvas. Valem na hora.");if(depois)depois()};
+    $("v9PSalvar").onclick=async()=>{try{await permSalvar(k,permLe($("v9PF")));fim()}catch(e){$("v9PErr").textContent=semSql(e)?MSG04:amig(e)}};
+    if($("v9PPad"))$("v9PPad").onclick=async()=>{try{await permSalvar(k,PERMS.padrao);fim()}catch(e){$("v9PErr").textContent=semSql(e)?MSG04:amig(e)}}}
+  window.__s8PermTela=permTela;
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v9perm]");if(!b)return;e.preventDefault();permTela(b.dataset.v9perm,b.dataset.nome,()=>{try{cardEquipe(true)}catch(x){}})});
+
+  // --- convidar um por um: na hora de enviar, escolhe as permissões daquele atleta
+  window.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-v8env]");if(!b||WS)return;e.preventDefault();e.stopImmediatePropagation();
+    const k=b.dataset.v8env,[gid,aid]=k.split("|"),g=G(gid),a=g&&g.athletes.find(x=>x.id===aid);if(!a)return;
+    let cod="";try{cod=(await NV.rpc("s8_codigo_atleta",{p_org:NV.org()})).codigo}catch(x){return toast(amig(x))}
+    await permCarrega(true);const P=permDe(k);
+    openM('<div class="nv-m eq-m v9-perm"><span class="eyebrow">Convite para o app</span><h3>'+esc(a.n)+'</h3><p class="note">'+esc(a.tel?fmtTel(a.tel):"")+' · escolha o que '+esc(a.n.split(" ")[0])+' pode fazer e envie.</p>'+
+      (PERMS.ok?'':'<div class="v7-err">'+esc(MSG04)+'</div>')+'<div id="v9PF">'+permForm(P)+'</div><p class="note" id="v9PErr" style="color:var(--loss)"></p>'+
+      '<button class="cta eq-wa" id="v9Env">'+WA_IC+'Salvar e enviar no WhatsApp</button><button class="linkbtn" id="v9Volta">Voltar para a lista</button></div>');
+    permLiga($("v9PF"));$("v9Volta").onclick=()=>window.__s8ConvidarLista();
+    $("v9Env").onclick=async()=>{try{if(PERMS.ok)await permSalvar(k,permLe($("v9PF")))}catch(x){if(!semSql(x)){$("v9PErr").textContent=amig(x);return}}
+      waNum(a.tel,msgAtleta(a.n,cod));const E=JSON.parse(LS.get("s8-conv-env")||"{}");E[k]=Date.now();LS.set("s8-conv-env",JSON.stringify(E));setTimeout(()=>window.__s8ConvidarLista(),400)}},true);
+
+  // --- topo da tela de convites: nome do grupo, temporada e permissões padrão
+  {const _cl=window.__s8ConvidarLista;const novo=async function(){await _cl.apply(this,arguments);if(WS)return;await permCarrega(true);
+    const box=$("v8Cv");if(!box)return;const pinta=()=>{let t=$("v9CvTopo");if(!t){t=document.createElement("div");t.id="v9CvTopo";t.className="v9-cvtopo";box.parentNode.insertBefore(t,box)}
+      const G2=st.groups||[],tg=tempConv(),R=permRotulo(PERMS.padrao);
+      t.innerHTML='<label class="v9-fl">Nome do grupo nos convites<span class="v9-in"><input id="v9GNome" maxlength="60" value="'+esc(grupoNome())+'" placeholder="Ex.: Bitelo"><button class="cn-mini ok" id="v9GSalvar">Salvar</button></span><small>Aparece assim: "O <b>'+esc(grupoNome()||"seu grupo")+'</b> te convidou para acompanhar a temporada <b>'+esc(tg.name||"")+'</b>"</small></label>'+
+        (G2.length>1?'<label class="v9-fl">Temporada no convite<select id="v9GTemp">'+G2.map(g=>'<option value="'+esc(g.id)+'"'+(g.id===tg.id?" selected":"")+'>'+esc(g.name)+'</option>').join("")+'</select></label>':'')+
+        '<button class="v9-pbtn" id="v9PPadrao"><span><b>Permissões padrão</b><small>Ao tocar em Enviar, você escolhe as de cada atleta</small></span><em class="v9-tag '+R[0]+'">'+R[1]+'</em></button>';
+      $("v9GSalvar").onclick=async()=>{const v=$("v9GNome").value.trim();if(v.length<2)return toast("Digite o nome do grupo.");try{await NV.rpc("s8_org_nome_salvar",{p_org:NV.org(),p_nome:v});if(NV.info()&&NV.info().org)NV.info().org.nome=v;toast("Nome salvo: "+v);pinta()}catch(e){toast(semSql(e)?MSG04:amig(e))}};
+      if($("v9GTemp"))$("v9GTemp").onchange=ev=>{LS.set(TEMPK,ev.target.value);pinta()};
+      $("v9PPadrao").onclick=()=>permTela(null,null,()=>window.__s8ConvidarLista());
+      box.querySelectorAll(".v8-row").forEach(r=>{const bt=r.querySelector("[data-v8env],[data-v8cp]");const k=bt&&(bt.dataset.v8env||bt.dataset.v8cp);if(!k||r.querySelector(".v9-tag"))return;
+        const x=r.querySelector(".x small");if(x){const R2=permRotulo(permDe(k));x.insertAdjacentHTML("beforeend",' · <em class="v9-tag sm '+R2[0]+'">'+R2[1]+'</em>')}})};
+    pinta();new MutationObserver(()=>{if($("v8Cv")&&!$("v8Cv").querySelector(".v8-row .v9-tag")&&$("v8Cv").querySelector(".v8-row"))pinta()}).observe(box,{childList:true})};
+    window.__s8ConvidarLista=novo;convidarLista=novo;}
+
+  // --- Configurações › Atletas e mesários: botão de permissões padrão
+  {const _ce2=cardEquipe;cardEquipe=async function(){const r=await _ce2.apply(this,arguments);try{const c=$("eqCard");if(c&&!c.hidden&&!$("v9EqPerm")&&$("eqAtWa")){const b=document.createElement("button");b.id="v9EqPerm";b.className="v9-pbtn";
+      await permCarrega();const R=permRotulo(PERMS.padrao);b.innerHTML='<span><b>O que os atletas podem fazer</b><small>Permissões padrão e de cada atleta</small></span><em class="v9-tag '+R[0]+'">'+R[1]+'</em>';
+      b.onclick=()=>permTela(null,null,()=>{cardEquipe(true)});const l=$("eqAtLista")||$("eqAtWa").closest(".row2");l.insertAdjacentElement("afterend",b)}}catch(e){}return r}}
+
   {const io=document.querySelector("#v-ath .athio")||document.querySelector(".athio");if(io&&!$("v8CvBtn")&&!WS){const b=document.createElement("button");b.id="v8CvBtn";b.className="v8-cvbtn";b.innerHTML=WA_IC+"Convidar atletas para o app";b.onclick=()=>convidarLista();io.insertBefore(b,io.firstChild)}}
   {const _ce=cardEquipe;cardEquipe=async function(){const r=await _ce.apply(this,arguments);try{const w=$("eqAtWa");if(w&&!$("eqAtLista")){const b=document.createElement("button");b.id="eqAtLista";b.className="cta v8-eqlista";b.innerHTML="Convidar um por um da lista";b.onclick=()=>convidarLista();w.closest(".row2").insertAdjacentElement("afterend",b)}}catch(e){}return r}}
 
