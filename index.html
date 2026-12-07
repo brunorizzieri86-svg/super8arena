@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.14";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.15";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -3328,6 +3328,85 @@ body.ws .v12p-card{display:none}
 }
 @media(min-width:2044px){#s8aTop{margin-inline:auto}.demobar{max-width:1736px;margin-inline:auto}}
 </style>
+<style id="mobile-premium-v1015">
+/* V10.15 · Acabamento móvel: somente pintura, sem alterar geometria ou navegação. */
+@media(max-width:959px){
+ body{--night:#f5f7f9;--ink:#102b40;--fg:#162e41;--deep:#fff;--deep-2:#eef2f5;--line:#dde3e8;--surface:linear-gradient(180deg,#fff,#f8fafc);--pr-edge:#d9e0e6;--action:linear-gradient(180deg,#ff963b 0%,#f47721 48%,#df5b0e 100%);--pr-navy:linear-gradient(180deg,#23465e,#102e43);--lift:inset 0 1px 0 #fff,0 2px 4px #102b4010,0 9px 20px -15px #102b4055;--pr-lift-hi:inset 0 1px 0 #fff,0 3px 6px #102b4010,0 12px 24px -15px #102b4055;--pr-btn:inset 0 1px 0 #ffffffa6,inset 0 -2px 0 #ab430a50,0 3px 0 #bd4f13,0 7px 13px -6px #c9612160;background:#f5f7f9}
+ .app{background:radial-gradient(ellipse at 100% 10%,#fff9f250,transparent 55%),#f5f7f9}
+ .top{background:linear-gradient(180deg,#fffffffa,#f5f7faf5);border-color:#e0e5ea;box-shadow:0 4px 14px -12px #102b4050}
+ .nav{background:linear-gradient(180deg,#fff,#f4f7fa);border-color:#e1e6ea;box-shadow:0 -8px 28px -20px #102b4066,inset 0 1px 0 #fff}
+ .nav .fab span.ball{background:var(--action);box-shadow:inset 0 2px 0 #ffffffb3,inset 0 -3px 0 #bd4f1340,0 5px 0 #d0a48640,0 9px 18px -8px #bf5b2060}
+ .hbtn.hcfg{background:linear-gradient(180deg,#fff,#f1f4f7)!important;border-color:#d5dee6!important;box-shadow:inset 0 1px 0 #fff,0 2px 0 #cad4dd,0 7px 13px -9px #15324766!important}
+ .hero2{background:linear-gradient(125deg,#f8fafc,#f3f6f8)}
+ .card,.tcard,.acad,.ath-editor,.sheet,.leader,.st3,.table,.match,.howto,.ptsx,.wstep,.more-box{background-color:#fff;border-color:#dce3e9}
+ .tcard,.acad,.card,.st3,.match,.ath-editor,.table{box-shadow:inset 0 1px 0 #fff,0 3px 7px #102b4008,0 10px 20px -16px #102b4055}
+ .sheet,.ath-editor{background:#f7f9fb}
+ .stickbar,.athbar{background:#f5f7f9f5;border-color:#dde4ea}
+ .cta.ghost,.cta2 .cta.ghost,.pdfbtn{background:linear-gradient(180deg,#fff,#eef3f7)!important;border-color:#d2dce5!important;color:#163247!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #dfe7ed,0 3px 0 #cbd5df,0 7px 13px -9px #15324766!important;text-shadow:0 1px 0 #fff}
+ .linkbtn,.cn-mini,.tm-gb,.tkeb,.close,.hero-go,.v11-qbar em,[data-tmp] u,.tm-swap [data-tmchange],.athio button,.v9-pre button,.v11-q .add button{
+  background:linear-gradient(180deg,#fff 0%,#f5f8fb 45%,#e9eff4 100%)!important;border-color:#c9d5df!important;color:#244b65!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #d9e3eb,0 3px 0 #bdcbd7,0 7px 12px -8px #102b4070!important;text-shadow:0 1px 0 #fff}
+ .linkbtn.dim{color:#637586!important;border-color:#d4dce3!important}
+ .linkbtn.reset,.linkbtn.tm-red,.tm-gb.red{background:linear-gradient(180deg,#fff,#fff0ed)!important;border-color:#ecc4bc!important;color:#b94c3b!important;box-shadow:inset 0 1px 0 #fff,0 3px 0 #dbb4ab,0 7px 12px -8px #a8493860!important}
+ .v11-qbar{background:#fff;border-color:#dae2e9;box-shadow:0 4px 12px -10px #102b4060}
+ .v11-qbar em,[data-tmp] u,.match-foot [data-final]{background:linear-gradient(180deg,#ffae68 0%,#f88c3e 42%,#e96918 100%)!important;border-color:#dc6d24!important;color:#fff!important;text-shadow:0 1px 0 #ad4d1b70;box-shadow:inset 0 1px 0 #ffffffa6,inset 0 -1px 0 #bd4f1350,0 3px 0 #bc581f,0 7px 12px -8px #bb5a2266!important}
+ [data-tmp].sw u{background:linear-gradient(180deg,#f1fbf5,#d5eedf)!important;border-color:#a9d6b9!important;color:#247a49!important;box-shadow:inset 0 1px 0 #fff,0 3px 0 #a0cbb0,0 6px 10px -8px #247a4970!important;text-shadow:none}
+ .seg,.opt-group{background:linear-gradient(180deg,#e9eef3,#f4f7fa);border-color:#d8e0e7;box-shadow:inset 0 1px 3px #1632470a}
+ .seg button:not(.on),.chip:not(.on),.rtab:not(.on),.rkc:not(.on),.v8-seg button:not(.on),.v11-sevis .chips button:not(.on),.v11-cmpf button:not(.on),.v11-sug button:not(.on){background:linear-gradient(180deg,#fff,#edf2f6)!important;border-color:#d5dfe7!important;color:#1f3b50!important;box-shadow:inset 0 1px 0 #fff,0 2px 0 #cdd7e0,0 6px 10px -8px #15324766!important}
+ .chip.on,.seg button.on,.rkc.on{background:var(--pr-navy)!important;box-shadow:inset 0 1px 0 #ffffff33,0 3px 0 #0b2334,0 7px 12px -8px #102e4370!important}
+ .rtab.on{background:linear-gradient(180deg,#fff5ea,#ffe2ca);border-color:#ea9959;box-shadow:inset 0 1px 0 #fff,0 2px 0 #daab85,0 6px 12px -9px #cf773a70}
+ .match-head{background:linear-gradient(180deg,#23475f,#143348);border-color:#16374d;color:#f4f8fb}.match-head .st{color:#d1dfe9}.match-head .st.ok{color:#a0e8c0}
+ .team+.team{border-color:#e0e6ec}
+ .match-foot{background:#f8fafc;border-color:#e2e8ed}
+ .team .score{background:linear-gradient(180deg,#fff,#f1f5f8);box-shadow:inset 0 0 0 1px #d9e2e9,inset 0 -2px 0 #b9c8d51a}
+ .stepper button,.nstep button,.nums button:not(.on),.sex-seg button:not(.on),.hand-seg button:not(.on),.lv-seg button:not(.on),.shortcuts button{background:linear-gradient(180deg,#fff,#f5f8fb 50%,#e7eef4)!important;border-color:#cdd9e2!important;color:#24445c!important;box-shadow:inset 0 1px 0 #fff,0 3px 0 #c0ceda,0 6px 10px -8px #102b4070!important}
+ .athio #waiOpen,.athio .v8-cvbtn{background:linear-gradient(180deg,#2bcd72,#1ca756)!important;border-color:#15994c!important;color:#fff!important;text-shadow:0 1px 0 #16844066;box-shadow:inset 0 1px 0 #ffffff70,0 3px 0 #158447,0 7px 12px -9px #15844770!important}
+ .sex-seg button.on,.hand-seg button.on,.lv-seg button.on{background:var(--pr-navy)!important;border-color:#16374d!important;color:#fff!important;box-shadow:inset 0 1px 0 #ffffff30,0 3px 0 #0b2334,0 7px 12px -9px #102b4070!important}
+ .field input,.au-form input,.tm-f input,.telrow input,select,textarea{background-color:#fff;border-color:#d8e1e8!important;box-shadow:inset 0 1px 3px #17364d08}
+ .sex-seg,.hand-seg{background-color:#eaf0f5;border-color:#d8e2e9}
+ .trow.head{background:linear-gradient(180deg,#eff3f7,#e8eef3)!important}
+ .sea-hero{background:linear-gradient(125deg,#14374d,#17a8b2)!important;color:#fff}
+ button:disabled{box-shadow:none!important;text-shadow:none}
+ .linkbtn:active,.cn-mini:active,.tm-gb:active,.tkeb:active,.close:active,.hero-go:active,.stepper button:active,.nstep button:active,.nums button:active{box-shadow:inset 0 2px 4px #102b4020,0 1px 0 #becdd8!important}
+ [data-tmp]:active u,.v11-qbar:active em,.match-foot [data-final]:active{box-shadow:inset 0 2px 4px #ba551b40,0 1px 0 #bc581f!important}
+}
+</style>
+<style id="current-date-and-photo">
+.s8-current-date{display:none}
+@media(max-width:959px){
+ .top-title{position:relative}
+ .top-title .s8-current-date{display:block;position:absolute;top:calc(100% + 3px);left:50%;transform:translateX(-50%);white-space:nowrap;font:600 10px/1.1 var(--f-body);letter-spacing:.02em;color:#607487;text-transform:none;text-shadow:none;pointer-events:none}
+ .hero-art{background-image:url("arena-photo-premium.png")!important;background-size:cover!important;background-position:75% 70%!important;border-radius:14px;mask-image:linear-gradient(90deg,transparent,#0002 42%,#000 78%);-webkit-mask-image:linear-gradient(90deg,transparent,#0002 42%,#000 78%)}
+ .hero-go{background:linear-gradient(180deg,#fff,#f4f8fb 45%,#e5edf4)!important;border-color:#c4d1dd!important;color:#254a65!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 #d8e3ec,0 3px 0 #bacbd9,0 7px 12px -8px #102b4070!important}
+ .hero-go:active{box-shadow:inset 0 2px 4px #102b4020,0 1px 0 #bacbd9!important}
+}
+.s8-date-input{position:relative}
+#nDateDisplay{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ink);font:600 16px var(--f-body)}
+#nDate{box-sizing:border-box;width:100%;min-height:48px;appearance:none;-webkit-appearance:none;padding:12px 14px;border:1.5px solid #d8e1e8;border-radius:13px;background:#fff;color:transparent;-webkit-text-fill-color:transparent;font:600 16px var(--f-body)}
+#nDate::-webkit-calendar-picker-indicator{opacity:1;color:#163247;-webkit-text-fill-color:#163247;cursor:pointer}
+.s8-date-field .s8-date-note{font-size:12px;line-height:1.45;color:var(--muted);margin:0}
+</style>
+<style id="finals-mobile-finish">
+@media(max-width:959px){
+ #s975Fx .s975sl .s5a button:not(.s5xx){background:linear-gradient(180deg,#ffae68,#f88c3e 42%,#e96918)!important;border-color:#dc6d24!important;color:#fff!important;text-shadow:0 1px 0 #ad4d1b70;box-shadow:inset 0 1px 0 #ffffffa6,inset 0 -1px 0 #bd4f1350,0 3px 0 #bc581f,0 7px 12px -8px #bb5a2266!important}
+ #s975Fx .s975sl .s5a button.s5xx{background:linear-gradient(180deg,#fff,#e9eff4);border-color:#c9d5df;color:#506c81;box-shadow:inset 0 1px 0 #fff,0 3px 0 #bdcbd7,0 7px 12px -8px #102b4070}
+ #s975Fx .s974gold{background:linear-gradient(180deg,#ffe595,#edc451 48%,#cca02c);box-shadow:inset 0 1px 0 #fff4c6,inset 0 -1px 0 #a6812640,0 3px 0 #8f7316,0 7px 12px -8px #0009;text-shadow:0 1px 0 #fff4c677}
+ #s975Fx .s974ghost{background:linear-gradient(180deg,#254a64,#15354c);color:#f1d77a!important;border-color:#a99256!important;text-shadow:0 1px 0 #09283c;box-shadow:inset 0 1px 0 #ffffff22,0 3px 0 #09283c,0 7px 12px -8px #0008}
+ #s975Fx .s975cr button{box-shadow:inset 0 1px 0 #ffffff99,0 3px 0 #bccbd8,0 6px 10px -8px #0008}
+ #s975Fx .s975cr button.on{box-shadow:inset 0 1px 0 #fff,0 3px 0 #b39a52,0 6px 10px -8px #0008}
+ #s975Fx button:active{box-shadow:inset 0 2px 4px #102b4030,0 1px 0 #637c8f!important}
+}
+</style>
+<style id="ranking-spacing-v1015">
+/* Respiro das estatísticas e assinatura oficial, somente no celular. */
+@media(max-width:959px){
+ #rankTable .trow{grid-template-columns:26px minmax(0,1fr) repeat(5,clamp(21px,6vw,26px)) 34px 40px;column-gap:4px}
+ #rankTable .trow.sum{grid-template-columns:26px minmax(0,1fr) repeat(6,clamp(20px,5.5vw,24px)) 34px 40px;column-gap:4px}
+ #rankTable .trow.head .c{font-size:11px;letter-spacing:.045em;line-height:1.2}
+ #rankTable .trow .c{font-variant-numeric:tabular-nums}
+ .s8wm::after,.s8sig::after{display:table;width:auto;margin-left:auto;max-width:100%;box-sizing:border-box;white-space:nowrap;padding:7px 12px 7px 34px;background-position:left 12px center;background-size:auto 13px;font:500 10px/14px Barlow,system-ui,sans-serif;letter-spacing:.2px;text-align:right}
+ .s8sig::after{padding-right:2px}
+}
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -3412,6 +3491,7 @@ body.ws .v12p-card{display:none}
       <div><div class="eyebrow">Novo torneio</div><h2>Monte e sorteie</h2></div><div id="s974NewFin"></div>
       <button class="s975strip" data-s975tofin="new" id="s975NewStrip"><span class="s5k">FINALS</span><span class="s5t"><b>Quer fazer uma Finals?</b><small>Escolha os 8 na Temporada, a qualquer momento</small></span><span class="s5go">Montar</span></button>
       <div class="field"><label class="eyebrow" for="nName">Nome do torneio</label><input type="text" id="nName" value="" placeholder="Ex.: Super 8 de quinta" maxlength="24"></div>
+      <div class="field s8-date-field"><label class="eyebrow" for="nDate">Data do torneio</label><div class="s8-date-input"><input type="date" id="nDate" lang="pt-BR" required aria-describedby="nDateNote"><span id="nDateDisplay" aria-hidden="true"></span></div><p class="s8-date-note" id="nDateNote"></p></div>
       <div class="field"><span class="eyebrow">Este torneio soma pontos numa temporada?</span>
         <div class="opt-group" id="seasonChoice">
           <button class="opt" id="optSolo" type="button"><span class="dot"></span><span><b>Torneio único</b><small>Vale só por ele. Tem ranking e pódio próprios, mas não soma em nenhuma temporada.</small></span></button>
@@ -3696,7 +3776,7 @@ const norm=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerC
 function catKey(name){const s=norm(name||"");return /fem|feminin/.test(s)?"f":/masc|masculin/.test(s)?"m":"o"}
 function catColor(name){return ({m:"#2b6cb0",f:"#7c4dcc",o:"#ff6a1f"})[catKey(name)]}
 const uid=p=>p+Math.random().toString(36).slice(2,8);
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
 const addDays=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
 function mkGroup(name,start,end,names){return {id:uid("g"),name,start:start||today(),end:end||addDays(today(),90),athletes:(names||[]).map(n=>({id:uid("a"),n})),cfg:JSON.parse(JSON.stringify(DEFCFG))}}
 const G=id=>st.groups.find(g=>g.id===id);
@@ -3767,6 +3847,24 @@ let STUB=null;
 const T=()=>st.ts.find(t=>t.id===st.cur)||st.ts[0]||stubT();
 function stubT(){const gid=(st.groups[0]||{}).id;if(!STUB||STUB.gid!==gid){STUB=mk({name:"Nenhum torneio",gid,date:today(),fmt:8,court:1,code:"—",seed:1,names:Array(8).fill("—")});STUB.pids=STUB.names.map(()=>[]);STUB.stub=true}return STUB}
 const $=id=>document.getElementById(id);
+let newDateManual=false,currentDateTimer;
+function displayNewDate(){const e=$("nDate"),o=$("nDateDisplay");if(e&&o)o.textContent=/^\d{4}-\d{2}-\d{2}$/.test(e.value)?e.value.split("-").reverse().join("/"):"dd/mm/aaaa"}
+function syncNewTournamentDate(){const el=$("nDate");if(!el)return;if(!newDateManual||!el.value)el.value=today();displayNewDate();const note=$("nDateNote");if(note)note.textContent="Hoje: "+new Date().toLocaleDateString("pt-BR")+". A data e a hora da criação serão registradas ao salvar."}
+function readNewTournamentDate(){syncNewTournamentDate();const el=$("nDate"),v=el&&el.value;if(!v||!/^\d{4}-\d{2}-\d{2}$/.test(v)||!el.checkValidity()){if(el)fieldError("nDate","Informe uma data válida para o torneio.");return null}return v}
+function refreshCurrentDate(){
+ const d=new Date(),date=d.toLocaleDateString("pt-BR"),weekday=d.toLocaleDateString("pt-BR",{weekday:"short"}).replace(/\.$/,"");
+ let indicator=$("s8CurrentDate");const title=document.querySelector(".top-title");
+ if(!indicator&&title){indicator=document.createElement("time");indicator.id="s8CurrentDate";indicator.className="s8-current-date";title.appendChild(indicator)}
+ if(indicator){indicator.dateTime=today();indicator.textContent="Hoje · "+weekday+", "+date;indicator.title=d.toLocaleDateString("pt-BR",{dateStyle:"full"})}
+ const desktop=document.querySelector(".dk-context small");if(desktop)desktop.textContent="Super 8 Arena · Hoje, "+date;
+ syncNewTournamentDate();clearTimeout(currentDateTimer);
+ const midnight=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);currentDateTimer=setTimeout(refreshCurrentDate,Math.max(1000,midnight-d+100));
+}
+$("nDate").addEventListener("input",()=>{newDateManual=true;displayNewDate();clearFieldError($("nDate"))});
+window.addEventListener("pageshow",refreshCurrentDate);window.addEventListener("focus",refreshCurrentDate);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshCurrentDate()});
+refreshCurrentDate();
+
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function handTxt(a){var f=a&&a.sex==="female";return a&&a.hand==="L"?(f?"Canhota":"Canhoto"):a&&a.hand==="R"?(f?"Destra":"Destro"):""}
 function pfTags(a){var t=[];var sx=a.sex==="male"?"Homem":a.sex==="female"?"Mulher":"";if(sx)t.push('<span class="pft">'+sx+'</span>');t.push(a.hand?'<span class="pft hand'+(a.hand==="L"?" l":"")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V12"/><path d="M11 11.5v-7a1.5 1.5 0 0 1 3 0v7"/><path d="M14 11.5v-5a1.5 1.5 0 0 1 3 0v6.5"/><path d="M17 13v-1.5a1.5 1.5 0 0 1 3 0V15a7 7 0 0 1-7 7h-1.2a7 7 0 0 1-5.4-2.6L3.6 16a1.6 1.6 0 0 1 2.4-2.1L8 16"/></svg>'+handTxt(a)+'</span>':'<span class="pft dim">Mão dominante não informada</span>');if(a.lv)t.push('<span class="pft lv">Nível '+a.lv+'</span>');return '<div class="pf-tags">'+t.join("")+'</div>'}
@@ -4067,7 +4165,7 @@ const LOCKMSG="Torneio encerrado. Para corrigir, reabra no Ranking.";
 const draft={mode:"ind",nd:6,mpr:15,duplas:Array(8).fill(""),cat:"",how:"",dfmt:"rr",fmtOk:false,pool:[[],[]],drawn:false,bal:false,wgrp:0,wq:"",gid:"",solo:false,fmt:8,target:6,crit:[{k:"v",on:1},{k:"sg",on:1},{k:"gf",on:1},{k:"h2h",on:1}],names:Array(12).fill("")};
 (function(){try{const r=JSON.parse(localStorage.getItem("s8-regras")||"null");if(r&&r.target)draft.target=Math.max(1,Math.min(15,+r.target));if(r&&Array.isArray(r.crit)&&r.crit.length){const c=r.crit.filter(x=>x&&x.k!=="e"&&["v","sg","gf","h2h"].includes(x.k));if(c.length===4)draft.crit=c.map(x=>({k:x.k,on:x.k==="v"?1:(x.on?1:0)}))}}catch(e){}})();
 function s973SaveRegras(){try{localStorage.setItem("s8-regras",JSON.stringify({target:draft.target,crit:draft.crit.filter(c=>c.k!=="e")}))}catch(e){}}
-function renderNew(){setTimeout(()=>{try{s974PzRender()}catch(e){console.warn(e)}},0);
+function renderNew(){syncNewTournamentDate();setTimeout(()=>{try{s974PzRender()}catch(e){console.warn(e)}},0);
   document.querySelectorAll("#segFmt button").forEach(b=>b.classList.toggle("on",+b.dataset.f===draft.fmt));
   $("fmtHelp").textContent={8:"8 atletas em 2 quadras. Cada um joga 7 vezes, uma com cada parceiro, sem folga.",10:"10 atletas em 2 quadras: a cada rodada 8 jogam e 2 folgam. Cada um joga 8 vezes, folga 2 e faz dupla com 8 parceiros diferentes. São 10 rodadas para todos jogarem o mesmo número de vezes.",12:"12 atletas em 3 quadras. Cada um joga 11 vezes, uma com cada parceiro, sem folga."}[draft.fmt]||"";
   if(draft.solo){draft.gid=soloGroup().id}else if(!G(draft.gid)||G(draft.gid).solo){draft.gid=seasonGroups()[0].id}
@@ -4190,6 +4288,7 @@ $("rulesBtn").addEventListener("click",()=>{const f=dFmt();const R_=SCH(f);const
    "• Jogos: "+ruleTxt(draft)+"\n"+(!koD&&draft.ko&&draft.ko!=="none"?"• Finais: "+koLbl({fmt:draft.mode==="duo"?"D":8,ko:draft.ko})+"\n":"")+"• Campeão por: "+on[0]+"\n• Desempate: "+(on.slice(1).join(" › ")||"—")+"\n"+(koD?"• Eliminação direta: "+(draft.nd-1)+" jogos, quem vence avança\n":"• "+R_.length+" rodadas, "+R_.length*R_[0].length+" jogos, ~"+draft.mpr+" min por rodada\n")+"• Placar lançado logo ao fim de cada jogo\nAcompanhe ao vivo pelo QR na arena.";
   try{navigator.clipboard.writeText(txt).then(()=>toast("Regras copiadas. É só colar no grupo"),()=>toast("No app final isso abre o WhatsApp"))}catch(e){toast("No app final isso abre o WhatsApp")}});
 $("drawBtn").addEventListener("click",()=>{
+  const dateForNew=readNewTournamentDate();if(!dateForNew)return;
   if(draft.mode==="duo")return startDuo();
   {
     const inputs=[...$("slots").querySelectorAll("input")];
@@ -4211,8 +4310,8 @@ $("drawBtn").addEventListener("click",()=>{
     if(++n>9){clearInterval(iv);box.classList.remove("shuffling");
       const duo=draft.mode==="duo";const names=duo?draftPairs().map(pair=>pair.join(" / ")):draft.names.slice(0,draft.fmt).map((x,i)=>(x||"").trim()||"Atleta "+(i+1));
       const name=$("nName").value.trim()||"Torneio "+(st.ts.length+1);
-      s973SaveRegras();const t=mk({name,gid:draft.gid,solo:!!draft.solo,finals:draft.finals?1:undefined,prize:s974PzHas(draft.prize)?JSON.parse(JSON.stringify(draft.prize)):undefined,date:new Date().toISOString().slice(0,10),fmt:dFmt(),mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),quadras:window.__s8QNovo&&window.__s8QNovo(),target:draft.target,sc:draft.sc||"first",ko:duo&&$("directKO").checked?"direct8":draft.ko||"none",category:duo?$("duoCategory").value:undefined,names,crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
-      t.created=new Date().toISOString();const nov=linkPids(t);learn("sorteio");st.ts.unshift(t);st.cur=t.id;save();renderAll();renderNew();go("v-games");
+      s973SaveRegras();const t=mk({name,gid:draft.gid,solo:!!draft.solo,finals:draft.finals?1:undefined,prize:s974PzHas(draft.prize)?JSON.parse(JSON.stringify(draft.prize)):undefined,date:dateForNew,fmt:dFmt(),mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),quadras:window.__s8QNovo&&window.__s8QNovo(),target:draft.target,sc:draft.sc||"first",ko:duo&&$("directKO").checked?"direct8":draft.ko||"none",category:duo?$("duoCategory").value:undefined,names,crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
+      t.created=new Date().toISOString();newDateManual=false;syncNewTournamentDate();const nov=linkPids(t);learn("sorteio");st.ts.unshift(t);st.cur=t.id;save();renderAll();renderNew();go("v-games");
       toast(nov.length?"Duplas sorteadas. "+nov.length+" atleta"+(nov.length>1?"s novos entraram":" novo entrou")+" no grupo "+G(t.gid).name:"Duplas sorteadas. Bom jogo!")}},90);
 });
 
@@ -4459,6 +4558,7 @@ function setSlot(name){const [i,j]=wSlot,P=draftPairs();name=duoClean(name);
   if(duoReady()){toast("Duplas completas");wScroll(".wstep.cur .wpairs + .note")}
 }
 function startDuo(){
+  const dateForNew=readNewTournamentDate();if(!dateForNew)return;
   if(!duoReady())return toast("Termine de montar as duplas primeiro");
   const P=draftPairs().slice(0,draft.nd),g=G(draft.gid);
   if(P.some(p=>!p[0]||!p[1]))return toast("Complete todas as duplas");
@@ -4469,8 +4569,8 @@ function startDuo(){
   setTimeout(()=>{
     $("drawBtn").disabled=false;
     const name=$("nName").value.trim()||"Torneio "+(st.ts.length+1);
-    s973SaveRegras();const t=mk({name,gid:draft.gid,solo:!!draft.solo,finals:draft.finals?1:undefined,prize:s974PzHas(draft.prize)?JSON.parse(JSON.stringify(draft.prize)):undefined,date:new Date().toISOString().slice(0,10),fmt:"D"+draft.nd,mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),quadras:window.__s8QNovo&&window.__s8QNovo(),target:draft.target,sc:draft.sc||"first",ko:draft.dfmt==="ko"?"direct":draft.ko||"none",category:draft.cat,names:P.map(p=>p.join(" / ")),crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
-    t.created=new Date().toISOString();const nov=linkPids(t);const tg=G(t.gid);
+    s973SaveRegras();const t=mk({name,gid:draft.gid,solo:!!draft.solo,finals:draft.finals?1:undefined,prize:s974PzHas(draft.prize)?JSON.parse(JSON.stringify(draft.prize)):undefined,date:dateForNew,fmt:"D"+draft.nd,mpr:draft.mpr,court:Math.max(1,parseInt($("nCourt").value)||1),quadras:window.__s8QNovo&&window.__s8QNovo(),target:draft.target,sc:draft.sc||"first",ko:draft.dfmt==="ko"?"direct":draft.ko||"none",category:draft.cat,names:P.map(p=>p.join(" / ")),crit:JSON.parse(JSON.stringify(draft.crit)),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))});
+    t.created=new Date().toISOString();newDateManual=false;syncNewTournamentDate();const nov=linkPids(t);const tg=G(t.gid);
     (t.pids||[]).forEach(pair=>pair.forEach((id,j)=>{const a=tg&&tg.athletes.find(x=>x.id===id);if(a&&!a.sex)a.sex=sexForSlot(t.category,j)}));
     learn("sorteio");st.ts.unshift(t);st.cur=t.id;
     Object.assign(draft,{cat:"",how:"",dfmt:"rr",fmtOk:false,pool:[[],[]],drawn:false,back:0,wgrp:0,wq:"",duplas:Array(8).fill("")});
@@ -4930,22 +5030,29 @@ $("snapNow").addEventListener("click",async()=>{try{await writeSnaps(["manual:"+
 $("persistBtn").addEventListener("click",async()=>{try{persisted=await navigator.storage.persisted()||await navigator.storage.persist();renderProt();toast(persisted?"O navegador vai preservar os dados do app":"O navegador não liberou a proteção agora")}catch(e){toast("Recurso indisponível neste navegador")}});
 
 // ---------- PDF (ranking final e temporada)
-function loadPDF(){return window.jspdf?Promise.resolve(window.jspdf):new Promise((res,rej)=>{const sc=document.createElement("script");sc.src=window.S8_JSPDF||"https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";sc.onload=()=>res(window.jspdf);sc.onerror=()=>rej(Error("net"));document.head.appendChild(sc)})}
+async function loadPDF(){
+  const script=src=>new Promise((resolve,reject)=>{const el=document.createElement("script");el.src=src;el.onload=resolve;el.onerror=reject;document.head.appendChild(el)});
+  if(!window.jspdf)await script(window.S8_JSPDF||"vendor/jspdf.umd.min.js");
+  if(!window.S8_REPORT_FONTS)await script("vendor/report-fonts.js");
+  return window.jspdf;
+}
 const pdfTxt=x=>String(x).replace(/[–—]/g,"-").replace(/[“”]/g,'"').replace(/[^\x00-\xFF]/g,"");
 async function buildPDF(file,title,sub,body){let J;try{J=await loadPDF()}catch(e){return toast("Precisa de internet na primeira vez para gerar o PDF")}
-  const doc=new J.jsPDF({unit:"mm",format:"a4"});const M=14,W=210;const P={doc,y:0};
-  const head=()=>{for(let _s=0;_s<24;_s++){const _k=_s/23;if(window.__s974finPDF)doc.setFillColor(Math.round(11+18*_k),Math.round(34+29*_k),Math.round(57+39*_k));else doc.setFillColor(Math.round(11+22*_k),Math.round(28+36*_k),Math.round(46+48*_k));doc.rect(0,_s,W,1.05,"F")}if(window.__s974finPDF){doc.setFillColor(241,215,122);doc.rect(0,0,W,.5,"F");doc.setFillColor(201,162,39);doc.rect(0,23.2,W,.8,"F")}else{doc.setFillColor(255,138,61);doc.rect(0,0,W,.5,"F");doc.setFillColor(255,106,31);doc.rect(0,23,W,1.1,"F")}doc.setFillColor(255,226,200);doc.rect(0,24.1,W,.35,"F");var _hx=M;try{var _lg=(acct()||{}).logo;if(_lg){doc.setFillColor(255,106,31);doc.roundedRect(M+.4,3.7,18,18,2.5,2.5,"F");doc.setFillColor(255,255,255);doc.roundedRect(M,3,18,18,2.5,2.5,"F");doc.addImage(_lg,"PNG",M+1.5,4.5,15,15);_hx=M+22}}catch(e){}doc.setTextColor(255,170,110);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setCharSpace&&doc.setCharSpace(.6);doc.text("SUPER 8 ARENA",_hx,9);doc.setCharSpace&&doc.setCharSpace(0);doc.setTextColor(255,255,255);
-    doc.setFontSize(18);doc.text(pdfTxt(title),_hx,18);doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text(pdfTxt(sub),W-M,9,{align:"right"});const oi=ownerInfo();if(oi.name)doc.text(pdfTxt("Organização: "+(oi.arena?oi.arena+" · ":"")+oi.name),W-M,18,{align:"right"});P.y=32;try{window.s8WmHead&&window.s8WmHead(doc,W,M,P)}catch(e){}doc.setTextColor(16,34,44)};
+  const doc=new J.jsPDF({unit:"mm",format:"a4",putOnlyUsedFonts:true});
+  for(const [style,data] of Object.entries(window.S8_REPORT_FONTS)){const name="OpenSans-"+style+".ttf";doc.addFileToVFS(name,data);doc.addFont(name,"S8Report",style)}
+  doc.setFont("S8Report","normal");const M=14,W=210;const P={doc,y:0};
+  const head=()=>{for(let _s=0;_s<24;_s++){const _k=_s/23;if(window.__s974finPDF)doc.setFillColor(Math.round(11+18*_k),Math.round(34+29*_k),Math.round(57+39*_k));else doc.setFillColor(Math.round(11+22*_k),Math.round(28+36*_k),Math.round(46+48*_k));doc.rect(0,_s,W,1.05,"F")}if(window.__s974finPDF){doc.setFillColor(241,215,122);doc.rect(0,0,W,.5,"F");doc.setFillColor(201,162,39);doc.rect(0,23.2,W,.8,"F")}else{doc.setFillColor(255,138,61);doc.rect(0,0,W,.5,"F");doc.setFillColor(255,106,31);doc.rect(0,23,W,1.1,"F")}doc.setFillColor(255,226,200);doc.rect(0,24.1,W,.35,"F");var _hx=M;try{var _lg=(acct()||{}).logo;if(_lg){doc.setFillColor(255,106,31);doc.roundedRect(M+.4,3.7,18,18,2.5,2.5,"F");doc.setFillColor(255,255,255);doc.roundedRect(M,3,18,18,2.5,2.5,"F");doc.addImage(_lg,"PNG",M+1.5,4.5,15,15);_hx=M+22}}catch(e){}doc.setTextColor(255,170,110);doc.setFont("S8Report","bold");doc.setFontSize(8.5);doc.setCharSpace&&doc.setCharSpace(.6);doc.text("SUPER 8 ARENA",_hx,9);doc.setCharSpace&&doc.setCharSpace(0);doc.setTextColor(255,255,255);
+    doc.setFontSize(18);doc.text(pdfTxt(title),_hx,18);doc.setFont("S8Report","normal");doc.setFontSize(9);doc.text(pdfTxt(sub),W-M,9,{align:"right"});const oi=ownerInfo();if(oi.name)doc.text(pdfTxt("Organização: "+(oi.arena?oi.arena+" · ":"")+oi.name),W-M,18,{align:"right"});P.y=32;try{window.s8WmHead&&window.s8WmHead(doc,W,M,P)}catch(e){}doc.setTextColor(16,34,44)};
   P.need=h=>{if(P.y+h>282){doc.addPage();head()}};
   P.podium=L=>{P.need(92);P.h2("Pódio");try{const im=window.s8PodImg(L);doc.addImage(im,"PNG",M,P.y-1,W-2*M,(W-2*M)*820/1820)}catch(e){}P.y+=(W-2*M)*820/1820+6};
-  P.h2=t=>{P.need(12);P.y+=1;doc.setFillColor(242,96,15);doc.roundedRect(M,P.y-4.1,1.5,5,.7,.7,"F");doc.setFont("helvetica","bold");doc.setFontSize(12.5);doc.setTextColor(12,32,51);const _t=pdfTxt(t);doc.text(_t,M+4,P.y);const _w=doc.getTextWidth(_t);doc.setDrawColor(238,222,206);doc.setLineWidth(.3);doc.line(M+4+_w+3,P.y-1.6,W-M,P.y-1.6);doc.setTextColor(16,34,44);P.y+=6.5};
-  P.p=(t,sz)=>{doc.setFont("helvetica","normal");doc.setFontSize(sz||10);doc.splitTextToSize(pdfTxt(t),W-2*M).forEach(l=>{P.need(5);doc.text(l,M,P.y);P.y+=4.6});P.y+=1.5};
+  P.h2=t=>{P.need(12);P.y+=1;doc.setFillColor(242,96,15);doc.roundedRect(M,P.y-4.1,1.5,5,.7,.7,"F");doc.setFont("S8Report","bold");doc.setFontSize(12.5);doc.setTextColor(12,32,51);const _t=pdfTxt(t);doc.text(_t,M+4,P.y);const _w=doc.getTextWidth(_t);doc.setDrawColor(238,222,206);doc.setLineWidth(.3);doc.line(M+4+_w+3,P.y-1.6,W-M,P.y-1.6);doc.setTextColor(16,34,44);P.y+=6.5};
+  P.p=(t,sz)=>{doc.setFont("S8Report","normal");doc.setFontSize(sz||10);doc.splitTextToSize(pdfTxt(t),W-2*M).forEach(l=>{P.need(5);doc.text(l,M,P.y);P.y+=4.6});P.y+=1.5};
   P.table=(cols,rows,highlight,style={})=>{
     const rh=style.rowHeight||7.4, width=W-2*M;
     const podium=[[246,222,153],[218,226,236],[239,204,179]];
     const hdr=()=>{
       doc.setFillColor(...(style.darkHeader?[22,40,58]:[230,237,245]));doc.roundedRect(M,P.y-4.9,width,7.4,2,2,"F");doc.setFillColor(255,106,31);doc.rect(M,P.y+2.3,width,.45,"F");
-      doc.setTextColor(...(style.darkHeader?[255,255,255]:[22,40,58]));doc.setFont("helvetica","bold");doc.setFontSize(8.3);
+      doc.setTextColor(...(style.darkHeader?[255,255,255]:[22,40,58]));doc.setFont("S8Report","bold");doc.setFontSize(8.3);
       let x=M+2;
       for(const c of cols){doc.text(c.h,c.r?x+c.w-3:x,P.y,{align:c.r?"right":"left"});x+=c.w}
       P.y+=7;
@@ -4966,7 +5073,7 @@ async function buildPDF(file,title,sub,body){let J;try{J=await loadPDF()}catch(e
       doc.setDrawColor(228,233,239);doc.setLineWidth(.15);doc.line(M,P.y-4.8+rh,M+width,P.y-4.8+rh);
       let x=M+2;
       cols.forEach((c,k)=>{
-        doc.setFont("helvetica",medal||c.bold?"bold":"normal");
+        doc.setFont("S8Report",medal||c.bold?"bold":"normal");
         doc.setFontSize(c.size||10);
         doc.setTextColor(...(c.color||[16,34,44]));
         const value=pdfTxt(row[k]);
@@ -4979,8 +5086,8 @@ async function buildPDF(file,title,sub,body){let J;try{J=await loadPDF()}catch(e
     try{window.s8WmTbl&&window.s8WmTbl(doc,W,M,P)}catch(e){}doc.setTextColor(16,34,44);P.y+=4;
   };
   head();body(P);
-  const n=doc.getNumberOfPages(),now=new Date();for(let i=1;i<=n;i++){doc.setPage(i);try{window.s8WmPage&&window.s8WmPage(doc,W,M,i,n)}catch(e){}doc.setDrawColor(22,40,58);doc.setLineWidth(.25);doc.line(M,286,W-M,286);doc.setFillColor(255,106,31);doc.rect(M,285.8,18,.6,"F");doc.setLineWidth(.2);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(110,125,134);
-    doc.text(pdfTxt("Gerado em "+now.toLocaleDateString("pt-BR")+" às "+now.toTimeString().slice(0,5)),M,291);if(window.s8WmFoot){window.s8WmFoot(doc,W)}else{doc.setFont("helvetica","bold");var _ft=pdfTxt("Desenvolvido por "+SIGN.name),_tw=doc.getTextWidth(_ft),_lw=4.3,_lh=3.2,_gap=1.8,_gx=(W-(_lw+_gap+_tw))/2;try{if(window.S8_LOGO)doc.addImage(window.S8_LOGO,"PNG",_gx,291-_lh+0.2,_lw,_lh);}catch(e){}doc.text(_ft,_gx+_lw+_gap,291);}doc.setFont("helvetica","normal");doc.text("Página "+i+" de "+n,W-M,291,{align:"right"})}
+  const n=doc.getNumberOfPages(),now=new Date();for(let i=1;i<=n;i++){doc.setPage(i);try{window.s8WmPage&&window.s8WmPage(doc,W,M,i,n)}catch(e){}doc.setDrawColor(22,40,58);doc.setLineWidth(.25);doc.line(M,286,W-M,286);doc.setFillColor(255,106,31);doc.rect(M,285.8,18,.6,"F");doc.setLineWidth(.2);doc.setFont("S8Report","normal");doc.setFontSize(8);doc.setTextColor(110,125,134);
+    doc.text(pdfTxt("Gerado em "+now.toLocaleDateString("pt-BR")+" às "+now.toTimeString().slice(0,5)),M,291);if(window.s8WmFoot){window.s8WmFoot(doc,W)}else{doc.setFont("S8Report","bold");var _ft=pdfTxt("Desenvolvido por "+SIGN.name),_tw=doc.getTextWidth(_ft),_lw=4.3,_lh=3.2,_gap=1.8,_gx=(W-(_lw+_gap+_tw))/2;try{if(window.S8_LOGO)doc.addImage(window.S8_LOGO,"PNG",_gx,291-_lh+0.2,_lw,_lh);}catch(e){}doc.text(_ft,_gx+_lw+_gap,291);}doc.setFont("S8Report","normal");doc.text("Página "+i+" de "+n,W-M,291,{align:"right"})}
   const blob=doc.output("blob");window.__lastPDF=blob;previewPDF(file,blob,title)}
 // ---------- prévia do PDF dentro do app
 function loadPJS(){if(window.pdfjsLib)return Promise.resolve(window.pdfjsLib);const base=window.S8_PDFJS||"https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
@@ -5060,21 +5167,21 @@ var RS_LG={"#":"colocação","J":"jogos disputados","V":"vitórias","E":"empates
 function s973TieExtra(t){return (critOn(t).includes("h2h")?'<p><b>3 ou mais empatados no confronto direto?</b> Contam só os jogos entre eles: quem ganhou mais desses jogos fica na frente.</p>':'')+'<p><b>Ao vivo:</b> cada placar lançado já muda a classificação. A vitória conta quando o jogo termina; a temporada soma quando o torneio é encerrado.</p>'}
 function rsLegend(P,keys,title){const doc=P.doc,M=14,W=210;const L=keys.map(k=>Array.isArray(k)?k:[k,RS_LG[k]||""]);const rows=Math.ceil(L.length/2),h=rows*5.4+11;P.need(h+4);const y=P.y;
   doc.setFillColor(248,246,242);doc.setDrawColor(226,218,206);doc.setLineWidth(.3);doc.roundedRect(M,y,W-2*M,h,2.4,2.4,"FD");
-  doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(12,32,51);doc.text(pdfTxt(title||"Legenda das siglas"),M+4,y+5.6);
-  const cw=(W-2*M-8)/2;L.forEach(([k,v],i)=>{const x=M+4+(i%2)*cw,yy=y+11+Math.floor(i/2)*5.4;doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(242,96,15);doc.text(pdfTxt(k),x,yy);
-    doc.setFont("helvetica","normal");doc.setTextColor(70,84,92);let s=pdfTxt(v);while(s.length>4&&doc.getTextWidth(s)>cw-20)s=s.slice(0,-1);doc.text(s,x+17,yy)});
+  doc.setFont("S8Report","bold");doc.setFontSize(8.5);doc.setTextColor(12,32,51);doc.text(pdfTxt(title||"Legenda das siglas"),M+4,y+5.6);
+  const cw=(W-2*M-8)/2;L.forEach(([k,v],i)=>{const x=M+4+(i%2)*cw,yy=y+11+Math.floor(i/2)*5.4;doc.setFont("S8Report","bold");doc.setFontSize(8);doc.setTextColor(242,96,15);doc.text(pdfTxt(k),x,yy);
+    doc.setFont("S8Report","normal");doc.setTextColor(70,84,92);let s=pdfTxt(v);while(s.length>4&&doc.getTextWidth(s)>cw-20)s=s.slice(0,-1);doc.text(s,x+17,yy)});
   doc.setTextColor(16,34,44);P.y=y+h+6}
 // ---- súmula (texto explicativo da seção)
-function rsNote(P,t){const doc=P.doc;doc.setFont("helvetica","italic");doc.setFontSize(8.8);doc.setTextColor(96,108,116);doc.splitTextToSize(pdfTxt(t),182).forEach(l=>{P.need(5);doc.text(l,14,P.y);P.y+=4.2});P.y+=2.2;doc.setTextColor(16,34,44);doc.setFont("helvetica","normal")}
+function rsNote(P,t){const doc=P.doc;doc.setFont("S8Report","italic");doc.setFontSize(8.8);doc.setTextColor(96,108,116);doc.splitTextToSize(pdfTxt(t),182).forEach(l=>{P.need(5);doc.text(l,14,P.y);P.y+=4.2});P.y+=2.2;doc.setTextColor(16,34,44);doc.setFont("S8Report","normal")}
 // ---- cartões de destaque
 function rsCards(P,items){const doc=P.doc,M=14,n=3,gap=3.5,w=(182-gap*(n-1))/n,h=26;items.forEach((it,i)=>{if(i%n===0){if(i)P.y+=h+gap;P.need(h+2)}const x=M+(i%n)*(w+gap),y=P.y;
   doc.setFillColor(236,226,214);doc.roundedRect(x+.4,y+.7,w,h,2.4,2.4,"F");doc.setFillColor(255,255,255);doc.setDrawColor(234,214,194);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,2.4,2.4,"FD");
   doc.setFillColor(242,96,15);doc.roundedRect(x+4,y+3.2,6,1.1,.5,.5,"F");
-  doc.setFont("helvetica","bold");doc.setFontSize(7);doc.setTextColor(196,74,8);doc.text(pdfTxt(it.l).toUpperCase(),x+4,y+8.2);
-  const tw=w-8-(it.ic?9:0);let fs=10,nm=pdfTxt(it.n+(it.pos>1?" ("+it.pos+"º)":""));doc.setFont("helvetica","normal");doc.setFontSize(fs);while(fs>8&&doc.getTextWidth(nm)>tw){fs-=.5;doc.setFontSize(fs)}while(nm.length>3&&doc.getTextWidth(nm)>tw)nm=nm.slice(0,-2)+".";
+  doc.setFont("S8Report","bold");doc.setFontSize(7);doc.setTextColor(196,74,8);doc.text(pdfTxt(it.l).toUpperCase(),x+4,y+8.2);
+  const tw=w-8-(it.ic?9:0);let fs=10,nm=pdfTxt(it.n+(it.pos>1?" ("+it.pos+"º)":""));doc.setFont("S8Report","normal");doc.setFontSize(fs);while(fs>8&&doc.getTextWidth(nm)>tw){fs-=.5;doc.setFontSize(fs)}while(nm.length>3&&doc.getTextWidth(nm)>tw)nm=nm.slice(0,-2)+".";
   doc.setTextColor(70,86,98);doc.text(nm,x+4,y+13.2);
-  const sv=rsNum(it.v);let nx=x+4;if(sv.n){doc.setFont("helvetica","bold");doc.setFontSize(17);doc.setTextColor(12,32,51);const ns=pdfTxt(sv.n);doc.text(ns,nx,y+21.8);nx+=doc.getTextWidth(ns)+1.8}
-  doc.setFont("helvetica","normal");doc.setFontSize(7.6);doc.setTextColor(96,108,116);let vv=pdfTxt(sv.u);if(doc.getTextWidth(vv)>x+w-4-nx&&vv.indexOf(" · ")>0)vv=vv.split(" · ")[0];while(vv.length>3&&doc.getTextWidth(vv)>x+w-4-nx)vv=vv.slice(0,-2)+".";doc.text(vv,nx,y+21.6);
+  const sv=rsNum(it.v);let nx=x+4;if(sv.n){doc.setFont("S8Report","bold");doc.setFontSize(17);doc.setTextColor(12,32,51);const ns=pdfTxt(sv.n);doc.text(ns,nx,y+21.8);nx+=doc.getTextWidth(ns)+1.8}
+  doc.setFont("S8Report","normal");doc.setFontSize(7.6);doc.setTextColor(96,108,116);let vv=pdfTxt(sv.u);if(doc.getTextWidth(vv)>x+w-4-nx&&vv.indexOf(" · ")>0)vv=vv.split(" · ")[0];while(vv.length>3&&doc.getTextWidth(vv)>x+w-4-nx)vv=vv.slice(0,-2)+".";doc.text(vv,nx,y+21.6);
   if(it.ic)pnPdfIcon(P,it.ic,x+w-11,y+3,7.5)});P.y+=h+7;doc.setTextColor(16,34,44)}
 // ---- Zona do Pneu: os troféus são os próprios pneus (coroa só no Rei do Pneu)
 var RS_IMG={pn:new Image(),sp:new Image()};RS_IMG.pn.src=PN_PN;RS_IMG.sp.src=PN_SP;
@@ -5162,15 +5269,15 @@ function rsPnImg(o){const W=1820,H=o.duo?740:1170,cv=document.createElement("can
 function rsPneuZone(P,o){const doc=P.doc,M=14,W=210;P.need(92);P.h2(o.title||"Zona do Pneu");
   try{const im=rsPnImg(o);const hh=(W-2*M)*im.h/1820;doc.addImage(im.src,"PNG",M,P.y,W-2*M,hh);P.y+=hh+6}catch(e){console.warn(e);P.y+=4}}
 function rsPnLegend(P,duo){const doc=P.doc,M=14,W=210,h=duo?20:27;P.need(h+4);const y=P.y;doc.setFillColor(248,246,242);doc.setDrawColor(226,218,206);doc.setLineWidth(.3);doc.roundedRect(M,y,W-2*M,h,2.4,2.4,"FD");
-  doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(12,32,51);doc.text("O que conta na Zona do Pneu",M+4,y+5.6);
+  doc.setFont("S8Report","bold");doc.setFontSize(8.5);doc.setTextColor(12,32,51);doc.text("O que conta na Zona do Pneu",M+4,y+5.6);
   const L=[["pn","PNEU","perdeu de 7 x 0 (nas duplas, 6 x 0): perder sem fazer nenhum game."]].concat(duo?[]:[["sp","SABORR PNEU","perdeu de 6 x 1: foi quase um pneu."]]);
-  L.forEach(([k,a,b],i)=>{const yy=y+11+i*6.2;pnPdfIcon(P,k,M+4,yy-3.6,4.6);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(196,74,8);doc.text(a,M+13,yy);const aw=doc.getTextWidth(a);doc.setFont("helvetica","normal");doc.setTextColor(70,84,92);doc.text(pdfTxt(b),M+15+aw,yy)});
-  doc.setFont("helvetica","italic");doc.setFontSize(7.8);doc.setTextColor(110,120,128);doc.text(pdfTxt("Os dois contam como derrota normal no ranking e ficam registrados à parte para a premiação."),M+4,y+h-3);doc.setTextColor(16,34,44);P.y=y+h+5}
+  L.forEach(([k,a,b],i)=>{const yy=y+11+i*6.2;pnPdfIcon(P,k,M+4,yy-3.6,4.6);doc.setFont("S8Report","bold");doc.setFontSize(8.5);doc.setTextColor(196,74,8);doc.text(a,M+13,yy);const aw=doc.getTextWidth(a);doc.setFont("S8Report","normal");doc.setTextColor(70,84,92);doc.text(pdfTxt(b),M+15+aw,yy)});
+  doc.setFont("S8Report","italic");doc.setFontSize(7.8);doc.setTextColor(110,120,128);doc.text(pdfTxt("Os dois contam como derrota normal no ranking e ficam registrados à parte para a premiação."),M+4,y+h-3);doc.setTextColor(16,34,44);P.y=y+h+5}
 // ---- fechamento
-function rsClose(P,title,lines){const doc=P.doc,M=14,W=210;doc.setFont("helvetica","normal");doc.setFontSize(9.5);const L=lines.map(s=>doc.splitTextToSize(pdfTxt(s),W-2*M-16));const h=16+L.reduce((a,x)=>a+x.length*4.6+1.6,0);P.need(h+4);const y=P.y;
+function rsClose(P,title,lines){const doc=P.doc,M=14,W=210;doc.setFont("S8Report","normal");doc.setFontSize(9.5);const L=lines.map(s=>doc.splitTextToSize(pdfTxt(s),W-2*M-16));const h=16+L.reduce((a,x)=>a+x.length*4.6+1.6,0);P.need(h+4);const y=P.y;
   doc.setFillColor(12,32,51);doc.roundedRect(M,y,W-2*M,h,3.5,3.5,"F");doc.setFillColor(242,96,15);doc.roundedRect(M,y,W-2*M,2.2,1.1,1.1,"F");doc.rect(M,y+1.2,W-2*M,1,"F");
-  doc.setFont("helvetica","bold");doc.setFontSize(12);doc.setTextColor(255,255,255);doc.text(pdfTxt(title),M+6,y+10);let yy=y+17;
-  L.forEach(ls=>{doc.setFillColor(255,138,61);doc.circle(M+7.2,yy-1.2,.9,"F");doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(232,238,242);ls.forEach(s=>{doc.text(s,M+10.5,yy);yy+=4.6});yy+=1.6});
+  doc.setFont("S8Report","bold");doc.setFontSize(12);doc.setTextColor(255,255,255);doc.text(pdfTxt(title),M+6,y+10);let yy=y+17;
+  L.forEach(ls=>{doc.setFillColor(255,138,61);doc.circle(M+7.2,yy-1.2,.9,"F");doc.setFont("S8Report","normal");doc.setFontSize(9.5);doc.setTextColor(232,238,242);ls.forEach(s=>{doc.text(s,M+10.5,yy);yy+=4.6});yy+=1.6});
   doc.setTextColor(16,34,44);P.y=y+h+6}
 // ---- pódio de cada etapa (cartões, 2 por linha)
 var RS_MED=[[[214,165,20],[250,236,190],[255,250,234]],[[150,160,172],[226,231,237],[247,249,251]],[[176,106,52],[240,214,194],[253,246,240]]];
@@ -5179,24 +5286,24 @@ function rsStageRow(P,cards){const doc=P.doc,M=14,gap=6,w=(182-gap)/2,rh=9.2,hh=
     doc.setFillColor(236,226,214);doc.roundedRect(x+.5,y+.8,w,h,3,3,"F");doc.setFillColor(255,255,255);doc.setDrawColor(234,216,198);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,3,3,"FD");
     doc.setFillColor(250,242,232);doc.roundedRect(x,y,w,hh,3,3,"F");doc.rect(x,y+hh-3,w,3,"F");doc.setDrawColor(238,224,208);doc.line(x,y+hh,x+w,y+hh);
     doc.setFillColor(242,96,15);doc.roundedRect(x+4,y+3.6,1.3,7,.6,.6,"F");
-    doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(19,40,58);let nm=pdfTxt(t.name);while(nm.length>3&&doc.getTextWidth(nm)>w-12)nm=nm.slice(0,-2)+".";doc.text(nm,x+8,y+7.4);
-    doc.setFont("helvetica","normal");doc.setFontSize(7.8);doc.setTextColor(120,96,74);doc.text(pdfTxt(t.date.split("-").reverse().join("/")+" · "+label(t)),x+8,y+11.4);
+    doc.setFont("S8Report","bold");doc.setFontSize(10.5);doc.setTextColor(19,40,58);let nm=pdfTxt(t.name);while(nm.length>3&&doc.getTextWidth(nm)>w-12)nm=nm.slice(0,-2)+".";doc.text(nm,x+8,y+7.4);
+    doc.setFont("S8Report","normal");doc.setFontSize(7.8);doc.setTextColor(120,96,74);doc.text(pdfTxt(t.date.split("-").reverse().join("/")+" · "+label(t)),x+8,y+11.4);
     c.rows.forEach((r,i)=>{const yy=y+hh+2+i*rh,md=RS_MED[r.pos-1]||RS_MED[2];doc.setFillColor(...md[2]);doc.roundedRect(x+2.5,yy,w-5,rh-1.4,2,2,"F");
       const cx=x+8.5,cy=yy+(rh-1.4)/2;doc.setFillColor(...md[1]);doc.circle(cx,cy,3.4,"F");doc.setFillColor(...md[0]);doc.circle(cx,cy,2.7,"F");
-      doc.setFont("helvetica","bold");doc.setFontSize(8);doc.setTextColor(255,255,255);doc.text(String(r.pos),cx,cy+1.1,{align:"center"});
+      doc.setFont("S8Report","bold");doc.setFontSize(8);doc.setTextColor(255,255,255);doc.text(String(r.pos),cx,cy+1.1,{align:"center"});
       doc.setFontSize(10.5);doc.setTextColor(19,40,58);let n=pdfTxt(r.n);while(n.length>3&&doc.getTextWidth(n)>w-40)n=n.slice(0,-2)+".";doc.text(n,x+14.5,cy+1.3);
-      if(r.w!=null){const lb=r.w+(r.w===1?" vitória":" vitórias");doc.setFont("helvetica","normal");doc.setFontSize(7.5);const tw=doc.getTextWidth(lb)+5;doc.setFillColor(255,255,255);doc.setDrawColor(...md[1]);doc.roundedRect(x+w-5-tw,cy-2.6,tw,5.2,2.6,2.6,"FD");doc.setTextColor(90,104,114);doc.text(lb,x+w-5-tw/2,cy+.9,{align:"center"})}})});
+      if(r.w!=null){const lb=r.w+(r.w===1?" vitória":" vitórias");doc.setFont("S8Report","normal");doc.setFontSize(7.5);const tw=doc.getTextWidth(lb)+5;doc.setFillColor(255,255,255);doc.setDrawColor(...md[1]);doc.roundedRect(x+w-5-tw,cy-2.6,tw,5.2,2.6,2.6,"FD");doc.setTextColor(90,104,114);doc.text(lb,x+w-5-tw/2,cy+.9,{align:"center"})}})});
   doc.setTextColor(16,34,44);P.y=y+h+6}
 // ---- pontos por colocação em dois blocos separados
 function rsPtsBlocks(P,points){const doc=P.doc,M=14,gap=10,w=(182-gap)/2,rh=6.6;const half=Math.ceil(points.length/2);const B=[points.slice(0,half).map((v,i)=>[i+1,v]),points.slice(half).map((v,i)=>[i+half+1,v])].filter(b=>b.length);
   const h=13+half*rh+3;P.need(h+6);const y=P.y;
   B.forEach((b,k)=>{const x=M+k*(w+gap);doc.setFillColor(255,255,255);doc.setDrawColor(234,216,198);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,3,3,"FD");
     doc.setFillColor(250,242,232);doc.roundedRect(x,y,w,10,3,3,"F");doc.rect(x,y+7,w,3,"F");doc.setFillColor(242,96,15);doc.roundedRect(x,y,1.6,h,.8,.8,"F");
-    doc.setFont("helvetica","bold");doc.setFontSize(9.5);doc.setTextColor(19,40,58);doc.text(pdfTxt(b[0][0]+"º ao "+b[b.length-1][0]+"º lugar"),x+5,y+6.6);
+    doc.setFont("S8Report","bold");doc.setFontSize(9.5);doc.setTextColor(19,40,58);doc.text(pdfTxt(b[0][0]+"º ao "+b[b.length-1][0]+"º lugar"),x+5,y+6.6);
     doc.setFontSize(7);doc.setTextColor(150,110,80);doc.text("PONTOS",x+w-4,y+6.6,{align:"right"});
     b.forEach(([pos,v],i)=>{const yy=y+13+i*rh+3.6;if(i%2){doc.setFillColor(252,248,242);doc.rect(x+1.6,yy-4.4,w-1.6,rh,"F")}
-      doc.setFont("helvetica","normal");doc.setFontSize(9.5);doc.setTextColor(40,56,66);doc.text(pos+"º lugar",x+5,yy);doc.setDrawColor(226,214,200);doc.setLineDashPattern([.4,.8],0);doc.line(x+24,yy-.6,x+w-18,yy-.6);doc.setLineDashPattern([],0);
-      doc.setFont("helvetica","bold");doc.setTextColor(174,66,12);doc.text(String(v),x+w-4,yy,{align:"right"})})});
+      doc.setFont("S8Report","normal");doc.setFontSize(9.5);doc.setTextColor(40,56,66);doc.text(pos+"º lugar",x+5,yy);doc.setDrawColor(226,214,200);doc.setLineDashPattern([.4,.8],0);doc.line(x+24,yy-.6,x+w-18,yy-.6);doc.setLineDashPattern([],0);
+      doc.setFont("S8Report","bold");doc.setTextColor(174,66,12);doc.text(String(v),x+w-4,yy,{align:"right"})})});
   doc.setTextColor(16,34,44);P.y=y+h+6}
 // ---- tabela de duplas
 function rsPairTable(P,L){P.table([{h:"#",w:10},{h:"DUPLA",w:84,bold:true},{h:"J",w:14,r:1},{h:"V",w:14,r:1},{h:"D",w:14,r:1},{h:"SG",w:20,r:1},{h:"APROV.",w:26,r:1,bold:true}],L.map((o,k)=>[(k+1)+"º",o.n,o.j,o.v,o.d,rsSg(o.sg),o.apr+"%"]),false,{fit:true})}
@@ -5217,11 +5324,11 @@ $("pdfRank").addEventListener("click",()=>{const t=T();const P_=finalOrder(t);co
     if(!duo&&D.pr.length){const B=D.pr.slice().sort(rsBest).slice(0,3);P.need(40);P.h2("Melhores duplas do dia");rsNote(P,"No Super, as duplas mudam a cada rodada. Aqui estão as parcerias que mais venceram juntas hoje; empatou, vale a vitória mais folgada (saldo).");rsPairTable(P,B)}
     {const ev=pnEvents(t);const kP=rsTop(D.pl,"pn"),kS=duo?null:rsTop(D.pl,"sp"),kA=rsTop(D.pl,"ap");
       rsPneuZone(P,{nA:D.pl.filter(x=>x.ap>0).length,nP:D.pl.filter(x=>x.pn>0).length,nS:D.pl.filter(x=>x.sp>0).length,title:"Zona do Pneu do dia",head:ev.length?"Teve pneu na quadra!":"Dia sem pneu",sub:ev.length?"Todos os pneus e Saborr Pneus do torneio estão listados abaixo.":"Ninguém perdeu de "+(duo?"6 x 0":"7 x 0 nem de 6 x 1")+" hoje.",npn:ev.filter(e=>e.k==="pn").length,nsp:ev.filter(e=>e.k==="sp").length,duo,king:kP,sab:kS,exec:kA,kingL:"Rei do Pneu do dia",spL:"Saborr Pneu do dia"});
-      ev.forEach(e=>{P.need(8);pnPdfIcon(P,e.k,14,P.y-3.6,5);P.doc.setFont("helvetica","bold");P.doc.setFontSize(9.5);P.doc.text(pdfTxt((e.k==="sp"?"SABORR PNEU":"PNEU")+"  "+e.my+" x "+e.op),23,P.y);P.doc.setFont("helvetica","normal");P.doc.text(pdfTxt(teamName(t,e.team)+" contra "+teamName(t,e.opp)+" · "+e.where),64,P.y);P.y+=6.2});P.y+=2;rsPnLegend(P,duo)}
+      ev.forEach(e=>{P.need(8);pnPdfIcon(P,e.k,14,P.y-3.6,5);P.doc.setFont("S8Report","bold");P.doc.setFontSize(9.5);P.doc.text(pdfTxt((e.k==="sp"?"SABORR PNEU":"PNEU")+"  "+e.my+" x "+e.op),23,P.y);P.doc.setFont("S8Report","normal");P.doc.text(pdfTxt(teamName(t,e.team)+" contra "+teamName(t,e.opp)+" · "+e.where),64,P.y);P.y+=6.2});P.y+=2;rsPnLegend(P,duo)}
     P.p("Critérios: "+critOn(t).map(k=>CRIT[k][0]).join(" > ")+(isSum(t)?". Placar por soma de "+t.target+" games: empate (E) não dá vitória para ninguém; os games contam no saldo.":""),9);
     if(!isDirect(t)){P.h2("Placares por rodada");rsNote(P,"Súmula completa: cada linha é um jogo, com a quadra e o placar. Pneus aparecem marcados entre colchetes.");
     SCH(t.fmt).forEach((rd,ri)=>{const lines=rd.map((m,mi)=>{const sc=t.scores[ri][mi];const _d=isDone(t,sc)&&sc[0]!==sc[1];const _k=_d?pnKind(t,Math.min(sc[0],sc[1]),Math.max(sc[0],sc[1])):"";return "Quadra "+QN(t,mi)+":  "+sn(t,m[0])+"  "+(has(sc)?sc[0]+" x "+sc[1]:"-  x  -")+"  "+sn(t,m[1])+(_k?"   ["+(_k==="sp"?"SABORR PNEU":"PNEU")+"]":"")});
-      const rs=restOf(t,ri);P.need(6+lines.length*5);P.doc.setFont("helvetica","bold");P.doc.setFontSize(10);P.doc.text("Rodada "+(ri+1),14,P.y);P.y+=5;lines.forEach(l=>P.p(l,9.5));if(rs)P.p("Descansam: "+rs.map(x=>nm(t,x)).join(", "),8.5)})}
+      const rs=restOf(t,ri);P.need(6+lines.length*5);P.doc.setFont("S8Report","bold");P.doc.setFontSize(10);P.doc.text("Rodada "+(ri+1),14,P.y);P.y+=5;lines.forEach(l=>P.p(l,9.5));if(rs)P.p("Descansam: "+rs.map(x=>nm(t,x)).join(", "),8.5)})}
     if(D.ms.length){const L=[];const c=HL.find(x=>/Campe|Lidera/.test(x.l));if(c)L.push(c.l+": "+c.n+".");const bp=HL.find(x=>x.l==="Melhor dupla do dia");if(bp)L.push("Melhor dupla: "+bp.n+" ("+bp.v+").");
       const gf=HL.find(x=>x.l==="Mais games feitos");if(gf)L.push("Mais games feitos: "+gf.n+" ("+gf.v.replace(" (GF)","")+").");
       const ev=pnEvents(t),np=ev.filter(e=>e.k==="pn").length,ns=ev.filter(e=>e.k==="sp").length;L.push(np||ns?("Pneus no dia: "+np+(duo?"":" · Saborr Pneus: "+ns)+"."):"Nenhum pneu no dia. Jogos equilibrados!");
@@ -5233,7 +5340,7 @@ $("pdfSeason").addEventListener("click",()=>{const g=curG(),f=st.season,E=etapas
     const overview=[[E.length,"ETAPAS"],[tab.length,"ATLETAS"],[D.ms.length,"JOGOS"],[D.games,"GAMES JOGADOS"]];
     overview.forEach(([value,lb],i)=>{const w=43.25,x=14+i*(w+3.5);
       P.doc.setFillColor(251,243,233);P.doc.setDrawColor(236,212,188);P.doc.setLineWidth(.3);P.doc.roundedRect(x,P.y-4,w,17,2.4,2.4,"FD");P.doc.setFillColor(242,96,15);P.doc.roundedRect(x,P.y-4,1.4,17,.7,.7,"F");
-      P.doc.setFont("helvetica","bold");P.doc.setFontSize(17);P.doc.setTextColor(16,34,44);P.doc.text(String(value),x+5,P.y+3.4);P.doc.setFontSize(7.5);P.doc.setTextColor(120,72,40);P.doc.text(lb,x+5,P.y+9.4)});
+      P.doc.setFont("S8Report","bold");P.doc.setFontSize(17);P.doc.setTextColor(16,34,44);P.doc.text(String(value),x+5,P.y+3.4);P.doc.setFontSize(7.5);P.doc.setTextColor(120,72,40);P.doc.text(lb,x+5,P.y+9.4)});
     P.y+=21;P.doc.setTextColor(16,34,44);
     const HL=s97SeasonItems(tab,D);if(HL.length){P.h2("Quem mais se destacou");s97DuelPDF(P,D.duel,"da temporada");rsNote(P,"Os números de cada atleta somando todas as etapas do período (rodadas e mata-mata).");rsCards(P,HL)}
     P.h2("Ranking da temporada");rsNote(P,"Ordem por pontos do grupo. Empate em pontos: mais títulos e depois melhor colocação média. As 3 primeiras linhas levam a faixa de medalha.");
@@ -5319,7 +5426,7 @@ $("pdfGames").addEventListener("click",()=>{const t=T();const g=G(t.gid);const S
   buildPDF("Jogos_"+t.name.replace(/\s+/g,"_")+"_"+(t.date||today())+".pdf",t.name,"Tabela de jogos · "+fmtDate(t.date||today()),P=>{
     P.p(label(t)+(g?" · grupo "+g.name:"")+" · "+S.length+" rodadas, "+nGames(t)+" jogos · jogos: "+ruleTxt(t)+" · quadras "+courts(t).replace("–","-"));
     P.h2("Jogos por rodada");rsNote(P,"Súmula para a quadra: cada rodada traz os jogos com a quadra e as duplas. Deixe o placar em branco para anotar à mão.");
-    S.forEach((rd,ri)=>{P.need(18+rd.length*7);P.doc.setFont("helvetica","bold");P.doc.setFontSize(10.5);P.doc.text("Rodada "+(ri+1),14,P.y);P.y+=5;
+    S.forEach((rd,ri)=>{P.need(18+rd.length*7);P.doc.setFont("S8Report","bold");P.doc.setFontSize(10.5);P.doc.text("Rodada "+(ri+1),14,P.y);P.y+=5;
       P.table([{h:"QUADRA",w:22},{h:"DUPLA",w:62},{h:"",w:10},{h:"DUPLA",w:62},{h:"PLACAR",w:26,r:1}],rd.map((m,mi)=>{const sc=t.scores[ri][mi];return ["Q"+QN(t,mi),sn(t,m[0]),"x",sn(t,m[1]),has(sc)?sc[0]+" x "+sc[1]:"___ x ___"]}));
       const rs=restOf(t,ri);if(rs){P.y-=1;P.p("Descansam: "+rs.map(x=>nm(t,x)).join(", "),8.5)}});
     rsLegend(P,["Q","PLACAR",["DUPLA","os dois atletas que jogam juntos"],["DESCANSAM","quem fica de fora na rodada"]]);P.p("Toque no PDF para compartilhar no grupo. O ranking ao vivo fica no app e no Painel.",8.5)})});
@@ -5820,10 +5927,10 @@ function pdfEvo(P,series){const doc=P.doc,M=14,W=210,Hh=52;P.need(Hh+14);const t
   doc.setDrawColor(234,223,203);doc.setLineDashPattern([1,1],0);[1,mx].forEach(v=>{doc.line(x0,Y(v),x1,Y(v));doc.setFontSize(8);doc.setTextColor(122,138,146);doc.text(v+"º",M,Y(v)+1)});doc.setLineDashPattern([],0);
   ts.forEach((t,i)=>{if(ts.length<=8||i===0||i===ts.length-1||i%Math.ceil(ts.length/6)===0){doc.setFontSize(7.5);doc.text(pdfTxt(fmtDate(t.date)),X(i),y1+6,{align:"center"})}});
   series.forEach((s,k)=>{const c=s.rgb;const pts=s.R.map(r=>[X(ts.findIndex(t=>t.id===r.t.id)),Y(r.pos),r.pos]);doc.setDrawColor(c[0],c[1],c[2]);doc.setLineWidth(.8);for(let i=1;i<pts.length;i++)doc.line(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1]);
-    pts.forEach(p=>{doc.setFillColor(p[2]===1?c[0]:255,p[2]===1?c[1]:255,p[2]===1?c[2]:255);doc.circle(p[0],p[1],1.4,"FD");doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.setTextColor(c[0],c[1],c[2]);doc.text(p[2]+"º",p[0],p[1]+(k?4.6:-2.6),{align:"center"})})});
+    pts.forEach(p=>{doc.setFillColor(p[2]===1?c[0]:255,p[2]===1?c[1]:255,p[2]===1?c[2]:255);doc.circle(p[0],p[1],1.4,"FD");doc.setFont("S8Report","bold");doc.setFontSize(7.5);doc.setTextColor(c[0],c[1],c[2]);doc.text(p[2]+"º",p[0],p[1]+(k?4.6:-2.6),{align:"center"})})});
   doc.setLineWidth(.2);doc.setTextColor(16,34,44);P.y+=Hh+4}
 function pdfCards(P,items){const doc=P.doc,M=14,W=210,n=4,gap=3,w=(W-2*M-gap*(n-1))/n,h=15;items.forEach((it,i)=>{if(i%n===0){P.need(h+3);if(i)P.y+=h+gap}const x=M+(i%n)*(w+gap),y=P.y;
-  const _hl=i===0;doc.setFillColor(...(_hl?[22,40,58]:[255,255,255]));doc.setDrawColor(...(_hl?[22,40,58]:[221,229,238]));doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,2.4,2.4,"FD");doc.setFillColor(255,106,31);doc.roundedRect(x+w/2-5,y,10,.9,.4,.4,"F");doc.setFont("helvetica","bold");doc.setFontSize(15);doc.setTextColor(...(_hl?[255,255,255]:[22,40,58]));doc.text(pdfTxt(String(it[0])),x+w/2,y+7.8,{align:"center"});doc.setFont("helvetica","bold");doc.setFontSize(6.8);doc.setTextColor(...(_hl?[255,190,140]:[110,128,146]));doc.text(pdfTxt(it[1]).toUpperCase(),x+w/2,y+12,{align:"center"})});P.y+=h+7;doc.setTextColor(16,34,44)}
+  const _hl=i===0;doc.setFillColor(...(_hl?[22,40,58]:[255,255,255]));doc.setDrawColor(...(_hl?[22,40,58]:[221,229,238]));doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,2.4,2.4,"FD");doc.setFillColor(255,106,31);doc.roundedRect(x+w/2-5,y,10,.9,.4,.4,"F");doc.setFont("S8Report","bold");doc.setFontSize(15);doc.setTextColor(...(_hl?[255,255,255]:[22,40,58]));doc.text(pdfTxt(String(it[0])),x+w/2,y+7.8,{align:"center"});doc.setFont("S8Report","bold");doc.setFontSize(6.8);doc.setTextColor(...(_hl?[255,190,140]:[110,128,146]));doc.text(pdfTxt(it[1]).toUpperCase(),x+w/2,y+12,{align:"center"})});P.y+=h+7;doc.setTextColor(16,34,44)}
 function pdfProfile(id){const A=athFull(id);if(!A)return;const g=curG(),per=perLbl(st.season,g,d=>d?d.split("-").reverse().join("/"):"");closeProfile();
   buildPDF("Rendimento_"+A.a.n.replace(/\s+/g,"_")+".pdf",A.a.n,g.name+" · "+per,P=>{
     P.p(A.a.n+" está em "+A.pos+"º no ranking do grupo "+g.name+" ("+per+"), com "+A.a.pts+" pontos em "+A.a.cnt+(A.a.cnt===1?" etapa":" etapas")+".");
@@ -5873,12 +5980,12 @@ function pdfAcc(P,R){const doc=P.doc,M=14,W=210,Hh=46;P.need(Hh+10);let acc=0;co
   const X=i=>x0+(x1-x0)*(R.length===1?.5:i/(R.length-1)),Y=v=>y1-(y1-y0)*(v/mx);
   doc.setDrawColor(234,223,203);doc.setLineDashPattern([1,1],0);[0,mx].forEach(v=>{doc.line(x0,Y(v),x1,Y(v));doc.setFontSize(8);doc.setTextColor(122,138,146);doc.text(String(v),M,Y(v)+1)});doc.setLineDashPattern([],0);
   doc.setDrawColor(255,106,31);doc.setLineWidth(.8);for(let i=1;i<V.length;i++)doc.line(X(i-1),Y(V[i-1]),X(i),Y(V[i]));
-  V.forEach((v,i)=>{doc.setFillColor(255,255,255);doc.circle(X(i),Y(v),1.3,"FD");doc.setFont("helvetica","bold");doc.setFontSize(7.5);doc.setTextColor(16,34,44);doc.text(String(v),X(i),Y(v)-2.6,{align:"center"});doc.setFont("helvetica","normal");doc.setTextColor(122,138,146);if(R.length<=8||i===0||i===R.length-1)doc.text(pdfTxt(fmtDate(R[i].t.date)),X(i),y1+6,{align:"center"})});
+  V.forEach((v,i)=>{doc.setFillColor(255,255,255);doc.circle(X(i),Y(v),1.3,"FD");doc.setFont("S8Report","bold");doc.setFontSize(7.5);doc.setTextColor(16,34,44);doc.text(String(v),X(i),Y(v)-2.6,{align:"center"});doc.setFont("S8Report","normal");doc.setTextColor(122,138,146);if(R.length<=8||i===0||i===R.length-1)doc.text(pdfTxt(fmtDate(R[i].t.date)),X(i),y1+6,{align:"center"})});
   doc.setLineWidth(.2);doc.setTextColor(16,34,44);P.y+=Hh+4}
 function pdfBars(P,rows){const doc=P.doc,M=14,W=210;rows.forEach(([n,j,w])=>{P.need(10);const pc=j?w/j:0,bx=M+78,bw=70;
-  doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(16,34,44);doc.text(pdfTxt(n),M,P.y);doc.setFont("helvetica","normal");doc.setFontSize(8);doc.setTextColor(110,125,134);doc.text(pdfTxt((j===1?"1 jogo junto":j+" jogos juntos")+" · "+w+(w===1?" vitória":" vitórias")),M,P.y+4);
+  doc.setFont("S8Report","bold");doc.setFontSize(10);doc.setTextColor(16,34,44);doc.text(pdfTxt(n),M,P.y);doc.setFont("S8Report","normal");doc.setFontSize(8);doc.setTextColor(110,125,134);doc.text(pdfTxt((j===1?"1 jogo junto":j+" jogos juntos")+" · "+w+(w===1?" vitória":" vitórias")),M,P.y+4);
   doc.setFillColor(234,223,203);doc.roundedRect(bx,P.y-2.5,bw,3.5,1.5,1.5,"F");if(pc>0){doc.setFillColor(46,154,90);doc.roundedRect(bx,P.y-2.5,Math.max(3,bw*pc),3.5,1.5,1.5,"F")}
-  doc.setFont("helvetica","bold");doc.setFontSize(10);doc.setTextColor(31,122,69);doc.text(Math.round(pc*100)+"%",W-M,P.y,{align:"right"});P.y+=10});doc.setTextColor(16,34,44);P.y+=2}
+  doc.setFont("S8Report","bold");doc.setFontSize(10);doc.setTextColor(31,122,69);doc.text(Math.round(pc*100)+"%",W-M,P.y,{align:"right"});P.y+=10});doc.setTextColor(16,34,44);P.y+=2}
 
 /* ===== V9.7 · mais destaques no ranking, Craque x Lanterna e Raio-X do atleta ===== */
 function s97F(v,d){return Number(v).toLocaleString("pt-BR",{minimumFractionDigits:d==null?1:d,maximumFractionDigits:d==null?1:d})}
@@ -5980,11 +6087,11 @@ function s97DuelPDF(P,du,when){if(!du)return;const doc=P.doc,M=14,gap=4,w=(182-g
     if(B){doc.setFillColor(19,40,58);doc.setDrawColor(19,40,58)}else{doc.setFillColor(255,246,238);doc.setDrawColor(242,199,166)}doc.setLineWidth(.4);doc.roundedRect(x,y,w,h,3,3,"FD");
     doc.setFillColor(B?243:242,B?207:96,B?85:15);doc.roundedRect(x+5,y,16,1.4,.6,.6,"F");
     const im=(window.__s97Png||{})[k];if(im)try{doc.addImage(im,"PNG",x+4,y+5,16,16)}catch(e){}
-    doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.setTextColor(B?255:196,B?154:74,B?85:8);doc.text(pdfTxt((B?"CRAQUE ":"LANTERNA ")+when.toUpperCase()),x+23,y+9);
-    doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(B?174:122,B?187:138,B?198:146);doc.text(pdfTxt(B?"melhor jogador":"pior jogador"),x+23,y+13.2);
-    let nm=pdfTxt(o.n),fs=13;doc.setFont("helvetica","bold");doc.setFontSize(fs);while(fs>9&&doc.getTextWidth(nm)>w-32){fs-=.5;doc.setFontSize(fs)}while(nm.length>3&&doc.getTextWidth(nm)>w-32)nm=nm.slice(0,-2)+".";
+    doc.setFont("S8Report","bold");doc.setFontSize(8.5);doc.setTextColor(B?255:196,B?154:74,B?85:8);doc.text(pdfTxt((B?"CRAQUE ":"LANTERNA ")+when.toUpperCase()),x+23,y+9);
+    doc.setFont("S8Report","normal");doc.setFontSize(7.5);doc.setTextColor(B?174:122,B?187:138,B?198:146);doc.text(pdfTxt(B?"melhor jogador":"pior jogador"),x+23,y+13.2);
+    let nm=pdfTxt(o.n),fs=13;doc.setFont("S8Report","bold");doc.setFontSize(fs);while(fs>9&&doc.getTextWidth(nm)>w-52){fs-=.5;doc.setFontSize(fs)}while(nm.length>3&&doc.getTextWidth(nm)>w-52)nm=nm.slice(0,-2)+".";
     doc.setTextColor(B?255:19,B?255:40,B?255:58);doc.text(nm,x+23,y+20);
-    doc.setFontSize(26);doc.setTextColor(B?255:224,B?255:86,B?255:11);doc.text(s97F(o.nota),x+w-5,y+20,{align:"right"});doc.setFont("helvetica","normal");doc.setFontSize(7);doc.setTextColor(B?174:122,B?187:138,B?198:146);doc.text("nota",x+w-5,y+24.5,{align:"right"});
+    doc.setFontSize(26);doc.setTextColor(B?255:224,B?255:86,B?255:11);doc.text(s97F(o.nota),x+w-5,y+20,{align:"right"});doc.setFont("S8Report","normal");doc.setFontSize(7);doc.setTextColor(B?174:122,B?187:138,B?198:146);doc.text("nota",x+w-5,y+24.5,{align:"right"});
     doc.setDrawColor(B?60:242,B?82:220,B?100:200);doc.setLineWidth(.3);doc.line(x+5,y+28,x+w-5,y+28);
     doc.setFontSize(8.2);doc.setTextColor(B?214:70,B?222:84,B?230:92);doc.text(pdfTxt((o.pos?o.pos+"º no ranking  ·  ":"")+s97VD(o)+"  ·  saldo "+rsSg(o.sg)+"  ·  "+o.gf+" GF / "+o.gc+" GC"),x+5,y+33.5)});
   P.y=y+h+5;rsNote(P,"Nota de 0 a 10 que junta vitórias (50%), saldo de games (30%) e games feitos (20%). Nem sempre bate com a ordem do ranking: é a resenha de quem jogou mais (e de quem jogou menos).");doc.setTextColor(16,34,44)}
@@ -6159,9 +6266,9 @@ function s974Pod(){const box=$("s974Pod");if(!box)return;const t=T&&T();const on
 function s974PdfChamp(P,t){const doc=P.doc,M=14,W=210;const O=finalOrder(t),C=O[0];if(!C)return;P.need(40);const y=P.y;
   doc.setFillColor(11,34,57);doc.roundedRect(M,y,W-2*M,32,3,3,"F");doc.setDrawColor(201,162,39);doc.setLineWidth(.8);doc.roundedRect(M+1.5,y+1.5,W-2*M-3,29,2.4,2.4,"S");
   doc.setFillColor(255,255,255);doc.roundedRect(M+6,y+6,20,20,3,3,"F");doc.setFillColor(201,162,39);doc.triangle(M+10,y+10,M+22,y+10,M+16,y+20,"F");doc.rect(M+15,y+19,2,3,"F");doc.rect(M+12,y+22,8,1.6,"F");
-  doc.setTextColor(201,162,39);doc.setFont("helvetica","bold");doc.setFontSize(8.5);doc.text(pdfTxt("CAMPEÃO DAS FINALS"),M+32,y+11);
+  doc.setTextColor(201,162,39);doc.setFont("S8Report","bold");doc.setFontSize(8.5);doc.text(pdfTxt("CAMPEÃO DAS FINALS"),M+32,y+11);
   doc.setTextColor(255,255,255);doc.setFontSize(20);doc.text(pdfTxt(C.n),M+32,y+20);
-  doc.setFont("helvetica","normal");doc.setFontSize(9);doc.setTextColor(201,214,227);doc.text(pdfTxt(C.v+" vitórias · saldo "+(C.sg>0?"+":"")+C.sg+(O[1]?"   ·   Vice: "+O[1].n:"")+(O[2]?"   ·   3º: "+O[2].n:"")),M+32,y+27);
+  doc.setFont("S8Report","normal");doc.setFontSize(9);doc.setTextColor(201,214,227);doc.text(pdfTxt(C.v+" vitórias · saldo "+(C.sg>0?"+":"")+C.sg+(O[1]?"   ·   Vice: "+O[1].n:"")+(O[2]?"   ·   3º: "+O[2].n:"")),M+32,y+27);
   doc.setTextColor(16,34,44);P.y=y+38}
 
 /* ===== V9.7.4d: Premiação e apoiadores + imagem para Instagram ===== */
@@ -6253,10 +6360,10 @@ function s974ImgSave(share){const c=window.__s974cv;if(!c)return;c.toBlob(b=>{co
   window.__lastImg=b;if(share&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:"Super 8 Arena"}).catch(()=>{})}else{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}},"image/png")}
 /* PDF: premiação e apoio */
 function s974PdfPz(P,z,title){if(!s974PzHas(z))return;const doc=P.doc,M=14,W=210;const it=(z.it||[]).filter(a=>(a.t||"").trim()),sp=(z.sp||[]).filter(s=>(s.n||"").trim()||s.logo);
-  P.h2(title||"Premiação");it.forEach((a,i)=>{P.need(9);const y=P.y;doc.setFillColor(...(i===0?[253,246,224]:[245,247,250]));doc.roundedRect(M,y-5,W-2*M,8,1.5,1.5,"F");doc.setFont("helvetica","bold");doc.setFontSize(10.5);doc.setTextColor(...(i===0?[167,125,18]:[15,42,68]));doc.text(pdfTxt(a.p||""),M+3,y);doc.setTextColor(16,34,44);doc.setFont("helvetica","normal");doc.text(pdfTxt(a.t),M+28,y);P.y+=9.5});
-  if(sp.length){P.need(36);P.y+=2;doc.setFont("helvetica","bold");doc.setFontSize(9);doc.setTextColor(120,72,40);doc.text("APOIO",M,P.y);P.y+=3;const sz=22,gap=6;sp.slice(0,6).forEach((s,i)=>{const x=M+i*(sz+gap+4),y=P.y;doc.setDrawColor(213,221,230);doc.setFillColor(255,255,255);doc.roundedRect(x,y,sz,sz,2,2,"FD");
-      if(s.logo){try{doc.addImage(s.logo,s.logo.indexOf("image/png")>0?"PNG":"JPEG",x+1.5,y+1.5,sz-3,sz-3)}catch(e){}}else{doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(15,42,68);doc.text(pdfTxt(((s.n||"?").trim().split(/\s+/).map(w=>w[0]).join("")||"?").slice(0,2).toUpperCase()),x+sz/2,y+sz/2+2,{align:"center"})}
-      doc.setFont("helvetica","normal");doc.setFontSize(7.5);doc.setTextColor(74,90,107);doc.text(pdfTxt((s.n||"").slice(0,18)),x+sz/2,y+sz+4,{align:"center"})});P.y+=sz+9}
+  P.h2(title||"Premiação");it.forEach((a,i)=>{P.need(9);const y=P.y;doc.setFillColor(...(i===0?[253,246,224]:[245,247,250]));doc.roundedRect(M,y-5,W-2*M,8,1.5,1.5,"F");doc.setFont("S8Report","bold");doc.setFontSize(10.5);doc.setTextColor(...(i===0?[167,125,18]:[15,42,68]));doc.text(pdfTxt(a.p||""),M+3,y);doc.setTextColor(16,34,44);doc.setFont("S8Report","normal");doc.text(pdfTxt(a.t),M+28,y);P.y+=9.5});
+  if(sp.length){P.need(36);P.y+=2;doc.setFont("S8Report","bold");doc.setFontSize(9);doc.setTextColor(120,72,40);doc.text("APOIO",M,P.y);P.y+=3;const sz=22,gap=6;sp.slice(0,6).forEach((s,i)=>{const x=M+i*(sz+gap+4),y=P.y;doc.setDrawColor(213,221,230);doc.setFillColor(255,255,255);doc.roundedRect(x,y,sz,sz,2,2,"FD");
+      if(s.logo){try{doc.addImage(s.logo,s.logo.indexOf("image/png")>0?"PNG":"JPEG",x+1.5,y+1.5,sz-3,sz-3)}catch(e){}}else{doc.setFont("S8Report","bold");doc.setFontSize(13);doc.setTextColor(15,42,68);doc.text(pdfTxt(((s.n||"?").trim().split(/\s+/).map(w=>w[0]).join("")||"?").slice(0,2).toUpperCase()),x+sz/2,y+sz/2+2,{align:"center"})}
+      doc.setFont("S8Report","normal");doc.setFontSize(7.5);doc.setTextColor(74,90,107);doc.text(pdfTxt((s.n||"").slice(0,18)),x+sz/2,y+sz+4,{align:"center"})});P.y+=sz+9}
   doc.setTextColor(16,34,44)}
 
 /* ===== V9.7.4 · Média por Super 8 (pontos ÷ (jogos ÷ 7)) ===== */
@@ -7120,7 +7227,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     const update=()=>{const active=document.querySelector("main>.view.on");const title=$("dkPageTitle");if(title&&active)title.textContent=(document.body.classList.contains("ws-mes")&&active.id==="v-games"?"Mesa de controle · ":"")+(titles[active.id]||"Super 8 Arena")};
     const observer=new MutationObserver(update);document.querySelectorAll("main>.view").forEach(v=>observer.observe(v,{attributes:true,attributeFilter:["class"]}));update();
   }
-  pintaConta();
+  pintaConta();refreshCurrentDate();
   setTimeout(()=>{try{if(dk()&&st.ts.length&&$("v-home").classList.contains("on")&&!location.hash)go("v-central");renderAside()}catch(e){}},50);
 })();
 
