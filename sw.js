@@ -1,6 +1,6 @@
 // Service worker: deixa o app abrir sem internet e avisa quando sai versão nova.
 // Ao publicar uma nova versão, aumente o número abaixo (v2, v3...). Sem isso, o aviso "Nova versão" não aparece.
-const CACHE = "super8-arena-v83-115-final";
+const CACHE = "super8-arena-v85-116-activities";
 const CORE = ["./", "index.html", "arena-sunset.webp", "arena-photo-premium.png", "manifest.webmanifest", "vendor/jspdf.umd.min.js", "vendor/report-fonts.js", "vendor/pdfjs/pdf.min.js", "vendor/pdfjs/pdf.worker.min.js",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/icon-maskable-512.png"];
 

@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.15";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.16";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -3407,7 +3407,23 @@ body.ws .v12p-card{display:none}
  .s8sig::after{padding-right:2px}
 }
 </style>
-</head>
+<style id="round-status-contrast">
+/* Rodadas: estados mais legíveis, mantendo posições e medidas. */
+@media(max-width:959px){
+ #pdfGames{background:linear-gradient(180deg,#2a5069 0%,#1c4059 48%,#123147 100%)!important;border-color:#17384f!important;color:#fff!important;text-shadow:0 1px 0 #071e2e70;box-shadow:inset 0 1px 0 #ffffff40,inset 0 -2px 0 #061f3040,0 3px 0 #0d293c,0 8px 14px -10px #102b4080!important}
+ #pdfGames svg{color:#ffb475;filter:drop-shadow(0 1px 0 #0a2238)}
+ #pdfGames:active{box-shadow:inset 0 1px 0 #ffffff30,inset 0 2px 4px #061f3050,0 1px 0 #0d293c!important}
+ #roundTabs .rtab small{color:#405565;text-shadow:.25px 0 currentColor,-.25px 0 currentColor}
+ #roundTabs .rtab.done{background:linear-gradient(180deg,#fff,#f0f8f3)!important;border-color:#28845b!important;box-shadow:inset 0 0 0 1px #28845b,inset 0 1px 0 #fff,0 2px 0 #b7d7c5,0 6px 10px -8px #17664066!important;color:#155c3d!important}
+ #roundTabs .rtab.done b,#roundTabs .rtab.done small{color:#155c3d!important}
+ #roundTabs .rtab.on:not(.done){border-color:#be5819!important;box-shadow:inset 0 0 0 1px #be5819,inset 0 1px 0 #fff,0 2px 0 #d9a279,0 6px 12px -9px #a74d2370!important}
+ #roundTabs .rtab.on:not(.done) small{color:#77390f!important}
+ #roundTabs .rtab.done.on{box-shadow:inset 0 0 0 2px #21754d,inset 0 1px 0 #fff,0 2px 0 #abcbb9,0 6px 10px -8px #17664066!important}
+}
+</style>
+<style id="equipe-historico-style">
+.atv-panel{max-width:760px;margin:auto}.atv-tools,.atv-top{display:flex;justify-content:space-between;gap:12px;align-items:center}.atv-tools{margin:16px 0;color:var(--muted)}.atv-list{display:grid;gap:14px;margin-bottom:16px}.atv-entry{border:1px solid #d9e3ea;border-radius:16px;padding:16px;background:#fff}.atv-entry.unread{border-left:4px solid #e97a2e}.atv-top span{color:#526879;font-size:12px}.atv-entry p{margin:6px 0}.atv-entry time{display:block;color:#637380;font-size:12px;margin-bottom:12px}.atv-change{padding:9px 0;border-top:1px solid #e5ebef;overflow-wrap:anywhere}.atv-change>b{font-size:12px;color:#4b6272}.atv-change>div{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:start;margin-top:5px;font-size:14px}.atv-change span{color:#6a7881}.atv-change strong{color:#153e55}.atv-change i{font-style:normal;color:#bc571d}.atv-entry details{margin-top:10px;font-size:13px}.atv-entry summary{cursor:pointer;color:#335b73;font-weight:600}.atv-id small{display:block;overflow-wrap:anywhere;margin-top:8px;color:#687c8a}.atv-error{padding:16px;border:1px solid #ebc3a1;border-radius:14px;background:#fff8f1}#atvOpen{margin-top:16px;width:100%;white-space:normal}.atv-panel .cta{margin-top:12px}.atv-panel .linkbtn{cursor:pointer}
+</style></head>
 <body>
 <div class="app" id="app">
   <header class="top">
@@ -6763,6 +6779,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       if(n<LEARN.length&&!dismissed("learn"))A.push({k:"learn",sev:1,ic:"learn",t:"Primeiros passos: "+n+" de "+LEARN.length,d:"Falta: "+LEARN.filter(x=>!l[x[0]]).map(x=>x[1].toLowerCase()).slice(0,2).join("; ")+".",btn:"Continuar",act:"learn",dis:1})}catch(e){}
     try{const v=window.__nvAviso&&window.__nvAviso();if(v&&!(v.dis&&dismissed(v.k)))A.push(v)}catch(e){}
     try{const v=window.__eqAviso&&window.__eqAviso();if(v)A.push(v)}catch(e){}
+    try{const v=window.__atividadeAviso&&window.__atividadeAviso();if(v)A.push(v)}catch(e){}
     return A.sort((a,b)=>b.sev-a.sev)}
   function badge(){let A=[];try{A=list()}catch(e){}const n=A.length,b=$("bellNum");if(!b)return;
     b.hidden=!n;b.textContent=n>9?"9+":String(n);b.classList.toggle("hot",A.some(x=>x.sev>=3));
@@ -8295,6 +8312,72 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     if(/^#ao=/i.test(hh))aoOnline(decodeURIComponent(hh.slice(4)));
     else if(!/^#(tv|convite|pedidos)/i.test(hh)&&!WS&&LS.get("s8-ao")&&!LS.get("s8-user"))aoOnline("")}
 
+})();
+
+// V10.16: histórico somente para o organizador. Dados sempre vêm da nuvem.
+(function(){
+  let context='', first=null, rows=[], status='idle', busy=false, generation=0;
+  const nv=()=>window.__nv;
+  const own=()=>{const n=nv();return !!(n&&!n.WS&&!st.demo&&n.configured()&&n.ses()&&n.org())};
+  const key=()=>own()?nv().org()+':'+nv().ses().uid:'';
+  const panelOpen=()=>!!($('atvContent')&&$('msheet')?.classList.contains('on'));
+  const checked=()=>{const k=key();if(k!==context){context=k;generation++;first=null;rows=[];status='idle';busy=false;const box=$('atvContent');if(box){box.innerHTML='';if(!k)closeM()}}return !!k};
+  const labels={n:'Nome',name:'Nome',sex:'Sexo',hand:'Mão dominante',lv:'Nível',ph:'Foto',tel:'WhatsApp',
+    scores:'Placares',round:'Rodada selecionada',kos:'Mata-mata',undo:'Histórico de desfazer',feed:'Últimos resultados',
+    lastRank:'Classificação atual',prevRank:'Classificação anterior',closed:'Torneio encerrado',closedAt:'Data de encerramento',
+    date:'Data do torneio',court:'Primeira quadra',target:'Games para vencer',order:'Ordem dos atletas',names:'Atletas',pids:'Atletas vinculados'};
+  const date=x=>{const d=new Date(x);return isNaN(d)?'Data indisponível':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
+  function value(v){if(v===null||v===undefined)return 'Não informado';if(v&&typeof v==='object'&&v.resumo)return v.resumo;
+    if(Array.isArray(v)&&v.length===2&&v.every(x=>x===null||typeof x==='number'))return v.map(x=>x===null?'—':x).join(' × ');
+    if(typeof v==='boolean')return v?'Sim':'Não';const text=typeof v==='object'?JSON.stringify(v):String(v);return text.length>220?text.slice(0,217)+'…':text}
+  function entry(x){const changes=Array.isArray(x.mudancas)?x.mudancas:[];
+    const important=changes.filter(v=>!['undo','feed','lastRank','prevRank'].includes(v.campo));
+    const lines=list=>list.map(c=>'<div class="atv-change"><b>'+esc(c.rotulo||labels[c.campo]||c.campo)+'</b><div><span>'+esc(value(c.antes))+'</span><i aria-label="para">→</i><strong>'+esc(value(c.depois))+'</strong></div></div>').join('');
+    const who=x.papel==='mesario'?'Mesário':x.papel==='atleta'?'Atleta':'Participante';
+    return '<article class="atv-entry'+(!x.lido_em?' unread':'')+'"><div class="atv-top"><b>'+esc(x.autor_nome)+'</b><span>'+who+(!x.lido_em?' · nova':'')+'</span></div>'+
+      '<p>'+esc(x.acao)+' <b>'+esc(x.item_nome)+'</b></p><time datetime="'+esc(x.criado_em)+'">'+esc(date(x.criado_em))+'</time>'+
+      lines(important)+(important.length<changes.length?'<details><summary>Detalhes adicionais da atualização</summary>'+lines(changes.filter(v=>!important.includes(v)))+'</details>':'')+
+      '<details class="atv-id"><summary>Identificação do registro</summary><small>Registro '+esc(x.id)+' · conta do autor '+esc(x.autor_id)+'<br>'+esc(x.tipo)+' · '+esc(x.item_id)+'</small></details></article>'}
+  function draw(){const box=$('atvContent');if(!box||!own())return;
+    if(status==='loading'&&!rows.length){box.innerHTML='<p class="note" role="status">Buscando alterações na nuvem…</p>';return}
+    if(status==='error'){box.innerHTML='<div class="atv-error"><b>Não foi possível consultar o histórico.</b><p>Confira a conexão. Se continuar, o histórico pode ainda não ter sido ativado nesta conta.</p><button class="cta ghost" data-atv="retry">Tentar novamente</button></div>';return}
+    const unread=rows.filter(x=>!x.lido_em);
+    box.innerHTML='<div class="atv-tools"><span>'+(first?.nao_lidas||0)+' não lidas</span><button class="linkbtn" data-atv="refresh">Atualizar</button></div>'+
+      (rows.length?'<div class="atv-list">'+rows.map(entry).join('')+'</div>':'<div class="av-ok"><i>✓</i><b>Nenhuma alteração da equipe neste período</b><small>Alterações confirmadas na nuvem aparecem aqui por sete dias.</small></div>')+
+      (unread.length?'<button class="cta ghost" data-atv="read">Marcar as exibidas como lidas</button>':'')+
+      (first?.mais?'<button class="cta ghost" data-atv="more"'+(busy?' disabled':'')+'>Ver mais alterações</button>':'');
+  }
+  async function load(more=false,visible=false){if(!checked()||busy)return;const ticket=generation,k=context;busy=true;
+    if(visible&&!more){status='loading';rows=[];draw()}
+    try{const n=nv();const result=await n.rpc('s8_atividades_listar',{p_org:n.org(),p_antes:more&&rows.length?rows[rows.length-1].id:null,p_limite:50});
+      if(k!==key()||ticket!==generation)return;
+      if(!result||!Array.isArray(result.itens))throw Error('Resposta inválida');
+      first=result;rows=more?rows.concat(result.itens.filter(x=>!rows.some(r=>r.id===x.id))):result.itens;status='ok';
+    }catch(e){if(k===key()&&ticket===generation)status='error'}finally{if(ticket===generation){busy=false;if(visible||panelOpen())draw();link()}}
+  }
+  function open(){if(!checked())return toast('Entre como organizador para consultar o histórico.');
+    openM('<div class="atv-panel"><span class="eyebrow">Somente o organizador</span><h3>Alterações da equipe</h3><p class="note">Últimos <b>7 dias</b>: quem alterou, quando e o que mudou. Registros saem automaticamente deste período. Marcar como lido não apaga o histórico.</p><div id="atvContent"></div><button class="linkbtn" data-mclose="1">Fechar</button></div>');
+    $('msheet').setAttribute('aria-label','Alterações da equipe');draw();if(!busy)load(false,true);
+  }
+  function link(){const card=$('eqCard');if(!card)return;const old=$('atvOpen');
+    if(!checked()){if(old)old.remove();return}
+    let button=old;if(!button){button=document.createElement('button');button.id='atvOpen';button.type='button';button.className='cta ghost';button.dataset.atv='open';card.appendChild(button)}
+    const label='Alterações da equipe · últimos 7 dias'+(status==='ok'&&first?.nao_lidas?' · '+first.nao_lidas+' novas':'');
+    if(button.textContent!==label)button.textContent=label;
+  }
+  window.__atividadeAviso=()=>{if(!checked()||!first||!first.nao_lidas)return null;return {k:'atividade-equipe',sev:2,ic:'user',t:first.nao_lidas+(first.nao_lidas===1?' alteração da equipe':' alterações da equipe'),d:status==='error'?'Atualização pendente. Confira o histórico quando estiver online.':'Veja quem modificou placares ou cadastros nos últimos sete dias.',btn:'Ver alterações',act:'atividade'}};
+  document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-atv],[data-avgo="atividade"]');if(!b)return;e.stopImmediatePropagation();
+    if(!checked())return;const action=b.dataset.atv||'open';
+    if(action==='open')return open();if(action==='more')return load(true,true);if(action==='retry'||action==='refresh')return load(false,true);
+    if(action==='read'&&!busy){const ids=rows.filter(x=>!x.lido_em).map(x=>x.id).slice(0,100);if(!ids.length)return;const k=context,ticket=generation;b.disabled=true;
+      try{await nv().rpc('s8_atividades_lidas',{p_org:nv().org(),p_ids:ids});if(k!==key()||ticket!==generation)return;await load(false,true)}
+      catch(err){if(k===key())toast('Não foi possível marcar como lidas. Tente novamente.')}finally{if(b.isConnected)b.disabled=false}}
+  },true);
+  const tick=()=>{link();if(document.visibilityState==='visible'&&!panelOpen())load()};
+  setTimeout(tick,1500);setInterval(tick,30000);
+  window.addEventListener('online',tick);window.addEventListener('focus',tick);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')tick()});
+  new MutationObserver(()=>link()).observe($('eqCard')||document.body,{childList:true,subtree:true});
 })();
 
 
