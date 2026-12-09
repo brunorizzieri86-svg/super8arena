@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.23";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.26";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -2630,7 +2630,7 @@ body.ws #protCard,body.ws #demoCard,body.ws #acctCard,body.ws [data-act="demoexi
 body.ws [data-tmdel],body.ws [data-tmdelcur],body.ws [data-tmdup],body.ws [data-tmpurge],body.ws #reopenT,body.ws [data-cen="mes"]{display:none!important}
 body.ws-mes:not(.perm-editar) [data-tmedit],body.ws-mes:not(.perm-editar) [data-tmeditcur],body.ws-mes:not(.perm-editar) .athbar{display:none!important}
 body.ws-mes:not(.perm-criar) [data-go="v-new"]{display:none!important}
-body.ws-atl [data-go="v-new"],body.ws-atl:not(.atl-placar) .stepper,body.ws-atl:not(.atl-placar) [data-final],body.ws-atl:not(.atl-placar) [data-kom],body.ws-atl:not(.atl-placar) #advBox,body.ws-atl .tm-gbar,body.ws-atl [data-tmenu],body.ws-atl .athbar,body.ws-atl #endBox .cta,body.ws-atl:not(.atl-placar) [data-cen="games"],body.ws-atl:not(.atl-placar) #nextBox .cta,body.ws-atl:not(.atl-placar) #v-home [data-go="v-games"].cta{display:none!important}
+body.ws-atl:not(.atlp-criar) [data-go="v-new"],body.ws-atl:not(.atl-placar) .stepper,body.ws-atl:not(.atl-placar) [data-final],body.ws-atl:not(.atl-placar) [data-kom],body.ws-atl:not(.atl-placar) #advBox,body.ws-atl:not(.atlp-editart) .tm-gbar,body.ws-atl:not(.atlp-editart) [data-tmenu],body.ws-atl .athbar,body.ws-atl:not(.atlp-encerrar) #endBox .cta,body.ws-atl:not(.atl-placar) [data-cen="games"],body.ws-atl:not(.atl-placar) #nextBox .cta,body.ws-atl:not(.atl-placar) #v-home [data-go="v-games"].cta{display:none!important}
 body.painel-on .tv-btns,body.painel-on .tv-hint{display:none!important}
 body.painel-on .tv .match{pointer-events:none}
 body.painel-on .tv .match-head .go{display:none}
@@ -2701,7 +2701,7 @@ body.ws .s974pz input{pointer-events:none;border-color:transparent;background:tr
 .wai-old{font:600 12px var(--f-body);color:var(--muted)}
 </style>
 <style id="s107">/* V10.7 · barra de baixo do convidado ocupa a largura toda (sem o botão + do Novo torneio) */
-@media (max-width:1023px){body.ws-atl .nav-in,body.ws-mes:not(.perm-criar) .nav-in{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+@media (max-width:1023px){body.ws-atl:not(.atlp-criar) .nav-in,body.ws-mes:not(.perm-criar) .nav-in{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
 body.ws #aoBtn,body.ws #aoTvBtn,body.ws #v7Ped{display:none!important}
 /* faixa de pedidos na Início */
 .v7-ped{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;cursor:pointer;background:linear-gradient(180deg,#ff9a3d,#f56a12 52%,#d74700);color:#fff;border-radius:16px;padding:12px 14px;margin:0 0 14px;box-shadow:0 8px 18px rgba(220,90,0,.25);font-family:inherit}
@@ -2780,7 +2780,7 @@ body.ws #v8CvBtn,body.ws #eqAtLista{display:none!important}
 .v8-seg button{white-space:nowrap;font-size:12px;padding:9px 2px}
 </style>
 <style id="s109sec">/* V10.9 · permissões dos atletas */
-body.ws-atl:not(.atl-atletas) #pfEditAth,body.ws-atl #pfCad .telrow,body.ws-atl:not(.atl-atletas) [data-athphoto] .acad-cam,body.ws-atl .athio,body.ws-atl #addAth,body.ws-atl #homeAddAth,body.ws-atl #v8CvBtn{display:none!important}
+body.ws-atl:not(.atl-atletas) #pfEditAth,body.ws-atl #pfCad .telrow,body.ws-atl:not(.atl-atletas) [data-athphoto] .acad-cam,body.ws-atl .athio,body.ws-atl:not(.atlp-novoatl) #addAth,body.ws-atl:not(.atlp-novoatl) #homeAddAth,body.ws-atl #v8CvBtn{display:none!important}
 body.ws-atl:not(.atl-atletas) [data-athphoto],body.ws-atl:not(.atl-atletas) #pfAvBtn{pointer-events:none}
 body.ws-atl:not(.atl-atletas) #pfPhoto,body.ws-atl:not(.atl-atletas) #pfPhotoRm,body.ws-mes:not(.perm-editar) #pfEditAth,body.ws-mes:not(.perm-editar) #pfPhoto,body.ws-mes:not(.perm-editar) #pfPhotoRm,body.ws-mes #pfCad .telrow{display:none!important}
 body.ws-mes:not(.perm-editar) [data-athphoto],body.ws-mes:not(.perm-editar) #pfAvBtn{pointer-events:none}
@@ -7030,7 +7030,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
 
   // ---------- estado no aparelho
   const salvaMap=()=>{jset(NVK.map,map);LS.set(NVK.seq,String(seq))};
-  let atlRev9=0;const podeEnviar=(k,v)=>{if(!WS)return true;const tp=k.slice(0,k.indexOf(":"));if(WS.papel==="atleta"){const P=window.__atlPerm||{};return (tp==="torneio"&&!!P.placar&&!!map[k])||(tp==="atleta"&&!!P.atletas)}if(WS.papel!=="mesario")return false;return tp==="torneio"||(tp==="atleta"&&!map[k])};
+  let atlRev9=0;const podeEnviar=(k,v)=>{if(!WS)return true;const tp=k.slice(0,k.indexOf(":"));if(WS.papel==="atleta"){const P=window.__atlPerm||{};return (tp==="torneio"&&(map[k]?["placar","corr","dumontar","rodadas","editart","encerrar"].some(x=>!!P[x]):!!P.criar))||(tp==="atleta"&&(!!P.atletas||(!map[k]&&!!P.novoatl)))}if(WS.papel!=="mesario")return false;return tp==="torneio"||(tp==="atleta"&&!map[k])};
   function pendentes(){if(!org||!ses||st.demo)return 0;let n=0;const e=ents(st);e.forEach((v,k)=>{const m=map[k];if((!m||m.h!==hOf(v))&&podeEnviar(k,v))n++});if(!WS)Object.keys(map).forEach(k=>{if(!e.has(k))n++});return n}
   function aplicar(novo,msg){if(!novo||!Array.isArray(novo.groups)||!novo.groups.length)return false;
     applying=true;try{st=novo;if(!st.ts)st.ts=[];if(!st.season||!G(st.season.gid))st.season={gid:st.groups[0].id,per:"season"};if(st.cur&&!st.ts.some(t=>t.id===st.cur))st.cur=st.ts[0]?st.ts[0].id:null;
@@ -7230,7 +7230,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     const suf="@"+w.papel+"-"+w.org;
     localStorage.setItem("super8-ws-"+w.papel+"-"+w.org,JSON.stringify(s));localStorage.setItem("s8-nv-map"+suf,JSON.stringify(mp));localStorage.setItem("s8-nv-seq"+suf,String(desde));
     localStorage.setItem("s8-ws",JSON.stringify(w));try{localStorage.setItem("s8-tour-done","1")}catch(e){}}
-  window.__nv={rpc,rpcAnon:(fn,x)=>req("/rest/v1/rpc/"+fn,x||{},false),configured,WS,ses:()=>ses,org:()=>org,info:()=>info,sync:m=>sync(m||"manual"),autentica,baixarPara,amigavel,hOf,ents,build,termoOk,ORG_V,stat:()=>stat,pinta,pend:()=>pendentes(),erro:()=>lastErr,noar:k=>{const v=ents(st).get(k),m=map[k];return !!(v!==undefined&&m&&m.h===hOf(v))}};
+  window.__nvDepois=()=>depoisDoLogin();window.__nv={rpc,rpcAnon:(fn,x)=>req("/rest/v1/rpc/"+fn,x||{},false),configured,WS,ses:()=>ses,org:()=>org,info:()=>info,sync:m=>sync(m||"manual"),autentica,baixarPara,amigavel,hOf,ents,build,termoOk,ORG_V,stat:()=>stat,pinta,pend:()=>pendentes(),erro:()=>lastErr,noar:k=>{const v=ents(st).get(k),m=map[k];return !!(v!==undefined&&m&&m.h===hOf(v))}};
 
   // ---------- começo
   const sec=$("protCard");if(sec&&!$("nvCard")){const c=document.createElement("div");c.className="card nv-card";c.id="nvCard";c.hidden=true;sec.parentNode.insertBefore(c,sec)}
@@ -7428,7 +7428,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   // ---------- trava de botões para mesário e atleta (a nuvem também confere)
   if(WS){const per=WS.perm||{};
     const proib=WS.papel==="atleta"
-      ?'[data-tmdel],[data-tmdelcur],[data-tmdup],[data-tmpurge],[data-tmpurgego],[data-tmrest],[data-tmedit],[data-tmeditcur],[data-tmenu],[data-tmscore],[data-go="v-new"],.stepper button,[data-final],[data-kom],[data-adv],[data-advgo],#endT2,#endOk,#reopenT,#undoBtn,[data-tmt],[data-tmc],#athPhotoFile,.athbar,[data-cen="games"],[data-cen="mes"],[data-tgt],[data-kside],#kOk,[data-lvid],[data-athphoto],[data-s974s8],[data-cs],[data-delcat],[data-newg],[data-pzon],[data-pzadd],[data-pzdel],[data-pzlogo],[data-s975tofin],[data-s975new],[data-s975gen],[data-s975next],[data-s975put],[data-s975rm],[data-s975slot],[data-s975addath],#cfgReset,#addCat,#addGrpS'
+      ?'[data-tmdel],[data-tmdelcur],[data-tmdup],[data-tmpurge],[data-tmpurgego],[data-tmrest],[data-tmedit],[data-tmeditcur],[data-tmenu],[data-tmscore],[data-go="v-new"],.stepper button,[data-final],[data-kom],[data-adv],[data-advgo],#endT2,#endOk,#reopenT,#undoBtn,[data-tmt],[data-tmc],#athPhotoFile,.athbar,[data-cen="games"],[data-cen="mes"],[data-tgt],[data-kside],#kOk,[data-lvid],[data-athphoto],[data-s974s8],[data-cs],[data-delcat],[data-newg],[data-pzon],[data-pzadd],[data-pzdel],[data-pzlogo],[data-s975tofin],[data-s975new],[data-s975gen],[data-s975next],[data-s975put],[data-s975rm],[data-s975slot],[data-s975addath],#cfgReset,#addCat,#addGrpS,[data-dum],[data-dum2],[data-dup],[data-dusw],[data-duadd],[data-durev],#endT,#scOk,#ssOk'
       :'[data-s974s8],[data-cs],[data-delcat],[data-newg],[data-pzon],[data-pzadd],[data-pzdel],[data-pzlogo],[data-s975tofin],[data-s975new],[data-s975gen],[data-s975next],[data-s975put],[data-s975rm],[data-s975slot],[data-s975addath],#cfgReset,#addCat,#addGrpS,[data-tmdel],[data-tmdelcur],[data-tmdup],[data-tmpurge],[data-tmpurgego],[data-tmrest],#reopenT,[data-cen="mes"]'+(per.editar?'':',[data-tmedit],[data-tmeditcur],.athbar')+(per.criar?'':',[data-go="v-new"]');
     window.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest(window.__s8Proib?window.__s8Proib(proib):proib);if(!el)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
       toast(WS.papel==="atleta"?"Você não tem permissão para editar. Aqui é só para acompanhar (e editar o seu cadastro em Minha conta).":"Seu convite de mesário não inclui isso. Fale com o organizador.")},true)}
@@ -7479,7 +7479,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     const nome=m.papel==="atleta"?(m.atleta_nome||m.email):m.email;
     const sub=m.papel==="atleta"?esc(m.email||""):'Mesário · '+esc(m.torneio_nome||"torneio")+(m.permissoes&&m.permissoes.editar?' · editar':'')+(m.permissoes&&m.permissoes.criar?' · criar':'');
     const bt=m.status==="pendente"?'<button class="cn-mini ok" data-eqst="ativo" data-m="'+m.membro+'">Aprovar</button><button class="cn-mini" data-eqst="desligado" data-m="'+m.membro+'">Recusar</button>':m.status==="ativo"?'<button class="cn-mini" data-eqst="desligado" data-m="'+m.membro+'">Desligar</button>':m.status==="desligado"?'<button class="cn-mini" data-eqst="ativo" data-m="'+m.membro+'">Religar</button>':'';
-    return '<div class="eq-row"><span class="dk-av sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 21c1.2-4.3 4.6-6.6 8.5-6.6s7.3 2.3 8.5 6.6"/></svg></span><div><b>'+esc(nome||"")+'</b><small>'+sub+'</small></div><span class="eq-st '+st_[0]+'">'+st_[1]+'</span><div class="eq-bt">'+bt+(m.papel==="atleta"&&m.atleta_id&&m.status==="ativo"?'<button class="cn-mini" data-v9perm="'+esc(m.atleta_id)+'" data-nome="'+esc(nome||"")+'">Permissões</button>':'')+'</div></div>'}
+    return '<div class="eq-row"><span class="dk-av sm"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 21c1.2-4.3 4.6-6.6 8.5-6.6s7.3 2.3 8.5 6.6"/></svg></span><div><b>'+esc(nome||"")+'</b><small>'+sub+'</small></div><span class="eq-st '+st_[0]+'">'+st_[1]+'</span><div class="eq-bt">'+bt+(m.papel==="atleta"&&m.atleta_id&&m.status==="ativo"?'<button class="cn-mini" data-v25vinc="'+m.membro+'" data-aid="'+esc(m.atleta_id)+'" data-nome="'+esc(nome||"")+'">Cadastros</button>':'')+(m.papel==="atleta"&&m.atleta_id&&m.status==="ativo"?'<button class="cn-mini" data-v9perm="'+esc(m.atleta_id)+'" data-nome="'+esc(nome||"")+'">Permissões</button>':'')+'</div></div>'}
   document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-eqst]");if(!b)return;b.disabled=true;
     try{await NV.rpc("s8_membro_status",{p_org:NV.org(),p_membro:b.dataset.m,p_status:b.dataset.eqst});toast(b.dataset.eqst==="ativo"?"Acesso liberado":"Acesso desligado");cardEquipe(true);const l=$("eqLista");if(l&&$("eqGerar"))$("eqGerar").closest(".eq-m")&&l.querySelectorAll("[data-m='"+b.dataset.m+"']").forEach(x=>x.closest(".eq-row").querySelector(".eq-st").textContent=b.dataset.eqst==="ativo"?"Ativo":"Desligado")}catch(x){toast(NV.amigavel(x));b.disabled=false}});
   document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#eqLigar")){closeM();go("v-more");setTimeout(()=>window.__nvAbrir&&window.__nvAbrir(),300)}});
@@ -7575,7 +7575,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     await NV.baixarPara(w);location.hash="";location.reload()}
 
   // ---------- área do atleta (meu cadastro)
-  function meuAtleta(){if(!WS||WS.papel!=="atleta"||!WS.aid)return null;const [gid,aid]=String(WS.aid).split("|");const g=G(gid);return g?{g,a:g.athletes.find(x=>x.id===aid)}:null}
+  function meuAtleta(){if(!WS||WS.papel!=="atleta"||!WS.aid)return null;const [gid,aid]=String(window.__s8AidSel||WS.aid).split("|");const g=G(gid);return g?{g,a:g.athletes.find(x=>x.id===aid)}:null}
   function cardAtleta(){if(!WS||WS.papel!=="atleta")return;const M=meuAtleta();
     ["v-home","v-central"].forEach(v=>{const sec=$(v);if(!sec)return;let c=sec.querySelector(".atl-card");if(!c){c=document.createElement("div");c.className="atl-card";sec.insertBefore(c,sec.firstChild)}
       if(!M||!M.a){c.innerHTML='<p class="note">Seu cadastro ainda não chegou. Toque em Minha conta › Atualizar agora.</p>';return}const a=M.a;
@@ -7592,7 +7592,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     if($("atlSemFoto"))$("atlSemFoto").onclick=()=>{novaFoto="";$("atlPv").innerHTML='<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4.2"/><path d="M3.5 21c1.2-4.3 4.6-6.6 8.5-6.6s7.3 2.3 8.5 6.6"/></svg>'};
     $("atlSalvar").onclick=()=>{const c={n:$("atlN").value.trim(),tel:$("atlTel").value.trim(),hand:$("atlHand").value};if(novaFoto!==null)c.ph=novaFoto;salvar(c)}});
   async function salvar(c){if(!c.n){const e=$("atlErr");if(e)e.textContent="Informe seu nome.";return}
-    try{await NV.rpc("s8_atleta_editar",{p_org:WS.org,p_campos:c});const M=meuAtleta();if(M&&M.a){Object.keys(c).forEach(k=>{if(c[k]==="")delete M.a[k];else M.a[k]=c[k]});save();renderAll()}
+    try{await NV.rpc("s8_atleta_editar",{p_org:WS.org,p_campos:c,p_atleta:window.__s8AidSel||WS.aid}).catch(x=>{if(/PGRST202|Could not find|42883/i.test(String(x&&x.message)))return NV.rpc("s8_atleta_editar",{p_org:WS.org,p_campos:c});throw x});const M=meuAtleta();if(M&&M.a){Object.keys(c).forEach(k=>{if(c[k]==="")delete M.a[k];else M.a[k]=c[k]});save();renderAll()}
       closeM();toast("Cadastro atualizado");NV.sync("cadastro")}catch(x){const e=$("atlErr");if(e)e.textContent=NV.amigavel(x);else toast(NV.amigavel(x))}}
 
   // ---------- painel da TV online (link #tv=CODIGO, sem login)
@@ -7925,7 +7925,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   const ICO_PERM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 9.5C8 19.3 5 15.5 5 11V6z"/><path d="M9 12l2 2 4-4"/></svg>';
   const ICO_SETA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
   function permBotao(id,titulo){const R=permRotulo(PERMS?PERMS.padrao:{});
-    return '<button class="v11-pbtn" id="'+id+'"><span class="ic">'+ICO_PERM+'</span><span class="tx"><b>'+titulo+'</b><small>Escolha o que os atletas podem fazer: <u>Só ver</u>, <u>Próprio cadastro</u> ou <u>Ajudante</u></small><em class="v9-tag '+R[0]+'">Agora: '+R[1]+'</em></span><span class="go">Ver e mudar'+ICO_SETA+'</span></button>'}
+    return '<button class="v11-pbtn" id="'+id+'"><span class="ic">'+ICO_PERM+'</span><span class="tx"><b>'+titulo+'</b><small>Escolha o nível: <u>Só ver</u>, <u>Atleta</u>, <u>Ajudante</u> ou <u>Mesário</u></small><em class="v9-tag '+R[0]+'">Agora: '+R[1]+'</em></span><span class="go">Ver e mudar'+ICO_SETA+'</span></button>'}
   // troca o cartão antigo pelo botão novo (convite e Configurações)
   new MutationObserver(()=>{const a=$("v9PPadrao");if(a&&!a.classList.contains("v11-ok")){const w=document.createElement("div");w.innerHTML=permBotao("v9PPadrao","Permissões dos atletas");const b=w.firstChild;b.classList.add("v11-ok");b.onclick=()=>permTela(null,null,()=>window.__s8ConvidarLista());a.replaceWith(b)}
     const c=$("v9EqPerm");if(c&&!c.classList.contains("v11-ok")){const w=document.createElement("div");w.innerHTML=permBotao("v9EqPerm","Permissões dos atletas");const b=w.firstChild;b.classList.add("v11-ok");b.onclick=()=>permTela(null,null,()=>{cardEquipe(true)});c.replaceWith(b)}
@@ -8323,26 +8323,35 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   window.__v9Garantir=garantirNaNuvem;
 
   // ================= V10.9 · segurança do atleta + permissões por atleta + convite único =================
-  const PERM_PAD={nome:true,foto:true,tel:true,placar:false,atletas:false};
-  const PERM_TX={nome:["Editar o próprio nome e a mão",""],foto:["Trocar a própria foto",""],tel:["Trocar o próprio WhatsApp",""],
-    placar:["Lançar placar dos torneios em andamento","Para quem vai ajudar na mesa. Não cria, não apaga e não encerra torneio."],
-    atletas:["Editar o cadastro dos outros atletas","Nome, sexo, mão, nível e foto. Telefone nunca."]};
-  const permCompleta=p=>Object.assign({},PERM_PAD,p||{});
+  const PERM_K=["cad","raiox","comp","torc","pdfeu","pdfrk","pdfwa","img","lnk","placar","corr","dumontar","criar","rodadas","editart","encerrar","novoatl","atletas","grupo"];
+  const PERM_PAD={cad:true,raiox:true,comp:true,torc:true,pdfeu:true,pdfrk:true,pdfwa:true,img:true,lnk:true,placar:false,corr:false,dumontar:false,criar:false,rodadas:false,editart:false,encerrar:false,novoatl:false,atletas:false,grupo:false};
+  const PERM_TX={cad:["Editar o próprio cadastro","Nome, mão, foto e WhatsApp. Só no cadastro ligado ao convite dele."],
+    raiox:["Ver Raio-X e o próprio desempenho","Métricas, tie-break, Pneu, histórico."],comp:["Comparar atletas","Frente a frente e comparativos do ranking."],torc:["Assistir ao painel ao vivo","Painel do torneio em tempo real."],
+    pdfeu:["Gerar e baixar PDF das minhas métricas",""],pdfrk:["Gerar PDF do ranking e dos comparativos",""],pdfwa:["Enviar PDF pelo WhatsApp","Para ele mesmo ou para outra pessoa."],img:["Compartilhar imagem do ranking","Para Instagram e status."],lnk:["Mandar o link do painel ao vivo",""],
+    placar:["Lançar placar","Torneios em andamento, com tie-break."],corr:["Corrigir placar já lançado","Enquanto o torneio estiver aberto."],dumontar:["Montar jogos do Day Use","Quadra, quem joga, trocar jogador ⇄."],criar:["Criar torneio","Super 8, duplas, Simples 1x1 e Day Use."],
+    rodadas:["Começar e avançar rodadas","Sortear, próxima rodada, mata-mata."],editart:["Editar torneio","Regras, quadras e atletas escalados."],encerrar:["Encerrar torneio e encerrar o dia","Fecha o resultado e soma na temporada."],
+    novoatl:["Cadastrar atleta novo","Entra na lista da temporada."],atletas:["Editar o cadastro dos outros","Nome, sexo, mão, nível e foto. Telefone nunca."],grupo:["Mandar o convite no grupo","Link geral no grupo do WhatsApp, sem ver telefones."]};
+  const permCompleta=p=>{p=Object.assign({},p||{});if(!("cad" in p)&&("nome" in p||"foto" in p||"tel" in p)){p.cad=!!(p.nome||p.foto||p.tel);if(p.placar&&!("corr" in p))p.corr=true}delete p.nome;delete p.foto;delete p.tel;const o=Object.assign({},PERM_PAD);PERM_K.forEach(k=>{if(k in p)o[k]=!!p[k]});return o};
+
   // --- lado do atleta: aplica as permissões que vieram da nuvem
   function atlAplica(P){if(!WS||WS.papel!=="atleta")return;P=permCompleta(P);window.__atlPerm=P;
-    document.body.classList.toggle("atl-placar",!!P.placar);document.body.classList.toggle("atl-atletas",!!P.atletas);
+    document.body.classList.toggle("atl-placar",!!(P.placar||P.corr));document.body.classList.toggle("atl-atletas",!!P.atletas);PERM_K.forEach(k=>document.body.classList.toggle("atlp-"+k,!!P[k]));
     try{LS.set("s8-atlperm:"+WS.org,JSON.stringify(P))}catch(e){}}
   window.__atlAplica=atlAplica;
   if(WS&&WS.papel==="atleta"){let c=null;try{c=JSON.parse(LS.get("s8-atlperm:"+WS.org)||"null")}catch(e){}atlAplica(c||{})}
   // seletores que o atleta não pode tocar (além da lista da V10.2), conforme as permissões
-  const ATL_CAD='#pfEditAth,#pfPhoto,#pfPhotoRm,#pfAvBtn,#athPhGet,#athPhRm,[data-athphoto],#athPhotoFile,[data-lvid],#aeSave,#aeChoose,#aeRemove,#addAth,#homeAddAth,#addCat,#newCat';
-  const ATL_SEMPRE='#pfTel,#waiOpen,#csvIn,#v8CvBtn,.athio button,#cfgReset,#endT2,#endOk,#reopenT';
-  const ATL_PLACAR='[data-tmscore],.stepper button,[data-final],[data-kom],[data-adv],[data-advgo],[data-kside],#kOk,#undoBtn,[data-tgt],[data-cen="games"]';
-  window.__s8Proib=base=>{if(!WS||WS.papel!=="atleta")return base;const P=window.__atlPerm||PERM_PAD;
-    let L=base.split(",").map(s=>s.trim()).filter(Boolean);
-    if(P.placar){const rm=new Set(ATL_PLACAR.split(","));L=L.filter(s=>!rm.has(s))}
-    if(P.atletas){const rm=new Set(ATL_CAD.split(","));L=L.filter(s=>!rm.has(s))}else L=L.concat(ATL_CAD.split(","));
-    return L.concat(ATL_SEMPRE.split(",")).join(",")};
+  const ATL_SEMPRE='#pfTel,#waiOpen,#csvIn,#v8CvBtn,.athio button,#cfgReset,#reopenT';
+  const ATL_MAP={placar:'[data-tmscore],.stepper button,[data-final],#scOk,#ssOk,#undoBtn,[data-cen="games"]',
+    atletas:'#pfEditAth,#pfPhoto,#pfPhotoRm,#pfAvBtn,#athPhGet,#athPhRm,[data-athphoto],#athPhotoFile,[data-lvid],#aeSave,#aeChoose,#aeRemove,.athbar',
+    novoatl:'#addAth,#homeAddAth,#addCat,#newCat',criar:'[data-go="v-new"]',encerrar:'#endT,#endT2,#endOk',
+    rodadas:'[data-kom],[data-adv],[data-advgo],[data-kside],#kOk,[data-tgt]',editart:'[data-tmedit],[data-tmeditcur],[data-tmt],[data-tmc],[data-tmenu]',
+    dumontar:'[data-dum],[data-dum2],[data-dup],[data-dusw],[data-duadd],[data-durev]'};
+  window.__s8Proib=base=>{if(!WS||WS.papel!=="atleta")return base;const P=Object.assign({},window.__atlPerm||PERM_PAD);if(P.corr)P.placar=true;
+    const UI=window.__s8AtlUI||{};const M=Object.assign({},ATL_MAP);Object.keys(UI).forEach(k=>{M[k]=(M[k]?M[k]+",":"")+UI[k]});
+    const livre=new Set(),preso=new Set();Object.keys(M).forEach(k=>M[k].split(",").filter(Boolean).forEach(x=>(P[k]?livre:preso).add(x)));
+    livre.forEach(x=>preso.delete(x));
+    const L=base.split(",").map(x=>x.trim()).filter(Boolean).filter(x=>!livre.has(x));
+    return L.concat([...preso]).concat(ATL_SEMPRE.split(",")).join(",")};
   if(WS&&WS.papel==="atleta"){
     // telefone de outro atleta nunca muda pelo aparelho do atleta
     window.addEventListener("change",e=>{if(e.target&&e.target.id==="pfTel"){e.stopImmediatePropagation();e.preventDefault();toast("Telefone só o organizador muda.")}},true);
@@ -8350,11 +8359,11 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     // Meu cadastro respeita o que o dono liberou
     document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest('[data-atl="edit"]'))return;setTimeout(async()=>{
       const pinta=P=>{if(!$("atlN"))return;P=permCompleta(P);
-        $("atlN").readOnly=!P.nome;$("atlHand").disabled=!P.nome;$("atlTel").disabled=!P.tel;
-        const fl=document.querySelector(".atl-fe label");if(fl)fl.hidden=!P.foto;if($("atlSemFoto"))$("atlSemFoto").hidden=!P.foto;
-        const nada=!P.nome&&!P.foto&&!P.tel;$("atlSalvar").hidden=nada;
+        $("atlN").readOnly=!P.cad;$("atlHand").disabled=!P.cad;$("atlTel").disabled=!P.cad;
+        const fl=document.querySelector(".atl-fe label");if(fl)fl.hidden=!P.cad;if($("atlSemFoto"))$("atlSemFoto").hidden=!P.cad;
+        const nada=!P.cad;$("atlSalvar").hidden=nada;
         let n=$("v9PermNota");if(!n){n=document.createElement("p");n.id="v9PermNota";n.className="note v9-pnota";$("atlErr").insertAdjacentElement("beforebegin",n)}
-        const tr=[!P.nome&&"nome e mão",!P.foto&&"foto",!P.tel&&"WhatsApp"].filter(Boolean);
+        const tr=[];
         n.textContent=nada?"O organizador deixou seu acesso só para ver. Para mudar algo no seu cadastro, fale com ele.":tr.length?"Travado pelo organizador: "+tr.join(", ")+".":"";n.hidden=!n.textContent};
       pinta(window.__atlPerm);
       try{const r=await NV.rpc("s8_atleta_perm_ver",{p_org:WS.org});if(r&&r.minhas){atlAplica(r.minhas);pinta(r.minhas)}}catch(x){}},60)});
@@ -8378,21 +8387,34 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   let PERMS=null;
   async function permCarrega(f){if(PERMS&&!f)return PERMS;try{const r=await NV.rpc("s8_atleta_perm_ver",{p_org:NV.org()});PERMS={padrao:permCompleta(r.padrao),atletas:r.atletas||{},ok:true}}catch(e){PERMS={padrao:permCompleta(),atletas:{},ok:false,erro:amig(e)}}return PERMS}
   const permDe=k=>PERMS?permCompleta(Object.assign({},PERMS.padrao,PERMS.atletas[k]||{})):permCompleta();
-  const permRotulo=P=>{P=permCompleta(P);if(P.placar||P.atletas)return ["aj","Ajudante"];if(!P.nome&&!P.foto&&!P.tel)return ["sv","Só ver"];if(P.nome&&P.foto&&P.tel)return ["pd","Próprio cadastro"];return ["ps","Personalizado"]};
-  const PRESETS={so:{nome:false,foto:false,tel:false,placar:false,atletas:false},pad:{nome:true,foto:true,tel:true,placar:false,atletas:false},aj:{nome:true,foto:true,tel:true,placar:true,atletas:true}};
-  function permForm(P){P=permCompleta(P);const ck=k=>'<label class="v9-sw"><input type="checkbox" data-v9p="'+k+'"'+(P[k]?" checked":"")+'><span class="t"><b>'+PERM_TX[k][0]+'</b>'+(PERM_TX[k][1]?'<small>'+PERM_TX[k][1]+'</small>':'')+'</span><i></i></label>';
-    return '<div class="v9-pre"><button data-v9pre="so">Só ver</button><button data-v9pre="pad">Próprio cadastro</button><button data-v9pre="aj">Ajudante</button></div>'+
-      '<div class="v9-pbox"><span class="eyebrow">Sempre liberado</span><p>Ver temporada, rankings, jogos, comparativos entre atletas e o próprio desempenho.</p></div>'+
-      '<div class="v9-pgrp"><span class="eyebrow">O próprio cadastro</span>'+ck("nome")+ck("foto")+ck("tel")+'</div>'+
-      '<div class="v9-pgrp aj"><span class="eyebrow">Para ajudar você (deixe desligado se não for ajudar)</span>'+ck("placar")+ck("atletas")+'</div>'+
-      '<div class="v9-pbox no"><span class="eyebrow">Nunca</span><p>Ver telefones dos outros, apagar, criar ou encerrar torneio, mexer em temporada e configurações.</p></div>'}
+  const PRESETS=(()=>{const so={},atl={},aj={},mes={};const VER=["raiox","comp","torc"],ATL=VER.concat(["cad","pdfeu","pdfrk","pdfwa","img","lnk"]),AJ=ATL.concat(["placar","corr","dumontar","criar","novoatl","atletas","grupo"]);
+    PERM_K.forEach(k=>{so[k]=VER.includes(k);atl[k]=ATL.includes(k);aj[k]=AJ.includes(k);mes[k]=true});return {so,atl,aj,mes,pad:atl}})();
+  const PERM_LV=[["so","Só ver","Acompanha e compara. Não mexe em nada.",1],["atl","Atleta","Edita o próprio cadastro e gera PDFs.",2],["aj","Ajudante","Placar, cria torneio, cadastra atletas.",3],["mes","Mesário","Toca o torneio: rodadas e encerrar.",4]];
+  const PERM_GR=[["Meus dados","Atleta","",["cad"]],["Ver e comparar","Só ver","",["#ver","raiox","comp","torc"]],["PDFs e compartilhar","Atleta","aj",["pdfeu","pdfrk","pdfwa","img","lnk"]],["Operar torneios","Ajudante · Mesário","ms",["placar","corr","dumontar","criar","rodadas","editart","encerrar"]],["Cadastros e convites","Ajudante","aj",["novoatl","atletas","grupo"]]];
+  const igual=(a,b)=>PERM_K.every(k=>!!a[k]===!!b[k]);
+  const permNivel=P=>{P=permCompleta(P);for(const l of ["so","atl","aj","mes"])if(igual(P,PRESETS[l]))return l;return null};
+  const permRotulo=P=>{const l=permNivel(P);return l?[({so:"sv",atl:"pd",aj:"aj",mes:"ms"})[l],PERM_LV.find(x=>x[0]===l)[1]]:["ps","Personalizado"]};
+  function permForm(P){P=permCompleta(P);const lv=permNivel(P);
+    const ck=k=>'<label class="v9-sw v25-it" data-k="'+k+'"><input type="checkbox" data-v9p="'+k+'"'+(P[k]?" checked":"")+'><span class="t"><b>'+PERM_TX[k][0]+'</b>'+(PERM_TX[k][1]?'<small>'+PERM_TX[k][1]+'</small>':'')+'</span><i></i></label>';
+    return '<div class="v25-ttl">Nível de acesso · do menor para o maior</div><div class="v9-pre v25-lv">'+PERM_LV.map(l=>'<button type="button" data-v9pre="'+l[0]+'" class="'+(lv===l[0]?"on":"")+'"><span class="lvn">nível '+l[3]+'</span><b>'+l[1]+'</b><small>'+l[2]+'</small><span class="pw">'+[1,2,3,4].map(i=>'<i class="'+(i<=l[3]?"f":"")+'"></i>').join("")+'</span></button>').join("")+'</div>'+
+      '<div class="v25-pz" '+(lv?'hidden':'')+'><span><b>Personalizado</b> · itens escolhidos um por um</span></div>'+
+      '<div class="v25-cnt"><span class="t">Liberado: <b>0</b> de '+PERM_K.length+'</span><span class="bar"><i></i></span><span class="up" hidden></span></div>'+
+      PERM_GR.map(g=>'<div class="v9-pgrp v25-g '+g[2]+'"><div class="gh"><span class="eyebrow">'+g[0]+'</span><span class="lvt">'+g[1]+'</span></div>'+g[3].map(k=>k==="#ver"?'<div class="v25-lk"><span class="t"><b>Ver ranking, temporada e jogos</b><small>Sempre liberado para quem foi convidado.</small></span><span class="lock">sempre</span></div>':ck(k)).join("")+'</div>').join("")+
+      '<div class="v9-pbox no"><span class="eyebrow">Nunca</span><p>Ver telefones dos outros, apagar torneio ou atleta, mexer em temporada, configurações, plano e permissões.</p></div>'}
   const permLe=box=>{const P={};box.querySelectorAll("[data-v9p]").forEach(i=>P[i.dataset.v9p]=i.checked);return P};
-  const permLiga=box=>box.querySelectorAll("[data-v9pre]").forEach(b=>b.onclick=()=>{const P=PRESETS[b.dataset.v9pre];box.querySelectorAll("[data-v9p]").forEach(i=>i.checked=!!P[i.dataset.v9p])});
-  const igual=(a,b)=>["nome","foto","tel","placar","atletas"].every(k=>!!a[k]===!!b[k]);
+  const permLiga=box=>{const conta=(antes)=>{const P=permLe(box),n=PERM_K.filter(k=>P[k]).length,lv=permNivel(P);
+      const t=box.querySelector(".v25-cnt b");if(t)t.textContent=n;const bi=box.querySelector(".v25-cnt .bar i");if(bi)bi.style.width=(n/PERM_K.length*100)+"%";
+      box.querySelectorAll("[data-v9pre]").forEach(b=>b.classList.toggle("on",b.dataset.v9pre===lv));const pz=box.querySelector(".v25-pz");if(pz)pz.hidden=!!lv;
+      const up=box.querySelector(".v25-cnt .up");if(up&&antes){const a=PERM_K.filter(k=>P[k]&&!antes[k]).length,d=PERM_K.filter(k=>!P[k]&&antes[k]).length;up.hidden=!(a||d);up.textContent=a?"+"+a+" agora":"−"+d+" agora";up.classList.toggle("dn",!a)}};
+    box.querySelectorAll("[data-v9pre]").forEach(b=>b.onclick=()=>{const antes=permLe(box);const P=PRESETS[b.dataset.v9pre];
+      box.querySelectorAll("[data-v9p]").forEach(i=>{const v=!!P[i.dataset.v9p];const l=i.closest(".v25-it");if(l)l.classList.toggle("nw",v&&!i.checked);i.checked=v});conta(antes);
+      setTimeout(()=>box.querySelectorAll(".v25-it.nw").forEach(l=>l.classList.remove("nw")),2600)});
+    box.querySelectorAll("[data-v9p]").forEach(i=>i.addEventListener("change",()=>{const antes=permLe(box);antes[i.dataset.v9p]=!i.checked;const l=i.closest(".v25-it");if(l)l.classList.toggle("nw",i.checked);conta(antes)}));conta(null)};
+
   async function permSalvar(k,P){const pad=PERMS.padrao;await NV.rpc("s8_atleta_perm_salvar",{p_org:NV.org(),p_atleta:k,p_perm:k&&igual(P,pad)?null:P});
     if(k){if(igual(P,pad))delete PERMS.atletas[k];else PERMS.atletas[k]=P}else PERMS.padrao=permCompleta(P)}
   const semSql=e=>/PGRST202|Could not find the function|42883|does not exist/i.test(String(e&&e.message||e||""));
-  const MSG04="Falta rodar o arquivo 04_permissoes_atleta.sql no Supabase (SQL Editor › New query › cole tudo › Run).";
+  const MSG04="Falta rodar o arquivo 08_vincular_e_permissoes.sql no Supabase (SQL Editor › New query › cole tudo › Run).";
   async function permTela(k,nome,depois){await permCarrega(true);const P=k?permDe(k):PERMS.padrao;
     openM('<div class="nv-m eq-m v9-perm"><span class="eyebrow">'+(k?"Permissões deste atleta":"Permissões padrão dos atletas")+'</span><h3>'+(k?esc(nome||"Atleta"):"O que os atletas podem fazer")+'</h3>'+
       '<p class="note">'+(k?"Vale só para este atleta. O que você marcar aqui passa na frente do padrão.":"Vale para todos os atletas convidados. Dá para mudar um por um depois.")+'</p>'+
@@ -8939,6 +8961,526 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 
 
 
+
+/* ===================== V10.25 · Vincular atletas + permissões em 4 níveis ===================== */
+(function(){
+const NV=window.__nv||{};const WS=NV.WS||null;
+const cfgOk=()=>!!(NV.configured&&NV.configured());
+const logado=()=>!!(NV.ses&&NV.ses());
+const AMIG=e=>{const m=String(e&&e.message||e||"");if(/PGRST202|Could not find the function|42883|does not exist/i.test(m))return "Falta rodar o arquivo 08_vincular_e_permissoes.sql no Supabase (SQL Editor › New query › cole tudo › Run).";return NV.amigavel?NV.amigavel(e):m};
+const WA_IC='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.2c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .1-1.6-.1a14 14 0 0 1-1.5-.6 11.6 11.6 0 0 1-4.4-3.9c-.5-.7-1-1.6-1-2.5s.5-1.4.7-1.6c.2-.2.4-.3.6-.3h.4c.1 0 .3 0 .5.4l.7 1.6c.1.1.1.3 0 .4l-.3.4-.3.3c-.1.1-.2.3-.1.5.5.8 1 1.4 1.7 2 .7.6 1.4 1 2.2 1.3.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.5-.1l1.5.7c.2.1.4.2.4.3.1.1.1.6-.1 1.1z"/></svg>';
+
+/* ---------- atleta: trava/mostra botões conforme as 19 permissões ---------- */
+const ATL_UI={raiox:'[data-atl="perf"]',comp:'#pfCmp,[data-cmp],[data-cmpf],[data-cmpswap]',torc:'#tvBtn',pdfeu:'#pfPdf',
+  pdfrk:'#pdfSeason,#pdfRank,#pdfGames,#fPdf,[data-cmppdf]',img:'[data-s974img],[data-s974dl]',lnk:'#tvLinkBtn',
+  dumontar:'[data-dum],[data-dum2],[data-dup],[data-dusw],[data-duadd],[data-durev],.du-mount-btn',
+  rodadas:'[data-adv],[data-advgo],[data-kom],[data-kside],#kOk,#advBox',editart:'[data-tmedit],[data-tmeditcur],[data-tmt],[data-tmc]',
+  encerrar:'#endT,#endT2,#endOk,.du-end .cta',novoatl:'#addAth,#homeAddAth'};
+window.__s8AtlUI=ATL_UI;
+if(WS&&WS.papel==="atleta"){const css=Object.keys(ATL_UI).map(k=>ATL_UI[k].split(",").map(s=>'body.ws-atl:not(.atlp-'+k+') '+s).join(",")+'{display:none!important}').join("\n");
+  const el=document.createElement("style");el.id="v25AtlCss";el.textContent=css+'\nbody.ws-atl:not(.atlp-placar):not(.atlp-corr) #scOk,body.ws-atl:not(.atlp-placar):not(.atlp-corr) #ssOk{display:none!important}';document.head.appendChild(el)}
+// PDF sem "Enviar pelo WhatsApp": só baixa, sem a janela de compartilhar do celular
+if(typeof saveSmart==="function"){const _ss=saveSmart;saveSmart=function(name,blob,title,noShare){const P=window.__atlPerm;if(WS&&WS.papel==="atleta"&&P&&!P.pdfwa)noShare=true;return _ss.call(this,name,blob,title,noShare)}}
+
+/* ---------- atleta: os cadastros dele (temporadas, Day Use, Simples) em abas ---------- */
+window.__s8Aids=null;
+function tipoDoGrupo(g){const ts=(st.ts||[]).filter(t=>t.gid===g.id);if(g.solo&&ts.some(t=>t.du))return "Day Use";if(ts.length&&ts.every(t=>t.du))return "Day Use";if(ts.length&&ts.every(t=>t.simples))return "Simples 1x1";return g.solo?"Torneio único":"Temporada"}
+function abasAtleta(){if(!WS||WS.papel!=="atleta")return;const A=(window.__s8Aids||[]).filter(k=>{const [g,a]=String(k).split("|");const gg=G(g);return gg&&gg.athletes.some(x=>x.id===a)});
+  document.querySelectorAll(".atl-card").forEach(c=>{let t=c.querySelector(".v25-abas");if(A.length<2){if(t)t.remove();return}
+    if(!t){t=document.createElement("div");t.className="v25-abas";c.appendChild(t)}
+    const sel=window.__s8AidSel||WS.aid;
+    t.innerHTML='<span class="v25-abl">Meus cadastros neste grupo</span>'+A.map(k=>{const g=G(String(k).split("|")[0]);return '<button data-v25aid="'+esc(k)+'" class="'+(k===sel?"on":"")+'" title="'+esc(g.name)+'"><b>'+esc(g.name)+'</b><small>'+esc(tipoDoGrupo(g))+'</small></button>'}).join("")})}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v25aid]");if(!b)return;window.__s8AidSel=b.dataset.v25aid;try{renderAll()}catch(x){}});
+if(WS&&WS.papel==="atleta"&&cfgOk()){NV.rpc("s8_atleta_perm_ver",{p_org:WS.org}).then(r=>{if(r&&r.aids){window.__s8Aids=r.aids;try{renderAll()}catch(x){}}}).catch(()=>{})}
+{const _ra=renderAll;renderAll=function(){_ra.apply(this,arguments);try{abasAtleta()}catch(e){}}}
+
+/* ---------- dono: conferência de acesso ao criar um torneio ---------- */
+const AUTOK="s8-vinc-auto";const autoOn=()=>LS.get(AUTOK)!=="0";
+const idsDoTorneio=t=>{try{if(!t.pids&&typeof linkPids==="function")linkPids(t)}catch(e){}const S=new Set();(t.pids||[]).forEach(a=>(Array.isArray(a)?a:[a]).forEach(p=>{if(p)S.add(t.gid+"|"+p)}));return [...S]};
+const nomeDe=k=>{const [g,a]=String(k).split("|");const gg=G(g);const x=gg&&gg.athletes.find(y=>y.id===a);return x?x.n:"Atleta"};
+let conhecidos=null;
+function vigiaNovos(){if(WS||st.demo||!cfgOk()||!logado()||!(NV.org&&NV.org()))return;const ids=(st.ts||[]).map(t=>t.id);
+  if(!conhecidos){conhecidos=new Set(ids);return}
+  const novos=(st.ts||[]).filter(t=>!conhecidos.has(t.id)&&!(NV.noar&&NV.noar("torneio:"+t.id)));ids.forEach(i=>conhecidos.add(i));
+  if(novos.length)setTimeout(()=>conferir(novos[0].id,true),1800)}
+{const _ra=renderAll;renderAll=function(){_ra.apply(this,arguments);try{vigiaNovos()}catch(e){}}}
+async function conferir(tid,auto){const t=(st.ts||[]).find(x=>x.id===tid);if(!t)return;const ids=idsDoTorneio(t);if(!ids.length)return;
+  let R;try{try{await NV.sync("conferir")}catch(x){}R=await NV.rpc("s8_vinculo_conferir",{p_org:NV.org(),p_ids:ids,p_auto:autoOn()})}catch(e){if(!auto)toast(AMIG(e));return}
+  const by=Object.fromEntries((R||[]).map(x=>[x.atleta_id,x]));const L=ids.map(k=>by[k]||{atleta_id:k,nome:nomeDe(k),status:"novo"});
+  const nA=L.filter(x=>x.status==="acesso").length,nC=L.filter(x=>x.status==="confirmar").length,nN=L.filter(x=>x.status==="novo").length;
+  if(auto&&!nA&&!nC)return; // ninguém com conta: não incomoda
+  t.ocultar=Array.isArray(t.ocultar)?t.ocultar:[];
+  const pinta=()=>{const oc=new Set(t.ocultar);
+    openM('<div class="nv-m eq-m v25-conf"><span class="eyebrow">'+esc(t.name||"Novo torneio")+'</span><h3>Acesso online dos atletas</h3>'+
+      '<div class="v25-hdn">O app já conferiu os '+L.length+' escalados</div>'+
+      '<div class="v25-kp"><div class="g"><b>'+L.filter(x=>x.status==="acesso"&&!oc.has(x.atleta_id)).length+'</b><small>já têm acesso</small></div><div class="o"><b>'+nN+'</b><small>novos p/ convidar</small></div><div class="y"><b>'+L.filter(x=>x.status==="confirmar").length+'</b><small>confirmar</small></div></div>'+
+      '<div class="v25-ag">'+L.map(x=>{const off=x.status==="acesso"&&oc.has(x.atleta_id);const cls=off?"offx":x.status==="acesso"?"ok":x.status==="confirmar"?"cf":"nv";
+        const lb=off?"desligado":x.status==="acesso"?"já tem acesso":x.status==="confirmar"?"confirmar":"convidar";
+        return '<button class="v25-ac '+cls+'" data-v25c="'+esc(x.atleta_id)+'" title="'+esc(x.nome||"")+'">'+(x.status==="acesso"?'<span class="mt">'+(off?"":"✓")+'</span>':'')+'<b>'+esc(x.nome||nomeDe(x.atleta_id))+'</b><small>'+lb+'</small></button>'}).join("")+'</div>'+
+      '<p class="note v25-leg"><b class="g">Já tem acesso</b>: a conta online dele já está ligada a esse cadastro (mesmo WhatsApp). Ele vê este torneio sozinho, <b>sem convite novo</b>, com as mesmas permissões de antes. Toque no nome para desligar só este torneio. <b class="y">Confirmar</b>: mesmo nome, mas sem o WhatsApp para conferir. <b class="o">Convidar</b>: atleta novo, ainda sem conta.</p>'+
+      (nC?'<button class="cta ghost" id="v25ConfTodos">Confirmar '+(nC===1?esc(L.find(x=>x.status==="confirmar").nome):"os "+nC)+'</button>':'')+
+      (nN?'<button class="cta eq-wa" id="v25ConvNovos" style="background:#25D366!important;background-image:none!important;color:#fff">'+WA_IC+'Convidar '+(nN===1?"o novo":"os "+nN+" novos")+' pelo WhatsApp</button>':'')+
+      '<button class="cta" id="v25ConfOk">Pronto</button><label class="v25-auto"><input type="checkbox" id="v25Auto"'+(autoOn()?" checked":"")+'><span>Liberar sozinho em novos torneios quem tem o mesmo WhatsApp</span></label></div>');
+    document.querySelectorAll("[data-v25c]").forEach(b=>b.onclick=()=>{const x=L.find(y=>y.atleta_id===b.dataset.v25c);if(!x)return;
+      if(x.status==="acesso"){const i=t.ocultar.indexOf(x.atleta_id);if(i>=0)t.ocultar.splice(i,1);else t.ocultar.push(x.atleta_id);if(!t.ocultar.length)delete t.ocultar;save();t.ocultar=t.ocultar||[];pinta()}
+      else if(x.status==="confirmar")confirma([x]);
+      else{closeM();window.__s8ConvidarLista&&window.__s8ConvidarLista()}});
+    const c=$("v25ConfTodos");if(c)c.onclick=()=>confirma(L.filter(x=>x.status==="confirmar"));
+    const n=$("v25ConvNovos");if(n)n.onclick=()=>{closeM();go("v-ath");setTimeout(()=>window.__s8ConvidarLista&&window.__s8ConvidarLista(),250)};
+    $("v25Auto").onchange=e=>LS.set(AUTOK,e.target.checked?"1":"0");
+    $("v25ConfOk").onclick=()=>{if(t.ocultar&&!t.ocultar.length)delete t.ocultar;save();closeM();const o=(t.ocultar||[]).length;toast(o?"Pronto. "+o+(o===1?" atleta não vê":" atletas não veem")+" este torneio.":"Pronto. Quem tem acesso já vê o torneio.")}};
+  async function confirma(X){const nomes=X.map(x=>esc(x.nome)).join(", ");
+    openM('<div class="nv-m"><h3>É a mesma pessoa?</h3><p class="note"><b>'+nomes+'</b> tem o mesmo nome de quem já tem conta'+(X.length===1&&X[0].quem?' (<b>'+esc(X[0].quem)+'</b>)':'')+', mas este cadastro não tem WhatsApp para conferir.</p><button class="cta" id="v25Sim">É a mesma pessoa · liberar</button><button class="cta ghost" id="v25Nao">É outra pessoa</button></div>');
+    $("v25Nao").onclick=()=>{X.forEach(x=>x.status="novo");pinta()};
+    $("v25Sim").onclick=async()=>{const b=$("v25Sim");b.disabled=true;b.textContent="Liberando…";try{for(const x of X)await NV.rpc("s8_vincular",{p_org:NV.org(),p_membro:x.membro,p_atleta:x.atleta_id,p_origem:"confirmado"});X.forEach(x=>x.status="acesso");toast("Liberado");pinta()}catch(e){toast(AMIG(e));pinta()}}}
+  pinta()}
+window.__s8ConferirAcesso=conferir;
+
+/* ---------- dono: cadastros vinculados de cada atleta com conta ---------- */
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-v25vinc]");if(!b)return;e.preventDefault();e.stopPropagation();
+  const mem=b.dataset.v25vinc,principal=b.dataset.aid,nome=b.dataset.nome||"Atleta";
+  const abre=async()=>{let V=[];try{V=(await NV.rpc("s8_vinculos_ver",{p_org:NV.org()})).filter(v=>v.membro===mem)}catch(x){return toast(AMIG(x))}
+    const lig=new Set([principal,...V.map(v=>v.atleta_id)]);
+    const cel=k=>{const [g,a]=String(k).split("|");const gg=G(g);const at=gg&&gg.athletes.find(y=>y.id===a);if(!gg||!at)return "";
+      return '<div class="v25-row"><span><b>'+esc(gg.name)+'</b><small>'+esc(at.n)+' · '+(k===principal?"cadastro do convite":(V.find(v=>v.atleta_id===k)||{}).origem==="auto"?"ligado sozinho (mesmo WhatsApp)":"ligado por você")+'</small></span>'+(k===principal?'<span class="v25-ok2">principal</span>':'<button class="cn-mini" data-v25des="'+esc(k)+'">Desvincular</button>')+'</div>'};
+    // candidatos: mesmo nome nas outras temporadas
+    const alvo=norm(nomeDe(principal));const cand=[];(st.groups||[]).forEach(g=>g.athletes.forEach(a=>{const k=g.id+"|"+a.id;if(!lig.has(k)&&norm(a.n)===alvo)cand.push(k)}));
+    openM('<div class="nv-m eq-m"><span class="eyebrow">Cadastros vinculados</span><h3>'+esc(nome)+'</h3><p class="note">A mesma pessoa em várias temporadas, no Simples e no Day Use. Tudo que estiver aqui aparece na área dele, sem convite novo.</p>'+
+      '<div class="v25-list">'+[...lig].map(cel).join("")+'</div>'+
+      (cand.length?'<span class="eyebrow" style="margin-top:10px">Mesmo nome em outro lugar</span><div class="v25-ag">'+cand.map(k=>'<button class="v25-ac cf" data-v25lig="'+esc(k)+'"><b>'+esc(G(k.split("|")[0]).name)+'</b><small>vincular</small></button>').join("")+'</div>':'')+
+      '<button class="cta ghost" id="v25Outro">+ Vincular outro cadastro</button><button class="linkbtn" data-mclose="1">Fechar</button></div>');
+    document.querySelectorAll("[data-v25des]").forEach(x=>x.onclick=async()=>{try{await NV.rpc("s8_desvincular",{p_org:NV.org(),p_membro:mem,p_atleta:x.dataset.v25des});toast("Desvinculado");abre()}catch(y){toast(AMIG(y))}});
+    const liga=async k=>{try{await NV.sync("vincular")}catch(y){}try{await NV.rpc("s8_vincular",{p_org:NV.org(),p_membro:mem,p_atleta:k,p_origem:"manual"});toast("Vinculado");abre()}catch(y){toast(AMIG(y))}};
+    document.querySelectorAll("[data-v25lig]").forEach(x=>x.onclick=()=>liga(x.dataset.v25lig));
+    $("v25Outro").onclick=()=>{const todos=[];(st.groups||[]).forEach(g=>g.athletes.forEach(a=>{const k=g.id+"|"+a.id;if(!lig.has(k))todos.push([k,a.n,g.name])}));todos.sort((x,y)=>x[1].localeCompare(y[1]));
+      openM('<div class="nv-m eq-m"><h3>Vincular a '+esc(nome)+'</h3><input class="eq-busca" id="v25Busca" placeholder="Buscar nome"><div class="v25-ag v25-ag2" id="v25Todos">'+todos.map(x=>'<button class="v25-ac" data-v25lig="'+esc(x[0])+'" data-q="'+esc(norm(x[1]+" "+x[2]))+'"><b>'+esc(x[1])+'</b><small>'+esc(x[2])+'</small></button>').join("")+'</div><button class="linkbtn" id="v25Volta">Voltar</button></div>');
+      $("v25Busca").oninput=ev=>{const q=norm(ev.target.value);document.querySelectorAll("#v25Todos [data-q]").forEach(x=>x.hidden=q&&!x.dataset.q.includes(q))};
+      document.querySelectorAll("#v25Todos [data-v25lig]").forEach(x=>x.onclick=()=>liga(x.dataset.v25lig));$("v25Volta").onclick=abre}};
+  abre()},true);
+
+/* ---------- Configurações: liberar sozinho + conferir todos ---------- */
+function cardVinc(){const eq=$("eqCard");if(!eq||eq.hidden||WS)return;let c=$("v25Card");if(!c){c=document.createElement("div");c.id="v25Card";c.className="v25-card";eq.appendChild(c)}
+  c.innerHTML='<div class="v25-row"><span><b>Liberar sozinho em novos torneios</b><small>Ao criar qualquer torneio, temporada, Simples ou Day Use, quem já tem conta e o mesmo WhatsApp ganha acesso sem convite novo.</small></span><label class="v25-sw"><input type="checkbox" id="v25AutoC"'+(autoOn()?" checked":"")+'><i></i></label></div>'+
+    '<button class="cta ghost sm" id="v25Todos">Conferir todos os cadastros agora</button>';
+  $("v25AutoC").onchange=e=>{LS.set(AUTOK,e.target.checked?"1":"0");toast(e.target.checked?"Liberar sozinho: ligado":"Liberar sozinho: desligado")};
+  $("v25Todos").onclick=async()=>{const ids=[];(st.groups||[]).forEach(g=>g.athletes.forEach(a=>ids.push(g.id+"|"+a.id)));const b=$("v25Todos");b.disabled=true;b.textContent="Conferindo…";
+    try{await NV.sync("conferir");const R=await NV.rpc("s8_vinculo_conferir",{p_org:NV.org(),p_ids:ids,p_auto:true});const a=R.filter(x=>x.status==="acesso").length,cf=R.filter(x=>x.status==="confirmar");
+      toast(a+(a===1?" cadastro ligado":" cadastros ligados")+(cf.length?" · "+cf.length+" para confirmar":""));if(cf.length){const t={id:"_x",name:"Todos os cadastros",gid:""};}}
+    catch(e){toast(AMIG(e))}b.disabled=false;b.textContent="Conferir todos os cadastros agora"}}
+{const _go=go;go=function(id){_go.apply(this,arguments);if(id==="v-more")setTimeout(cardVinc,900)}}
+new MutationObserver(()=>{const eq=$("eqCard");if(eq&&!eq.hidden&&!$("v25Card")&&eq.querySelector("#eqAtWa"))cardVinc()}).observe(document.body,{childList:true,subtree:true});
+})();
+
+// ================= V10.26 · cadastro com erros em vermelho, Jogador | Organizador, convite com app instalado, instalar no iPhone, Minha carreira =================
+(function(){
+const NV=window.__nv||{};const WS26=NV.WS||null;
+const cloudOk=()=>{try{return !!(NV.configured&&NV.configured())}catch(e){return false}};
+const logadoN=()=>{try{return !!(NV.ses&&NV.ses())}catch(e){return false}};
+const emailN=()=>{try{return (NV.ses()&&NV.ses().email)||""}catch(e){return ""}};
+const rpc=(f,x)=>NV.rpc(f,x||{});
+const dig=s=>String(s||"").replace(/\D/g,"");
+const amig=e=>{const m=String(e&&e.message||e||"");if(/PGRST202|Could not find the function|42883/.test(m))return "Falta rodar o arquivo 09_carreira_e_modo.sql no Supabase (SQL Editor › New query › cole tudo › Run).";
+  const M={sem_cadastro_no_grupo:"Não achamos seu WhatsApp neste grupo. Peça o convite ao organizador.",aceite_pendente:"Falta aceitar o termo do atleta.",desligado:"O organizador desligou o seu acesso neste grupo."};for(const k in M)if(m.includes(k))return M[k];try{return NV.amigavel(e)}catch(_){return m}};
+const IC26={
+  share:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 7.5 12 3l4.5 4.5"/><path d="M5 11v8.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V11"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg>',
+  hdots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
+  compass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z" fill="currentColor"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg>',
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8.5" r="4"/><path d="M4 21c1.3-4.2 4.4-6.4 8-6.4s6.7 2.2 8 6.4"/></svg>',
+  board:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3.5" width="16" height="17.5" rx="2.5"/><path d="M9 3.5h6v3H9zM8 11h8M8 15h5"/></svg>',
+  both:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="8" cy="8.5" r="3.2"/><path d="M2.5 19.5c.9-3.3 3-5 5.5-5s4.6 1.7 5.5 5"/><rect x="14" y="6" width="7.5" height="10" rx="1.6"/><path d="M16 10h3.5M16 13h2.5"/></svg>'};
+
+// =============== 1) INSTALAR: detecta aparelho e navegador ===============
+function devInfo(){const u=navigator.userAgent||"";const k=platKind();
+  let app=/Instagram/i.test(u)?"Instagram":/FBAN|FBAV|FB_IAB|FBIOS/i.test(u)?"Facebook":/WhatsApp/i.test(u)?"WhatsApp":/ Line\//i.test(u)?"Line":/TikTok|musical_ly/i.test(u)?"TikTok":"";
+  if(k==="ios"){const out=/CriOS/.test(u)?"Chrome":/FxiOS/.test(u)?"Firefox":/EdgiOS/.test(u)?"Edge":/OPiOS|OPT\//.test(u)?"Opera":"";
+    if(app)return{k:"ios-app",app,os:"ios"};if(out)return{k:"ios-out",app:out,os:"ios"};if(!/Safari\//.test(u))return{k:"ios-app",app:"outro app",os:"ios"};return{k:"ios",app:"Safari",os:"ios"}}
+  if(k==="android"){if(app||/; wv\)/.test(u))return{k:"and-app",app:app||"outro app",os:"android"};const b=/SamsungBrowser/i.test(u)?"Samsung Internet":/EdgA/.test(u)?"Edge":/Firefox/.test(u)?"Firefox":"Chrome";return{k:"and",app:b,os:"android"}}
+  return{k:"desk",app:/Edg\//.test(u)?"Edge":/Chrome\//.test(u)?"Chrome":/Safari\//.test(u)?"Safari":"navegador",os:"desk"}}
+window.__s8Dev=devInfo;
+const urlApp=()=>location.origin+location.pathname;
+function copiar(txt,ok){try{navigator.clipboard.writeText(txt).then(()=>toast(ok||"Link copiado"),()=>toast("Copie o link: "+txt))}catch(e){toast("Copie o link: "+txt)}}
+// mini telas ilustradas (desenhadas em CSS, sem imagens)
+const ilu={
+  iosBar:()=>'<div class="v26-ph"><div class="v26-ph-pg"><i></i><i></i><i class="s"></i></div><div class="v26-ph-bar"><span>‹</span><span>›</span><span class="hl">'+IC26.share+'</span><span>▢</span><span>⧉</span></div><em class="v26-tap" style="left:50%"></em></div>',
+  iosSheet:()=>'<div class="v26-ph"><div class="v26-ph-sheet"><div class="r">Copiar</div><div class="r">Adicionar aos Favoritos</div><div class="r hl">Adicionar à Tela de Início <span>'+IC26.plus+'</span></div><div class="r">Imprimir</div></div></div>',
+  iosAdd:()=>'<div class="v26-ph"><div class="v26-ph-top"><span>Cancelar</span><b>Adicionar à Tela de Início</b><span class="hl">Adicionar</span></div><div class="v26-ph-it"><img src="icons/icon-192.png" alt=""><span>Super 8 Arena</span></div></div>',
+  home:()=>'<div class="v26-ph v26-home">'+'<i></i><i></i><i></i><i></i><i></i><i></i><i></i>'+'<span class="hl"><img src="icons/icon-192.png" alt=""><small>Super 8 Arena</small></span></div>',
+  andMenu:()=>'<div class="v26-ph"><div class="v26-ph-url"><span>super8arena.com.br</span><b class="hl">'+IC26.dots+'</b></div><div class="v26-ph-menu"><div class="r">Nova guia</div><div class="r">Favoritos</div><div class="r hl">Instalar app</div><div class="r">Compartilhar…</div></div></div>',
+  andOk:()=>'<div class="v26-ph"><div class="v26-ph-dlg"><img src="icons/icon-192.png" alt=""><b>Instalar app?</b><small>Super 8 Arena</small><div><span>Cancelar</span><span class="hl">Instalar</span></div></div></div>',
+  inApp:(app,os)=>'<div class="v26-ph"><div class="v26-ph-url dark"><span>✕</span><span>super8arena.com.br</span><b class="hl">'+(os==="ios"?IC26.hdots:IC26.dots)+'</b></div><div class="v26-ph-menu"><div class="r hl">'+(os==="ios"?"Abrir no Safari":"Abrir no navegador")+' '+IC26.compass+'</div><div class="r">Copiar link</div><div class="r">Compartilhar</div></div></div>'};
+const passo=(n,t,d,img)=>'<div class="v26-st"><span class="n">'+n+'</span><div class="x"><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</div>'+(img||'')+'</div>';
+function guiaHTML(sel,D){const k=sel;
+  if(k==="ios"||k==="ios-out")return (k==="ios-out"?'<div class="v26-warn"><b>Você está no '+esc(D.app)+' do iPhone.</b> No iPhone, o caminho mais garantido é o <b>Safari</b>. Copie o link e cole no Safari, ou tente pelo botão Compartilhar do '+esc(D.app)+' (iPhone com iOS 16.4 ou mais novo).</div><button class="cta ghost sm" data-v26copy="1">'+IC26.link+' Copiar o link do app</button>':'')+
+    passo(1,'Abra no Safari','O ícone da bússola azul. É por ele que o iPhone instala.',null)+
+    passo(2,'Toque em Compartilhar','O quadrado com a seta para cima, na barra de baixo (no iPad fica em cima).',ilu.iosBar())+
+    passo(3,'Toque em "Adicionar à Tela de Início"','Se não aparecer, role a lista para baixo.',ilu.iosSheet())+
+    passo(4,'Toque em "Adicionar"','No canto de cima, à direita.',ilu.iosAdd())+
+    passo(5,'Abra pelo ícone','Procure o Super 8 Arena na tela do iPhone. A partir de agora, abra sempre por ele.',ilu.home());
+  if(k==="ios-app")return '<div class="v26-warn"><b>Você abriu dentro do '+esc(D.app)+'.</b> Daqui o iPhone não deixa instalar. Primeiro abra no Safari.</div>'+
+    passo(1,'Toque nos três pontinhos ou na bússola','Fica em cima ou embaixo da tela do '+esc(D.app)+'. Escolha "Abrir no Safari".',ilu.inApp(D.app,"ios"))+
+    passo(2,'Não achou? Copie o link','Depois abra o Safari, toque na barra de endereço e cole.','<button class="cta ghost sm v26-stb" data-v26copy="1">'+IC26.link+' Copiar o link do app</button>')+
+    passo(3,'No Safari, siga o passo a passo','Compartilhar › Adicionar à Tela de Início › Adicionar.',ilu.iosBar());
+  if(k==="and")return (deferredPrompt?'<button class="cta v26-big" data-v26inst="1">Instalar o app agora</button><p class="note" style="text-align:center">Um toque e pronto. O ícone aparece na tela do celular.</p><div class="v26-ou">ou faça pelo menu</div>':'')+
+    passo(1,'Toque nos três pontinhos','No canto de cima, à direita do '+esc(D.app==="Chrome"?"Chrome":D.app)+'.',ilu.andMenu())+
+    passo(2,'Toque em "Instalar app"','Em alguns celulares aparece "Adicionar à tela inicial".',null)+
+    passo(3,'Confirme em "Instalar"','O ícone do Super 8 Arena aparece na tela do celular.',ilu.andOk());
+  if(k==="and-app")return '<div class="v26-warn"><b>Você abriu dentro do '+esc(D.app)+'.</b> Daqui não dá para instalar. Abra no Chrome.</div>'+
+    '<a class="cta v26-big" href="intent://'+esc(location.host+location.pathname)+'#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome</a>'+
+    passo(1,'Ou toque nos três pontinhos','Escolha "Abrir no navegador" ou "Abrir no Chrome".',ilu.inApp(D.app,"android"))+
+    passo(2,'No Chrome, instale','Três pontinhos › Instalar app › Instalar.',ilu.andOk())+
+    '<button class="cta ghost sm" data-v26copy="1">'+IC26.link+' Copiar o link do app</button>';
+  return passo(1,'No Chrome ou no Edge do computador','Clique no ícone de instalar, no fim da barra de endereço, e depois em "Instalar".','<div class="v26-ph"><div class="v26-ph-url"><span>super8arena.com.br</span><b class="hl">'+IC26.plus+'</b></div></div>')+
+    passo(2,'No celular, é mais fácil pelo QR','Aponte a câmera do celular para o código e siga o passo a passo dele.','<div class="v26-qr" id="v26Qr"></div>')+
+    '<button class="cta ghost sm" data-v26copy="1">'+IC26.link+' Copiar o link do app</button>'}
+function abrirGuia(forca){const D=devInfo();const sel=forca||D.k;const tab=sel.startsWith("ios")?"ios":sel.startsWith("and")?"and":"desk";
+  const det={ios:"iPhone · Safari","ios-out":"iPhone · "+D.app,"ios-app":"iPhone · dentro do "+D.app,and:"Android · "+D.app,"and-app":"Android · dentro do "+D.app,desk:"Computador · "+D.app}[D.k];
+  const ja=isStandalone();const au=$("auth");if(au&&!au.hidden){au.hidden=true;quandoFechar(()=>{if(!acct()||LS.get("s8-session")!==(acct()||{}).id)au.hidden=false})}
+  openM('<div class="nv-m v26-guia"><span class="eyebrow">Instalar o app</span><h3>'+(ja?'O app já está instalado':'Instale o Super 8 Arena')+'</h3>'+
+    '<div class="v26-det"><span>Detectamos</span><b>'+esc(det)+'</b></div>'+
+    '<div class="v26-tabs3" role="tablist">'+[["ios","iPhone"],["and","Android"],["desk","Computador"]].map(x=>'<button data-v26gt="'+x[0]+'" class="'+(tab===x[0]?"on":"")+'">'+x[1]+'</button>').join("")+'</div>'+
+    '<div class="v26-steps">'+guiaHTML(sel,D)+'</div>'+
+    '<p class="note v26-why">Por que instalar: abre em tela cheia, com ícone próprio, e lembra o seu login.</p><button class="cta ghost" data-mclose="1">Fechar</button></div>');
+  if(tab==="desk")setTimeout(qr,30)}
+function qr(){const b=$("v26Qr");if(!b||!window.QRCode)return;b.innerHTML="";try{new QRCode(b,{text:urlApp(),width:132,height:132,colorDark:"#14233d",colorLight:"#ffffff"})}catch(e){}}
+window.__s8Instalar=abrirGuia;
+document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-v26gt],[data-v26copy],[data-v26inst],[data-v26guia]");if(!t)return;e.preventDefault();
+  if(t.dataset.v26guia)return abrirGuia();
+  if(t.dataset.v26copy)return copiar(urlApp());
+  if(t.dataset.v26inst){if(deferredPrompt){const dp=deferredPrompt;dp.prompt();dp.userChoice.then(r=>{if(r&&r.outcome==="accepted")toast("Instalando…")}).finally(()=>{deferredPrompt=null;try{renderInstall()}catch(_){}})}return}
+  const D=devInfo(),g=t.dataset.v26gt;const map={ios:D.os==="ios"?D.k:"ios",and:D.os==="android"?D.k:"and",desk:"desk"};
+  document.querySelectorAll("[data-v26gt]").forEach(b=>b.classList.toggle("on",b===t));const box=document.querySelector(".v26-steps");if(box)box.innerHTML=guiaHTML(map[g],D);if(g==="desk")setTimeout(qr,30)});
+// botão "Como instalar" do cartão de Configurações abre o guia novo (no Android com o aviso do Chrome, instala direto como antes)
+document.addEventListener("click",e=>{if(!e.target.closest||!e.target.closest("#installBtn"))return;if(deferredPrompt)return;e.stopImmediatePropagation();e.preventDefault();abrirGuia()},true);
+// aviso quando o link foi aberto dentro do WhatsApp/Instagram
+function avisoInApp(){const D=devInfo();if(isStandalone()||!/app$/.test(D.k))return "";
+  return '<div class="v26-inapp"><b>Você está dentro do '+esc(D.app)+'.</b><span>Para instalar e não perder o login, abra no '+(D.os==="ios"?"Safari":"Chrome")+'.</span><button class="cta sm" data-v26guia="1">Ver como</button></div>'}
+function pintaInApp(){const h=avisoInApp();if(!h)return;const home=$("v-home");if(home&&!$("v26InHome")){const d=document.createElement("div");d.id="v26InHome";d.innerHTML=h;home.prepend(d)}
+  const ac=document.querySelector("#auth .auth-card");if(ac&&!$("v26InAuth")){const d=document.createElement("div");d.id="v26InAuth";d.innerHTML=h;ac.prepend(d)}}
+// Configurações › Tutoriais: cartão do guia
+function cardTut(){const l=$("v11TutCard")||$("learnCard");if(!l||$("v26TutIns"))return;const c=document.createElement("div");c.className="card v26-tutins";c.id="v26TutIns";
+  c.innerHTML='<h3>Instalar o app no celular</h3><p class="note">O app identifica se é iPhone, Android ou computador e mostra o passo a passo certo, com desenhos.</p><div class="v26-tutrow"><button class="cta sm" data-v26guia="1">Ver o passo a passo</button><button class="cta ghost sm" data-v26copy="1">Copiar o link</button></div>';
+  l.insertAdjacentElement("afterend",c)}
+
+// =============== 2) CADASTRO: Jogador / Organizador, erros em vermelho, próximos passos ===============
+let v26m=LS.get("s8-modo-pre")||"";
+const TYPOS={"gmail.con":"gmail.com","gmail.co":"gmail.com","gmal.com":"gmail.com","gmial.com":"gmail.com","gnail.com":"gmail.com","gmail.com.br":"gmail.com","hotmal.com":"hotmail.com","hotmail.con":"hotmail.com","hotmial.com":"hotmail.com","hotmail.co":"hotmail.com","outlok.com":"outlook.com","outlook.con":"outlook.com","yahoo.con":"yahoo.com","icloud.con":"icloud.com","uol.com":"uol.com.br","bol.com":"bol.com.br"};
+function erroEmail(v){v=String(v||"").trim().toLowerCase();if(!v)return "Informe o e-mail.";if(/\s/.test(v))return "O e-mail não pode ter espaço.";if(!v.includes("@"))return "Falta o @ no e-mail.";
+  if(!validEmail(v))return "E-mail incompleto. Exemplo: nome@gmail.com";const d=v.split("@")[1];if(TYPOS[d])return "Você quis dizer "+v.split("@")[0]+"@"+TYPOS[d]+"?";return ""}
+function erroNome(v){const p=String(v||"").trim().split(/\s+/).filter(Boolean);if(!p.length)return "Informe seu nome.";if(p.length<2)return "Coloque nome e sobrenome. Exemplo: Bruno Rizzieri";if(p.some(x=>x.replace(/[^A-Za-zÀ-ÿ]/g,"").length<2&&!/^(da|de|do|das|dos|e)$/i.test(x)))return "Escreva o nome e o sobrenome completos, sem abreviar.";if(/\d/.test(v))return "O nome não pode ter números.";return ""}
+function erroTel(v){const d=dig(v);if(!d)return "Informe o WhatsApp com DDD.";if(d.length<10)return "Número incompleto: faltam "+(10-d.length)+" número"+(10-d.length>1?"s":"")+". Use DDD + número.";if(d.length>11)return "Número com dígitos a mais.";if(+d.slice(0,2)<11)return "DDD inválido.";if(d.length===11&&d[2]!=="9")return "Celular com 11 números começa com 9 depois do DDD.";return ""}
+function errosSenha(a,b,email){const o=[];if(a.length<6)o.push(["auP1",a.length?"Senha curta: tem "+a.length+" de no mínimo 6 caracteres.":"Crie uma senha."]);else if(/^(\d)\1+$|^123456|^654321|^abcdef/i.test(a))o.push(["auP1","Senha fácil demais. Misture letras e números."]);else if(email&&a.toLowerCase()===String(email).toLowerCase())o.push(["auP1","A senha não pode ser o seu e-mail."]);
+  if(!b)o.push(["auP2","Repita a senha."]);else if(a!==b)o.push(["auP2","As senhas não são iguais."]);return o}
+const MODOS={jogador:{ic:IC26.user,t:"Sou jogador",d:"Vejo meus jogos, rankings e minha carreira"},organizador:{ic:IC26.board,t:"Sou organizador",d:"Crio torneios, rankings e temporadas"},os_dois:{ic:IC26.both,t:"Os dois",d:"Jogo e também organizo"}};
+function termoHTML(){if(v26m==="jogador"){const T=(window.S8_TERMOS||{}).atleta;return '<div class="consent-wrap"><span class="eyebrow">Termo do atleta (LGPD)</span><div class="consent-box">'+(T?T.html():"")+'</div><label class="consent-chk" id="consentBox"><input type="checkbox" id="auConsent"><span>Li e aceito como meus dados são usados.</span></label></div>'}return consentBlock()}
+function formNovo(){const f=$("auForm");if(!f)return;$("auTitle").textContent="Crie sua conta";$("auSub").textContent="Uma conta só para tudo: jogar, organizar ou os dois. Dá para trocar depois em Configurações.";
+  f.innerHTML='<div class="v26-modos" id="auModo" tabindex="-1"><span class="v26-ml">Como você vai usar o app?</span>'+Object.keys(MODOS).map(k=>'<button type="button" data-v26m="'+k+'" class="'+(v26m===k?"on":"")+'"><i>'+MODOS[k].ic+'</i><b>'+MODOS[k].t+'</b><small>'+MODOS[k].d+'</small></button>').join("")+'</div>'+
+    auField("auName","Nome e sobrenome","text","Ex.: Bruno Rizzieri","","name")+auField("auMail","E-mail","email","voce@email.com","","email")+auField("auTel","WhatsApp com DDD","tel","(11) 99999-9999","","tel","phone")+
+    auField("auP1","Senha","password","Mínimo de 6 caracteres","","new-password")+auField("auP2","Repita a senha","password","","","new-password")+
+    '<p class="note v26-onl">☁️ A conta já nasce <b>online</b>: o mesmo e-mail e senha abrem o app em qualquer celular.</p>'+termoHTML();
+  $("auGo").textContent=v26m==="jogador"?"Criar minha conta de jogador":"Criar conta";pwEyes(f)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v26m]");if(!b)return;e.preventDefault();v26m=b.dataset.v26m;LS.set("s8-modo-pre",v26m);
+  const keep={};["auName","auMail","auTel","auP1","auP2"].forEach(i=>{if($(i))keep[i]=$(i).value});formNovo();Object.keys(keep).forEach(i=>{if($(i))$(i).value=keep[i]})});
+function extraEntrar(){const f=$("auForm");if(!f||acct()||!cloudOk()||$("v26Jin"))return;const d=document.createElement("div");d.className="v26-jin";d.id="v26Jin";
+  d.innerHTML='<b>Já tem conta online?</b><span>Jogador ou organizador em outro celular: entre com o mesmo e-mail e senha.</span><button type="button" class="cta sm" id="v26JinGo">Entrar com minha conta online</button>';f.appendChild(d);
+  $("v26JinGo").onclick=()=>loginNuvem({titulo:"Entrar com sua conta online",depois:posLoginNuvem})}
+const _rA=renderAuth;renderAuth=function(){_rA.apply(this,arguments);try{if(auMode==="new")formNovo();else if(auMode==="in")extraEntrar();pintaInApp();botaoInstAuth()}catch(e){console.warn(e)}};
+function botaoInstAuth(){const ac=document.querySelector("#auth .auth-card");if(!ac||$("v26AuIns")||isStandalone())return;const b=document.createElement("button");b.id="v26AuIns";b.className="linkbtn v26-auins";b.textContent="📲 Como instalar o app neste celular";b.dataset.v26guia="1";ac.appendChild(b)}
+function erroMarca(){const e=$("auErr");if(e)e.innerHTML='<span class="v26-errtop">Confira os campos marcados em vermelho.</span>';const c=document.querySelector("#auth .auth-card");if(c){c.classList.remove("v26-shake");void c.offsetWidth;c.classList.add("v26-shake")}}
+let passa=false,pend=null;
+document.addEventListener("click",async e=>{if(!e.target.closest||!e.target.closest("#auGo")||passa||auMode!=="new"||!$("auModo"))return;e.stopImmediatePropagation();e.preventDefault();
+  const v=id=>($(id)?$(id).value.trim():"");const errs=[];const mail=v("auMail").toLowerCase();
+  if(!v26m){$("auModo").classList.add("bad");errs.push([$("auModo"),"Escolha: jogador, organizador ou os dois."])}else $("auModo").classList.remove("bad");
+  const en=erroNome(v("auName"));if(en)errs.push(["auName",en]);const ee=erroEmail(mail);if(ee)errs.push(["auMail",ee]);const et=erroTel(v("auTel"));if(et)errs.push(["auTel",et]);
+  errosSenha($("auP1").value,$("auP2").value,mail).forEach(x=>errs.push(x));
+  if(fieldErrors(errs)){erroMarca();return}
+  if(!$("auConsent")||!$("auConsent").checked){$("auErr").textContent="Para criar a conta, marque que leu e aceita o termo.";const cb=$("consentBox");if(cb){cb.classList.add("bad");cb.scrollIntoView({block:"center",behavior:"smooth"})}return}
+  const btn=$("auGo");const nome=v("auName").replace(/\s+/g," "),tel=$("auTel").value.trim(),pw=$("auP1").value;
+  // 1) conta online primeiro (se a nuvem existe nesta instalação)
+  if(cloudOk()){btn.disabled=true;btn.textContent="Criando a conta online…";
+    try{let r;try{r=await NV.autentica("new",mail,pw)}catch(x){if(/already|exists|registered/i.test(String(x&&x.message)+(x&&x.code))){try{r=await NV.autentica("in",mail,pw)}catch(y){btn.disabled=false;formBtn();erroMarca();return fieldError("auMail","Este e-mail já tem conta. Toque em Entrar, ou use a mesma senha da conta.")}}else throw x}
+      if(r==="confirmar"){btn.disabled=false;formBtn();LS.set("s8-v26-pend",JSON.stringify({nome,tel,modo:v26m,mail}));if(v26m!=="jogador"){LS.set("s8-modo","organizador");pend={nome,tel,modo:v26m,nuvem:false,confirmar:mail};passa=true;try{btn.click()}finally{passa=false}return}return openM('<div class="nv-m"><h3>Confirme seu e-mail</h3><p class="note">Mandamos um link para <b>'+esc(mail)+'</b>. Abra o e-mail, confirme e volte aqui para tocar em <b>Entrar</b>.</p><button class="cta" data-mclose="1">Entendi</button></div>')}}
+    catch(x){btn.disabled=false;formBtn();erroMarca();const m=String(x&&x.message||"");if(/password/i.test(m))return fieldError("auP1","A nuvem recusou esta senha. Use pelo menos 6 caracteres, com letras e números.");if(/email/i.test(m))return fieldError("auMail","A nuvem recusou este e-mail. Confira se está certo.");$("auErr").textContent=amig(x);return}
+    try{await rpc("s8_perfil_salvar",{p_nome:nome,p_tel:tel,p_modo:v26m})}catch(x){console.warn(x)}}
+  LS.set("s8-modo",v26m==="jogador"?"jogador":"organizador");
+  if(v26m==="jogador"){btn.disabled=false;formBtn();
+    if(!cloudOk())return $("auErr").textContent="A conta de jogador precisa da nuvem ligada nesta instalação do app.";
+    try{const T=(window.S8_TERMOS||{}).atleta;await rpc("s8_aceitar",{p_termo:"atleta",p_versao:T?T.v:1})}catch(x){}
+    $("auth").hidden=true;try{jogadorHome({email:mail})}catch(_){}return proximosJogador(nome)}
+  // organizador / os dois: segue o cadastro local de sempre (código de recuperação) e liga a nuvem ao entrar
+  pend={nome,tel,modo:v26m,nuvem:cloudOk()};passa=true;try{btn.disabled=false;btn.click()}finally{passa=false}
+},true);
+function formBtn(){const b=$("auGo");if(b)b.textContent=v26m==="jogador"?"Criar minha conta de jogador":"Criar conta"}
+const _eA=enterApp;enterApp=function(msg){const r=_eA.apply(this,arguments);try{if(pend){const p=pend;pend=null;const a=acct();if(a){a.phone=a.phone||p.tel;a.name=p.nome||a.name;LS.set("s8-user",JSON.stringify(a));try{renderAcct()}catch(_){}}
+    if(p.nuvem&&logadoN()&&window.__nvDepois){LS.set("s8-v26-orgpp","1");setTimeout(()=>{window.__nvDepois().catch(x=>toast(amig(x)));quandoFechar(()=>proximosOrg(p.modo))},600)}else{setTimeout(()=>proximosOrg(p.modo),600);if(p.confirmar)setTimeout(()=>toast("Confirme o e-mail "+p.confirmar+" e depois ligue a nuvem em Configurações"),1500)}}}catch(e){console.warn(e)}return r};
+function quandoFechar(fn){const m=$("msheet");if(!m)return fn();let n=0;const t=setInterval(()=>{n++;if(!m.classList.contains("on")||n>600){clearInterval(t);fn()}},500)}
+function proximosOrg(modo){openM('<div class="nv-m v26-pp"><span class="eyebrow">Conta criada · online</span><h3>Próximos passos</h3>'+
+  '<div class="v26-ppl">'+[["1","Cadastre seus atletas","Atletas › Novo, ou importe a lista do WhatsApp."],["2","Crie o primeiro torneio","Início › Novo torneio. Super 8, duplas, simples ou Day Use."],["3","Convide os atletas","Eles acompanham tudo pelo celular, sem ver telefones de ninguém."],
+    (modo==="os_dois"?["4","Você também joga?","Em Configurações › Como você usa o app, toque em Jogador para ver seus grupos e sua carreira."]:["4","Instale o app","Fica com ícone na tela e abre em tela cheia."])].map(x=>'<div><span class="n">'+x[0]+'</span><p><b>'+x[1]+'</b><small>'+x[2]+'</small></p></div>').join("")+'</div>'+
+  (isStandalone()?'':'<button class="cta ghost" data-v26guia="1">📲 Instalar o app</button>')+'<button class="cta" data-mclose="1">Começar</button></div>')}
+async function proximosJogador(nome){let sug=[];try{sug=await rpc("s8_carreira_sugestoes")||[]}catch(e){}
+  openM('<div class="nv-m v26-pp"><span class="eyebrow">Conta de jogador criada · online</span><h3>Pronto, '+esc(String(nome||"").split(" ")[0])+'!</h3><p class="note">Agora é só entrar nos grupos em que você joga. Sem cadastro de novo: o seu e-mail já é a sua conta.</p>'+
+    '<div class="v26-ppl">'+[["1","Recebeu um convite?","Toque no link do WhatsApp ou digite o código AT-…"],["2","Seus grupos aparecem em Meus grupos","Um grupo nunca vê os jogos do outro. A carreira junta tudo só para você."],["3","Instale o app","No iPhone é pelo Safari: Compartilhar › Adicionar à Tela de Início."]].map(x=>'<div><span class="n">'+x[0]+'</span><p><b>'+x[1]+'</b><small>'+x[2]+'</small></p></div>').join("")+'</div>'+
+    (sug.length?'<div class="v26-sug"><b>Achamos você nestes grupos</b>'+sug.map(s=>'<div class="v26-sgr"><span>'+esc(s.org_nome)+'</span><button class="cta sm" data-v26junta="'+esc(s.org)+'">Entrar</button></div>').join("")+'</div>':'')+
+    '<button class="cta" data-v26codigo="1">Tenho um código de convite</button>'+(isStandalone()?'':'<button class="cta ghost" data-v26guia="1">📲 Instalar o app</button>')+'<button class="linkbtn" data-v26jhome="1">Ir para a minha área</button></div>')}
+
+// =============== 3) LOGIN ONLINE (jogador em celular novo, ou trocar de modo) ===============
+function loginNuvem(o){o=o||{};const em=o.email||(acct()||{}).email||"";
+  openM('<div class="nv-m v26-ln"><h3>'+esc(o.titulo||"Entre com sua conta online")+'</h3><p class="note">'+(o.nota||"Use o e-mail e a senha da sua conta online.")+'</p><div class="au-form"><label>E-mail<input type="email" id="v26LnM" autocomplete="username" value="'+esc(em)+'"></label><label>Senha<input type="password" id="v26LnP" autocomplete="current-password"></label></div>'+
+    '<p class="err" id="v26LnE"></p><button class="cta" id="v26LnGo">Entrar</button><button class="linkbtn" data-mclose="1">Cancelar</button></div>');pwEyes($("msheet"));
+  $("v26LnGo").onclick=async()=>{const m=$("v26LnM").value.trim().toLowerCase(),p=$("v26LnP").value;const ee=erroEmail(m);const er=[];if(ee)er.push(["v26LnM",ee]);if(!p)er.push(["v26LnP","Informe a senha."]);if(fieldErrors(er))return;
+    const b=$("v26LnGo");b.disabled=true;b.textContent="Entrando…";try{const r=await NV.autentica("in",m,p);if(r==="confirmar")throw new Error("Confirme o e-mail primeiro.");closeM();o.depois&&o.depois()}catch(x){b.disabled=false;b.textContent="Entrar";fieldError("v26LnP",/invalid|credentials/i.test(String(x&&x.message))?"E-mail ou senha não conferem.":amig(x))}}}
+async function posLoginNuvem(){try{const q=JSON.parse(LS.get("s8-v26-pend")||"null");if(q){await rpc("s8_perfil_salvar",{p_nome:q.nome,p_tel:q.tel,p_modo:q.modo});if(q.modo==="jogador"){const T=(window.S8_TERMOS||{}).atleta;await rpc("s8_aceitar",{p_termo:"atleta",p_versao:T?T.v:1})}LS.set("s8-v26-pend","")}}catch(e){console.warn(e)}let p={};try{p=await rpc("s8_perfil_ver")||{}}catch(e){}
+  if(p.tem_org&&p.modo!=="jogador"){LS.set("s8-modo","organizador");$("auth").hidden=true;return modoOrganizador()}
+  LS.set("s8-modo","jogador");$("auth").hidden=true;return irJogador()}
+
+// =============== 4) SELETOR JOGADOR | ORGANIZADOR ===============
+const modoAtual=()=>WS26&&WS26.papel==="atleta"?"jogador":LS.get("s8-modo")==="jogador"&&!WS26&&$("v26J")&&!$("v26J").hidden?"jogador":"organizador";
+function segModo(on){return '<div class="v26-seg" role="radiogroup" aria-label="Como você usa o app"><button data-v26modo="jogador" class="'+(on==="jogador"?"on":"")+'" role="radio" aria-checked="'+(on==="jogador")+'">'+IC26.user+'Jogador</button><button data-v26modo="organizador" class="'+(on==="organizador"?"on":"")+'" role="radio" aria-checked="'+(on==="organizador")+'">'+IC26.board+'Organizador</button></div>'}
+function cardModo(){const m=$("v-more");if(!m||WS26)return;let c=$("v26ModoCard");if(!c){c=document.createElement("div");c.className="card v26-modo";c.id="v26ModoCard";const ac=$("acctCard");if(ac)ac.before(c);else m.appendChild(c)}
+  c.innerHTML='<h3>Como você usa o app</h3>'+segModo("organizador")+'<p class="note">Agora: <b>Organizador</b> (seus torneios e grupos). Toque em <b>Jogador</b> para ver os grupos em que você joga e a sua carreira. Troque quando quiser: nada se perde.</p>'+
+    '<button class="cta ghost sm" data-v26car="1">Minha carreira de jogador</button>'}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v26modo]");if(!b)return;e.preventDefault();if(b.classList.contains("on"))return;
+  document.querySelectorAll("[data-v26modo]").forEach(x=>x.classList.toggle("on",x.dataset.v26modo===b.dataset.v26modo));
+  if(b.dataset.v26modo==="jogador")modoJogador();else modoOrganizador()});
+async function modoJogador(){if(!cloudOk())return toast("A nuvem não está ligada nesta instalação do app.");
+  if(!logadoN())return loginNuvem({titulo:"Entrar como jogador",nota:"Use a sua conta online. Se ainda não ligou a nuvem, use o mesmo e-mail e senha da sua conta.",depois:modoJogador});
+  LS.set("s8-modo","jogador");try{await rpc("s8_perfil_salvar",{p_modo:acct()?"os_dois":"jogador"})}catch(e){}
+  irJogador(true)}
+async function irJogador(auto){let r={};try{r=await rpc("s8_minha_conta")||{};LS.set("s8-nv-acessos",JSON.stringify(r.acessos||[]))}catch(e){}
+  const at=(r.acessos||[]).filter(a=>a.papel==="atleta"&&a.status==="ativo");
+  if(auto&&at.length===1)return abrirGrupo(at[0]);
+  jogadorHome(r)}
+async function abrirGrupo(a){const w={org:a.org,papel:"atleta",orgNome:a.org_nome,aid:a.atleta_id,perm:a.permissoes,nome:emailN()};if(w.aid)w.gid=String(w.aid).split("|")[0];
+  openM('<div class="nv-m"><h3>Abrindo '+esc(a.org_nome||"")+'…</h3><p class="note">Seus torneios de organizador ficam guardados e separados neste aparelho.</p></div>');
+  try{LS.set("s8-v26-entrou",JSON.stringify({org:a.org,nome:a.org_nome,ja:1}));await NV.baixarPara(w);location.hash="";location.reload()}catch(x){closeM();toast(amig(x))}}
+async function modoOrganizador(){LS.set("s8-modo","organizador");if(logadoN())rpc("s8_perfil_salvar",{p_modo:"os_dois"}).catch(()=>{});
+  if(acct()){if(WS26||localStorage.getItem("s8-ws")){localStorage.removeItem("s8-ws");location.hash="";location.reload();return}const j=$("v26J");if(j)j.hidden=true;document.body.classList.remove("v26-jog");cardModo();toast("Modo Organizador");return}
+  criarGrupo()}
+async function criarGrupo(){let p={};try{p=await rpc("s8_perfil_ver")||{}}catch(e){}
+  let nm=p.nome||"";
+  openM('<div class="nv-m v26-cg"><span class="eyebrow">Modo Organizador</span><h3>Criar o meu grupo</h3><p class="note">Você continua jogador nos grupos em que foi convidado. Isto cria um espaço <b>seu</b>, separado, para organizar torneios. Mesma conta: <b>'+esc(p.email||emailN())+'</b>.</p>'+
+    '<div class="au-form">'+auField("cgNome","Seu nome e sobrenome","text","Ex.: Bruno Rizzieri",nm,"name")+auField("cgTel","Seu WhatsApp com DDD","tel","(11) 99999-9999",p.tel||"","tel","phone")+auField("cgGrupo","Nome do grupo ou arena","text","Ex.: Arena do Bruno","","off")+
+    auField("cgP","Senha da sua conta online","password","A mesma que você usa para entrar","","current-password")+'</div>'+
+    '<p class="note" style="font-size:12.5px">Com essa senha o app também protege os seus torneios neste aparelho, e mostra um código de recuperação.</p>'+
+    '<div class="consent-wrap"><span class="eyebrow">Termo do organizador (LGPD)</span><div class="consent-box">'+consentText()+'</div><label class="consent-chk" id="cgCb"><input type="checkbox" id="cgOk"><span>Li e aceito como meus dados e os dos atletas são usados.</span></label></div>'+
+    '<p class="err" id="cgErr"></p><button class="cta" id="cgGo">Criar meu grupo</button><button class="linkbtn" data-mclose="1" id="cgNao">Agora não</button></div>');pwEyes($("msheet"));
+  $("cgNao").onclick=()=>{document.querySelectorAll("[data-v26modo]").forEach(x=>x.classList.toggle("on",x.dataset.v26modo==="jogador"))};
+  $("cgGo").onclick=async()=>{const v=id=>$(id).value.trim();const er=[];const a=erroNome(v("cgNome"));if(a)er.push(["cgNome",a]);const t=erroTel(v("cgTel"));if(t)er.push(["cgTel",t]);if(v("cgGrupo").length<3)er.push(["cgGrupo","Dê um nome ao grupo (3 letras ou mais)."]);if(!$("cgP").value)er.push(["cgP","Digite a senha da sua conta online."]);
+    if(fieldErrors(er))return;if(!$("cgOk").checked){$("cgCb").classList.add("bad");$("cgErr").textContent="Marque que leu e aceita o termo.";return}
+    const b=$("cgGo");b.disabled=true;b.textContent="Conferindo a senha…";const mail=(p.email||emailN()).toLowerCase();
+    try{await NV.autentica("in",mail,$("cgP").value)}catch(x){b.disabled=false;b.textContent="Criar meu grupo";return fieldError("cgP","Senha incorreta. É a mesma senha que você usa para entrar no app.")}
+    b.textContent="Protegendo…";const h=await pwHash($("cgP").value);const code=newCode();const rc=await pwHash(code.replace(/-/g,""));
+    const acc={id:uid("u"),name:v("cgNome").replace(/\s+/g," "),email:mail,phone:v("cgTel"),arena:v("cgGrupo"),consent:{v:CONSENT_V,at:new Date().toISOString()},created:new Date().toISOString(),salt:h.salt,hash:h.hash,iter:h.iter,rsalt:rc.salt,rhash:rc.hash};
+    LS.set("s8-user",JSON.stringify(acc));LS.set("s8-session",acc.id);try{sessionStorage.setItem("s8-live",acc.id)}catch(_){}LS.set("s8-v26-orgnova","1");LS.set("s8-modo","organizador");
+    rpc("s8_perfil_salvar",{p_nome:acc.name,p_tel:acc.phone,p_modo:"os_dois"}).catch(()=>{});
+    openM('<div class="nv-m"><span class="eyebrow">Grupo '+esc(acc.arena)+'</span><h3>Guarde este código</h3><p class="note">Se esquecer a senha deste aparelho, é com ele que você recupera o acesso aos seus torneios. Tire um print ou anote.</p><div class="au-code">'+esc(code)+'</div><button class="cta ghost sm" id="cgCopy">Copiar código</button><button class="cta" id="cgFim">Já guardei, abrir meus torneios</button></div>');
+    $("cgCopy").onclick=()=>copiar(code,"Código copiado");$("cgFim").onclick=()=>{localStorage.removeItem("s8-ws");location.hash="";location.reload()}}}
+// depois do reload: liga o grupo novo na nuvem
+if(!WS26&&LS.get("s8-v26-orgnova")==="1"&&acct()&&logadoN()&&window.__nvDepois){LS.set("s8-v26-orgnova","");setTimeout(()=>{window.__nvDepois().catch(x=>toast(amig(x)));quandoFechar(()=>proximosOrg("os_dois"))},1200)}
+
+// =============== 5) ÁREA DO JOGADOR (sem grupo aberto) ===============
+function jogadorHome(r){r=r||{};let J=$("v26J");if(!J){J=document.createElement("div");J.id="v26J";J.className="v26-scr";document.body.appendChild(J)}J.hidden=false;document.body.classList.add("v26-jog");
+  const A=(r.acessos||[]).filter(a=>a.papel==="atleta");
+  J.innerHTML='<div class="v26-scr-in"><div class="v26-jh"><img src="icons/icon-192.png" alt="" width="40" height="40"><div><span class="eyebrow">Modo Jogador</span><h2>Minha área</h2><small>'+esc(r.email||emailN())+'</small></div></div>'+segModo("jogador")+
+    '<div class="card"><h3>Meus grupos</h3>'+(A.length?'<div class="v26-gl">'+A.map(a=>'<div class="v26-gr"><div><b>'+esc(a.org_nome||"Grupo")+'</b><small>'+(a.status==="ativo"?"Atleta · todos os torneios do grupo":a.status==="pendente"?"Aguardando o organizador aprovar":"Acesso desligado")+'</small></div>'+(a.status==="ativo"?'<button class="cta sm" data-v26abre="'+esc(a.membro)+'">Abrir</button>':'<span class="eq-st warn">'+(a.status==="pendente"?"Aguardando":"Desligado")+'</span>')+'</div>').join("")+'</div>':'<p class="note">Você ainda não está em nenhum grupo. Toque no link de convite que o organizador mandou no WhatsApp, ou digite o código.</p>')+
+    '<div id="v26JSug"></div><button class="cta ghost sm" data-v26codigo="1">Tenho um código de convite</button></div>'+
+    (A.some(a=>a.status==="ativo")?'<button class="cta" data-v26car="1">Minha carreira · todos os grupos</button>':'')+
+    (isStandalone()?'':'<div class="card"><h3>Instalar o app</h3><p class="note">Abre em tela cheia e lembra o seu login.</p><button class="cta ghost sm" data-v26guia="1">📲 Ver o passo a passo</button></div>')+
+    '<button class="linkbtn" id="v26JSair">Sair da conta online</button></div>';
+  rpc("s8_carreira_sugestoes").then(s=>{const b=$("v26JSug");if(b&&s&&s.length)b.innerHTML='<div class="v26-sug"><b>Achamos você nestes grupos</b><small>Pelo seu WhatsApp nos cadastros dos organizadores.</small>'+s.map(x=>'<div class="v26-sgr"><span>'+esc(x.org_nome)+'</span><button class="cta sm" data-v26junta="'+esc(x.org)+'">Entrar</button></div>').join("")+'</div>'}).catch(()=>{});
+  $("v26JSair").onclick=()=>{["s8-nv-ses","s8-modo"].forEach(k=>localStorage.removeItem(k));location.hash="";location.reload()}}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-v26abre],[data-v26junta],[data-v26codigo],[data-v26jhome]");if(!b)return;e.preventDefault();
+  if(b.dataset.v26codigo){closeM();return window.__s8Convite&&window.__s8Convite(LS.get("s8-convite")||"")}
+  if(b.dataset.v26jhome){closeM();return irJogador(false)}
+  if(b.dataset.v26abre){let A=[];try{A=JSON.parse(LS.get("s8-nv-acessos")||"[]")}catch(x){}const a=A.find(x=>x.membro===b.dataset.v26abre);if(a)abrirGrupo(a);return}
+  if(b.dataset.v26junta){const org=b.dataset.v26junta;const vai=async()=>{b.disabled=true;try{const r=await rpc("s8_carreira_juntar",{p_org:org});toast("Você entrou em "+(r.org_nome||"grupo"));LS.set("s8-v26-entrou",JSON.stringify({org:r.org,nome:r.org_nome}));closeM();
+      const rr=await rpc("s8_minha_conta");LS.set("s8-nv-acessos",JSON.stringify(rr.acessos||[]));const a=(rr.acessos||[]).find(x=>x.org===org&&x.papel==="atleta");if(a&&!WS26&&!acct())return abrirGrupo(a);CAR.dados=null;if($("v26J")&&!$("v26J").hidden)jogadorHome(rr);if($("v26C")&&!$("v26C").hidden)abrirCarreira("grupos")}
+      catch(x){b.disabled=false;if(/aceite_pendente/.test(String(x&&x.message)))return window.__s8Termo&&window.__s8Termo("atleta",async()=>{try{await rpc("s8_aceitar",{p_termo:"atleta",p_versao:((window.S8_TERMOS||{}).atleta||{}).v||1});b.click()}catch(y){toast(amig(y))}},"Para entrar no grupo, aceite o termo do atleta uma única vez.");toast(amig(x))}};vai()}});
+// abre a área do jogador no lugar do login quando o modo é Jogador
+function bootJogador(){if(WS26||!cloudOk()||!logadoN()||LS.get("s8-modo")!=="jogador"||/^#(tv|convite)=/i.test(location.hash))return;const au=$("auth");if(au)au.hidden=true;setTimeout(()=>{if(au)au.hidden=true;try{closeM()}catch(_){}irJogador(false)},1700)}
+
+// =============== 6) CONVITE COM O APP JÁ INSTALADO E LOGADO ===============
+const obsM=new MutationObserver(()=>{const c=$("cvCod");if(!c||c.dataset.v26)return;c.dataset.v26="1";const box=c.closest(".nv-m");if(!box)return;
+  if(logadoN()){const n=box.querySelector(".au-form .note");const em=emailN();const d=document.createElement("div");d.className="v26-cvok";d.innerHTML='<b>✓ Você já tem conta: '+esc(em)+'</b><span>Não precisa de cadastro novo. É só confirmar: o grupo entra em <b>Meus grupos</b> e os jogos vão para a sua carreira.</span><button type="button" class="linkbtn" id="v26Troca">Não é você? Trocar de conta</button>';
+    if(n)n.replaceWith(d);else box.querySelector(".au-form").appendChild(d);$("v26Troca").onclick=()=>{const h=location.hash||("#convite="+c.value.trim());localStorage.removeItem("s8-nv-ses");localStorage.removeItem("s8-ws");location.hash=h;location.reload()};
+    rpc("s8_perfil_ver").then(p=>{const t=$("cvTel");if(t&&p&&p.tel&&!t.value){t.value=p.tel;t.dispatchEvent(new Event("input",{bubbles:true}))}}).catch(()=>{});
+    const go=$("cvGo");if(go)go.textContent="Entrar no grupo"}
+  else{const f=box.querySelector(".au-form");const d=document.createElement("p");d.className="note v26-cvnew";d.innerHTML='Primeira vez? Escolha <b>Criar acesso</b>. Já usa o app em outro grupo? Escolha <b>Já tenho acesso</b> e use o mesmo e-mail: <b>não precisa de cadastro novo</b>.';if(f)f.appendChild(d)}
+  if(!isStandalone()){const i=document.createElement("button");i.className="linkbtn v26-auins";i.dataset.v26guia="1";i.textContent="📲 Como instalar o app neste celular";box.appendChild(i)}});
+try{obsM.observe($("msheet")||document.body,{childList:true,subtree:true})}catch(e){}
+if(NV.baixarPara&&!NV.__v26){const _b=NV.baixarPara;NV.baixarPara=async function(w){const r=await _b.apply(this,arguments);try{if(w&&w.papel==="atleta"){let o={};try{o=JSON.parse(LS.get("s8-v26-entrou")||"{}")}catch(_){}if(!o.ja||o.org!==w.org)LS.set("s8-v26-entrou",JSON.stringify({org:w.org,nome:w.orgNome}))}}catch(e){}return r};NV.__v26=1}
+function avisoEntrou(){let o=null;try{o=JSON.parse(LS.get("s8-v26-entrou")||"null")}catch(e){}if(!o||!WS26||WS26.papel!=="atleta"||o.org!==WS26.org)return;LS.set("s8-v26-entrou","");if(o.ja)return;
+  setTimeout(()=>openM('<div class="nv-m v26-pp"><span class="eyebrow">Convite aceito</span><h3>Você entrou no grupo '+esc(o.nome||WS26.orgNome||"")+'</h3>'+
+    '<div class="v26-ppl">'+[["✓","Tudo do grupo no seu celular","Torneios, rankings e temporadas, atualizados ao vivo."],["✓","O grupo entrou em Meus grupos","Para trocar de grupo: toque em Configurações."],["✓","Seus jogos vão para a sua carreira","Minha carreira junta os resultados de todos os seus grupos, só para você."]].map(x=>'<div><span class="n ok">'+x[0]+'</span><p><b>'+x[1]+'</b><small>'+x[2]+'</small></p></div>').join("")+'</div>'+
+    '<button class="cta" data-mclose="1">Ver o grupo</button><button class="cta ghost" data-v26car="1">Minha carreira</button>'+(isStandalone()?'':'<button class="linkbtn" data-v26guia="1">📲 Instalar o app</button>')+'</div>'),900)}
+// Minha conta do atleta: seletor + carreira + grupos
+const obsC=new MutationObserver(()=>{const m=document.querySelector(".ws-conta");if(!m||m.dataset.v26)return;m.dataset.v26="1";const h=m.querySelector("h3");const d=document.createElement("div");d.className="v26-wsm";
+  d.innerHTML=segModo(WS26&&WS26.papel==="atleta"?"jogador":"organizador")+'<p class="note">'+(acct()?'Organizador abre os seus próprios torneios. Nada daqui se mistura.':'Quer organizar torneios também? Toque em Organizador: o app cria o seu grupo, com a mesma conta.')+'</p>';
+  if(h)h.after(d);const l=m.querySelector(".ws-lst");if(l&&WS26&&WS26.papel==="atleta"){l.insertAdjacentHTML("afterbegin",'<button data-v26car="1">Minha carreira<small>Todos os seus grupos juntos, premiações e Raio-X</small></button><button data-v26car="grupos">Meus grupos<small>Trocar de grupo, entrar em outro, o que soma na carreira</small></button>')}});
+try{obsC.observe($("msheet")||document.body,{childList:true,subtree:true})}catch(e){}
+function cardCarHome(){if(!WS26||WS26.papel!=="atleta")return;const h=$("v-home");if(!h||$("v26CarHome"))return;const c=document.querySelector("#v-home .atl-card");const b=document.createElement("button");b.id="v26CarHome";b.className="v26-carh";b.dataset.v26car="1";
+  b.innerHTML='<span><b>Minha carreira</b><small>Todos os seus grupos juntos · premiações · Raio-X</small></span><em>›</em>';if(c)c.after(b);else h.prepend(b)}
+
+// =============== 7) MINHA CARREIRA ===============
+const CAR={dados:null,f:{ano:String(new Date().getFullYear()),tipo:"",grupo:"",cat:"",troféu:""},aba:"resumo",pr:"todos",mais:false,filtros:false};
+const TIPOS=[["","Todos"],["super","Super 8/10/12"],["duplas","Duplas"],["simples","Simples"],["du","Day Use"]];
+const tipoDe=t=>t.du?"du":t.simples?"simples":typeof t.fmt==="string"&&/^D/.test(t.fmt)?"duplas":"super";
+const tipoTx=(k,t)=>k==="super"&&t?"Super "+cnt(t.fmt):({super:"Super 8/10/12",duplas:"Duplas",simples:"Simples",du:"Day Use"})[k]||k;
+const catTx=c=>({male:"Masculino",female:"Feminino",mixed:"Mista"})[c]||"";
+async function baixarOrg(org){const m=new Map();let desde=0;for(let v=0;v<200;v++){const r=await rpc("s8_receber",{p_org:org,p_desde:desde,p_limite:200,p_papel:"atleta"});const it=r.itens||[];it.forEach(x=>{const k=x.tipo+":"+x.id;if(x.apagado)m.delete(k);else m.set(k,x.dados);desde=Math.max(desde,+x.seq||0)});if(it.length<200)break}return NV.build(m)}
+function linhasDe(S,a){const out=[];const aids=new Set([a.atleta_id].concat(a.vinculos||[]).filter(Boolean));const keep=st;
+  try{st=S;(S.ts||[]).forEach(t=>{try{if(!t.closed||t.finals||!t.date)return;if(!t.pids)linkPids(t);const fo=finalOrder(t);const g=S.groups.find(x=>x.id===t.gid);
+      const p=fo.find(r=>(t.pids[r.i]||[]).some(pid=>aids.has(t.gid+"|"+pid)));if(!p)return;
+      let kw=0,kl=0;try{if(hasKO(t)&&!isDirect(t)&&koDone(t))koMatches(t).forEach(x=>{if(koWin(x).includes(p.i))kw++;else if(koLose(x).includes(p.i))kl++})}catch(e){}
+      const me=(t.pids[p.i]||[]).find(pid=>aids.has(t.gid+"|"+pid));const par=(t.pids[p.i]||[]).filter(pid=>pid!==me);const tp=tipoDe(t);
+      out.push({org:a.org,orgNome:a.org_nome,gid:t.gid,gname:g?g.name:"",tid:t.id,t,nome:t.name,date:t.date,ano:t.date.slice(0,4),mes:+t.date.slice(5,7),tipo:tp,cat:t.category||"",pos:p.pos,de:fo.length,v:p.v+kw,j:p.j+kw+kl,e:p.e||0,
+        pi:p.i,par:par.map(x=>athName(g,x)).join(" / "),parId:par.join("+"),du:tp==="du"})}catch(e){console.warn("carreira",t&&t.name,e)}})}finally{st=keep}
+  return out}
+async function carregar(forca){if(CAR.dados&&!forca)return CAR.dados;let r={},p={};try{r=await rpc("s8_minha_conta")||{}}catch(e){}try{p=await rpc("s8_perfil_ver")||{}}catch(e){}
+  const A=(r.acessos||[]).filter(a=>a.papel==="atleta"&&a.status==="ativo");const off=new Set(p.carreira_off||[]);const L=[];const grupos=[];
+  for(const a of A){let S=null;try{S=WS26&&WS26.org===a.org&&WS26.papel==="atleta"?st:await baixarOrg(a.org)}catch(e){console.warn(e)}const rows=S?linhasDe(S,a):[];grupos.push({a,rows:rows.length,on:!off.has(a.org)});if(!off.has(a.org))rows.forEach(x=>L.push(x))}
+  L.sort((x,y)=>y.date.localeCompare(x.date));CAR.dados={L,grupos,off:[...off],todos:(r.acessos||[]).filter(a=>a.papel==="atleta"),perfil:p};return CAR.dados}
+function filtra(L,f,semAno){return L.filter(x=>(semAno||!f.ano||x.ano===f.ano)&&(!f.tipo||x.tipo===f.tipo)&&(!f.grupo||x.org===f.grupo)&&(!f.cat||x.cat===f.cat)&&(!f.trofeu||(f.trofeu==="sim"?(!x.du&&x.pos<=3):x.du)))}
+function soma(L){const k={tor:L.length,v:0,j:0,e:0,tit:0,pod:0,mel:0,med:0};L.forEach(x=>{k.v+=x.v;k.j+=x.j;k.e+=x.e;if(!x.du&&x.pos===1)k.tit++;if(!x.du&&x.pos<=3)k.pod++});k.d=k.j-k.v-k.e;k.ap=k.j?Math.round(k.v/k.j*100):0;
+  const S=L.filter(x=>!x.du);k.mel=S.length?Math.min(...S.map(x=>x.pos)):0;k.med=S.length?(S.reduce((a,x)=>a+x.pos,0)/S.length):0;return k}
+const fmt1=n=>n.toLocaleString("pt-BR",{maximumFractionDigits:1});
+function topoCar(t){return '<div class="v26-ch"><button class="v26-back" data-v26cfecha="1">‹ Voltar</button><div><span class="eyebrow">Modo Jogador</span><h2>'+t+'</h2></div><button class="v26-shbtn" data-v26cshare="1" aria-label="Compartilhar">'+IC26.share+'</button></div>'+
+  '<div class="v26-ctabs">'+[["resumo","Resumo"],["premios","Premiações"],["raiox","Raio-X"],["grupos","Meus grupos"]].map(x=>'<button data-v26caba="'+x[0]+'" class="'+(CAR.aba===x[0]?"on":"")+'">'+x[1]+'</button>').join("")+'</div>'}
+function filtrosHTML(){const D=CAR.dados,f=CAR.f;const anos=[...new Set(D.L.map(x=>x.ano))].sort().reverse();if(f.ano&&!anos.includes(f.ano)&&anos.length)f.ano=anos[0];
+  const n=(f.grupo?1:0)+(f.cat?1:0)+(f.trofeu?1:0);
+  const chip=(k,v,t)=>'<button data-v26f="'+k+'" data-v="'+esc(v)+'" class="'+(String(f[k]||"")===String(v)?"on":"")+'">'+esc(t)+'</button>';
+  return '<div class="v26-frow"><div class="v26-fsel"><span>Ano</span><select data-v26fs="ano">'+anos.map(a=>'<option'+(a===f.ano?" selected":"")+'>'+a+'</option>').join("")+'<option value=""'+(!f.ano?" selected":"")+'>Tudo</option></select></div>'+
+    '<div class="v26-fsel"><span>Tipo</span><select data-v26fs="tipo">'+TIPOS.map(x=>'<option value="'+x[0]+'"'+(f.tipo===x[0]?" selected":"")+'>'+x[1]+'</option>').join("")+'</select></div>'+
+    '<button class="v26-fmais'+(CAR.filtros?" on":"")+'" data-v26fmais="1">Filtros'+(n?' <i>'+n+'</i>':'')+'</button></div>'+
+    (CAR.filtros?'<div class="v26-fpan"><span class="v26-fl">Grupo</span><div class="v26-fg">'+chip("grupo","","Todos")+D.grupos.filter(g=>g.on).map(g=>chip("grupo",g.a.org,g.a.org_nome)).join("")+'</div>'+
+      '<span class="v26-fl">Categoria</span><div class="v26-fg">'+chip("cat","","Todas")+chip("cat","male","Masculino")+chip("cat","female","Feminino")+chip("cat","mixed","Mista")+'</div>'+
+      '<span class="v26-fl">Mostrar</span><div class="v26-fg">'+chip("trofeu","","Tudo")+chip("trofeu","sim","Só pódios")+chip("trofeu","du","Só Day Use")+'</div>'+
+      (n?'<button class="linkbtn" data-v26flimpa="1">Limpar filtros</button>':'')+'</div>':'')}
+function barras(L,ano){const M=Array(12).fill(0);L.forEach(x=>{M[x.mes-1]+=x.v});const mx=Math.max(1,...M);const best=M.indexOf(Math.max(...M));
+  const top=Math.ceil(mx/5)*5||5;
+  return '<div class="v26-bars"><div class="v26-yax"><span>'+top+'</span><span>'+Math.round(top/2)+'</span><span>0</span></div><div class="v26-bgrid">'+M.map((v,i)=>'<div class="v26-b'+(v&&i===best?" best":"")+'"><em>'+(v||"")+'</em><i style="height:'+(v?Math.max(4,v/top*100):0)+'%"></i><span>'+MES[i].charAt(0).toUpperCase()+MES[i].slice(1,3)+'</span></div>').join("")+'</div></div>'+
+    '<div class="v26-leg"><span><i class="az"></i>vitórias no mês</span><span><i class="lj"></i>melhor mês</span><span>Eixo: número de vitórias</span></div>'}
+function abaResumo(){const D=CAR.dados,f=CAR.f;const L=filtra(D.L,f);const k=soma(L);
+  let cmp="";if(f.ano){const P=filtra(D.L,Object.assign({},f,{ano:String(+f.ano-1)}));if(P.length){const kp=soma(P);const dv=k.v-kp.v;cmp=dv>0?'<span class="up">▲ '+dv+' vs '+(+f.ano-1)+'</span>':dv<0?'<span class="dn">▼ '+(-dv)+' vs '+(+f.ano-1)+'</span>':'<span>= '+(+f.ano-1)+'</span>'}else cmp='<span>sem '+(+f.ano-1)+' para comparar</span>'}
+  if(!D.L.length)return '<div class="v26-vazio"><b>Sua carreira começa no primeiro torneio encerrado.</b><p class="note">Assim que um organizador encerrar um torneio em que você jogou, ele aparece aqui, com colocação, vitórias e premiações.</p></div>';
+  return filtrosHTML()+(L.length?'<div class="v26-kpi3"><div class="k1"><small>Vitórias</small><b>'+k.v+'</b>'+cmp+'</div><div><small>Aproveitamento</small><b>'+k.ap+'%</b><span>'+k.v+' de '+k.j+' jogos</span></div><div><small>Torneios</small><b>'+k.tor+'</b><span>🥇 '+k.tit+' título'+(k.tit===1?"":"s")+'</span></div></div>'+
+    '<button class="v26-vm" data-v26vm="1">'+(CAR.mais?"Ver menos":"Ver mais números")+' <span>'+(CAR.mais?"▴":"▾")+'</span></button>'+
+    (CAR.mais?'<div class="v26-kmais">'+[["Jogos",k.j],["Derrotas",k.d],["Empates",k.e],["Pódios (1º a 3º)",k.pod],["Melhor colocação",k.mel?k.mel+"º":"–"],["Colocação média",k.med?fmt1(k.med)+"º":"–"],["Grupos",new Set(L.map(x=>x.org)).size],["Day Use",L.filter(x=>x.du).length]].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("")+'</div>':'')+
+    (f.ano?'<div class="card v26-evo"><h3>Vitórias por mês · '+f.ano+'</h3>'+barras(L,f.ano)+'</div>':'')+
+    '<div class="card"><h3>Torneios ('+L.length+')</h3><div class="v26-tl">'+L.map(linhaT).join("")+'</div></div>'+
+    '<details class="v26-como"><summary>Como ler esta tela</summary><p><b>Vitórias</b>: jogos vencidos, somando grupos e mata-mata. A seta compara com o ano anterior, com os mesmos filtros.</p><p><b>Aproveitamento</b>: vitórias ÷ jogos.</p><p><b>Torneios</b>: torneios encerrados em que você jogou; 🥇 = campeão.</p><p><b>Day Use</b> aparece em verde-petróleo e não conta troféu.</p><p>Só você vê esta tela. Cada grupo continua vendo só os próprios jogos.</p></details>'
+    :'<p class="note v26-nada">Nada com estes filtros. <button class="linkbtn" data-v26flimpa="1">Limpar filtros</button></p>')}
+const med=p=>p===1?"🥇":p===2?"🥈":p===3?"🥉":"";
+function linhaT(x){const [y,m,d]=x.date.split("-");return '<button class="v26-tr'+(x.du?" du":"")+'" data-v26t="'+esc(x.org+"~"+x.tid)+'"><span class="dt"><b>'+(+d)+'</b><small>'+MES[+m-1].toUpperCase()+' '+y.slice(2)+'</small></span><span class="i"><b>'+esc(x.nome)+'</b><small>'+esc(x.orgNome)+' · '+tipoTx(x.tipo,x.t)+(x.cat?' · '+catTx(x.cat):'')+(x.par?' · com '+esc(x.par):'')+'</small></span><span class="p">'+(x.du?'<em class="du">Day Use</em>':(med(x.pos)?'<i>'+med(x.pos)+'</i>':''))+'<b>'+x.pos+'º</b><small>de '+x.de+'</small></span></button>'}
+function abaPremios(){const D=CAR.dados;const L=filtra(D.L,CAR.f);const P=L.filter(x=>!x.du&&x.pos<=3);const c=[1,2,3].map(n=>P.filter(x=>x.pos===n).length);const pr=CAR.pr;
+  const lst=pr==="todos"?L:pr==="du"?L.filter(x=>x.du):L.filter(x=>!x.du&&x.pos===+pr);
+  return filtrosHTML()+'<div class="v26-med">'+[["🥇","Campeão",c[0],"1"],["🥈","Vice",c[1],"2"],["🥉","3º lugar",c[2],"3"]].map(x=>'<button data-v26pr="'+x[3]+'" class="'+(pr===x[3]?"on":"")+'"><i>'+x[0]+'</i><b>'+x[2]+'</b><small>'+x[1]+'</small></button>').join("")+'</div>'+
+    '<div class="v26-prt">'+[["todos","Todos"],["1","1º"],["2","2º"],["3","3º"],["du","Day Use"]].map(x=>'<button data-v26pr="'+x[0]+'" class="'+(pr===x[0]?"on":"")+'">'+x[1]+'</button>').join("")+'</div>'+
+    '<div class="card"><div class="v26-tl">'+(lst.length?lst.map(linhaT).join(""):'<p class="note">Nenhum resultado aqui ainda.</p>')+'</div></div><p class="note v26-leg2">Toque num torneio para ver a classificação com a sua linha marcada. Day Use (verde-petróleo) é resenha: entra nas vitórias, mas não dá troféu.</p>'}
+function agrupa(L,key,lab){const m={};L.forEach(x=>{const k=key(x);if(!k)return;const o=m[k]||(m[k]={k,n:lab(x),tor:0,v:0,j:0,tit:0});o.tor++;o.v+=x.v;o.j+=x.j;if(!x.du&&x.pos===1)o.tit++});return Object.values(m).map(o=>Object.assign(o,{ap:o.j?Math.round(o.v/o.j*100):0}))}
+function tabela(R,col){return R.length?'<div class="v26-tab"><div class="h"><span>'+col+'</span><span>Torn.</span><span>Vit.</span><span>Aprov.</span><span>🥇</span></div>'+R.map(o=>'<div><span>'+esc(o.n)+'</span><span>'+o.tor+'</span><span>'+o.v+'</span><span>'+o.ap+'%</span><span>'+o.tit+'</span></div>').join("")+'</div>':'<p class="note">Sem dados ainda.</p>'}
+function abaRaio(){const D=CAR.dados;const f=Object.assign({},CAR.f);const L=filtra(D.L,f,true);if(!L.length)return filtrosHTML()+'<p class="note v26-nada">Sem torneios para o Raio-X.</p>';
+  const anos=agrupa(L,x=>x.ano,x=>x.ano).sort((a,b)=>b.v-a.v||b.ap-a.ap);const tipos=agrupa(L,x=>x.tipo,x=>tipoTx(x.tipo)).sort((a,b)=>b.v-a.v);const gr=agrupa(L,x=>x.org,x=>x.orgNome).sort((a,b)=>b.v-a.v);
+  const pa=agrupa(L.filter(x=>x.parId),x=>x.org+"|"+x.parId,x=>x.par).sort((a,b)=>b.tor-a.tor||b.ap-a.ap);const bp=pa.filter(o=>o.tor>=2).sort((a,b)=>b.ap-a.ap)[0];
+  const S=L.filter(x=>!x.du);const best=S.slice().sort((a,b)=>a.pos/a.de-b.pos/b.de)[0];
+  return filtrosHTML().replace(/<div class="v26-fsel"><span>Ano<\/span>[\s\S]*?<\/select><\/div>/,'')+'<p class="note">O Raio-X usa todos os anos. Os outros filtros valem.</p>'+
+    '<div class="v26-rx">'+(anos[0]?'<div class="c"><small>Melhor temporada</small><b>'+anos[0].n+'</b><span>'+anos[0].v+' vitórias · '+anos[0].ap+'%</span></div>':'')+
+    (best?'<div class="c"><small>Melhor resultado</small><b>'+best.pos+'º de '+best.de+'</b><span>'+esc(best.nome)+'</span></div>':'')+
+    (pa[0]?'<div class="c"><small>Parceiro mais frequente</small><b>'+esc(pa[0].n)+'</b><span>'+pa[0].tor+(pa[0].tor===1?' torneio':' torneios')+' · '+pa[0].ap+'%</span></div>':'')+
+    (bp?'<div class="c lj"><small>Craque · melhor parceria</small><b>'+esc(bp.n)+'</b><span>'+bp.ap+'% de aproveitamento</span></div>':'')+'</div>'+
+    '<div class="card"><h3>Por temporada</h3>'+tabela(anos,"Ano")+'</div><div class="card"><h3>Por tipo de torneio</h3>'+tabela(tipos,"Tipo")+'</div><div class="card"><h3>Por grupo</h3>'+tabela(gr,"Grupo")+'</div>'+
+    (pa.length?'<div class="card"><h3>Parceiros (duplas)</h3>'+tabela(pa.slice(0,8),"Parceiro")+'</div>':'')}
+function abaGrupos(){const D=CAR.dados;const on=new Map(D.grupos.map(g=>[g.a.org,g]));
+  return '<p class="note">Cada grupo vê só os próprios jogos. A carreira junta tudo <b>só para você</b>. Desligue um grupo para não somar.</p><div class="card"><div class="v26-gl">'+
+    (D.todos.length?D.todos.map(a=>{const g=on.get(a.org);const ativo=a.status==="ativo";return '<div class="v26-gr"><div><b>'+esc(a.org_nome||"Grupo")+(WS26&&WS26.org===a.org?' <span class="v26-aqui">aberto agora</span>':'')+'</b><small>'+(ativo?((g?g.rows:0)===1?'1 torneio seu':(g?g.rows:0)+' torneios seus')+' · '+(g&&g.on?'soma na carreira':'fora da carreira'):a.status==="pendente"?'Aguardando aprovação':'Acesso desligado')+'</small></div>'+
+      (ativo?'<label class="v26-sw"><input type="checkbox" data-v26goff="'+esc(a.org)+'"'+(g&&g.on?' checked':'')+'><i></i></label>':'')+(ativo&&!(WS26&&WS26.org===a.org)?'<button class="cta sm ghost" data-v26abre="'+esc(a.membro)+'">Abrir</button>':'')+'</div>'}).join(""):'<p class="note">Nenhum grupo ainda.</p>')+'</div><div id="v26CSug"></div><button class="cta ghost sm" data-v26codigo="1">Tenho um código de convite</button></div>'}
+async function abrirCarreira(aba){if(!logadoN())return loginNuvem({titulo:"Entre para ver sua carreira",depois:()=>abrirCarreira(aba)});CAR.aba=typeof aba==="string"?aba:CAR.aba||"resumo";
+  let C=$("v26C");if(!C){C=document.createElement("div");C.id="v26C";C.className="v26-scr v26-car";document.body.appendChild(C)}C.hidden=false;document.body.classList.add("v26-carop");try{closeM()}catch(_){}
+  C.innerHTML='<div class="v26-scr-in">'+topoCar("Minha carreira")+'<div class="v26-load"><span class="nv-ck wait"></span>Juntando os seus grupos…</div></div>';
+  try{await carregar(!CAR.dados)}catch(e){C.querySelector(".v26-load").textContent=amig(e);return}pintaCar()}
+function pintaCar(){const C=$("v26C");if(!C||!CAR.dados)return;const y=C.scrollTop;
+  C.innerHTML='<div class="v26-scr-in">'+topoCar(CAR.aba==="grupos"?"Meus grupos":CAR.aba==="premios"?"Premiações":CAR.aba==="raiox"?"Raio-X do atleta":"Minha carreira")+
+    '<div class="v26-cb">'+(CAR.aba==="premios"?abaPremios():CAR.aba==="raiox"?abaRaio():CAR.aba==="grupos"?abaGrupos():abaResumo())+'</div></div>';C.scrollTop=y;
+  if(CAR.aba==="grupos")rpc("s8_carreira_sugestoes").then(s=>{const b=$("v26CSug");if(b&&s&&s.length)b.innerHTML='<div class="v26-sug"><b>Achamos você nestes grupos</b><small>Pelo seu WhatsApp nos cadastros dos organizadores.</small>'+s.map(x=>'<div class="v26-sgr"><span>'+esc(x.org_nome)+'</span><button class="cta sm" data-v26junta="'+esc(x.org)+'">Entrar</button></div>').join("")+'</div>'}).catch(()=>{})}
+window.__s8Carreira=abrirCarreira;
+function verTorneio(key){const [org,tid]=key.split("~");const x=CAR.dados.L.find(r=>r.org===org&&r.tid===tid);if(!x)return;
+  openM('<div class="nv-m v26-res"><span class="eyebrow">'+esc(x.orgNome)+' · '+tipoTx(x.tipo)+'</span><h3>'+esc(x.nome)+'</h3><p class="note">'+x.date.split("-").reverse().join("/")+' · você ficou em <b>'+x.pos+'º de '+x.de+'</b>'+(x.par?' · com '+esc(x.par):'')+'</p><div id="v26ResT"><span class="nv-ck wait"></span></div><button class="cta ghost" data-mclose="1">Fechar</button></div>');
+  montaRes(x)}
+async function montaRes(x){let S=null;try{S=WS26&&WS26.org===x.org?st:await baixarOrg(x.org)}catch(e){}const box=$("v26ResT");if(!box)return;if(!S){box.textContent="Sem conexão agora.";return}
+  const keep=st;let html="";try{st=S;const t=S.ts.find(z=>z.id===x.tid);const g=S.groups.find(z=>z.id===t.gid);if(!t.pids)linkPids(t);const fo=finalOrder(t);
+    html='<div class="v26-rt"><div class="h"><span>#</span><span>'+(x.tipo==="duplas"?"Dupla":"Atleta")+'</span><span>V</span><span>J</span></div>'+fo.map(r=>{const me=r.i===x.pi;
+      return '<div class="'+(me?"me":"")+'"><span>'+r.pos+'º'+(x.du?'':med(r.pos))+'</span><span>'+esc((t.pids[r.i]||[]).map(pid=>athName(g,pid)).join(" / "))+(me?' <em>você</em>':'')+'</span><span>'+r.v+'</span><span>'+r.j+'</span></div>'}).join("")+'</div>'}catch(e){html='<p class="note">Não deu para montar a classificação deste torneio.</p>'}finally{st=keep}box.innerHTML=html;const me=box.querySelector(".me");if(me)me.scrollIntoView({block:"center"})}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-v26car],[data-v26cfecha],[data-v26caba],[data-v26f],[data-v26fmais],[data-v26flimpa],[data-v26vm],[data-v26pr],[data-v26t],[data-v26cshare],[data-v26sh]");if(!b)return;e.preventDefault();
+  if(b.dataset.v26car){return abrirCarreira(b.dataset.v26car==="grupos"?"grupos":"resumo")}
+  if(b.dataset.v26cfecha){$("v26C").hidden=true;document.body.classList.remove("v26-carop");return}
+  if(b.dataset.v26caba){CAR.aba=b.dataset.v26caba;$("v26C").scrollTop=0;return pintaCar()}
+  if(b.dataset.v26f){CAR.f[b.dataset.v26f]=b.dataset.v;return pintaCar()}
+  if(b.dataset.v26fmais){CAR.filtros=!CAR.filtros;return pintaCar()}
+  if(b.dataset.v26flimpa){CAR.f={ano:CAR.f.ano,tipo:"",grupo:"",cat:"",trofeu:""};return pintaCar()}
+  if(b.dataset.v26vm){CAR.mais=!CAR.mais;return pintaCar()}
+  if(b.dataset.v26pr){CAR.pr=b.dataset.v26pr;return pintaCar()}
+  if(b.dataset.v26t)return verTorneio(b.dataset.v26t);
+  if(b.dataset.v26cshare)return compartilhar();
+  if(b.dataset.v26sh)return share(b.dataset.v26sh)});
+document.addEventListener("change",async e=>{const s=e.target;if(s.dataset&&s.dataset.v26fs){CAR.f[s.dataset.v26fs]=s.value;return pintaCar()}
+  if(s.dataset&&s.dataset.v26goff){const D=CAR.dados;const off=new Set(D.off);if(s.checked)off.delete(s.dataset.v26goff);else off.add(s.dataset.v26goff);
+    try{await rpc("s8_perfil_salvar",{p_carreira_off:[...off]});toast(s.checked?"Grupo volta a somar na carreira":"Grupo fora da carreira");await carregar(true);pintaCar()}catch(x){s.checked=!s.checked;toast(amig(x))}}});
+// compartilhar: imagem, PDF e WhatsApp
+function resumoTxt(){const D=CAR.dados,f=CAR.f;const L=filtra(D.L,f);const k=soma(L);const nome=(D.perfil&&D.perfil.nome)||"";
+  return {nome,per:(f.ano||"Todos os anos")+(f.tipo?" · "+tipoTx(f.tipo):""),k,L}}
+function compartilhar(){openM('<div class="nv-m"><span class="eyebrow">Minha carreira</span><h3>Compartilhar</h3><p class="note">Vai o resumo do filtro que está na tela. Telefones nunca vão.</p><div class="v26-shl"><button class="cta" data-v26sh="img">Imagem (Instagram e Status)</button><button class="cta ghost" data-v26sh="pdf">PDF</button><button class="cta v26-wa" data-v26sh="wa">Mandar no WhatsApp</button></div><button class="linkbtn" data-mclose="1">Fechar</button></div>')}
+async function share(k){const R=resumoTxt();const nm="carreira-"+(R.nome||"atleta").split(" ")[0].toLowerCase()+"-"+(CAR.f.ano||"tudo");
+  if(k==="wa"){const L=["🎾 *Minha carreira no Super 8 Arena*",R.nome?"*"+R.nome+"*":"",R.per,"","🏆 "+R.k.v+" vitórias · "+R.k.ap+"% de aproveitamento","📅 "+R.k.tor+" torneios · 🥇 "+R.k.tit+" · pódios "+R.k.pod,"",...R.L.filter(x=>!x.du&&x.pos<=3).slice(0,5).map(x=>med(x.pos)+" "+x.nome+" ("+x.orgNome+")"),"","super8arena.com.br"].filter((x,i,a)=>x!==""||a[i-1]!=="");
+    return window.open("https://wa.me/?text="+encodeURIComponent(L.join("\n")),"_blank")}
+  if(k==="img"){const c=document.createElement("canvas");c.width=1080;c.height=1350;const x=c.getContext("2d");const g=x.createLinearGradient(0,0,0,1350);g.addColorStop(0,"#14233d");g.addColorStop(1,"#0b1526");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+    x.fillStyle="#ffb27a";x.font="700 34px system-ui";x.fillText("MINHA CARREIRA · SUPER 8 ARENA",80,120);x.fillStyle="#fff";x.font="800 72px system-ui";x.fillText(R.nome||"Atleta",80,215);x.fillStyle="#c9d3e3";x.font="500 38px system-ui";x.fillText(R.per,80,275);
+    const K=[["Vitórias",R.k.v],["Aproveitamento",R.k.ap+"%"],["Torneios",R.k.tor]];K.forEach((q,i)=>{const X=80+i*320;x.fillStyle="rgba(255,255,255,.08)";x.fillRect(X,330,290,220);x.fillStyle=i===0?"#ff7a1a":"#fff";x.font="800 96px system-ui";x.fillText(String(q[1]),X+26,460);x.fillStyle="#c9d3e3";x.font="600 30px system-ui";x.fillText(q[0],X+26,515)});
+    x.fillStyle="#fff";x.font="700 44px system-ui";x.fillText("🥇 "+R.k.tit+"   🥈 "+R.L.filter(r=>!r.du&&r.pos===2).length+"   🥉 "+R.L.filter(r=>!r.du&&r.pos===3).length,80,650);
+    x.font="600 34px system-ui";R.L.filter(r=>!r.du&&r.pos<=3).slice(0,8).forEach((r,i)=>{x.fillStyle="#fff";x.fillText((med(r.pos)||"")+" "+r.nome.slice(0,34),80,750+i*62);x.fillStyle="#8a98a8";x.font="500 28px system-ui";x.fillText(r.orgNome.slice(0,30),700,750+i*62);x.font="600 34px system-ui"});
+    x.fillStyle="#8a98a8";x.font="500 28px system-ui";x.fillText("super8arena.com.br",80,1290);
+    c.toBlob(async b=>{const file=new File([b],nm+".png",{type:"image/png"});try{if(navigator.canShare&&navigator.canShare({files:[file]}))return await navigator.share({files:[file],title:"Minha carreira"})}catch(e){}const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm+".png";a.click();toast("Imagem salva")},"image/png");return}
+  if(k==="pdf"){const ok=await new Promise(r=>{if(window.jspdf)return r(1);const s=document.createElement("script");s.src="vendor/jspdf.umd.min.js";s.onload=()=>r(1);s.onerror=()=>r(0);document.head.appendChild(s)});if(!ok||!window.jspdf)return toast("Não deu para gerar o PDF agora.");
+    const d=new window.jspdf.jsPDF({unit:"mm",format:"a4"});d.setFillColor(20,35,61);d.rect(0,0,210,34,"F");d.setTextColor(255,255,255);d.setFontSize(18);d.text("Minha carreira · "+(R.nome||"Atleta"),14,16);d.setFontSize(11);d.text(R.per,14,25);
+    d.setTextColor(20,35,61);d.setFontSize(12);d.text("Vitórias: "+R.k.v+"    Aproveitamento: "+R.k.ap+"%    Torneios: "+R.k.tor+"    Títulos: "+R.k.tit+"    Pódios: "+R.k.pod,14,46);
+    let y=58;d.setFontSize(10);d.setTextColor(120,130,140);d.text("Data",14,y);d.text("Torneio",36,y);d.text("Grupo",112,y);d.text("Tipo",150,y);d.text("Col.",178,y);d.text("V/J",192,y);y+=6;d.setTextColor(20,35,61);
+    R.L.forEach(r=>{if(y>282){d.addPage();y=20}d.text(r.date.split("-").reverse().join("/"),14,y);d.text(String(r.nome).slice(0,36),36,y);d.text(String(r.orgNome).slice(0,18),112,y);d.text(tipoTx(r.tipo),150,y);d.text(r.du?"DU":r.pos+"º/"+r.de,178,y);d.text(r.v+"/"+r.j,192,y);y+=6});
+    d.setFontSize(8);d.setTextColor(120,130,140);d.text("Desenvolvido por Bruno Rizzieri · super8arena.com.br",14,292);d.save(nm+".pdf")}}
+
+
+// =============== 8) CONVITES E ACESSOS mais claro + termos no fim de Configurações ===============
+function nPerm(pm){if(!pm||typeof pm!=="object")return 0;return Object.keys(pm).filter(k=>pm[k]===true).length}
+function cardConvites(){const c=$("wsCard");if(!c||c.hidden||c.querySelector("[data-v26cv]"))return;let A=[];try{A=JSON.parse(LS.get("s8-nv-acessos")||"[]")}catch(e){}
+  const linha=a=>{const ativo=a.status==="ativo",cur=WS26&&WS26.org===a.org&&WS26.papel===a.papel,mes=a.papel==="mesario";
+    const sub=mes?'Só o torneio '+esc(a.torneio_nome||"")+' · acaba quando o torneio terminar':'Todos os torneios do grupo, inclusive os novos'+(nPerm(a.permissoes)?' · '+nPerm(a.permissoes)+' de 19 liberações':'');
+    return '<div class="v26-ac"><span class="ws-tag '+(mes?"":"atl")+'">'+(mes?"Mesário":"Atleta")+'</span><div class="x"><b>'+esc(mes?(a.torneio_nome||"Torneio"):(a.org_nome||"Grupo"))+'</b><small>'+(mes?'convite de '+esc(a.org_nome||""):'grupo de outro organizador')+'</small><small>'+sub+'</small></div>'+
+      '<div class="y">'+(cur?'<span class="eq-st ok">Aberto agora</span>':ativo?'<button class="cta sm" data-wsabrir="'+esc(a.membro)+'">Abrir</button>':'<span class="eq-st '+(a.status==="pendente"?"warn":"dim")+'">'+({pendente:"Aguardando o organizador",desligado:"Desligado",expirado:"Encerrado"}[a.status]||a.status)+'</span>')+
+      (cur?'':'<span class="v26-sair" role="button" tabindex="0" data-v26sair="'+esc(a.membro)+'" data-n="'+esc(mes?(a.torneio_nome||"torneio"):(a.org_nome||"grupo"))+'">Sair</span>')+'</div></div>'};
+  c.innerHTML='<span data-v26cv hidden></span><h3>Convites e acessos</h3>'+
+    '<p class="note v26-cvi">Grupos e torneios de <b>outros organizadores</b> em que você entrou. É tudo na <b>mesma conta</b>'+(emailN()?' ('+esc(emailN())+')':'')+': cada convite novo só aparece aqui, sem cadastro novo. Seus próprios torneios continuam separados.</p>'+
+    (WS26?'<button class="cta sm" data-wsvoltar="1">Voltar para os meus torneios</button>':'')+
+    (A.length?'<div class="v26-acl">'+A.map(linha).join("")+'</div>':'<div class="v26-acv">Você ainda não entrou em grupo ou torneio de outro organizador.</div>')+
+    '<button class="cta v26-cvbtn" id="eqTenho">'+IC26.plus+'Recebi um convite · digitar o código</button>'+
+    '<details class="v26-cvhow"><summary>Como funcionam os convites</summary>'+
+      '<div><span class="ws-tag atl">Atleta</span><p><b>Código AT-… é do grupo.</b> Você usa uma vez só. Depois vê todos os torneios, rankings e temporadas do grupo, inclusive os que forem criados depois. Não precisa de código novo.</p></div>'+
+      '<div><span class="ws-tag">Mesário</span><p><b>Código MS-… é de um torneio.</b> Serve para lançar placares daquele torneio e acaba quando ele termina. No próximo torneio, o organizador manda outro código.</p></div>'+
+      '<div><span class="ws-tag v26-tg">Outra arena</span><p><b>Foi convidado por outra arena ou outro organizador?</b> Toque no link do WhatsApp ou em "Recebi um convite". Entra na mesma conta e aparece nesta lista. Seus resultados de todos os grupos se juntam em <b>Minha carreira</b>, só para você.</p></div></details>'}
+function termosFim(){const m=$("v-more");if(!m||$("v26Termos"))return;const d=document.createElement("div");d.id="v26Termos";d.className="v26-termos";
+  d.innerHTML='<span class="eyebrow">Termos de privacidade</span><p>Toque para ler de novo: <span class="v26-tl" role="button" tabindex="0" data-vertermo="organizador">Organizador · v2</span> · <span class="v26-tl" role="button" tabindex="0" data-vertermo="atleta">Atleta · v1</span> · <span class="v26-tl" role="button" tabindex="0" data-vertermo="mesario">Mesário · v1</span></p>';m.appendChild(d)}
+const obsW=new MutationObserver(()=>{try{cardConvites()}catch(e){}});
+function ligaObsW(){const c=$("wsCard");if(c&&!c.dataset.v26o){c.dataset.v26o="1";obsW.observe(c,{childList:true});cardConvites()}}
+document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-v26sair]");if(!b)return;e.preventDefault();
+  openM('<div class="nv-m"><h3>Sair de '+esc(b.dataset.n)+'?</h3><p class="note">Você deixa de ver os torneios dali. Os resultados continuam no ranking do grupo. Para voltar, precisa de um convite novo do organizador.</p><button class="cta v26-danger" id="v26SairOk">Sair</button><button class="cta ghost" data-mclose="1">Cancelar</button></div>');
+  $("v26SairOk").onclick=async()=>{try{const r=await rpc("s8_sair",{p_membro:b.dataset.v26sair});LS.set("s8-nv-acessos",JSON.stringify((r&&r.acessos)||[]));closeM();toast("Você saiu");const c=$("wsCard");if(c){const k=c.querySelector("[data-v26cv]");if(k)k.remove();cardConvites()}}catch(x){toast(amig(x))}}});
+// =============== partida ===============
+try{if(auMode==="new"||auMode==="in"){if(!$("auth").hidden)renderAuth()}}catch(e){}
+try{cardModo()}catch(e){}try{cardTut()}catch(e){}try{termosFim();ligaObsW()}catch(e){}try{pintaInApp()}catch(e){}try{botaoInstAuth()}catch(e){}try{cardCarHome()}catch(e){}try{avisoEntrou()}catch(e){}try{bootJogador()}catch(e){}
+const _rAll=renderAll;renderAll=function(){const r=_rAll.apply(this,arguments);try{cardModo();cardTut();cardCarHome();termosFim();ligaObsW()}catch(e){}return r};
+window.__s8V26={devInfo,abrirGuia,erroNome,erroEmail,erroTel,modoJogador,modoOrganizador,abrirCarreira,carregar,CAR};
+})();
+
 })();
 </script>
 <div id="upd" style="display:none;position:fixed;left:12px;right:12px;top:calc(10px + env(safe-area-inset-top,0px));z-index:100;max-width:440px;margin:0 auto;background:#10222c;color:#fff;border-radius:16px;padding:12px 14px;align-items:center;gap:10px;font:600 14px Barlow,sans-serif;box-shadow:0 12px 30px -10px rgba(0,0,0,.5)"><span style="flex:1">Nova versão do Super 8 Arena</span><button id="updGo" style="background:#ff6a1f;color:#fff;border-radius:10px;padding:8px 12px;font-weight:800">Atualizar agora</button></div>
@@ -9382,6 +9924,251 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .nx-close select{margin-top:8px;width:100%}
 .nx-seg input{min-width:0;width:100%;box-sizing:border-box}
 
+/* V10.24 · nomes de participantes sempre em grade de colunas iguais */
+.pick-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px}
+.pick-grid .pk{display:block;position:relative;width:100%;min-width:0;margin:0;padding:10px 8px;border-radius:12px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.2}
+.pick-grid .pk:has(em){padding-right:28px;padding-left:28px}
+.pick-grid .pk em{position:absolute;top:50%;right:5px;transform:translateY(-50%);margin:0}
+.pick-grid .pk.add{grid-column:1/-1}
+.pick-grid>p{grid-column:1/-1}
+
+</style>
+<style id="v1025">
+/* V10.25 · permissões em 4 níveis */
+.v9-perm .v25-ttl{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#775038;margin:6px 0 6px}
+.v9-perm .v9-pre.v25-lv{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;margin:0 0 10px!important}
+.v9-perm .v25-lv button{position:relative;display:block!important;text-align:left;border:1.5px solid #c9d3e3!important;background:#fff!important;color:#14233d!important;border-radius:14px!important;padding:9px 10px 10px!important;min-width:0;white-space:normal!important;box-shadow:0 2px 0 #dde4ef;font:inherit!important}
+.v9-perm .v25-lv button b{display:block;font-size:15.5px;font-weight:800;color:#14233d}
+.v9-perm .v25-lv button small{display:block;font-size:11.5px;color:#526375;line-height:1.3;margin-top:3px;min-height:30px;font-weight:500}
+.v9-perm .v25-lv .lvn{position:absolute;top:9px;right:10px;font-size:9.5px;font-weight:800;letter-spacing:.08em;color:#8a98a8;text-transform:uppercase}
+.v9-perm .v25-lv .pw{display:flex;gap:3px;margin-top:6px}.v9-perm .v25-lv .pw i{flex:1;height:5px;border-radius:3px;background:#dfe6ef}.v9-perm .v25-lv .pw i.f{background:#14233d}
+.v9-perm .v25-lv button.on{background:#14233d!important;border-color:#14233d!important;box-shadow:0 3px 0 #0a1824}
+.v9-perm .v25-lv button.on b{color:#fff}.v9-perm .v25-lv button.on small{color:#c8d4e2}.v9-perm .v25-lv button.on .lvn{display:none}
+.v9-perm .v25-lv button.on .pw i{background:#38506a}.v9-perm .v25-lv button.on .pw i.f{background:#ff8a3d}
+.v9-perm .v25-lv button.on:after{content:"✓";position:absolute;top:7px;right:8px;width:20px;height:20px;border-radius:50%;background:#e8550f;color:#fff;font-size:12px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.v25-pz{border:1.5px dashed #14233d;border-radius:12px;padding:7px 12px;margin:0 0 10px;font-size:13px;color:#2b3a55}
+.v25-pz b{color:#14233d}
+.v25-cnt{display:flex;align-items:center;gap:10px;background:#f3f7fb;border:1px solid #dde4ef;border-radius:12px;padding:8px 12px;margin:0 0 8px}
+.v25-cnt .t{font-size:13px;color:#2b3a55;white-space:nowrap}.v25-cnt .t b{font-size:16px;color:#14233d}
+.v25-cnt .bar{flex:1;height:8px;border-radius:5px;background:#dfe6ef;overflow:hidden}.v25-cnt .bar i{display:block;height:100%;width:0;background:#14233d;border-radius:5px;transition:width .3s}
+.v25-cnt .up{font-size:11px;font-weight:800;color:#fff;background:#e8550f;border-radius:99px;padding:3px 8px;white-space:nowrap}.v25-cnt .up.dn{background:#6b7d86}
+.v25-g .gh{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.v25-g .lvt{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:2px 8px;background:#e9eef5;color:#38506a;white-space:nowrap}
+.v9-pgrp.ms{border-color:#9fb1c7;background:#f6f8fb}
+.v25-g .gh+.v9-sw,.v25-g .gh+.v25-lk{border-top:0}
+.v25-lk{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid #edf1f7}
+.v25-lk .t{flex:1;min-width:0}.v25-lk b{display:block;font-size:14px;color:#14233d}.v25-lk small{display:block;font-size:12px;color:#5f6f80}
+.v25-lk .lock{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#1d9a5b;border:1.5px solid #1d9a5b66;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.v25-it{transition:background .3s}
+.v25-it.nw{background:linear-gradient(90deg,#fff1e6,transparent 70%);box-shadow:inset 3px 0 0 #e8550f;padding-left:8px!important}
+/* conferência de acesso */
+.v25-hdn{background:#14233d;color:#fff;border-radius:12px;padding:9px 12px;font-weight:800;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;margin:4px 0 10px}
+.v25-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.v25-kp div{border-radius:12px;background:#f3f7fb;padding:8px 4px;text-align:center}
+.v25-kp b{display:block;font-size:22px;color:#14233d}.v25-kp small{font-size:11.5px;color:#526375;font-weight:600}
+.v25-kp .g b{color:#1d9a5b}.v25-kp .o b{color:#d84900}.v25-kp .y b{color:#9a7300}
+.v25-ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+.v25-ac{position:relative;border:1.5px solid #dde4ef;background:#fff;border-radius:12px;padding:8px 6px 7px;text-align:center;min-width:0;cursor:pointer;font:inherit}
+.v25-ac b{display:block;font-size:14px;color:#14233d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v25-ac small{display:block;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-top:3px;color:#526375;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v25-ac.ok{border-color:#1d9a5b66}.v25-ac.ok small{color:#1d9a5b}
+.v25-ac.nv{border-color:#d8490066;border-style:dashed}.v25-ac.nv small{color:#d84900}
+.v25-ac.cf{border-color:#c9970a88;background:#fffbea}.v25-ac.cf small{color:#9a7300}
+.v25-ac.offx{opacity:.5}.v25-ac.offx small{color:#6b7d86}
+.v25-ac .mt{position:absolute;top:5px;right:5px;width:16px;height:16px;border-radius:5px;background:#14233d;color:#fff;font-size:11px;line-height:16px}
+.v25-ac.offx .mt{background:#c5cfd8}
+.v25-leg{font-size:12.5px!important;line-height:1.45}.v25-leg .g{color:#1d9a5b}.v25-leg .y{color:#9a7300}.v25-leg .o{color:#d84900}
+.v25-auto{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#526375;margin-top:6px}
+.v25-ag2{max-height:50vh;overflow:auto}
+.v25-list{border:1px solid #dde4ef;border-radius:12px;padding:2px 10px;background:#fff}
+.v25-row{display:flex;justify-content:space-between;align-items:center;gap:10px;border-top:1px solid #edf1f7;padding:9px 0}
+.v25-row:first-child{border-top:0}
+.v25-row b{display:block;color:#14233d;font-size:14px}.v25-row small{display:block;color:#5f6f80;font-size:12px;line-height:1.3}
+.v25-ok2{color:#1d9a5b;font-weight:800;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.v25-card{border-top:1px solid #edf1f7;margin-top:12px;padding-top:6px;display:flex;flex-direction:column;gap:8px}
+.v25-sw{position:relative;flex:0 0 46px;width:46px;height:26px}.v25-sw input{position:absolute;opacity:0;inset:0;margin:0;z-index:1;cursor:pointer}
+.v25-sw i{position:absolute;inset:0;border-radius:99px;background:#c5cfd8;transition:.2s}.v25-sw i:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.v25-sw input:checked+i{background:#14233d}.v25-sw input:checked+i:after{left:23px}
+/* abas de cadastros do atleta */
+.v25-abas{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px;width:100%}
+.v25-abl{grid-column:1/-1;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#775038}
+.v25-abas button{border:1.5px solid #c9d3e3;background:#fff;border-radius:11px;padding:6px 4px;min-width:0;text-align:center;cursor:pointer;font:inherit}
+.v25-abas button b{display:block;font-size:12.5px;color:#14233d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v25-abas button small{display:block;font-size:10px;color:#8a98a8;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v25-abas button.on{background:#14233d;border-color:#14233d}.v25-abas button.on b{color:#fff}.v25-abas button.on small{color:#ffb27a}
+
+.atl-card .v25-abl{color:#ffb27a}
+.atl-card .v25-abas button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+.atl-card .v25-abas button b{color:#fff}.atl-card .v25-abas button small{color:#c9d3e3}
+.atl-card .v25-abas button.on{background:#fff;border-color:#fff}.atl-card .v25-abas button.on b{color:#14233d}.atl-card .v25-abas button.on small{color:#e8590c}
+</style>
+<style id="v1026">/* V10.26 · cadastro, Jogador | Organizador, instalar, Minha carreira */
+#auth input[aria-invalid=true],.nv-m input[aria-invalid=true]{border-color:#c62828!important;background:#fff6f5!important;box-shadow:0 0 0 3px rgba(198,40,40,.12)!important}
+#auth label:has(input[aria-invalid=true]),.nv-m label:has(input[aria-invalid=true]){color:#a52218}
+.v26-errtop{display:block;background:#fdecea;border:1.5px solid #e9a39b;color:#a52218;border-radius:12px;padding:9px 12px;font-weight:700;font-size:13.5px}
+.v26-shake{animation:v26sh .35s}@keyframes v26sh{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.v26-modos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;border-radius:14px;outline:none}
+.v26-ml{grid-column:1/-1;font-size:13.5px;font-weight:800;color:#14233d}
+.v26-modos button{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:12px 6px 10px;border:1.6px solid #c9d3e3;border-radius:14px;background:#fff;cursor:pointer;font:inherit;min-width:0}
+.v26-modos button i{width:34px;height:34px;border-radius:50%;background:#eef2f8;color:#14233d;display:grid;place-items:center}.v26-modos button i svg{width:20px;height:20px}
+.v26-modos button b{font-size:13.5px;color:#14233d;line-height:1.15}.v26-modos button small{font-size:11px;color:#6b7689;line-height:1.25}
+.v26-modos button.on{background:#14233d;border-color:#14233d}.v26-modos button.on b{color:#fff}.v26-modos button.on small{color:#c9d3e3}.v26-modos button.on i{background:#e8590c;color:#fff}
+.v26-modos.bad{box-shadow:0 0 0 2px #c62828;padding:4px}.v26-modos.bad .v26-ml{color:#a52218}.v26-modos .field-error{grid-column:1/-1}
+.v26-onl{font-size:12.5px;background:#eef2f8;border-radius:10px;padding:8px 10px;margin:2px 0}
+.v26-jin{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding:12px;border:1.5px dashed #c9d3e3;border-radius:14px}.v26-jin b{color:#14233d}.v26-jin span{font-size:13px;color:#56637a}
+.v26-auins{display:block;margin:10px auto 0;font-weight:700}
+/* seletor */
+.v26-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:#eef2f8;border-radius:14px;padding:4px;margin:8px 0}
+.v26-seg button{display:flex;align-items:center;justify-content:center;gap:7px;border:0;background:transparent;border-radius:11px;padding:11px 6px;font:800 14.5px var(--f-body,inherit);color:#56637a;cursor:pointer}
+.v26-seg button svg{width:18px;height:18px}.v26-seg button.on{background:#14233d;color:#fff;box-shadow:0 2px 6px rgba(20,35,61,.25)}
+.v26-modo h3{margin-bottom:2px}.v26-wsm{margin:4px 0 6px}
+/* guia de instalação */
+.v26-guia h3{margin-bottom:6px}.v26-det{display:flex;gap:8px;align-items:center;background:#eef2f8;border-radius:12px;padding:8px 12px;font-size:13px}.v26-det span{color:#6b7689}.v26-det b{color:#14233d}
+.v26-tabs3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:10px 0 6px;background:#eef2f8;border-radius:12px;padding:3px}
+.v26-tabs3 button{border:0;background:transparent;border-radius:9px;padding:8px 4px;font:800 13px var(--f-body,inherit);color:#56637a;cursor:pointer}.v26-tabs3 button.on{background:#fff;color:#14233d;box-shadow:0 1px 4px rgba(20,35,61,.15)}
+.v26-steps{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+.v26-st{display:grid;grid-template-columns:30px 1fr;gap:4px 10px;align-items:start}
+.v26-st .n{width:28px;height:28px;border-radius:50%;background:#14233d;color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.v26-st .x b{display:block;color:#14233d;font-size:14.5px}.v26-st .x small{display:block;color:#56637a;font-size:12.5px;line-height:1.35}
+.v26-st>.v26-ph,.v26-st>.v26-qr,.v26-st>.v26-stb{grid-column:2}
+.v26-ph{position:relative;border:2px solid #14233d;border-radius:16px;background:#f7f9fc;padding:8px;max-width:250px;overflow:hidden}
+.v26-ph .hl{outline:3px solid #e8590c;outline-offset:1px;border-radius:8px;color:#e8590c!important;font-weight:800}
+.v26-ph-pg{display:flex;flex-direction:column;gap:5px;padding:4px 2px 10px}.v26-ph-pg i{height:8px;border-radius:4px;background:#dde4ee}.v26-ph-pg i.s{width:60%}
+.v26-ph-bar{display:flex;justify-content:space-around;align-items:center;background:#fff;border-radius:10px;padding:6px;color:#2f6fe0;font-size:16px}
+.v26-ph-bar span{display:grid;place-items:center;width:26px;height:26px}.v26-ph-bar svg{width:20px;height:20px}
+.v26-ph-sheet,.v26-ph-menu{background:#fff;border-radius:10px;overflow:hidden}
+.v26-ph-sheet .r,.v26-ph-menu .r{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;font-size:12.5px;color:#14233d;border-bottom:1px solid #eef2f8}
+.v26-ph-sheet .r svg,.v26-ph-menu .r svg{width:16px;height:16px}
+.v26-ph-top{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#2f6fe0;padding:2px 2px 8px}.v26-ph-top b{color:#14233d;font-size:11px}
+.v26-ph-it{display:flex;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:8px;font-size:13px;color:#14233d;font-weight:700}.v26-ph-it img{width:34px;height:34px;border-radius:8px}
+.v26-home{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:linear-gradient(160deg,#2b4a7a,#14233d);border-color:#14233d}
+.v26-home i{aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.22)}
+.v26-home span{display:flex;flex-direction:column;align-items:center;gap:2px;color:#fff!important;outline-color:#ff9a4d!important}.v26-home img{width:100%;border-radius:10px}.v26-home small{font-size:8px;color:#fff;white-space:nowrap}
+.v26-ph-url{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:6px 8px;font-size:12px;color:#56637a;margin-bottom:6px}
+.v26-ph-url.dark{background:#1f2c3f;color:#fff}.v26-ph-url b{display:grid;place-items:center;width:24px;height:24px}.v26-ph-url svg{width:16px;height:16px}
+.v26-ph-dlg{background:#fff;border-radius:12px;padding:10px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;color:#14233d}
+.v26-ph-dlg img{width:40px;height:40px;border-radius:10px}.v26-ph-dlg small{color:#6b7689}.v26-ph-dlg div{display:flex;gap:16px;margin-top:6px;font-weight:700;color:#1a73e8}
+.v26-tap{position:absolute;bottom:4px;width:30px;height:30px;margin-left:-15px;border-radius:50%;border:2px solid #e8590c;animation:v26tap 1.4s infinite}@keyframes v26tap{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.4);opacity:0}}
+.v26-warn{background:#fff4e8;border:1.5px solid #f3b27a;border-radius:12px;padding:10px 12px;font-size:13.5px;color:#7a3a08}.v26-warn b{color:#a5430a}
+.v26-big{display:block;text-align:center;text-decoration:none;font-size:16px}
+.v26-ou{text-align:center;font-size:12px;color:#8a98a8;text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+.v26-qr{background:#fff;padding:8px;border-radius:12px;border:1.5px solid #dde4ee;width:max-content}
+.v26-why{text-align:center;font-size:12.5px;margin-top:8px}
+.v26-inapp{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:#fff4e8;border:1.5px solid #f3b27a;border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.v26-inapp b{color:#a5430a;font-size:13.5px}.v26-inapp span{grid-column:1;font-size:12.5px;color:#7a3a08}.v26-inapp button{grid-row:1/3;grid-column:2}
+.v26-tutrow{display:flex;gap:8px;flex-wrap:wrap}
+/* próximos passos */
+.v26-ppl{display:flex;flex-direction:column;gap:10px;margin:8px 0 12px}.v26-ppl>div{display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start}
+.v26-ppl .n{width:28px;height:28px;border-radius:50%;background:#14233d;color:#fff;font-weight:800;display:grid;place-items:center}.v26-ppl .n.ok{background:#1e8a4c}
+.v26-ppl p{margin:0}.v26-ppl b{display:block;color:#14233d}.v26-ppl small{display:block;color:#56637a;font-size:12.5px}
+.v26-sug{display:flex;flex-direction:column;gap:6px;background:#eef2f8;border-radius:14px;padding:10px 12px;margin:8px 0}.v26-sug>b{color:#14233d}.v26-sug>small{color:#6b7689;font-size:12px}
+.v26-sgr{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#fff;border-radius:10px;padding:8px 10px;font-weight:700;color:#14233d}
+.v26-cvok{display:flex;flex-direction:column;gap:4px;background:#eaf6ee;border:1.5px solid #9fd1b0;border-radius:12px;padding:10px 12px}.v26-cvok b{color:#17693a}.v26-cvok span{font-size:13px;color:#2c4a37}.v26-cvok .linkbtn{align-self:flex-start}
+.v26-cvnew{font-size:12.5px}
+/* telas cheias (área do jogador e carreira) */
+.v26-scr{position:fixed;inset:0;z-index:60;background:var(--bg,#f3f5f9);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.v26-scr[hidden]{display:none}.v26-scr-in{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 14px) 14px 40px;display:flex;flex-direction:column;gap:12px}
+body.v26-carop,body.v26-jog{overflow:hidden}
+.v26-jh{display:flex;gap:12px;align-items:center}.v26-jh img{border-radius:10px}.v26-jh h2{margin:0}.v26-jh small{color:#6b7689}
+.v26-gl{display:flex;flex-direction:column;gap:8px}.v26-gr{display:flex;align-items:center;gap:10px;border:1px solid #dde4ee;border-radius:14px;padding:10px 12px;background:#fff}
+.v26-gr>div{flex:1;min-width:0}.v26-gr b{display:block;color:#14233d;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.v26-gr small{display:block;color:#6b7689;font-size:12.5px}
+.v26-aqui{font-size:10.5px;background:#14233d;color:#fff;border-radius:6px;padding:1px 6px;vertical-align:middle}
+.v26-sw{position:relative;width:44px;height:26px;flex:none}.v26-sw input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer;z-index:1}
+.v26-sw i{position:absolute;inset:0;border-radius:13px;background:#c9d3e3;transition:.2s}.v26-sw i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:.2s}
+.v26-sw input:checked+i{background:#14233d}.v26-sw input:checked+i:after{left:21px}
+.v26-carh{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1.5px solid #14233d;background:#fff;border-radius:16px;padding:12px 14px;text-align:left;cursor:pointer;font:inherit;margin:8px 0}
+.v26-carh b{display:block;color:#14233d;font-size:15px}.v26-carh small{color:#6b7689;font-size:12.5px}.v26-carh em{font-style:normal;color:#e8590c;font-size:24px;font-weight:800}
+.v26-ch{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center}.v26-ch h2{margin:0;font-size:22px}
+.v26-back{border:0;background:#eef2f8;border-radius:12px;padding:9px 12px;font:800 14px var(--f-body,inherit);color:#14233d;cursor:pointer}
+.v26-shbtn{width:42px;height:42px;border-radius:12px;border:0;background:#e8590c;color:#fff;display:grid;place-items:center;cursor:pointer}.v26-shbtn svg{width:20px;height:20px}
+.v26-ctabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:#eef2f8;border-radius:13px;padding:3px}
+.v26-ctabs button{border:0;background:transparent;border-radius:10px;padding:9px 2px;font:800 12.5px var(--f-body,inherit);color:#56637a;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v26-ctabs button.on{background:#14233d;color:#fff}
+.v26-cb{display:flex;flex-direction:column;gap:12px}
+.v26-load{display:flex;gap:10px;align-items:center;justify-content:center;padding:40px 0;color:#56637a;font-weight:700}
+.v26-frow{display:grid;grid-template-columns:1fr 1.4fr auto;gap:6px}
+.v26-fsel{display:flex;flex-direction:column;background:#fff;border:1.5px solid #c9d3e3;border-radius:12px;padding:4px 10px;min-width:0}
+.v26-fsel span{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a98a8}
+.v26-fsel select{border:0;background:transparent;font:800 14.5px var(--f-body,inherit);color:#14233d;padding:0;outline:none;min-width:0;width:100%}
+.v26-fmais{border:1.5px solid #c9d3e3;background:#fff;border-radius:12px;padding:0 12px;font:800 13.5px var(--f-body,inherit);color:#14233d;cursor:pointer}
+.v26-fmais.on{border-color:#14233d}.v26-fmais i{font-style:normal;background:#e8590c;color:#fff;border-radius:9px;padding:0 6px;font-size:11.5px;margin-left:2px}
+.v26-fpan{background:#fff;border:1.5px solid #dde4ee;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.v26-fl{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#8a98a8}
+.v26-fg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.v26-fg button{border:1.5px solid #c9d3e3;background:#fff;border-radius:10px;padding:7px 4px;font:700 12.5px var(--f-body,inherit);color:#14233d;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.v26-fg button.on{background:#14233d;border-color:#14233d;color:#fff}
+.v26-kpi3{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:8px}
+.v26-kpi3>div{background:#fff;border:1.5px solid #dde4ee;border-radius:16px;padding:12px 10px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.v26-kpi3 small{font-size:10px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;color:#6b7689}
+.v26-kpi3 b{font-size:30px;line-height:1.05;color:#14233d;font-weight:900}.v26-kpi3 span{font-size:11.5px;color:#56637a;font-weight:700}
+.v26-kpi3 .k1{background:#14233d;border-color:#14233d}.v26-kpi3 .k1 small{color:#c9d3e3}.v26-kpi3 .k1 b{color:#fff;font-size:36px}.v26-kpi3 .k1 span{color:#c9d3e3}
+.v26-kpi3 .k1 span.up{color:#ffb27a}.v26-kpi3 .k1 span.dn{color:#ff9e9e}
+.v26-vm{align-self:center;border:0;background:transparent;font:800 13.5px var(--f-body,inherit);color:#14233d;cursor:pointer;padding:2px 10px}
+.v26-kmais{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.v26-kmais div{background:#fff;border:1px solid #dde4ee;border-radius:12px;padding:8px;display:flex;flex-direction:column;min-width:0}
+.v26-kmais small{font-size:10.5px;color:#6b7689;font-weight:700;line-height:1.2}.v26-kmais b{font-size:18px;color:#14233d}
+.v26-bars{display:grid;grid-template-columns:22px 1fr;gap:6px;height:150px;margin-top:6px}
+.v26-yax{display:flex;flex-direction:column;justify-content:space-between;font-size:10px;color:#8a98a8;font-weight:700;text-align:right;padding:14px 0 16px}
+.v26-bgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;background:repeating-linear-gradient(to bottom,#eef2f8 0 1px,transparent 1px 50%);background-size:100% calc((100% - 30px)/2);background-position:0 14px;background-repeat:repeat-y}
+.v26-b{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;min-width:0}
+.v26-b i{display:block;width:72%;background:#14233d;border-radius:4px 4px 0 0;max-height:calc(100% - 30px)}
+.v26-b.best i{background:#e8590c}.v26-b em{font-style:normal;font-size:10.5px;font-weight:800;color:#14233d;height:12px}.v26-b.best em{color:#e8590c}
+.v26-b span{font-size:9.5px;color:#6b7689;font-weight:700;height:14px}
+.v26-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:#56637a;margin-top:6px}.v26-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.v26-leg i.az{background:#14233d}.v26-leg i.lj{background:#e8590c}
+.v26-tl{display:flex;flex-direction:column;gap:6px}
+.v26-tr{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;border:1px solid #dde4ee;border-left:4px solid #14233d;border-radius:12px;background:#fff;padding:8px 10px;text-align:left;cursor:pointer;font:inherit;width:100%}
+.v26-tr.du{border-left-color:#0e5c63}
+.v26-tr .dt{display:flex;flex-direction:column;align-items:center;line-height:1}.v26-tr .dt b{font-size:18px;color:#14233d}.v26-tr .dt small{font-size:9.5px;color:#6b7689;font-weight:800}
+.v26-tr .i{min-width:0}.v26-tr .i b{display:block;color:#14233d;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v26-tr .i small{display:block;color:#6b7689;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v26-tr .p{display:grid;grid-template-columns:auto auto;align-items:center;gap:0 4px;text-align:right}.v26-tr .p i{font-style:normal;font-size:18px;grid-row:1/3}.v26-tr .p b{font-size:17px;color:#14233d}.v26-tr .p small{grid-column:2;font-size:10.5px;color:#8a98a8}
+.v26-tr .p em.du{grid-row:1/3;font-style:normal;font-size:10px;font-weight:800;background:#0e5c63;color:#fff;border-radius:6px;padding:2px 5px}
+.v26-como{background:#fff;border:1px solid #dde4ee;border-radius:14px;padding:10px 12px;font-size:13px;color:#33415a}.v26-como summary{font-weight:800;color:#14233d;cursor:pointer}.v26-como p{margin:6px 0 0}
+.v26-vazio{background:#fff;border:1.5px dashed #c9d3e3;border-radius:16px;padding:18px;text-align:center}.v26-vazio b{color:#14233d}
+.v26-nada{text-align:center}
+.v26-med{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.v26-med button{display:flex;flex-direction:column;align-items:center;gap:0;border:1.5px solid #dde4ee;background:#fff;border-radius:16px;padding:10px 4px;cursor:pointer;font:inherit}
+.v26-med i{font-style:normal;font-size:28px}.v26-med b{font-size:26px;color:#14233d;font-weight:900}.v26-med small{font-size:11.5px;color:#6b7689;font-weight:700}
+.v26-med button.on{border-color:#14233d;box-shadow:0 0 0 2px #14233d inset}
+.v26-prt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;background:#eef2f8;border-radius:12px;padding:3px}
+.v26-prt button{border:0;background:transparent;border-radius:9px;padding:8px 2px;font:800 12.5px var(--f-body,inherit);color:#56637a;cursor:pointer}.v26-prt button.on{background:#14233d;color:#fff}
+.v26-leg2{font-size:12px}
+.v26-rx{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v26-rx .c{background:#fff;border:1.5px solid #dde4ee;border-radius:14px;padding:10px;display:flex;flex-direction:column;min-width:0}
+.v26-rx small{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6b7689}.v26-rx b{font-size:17px;color:#14233d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v26-rx span{font-size:12px;color:#56637a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v26-rx .c.lj{border-color:#e8590c}.v26-rx .c.lj small{color:#e8590c}
+.v26-tab{display:flex;flex-direction:column;font-size:13px}
+.v26-tab>div{display:grid;grid-template-columns:1fr 48px 40px 52px 30px;gap:4px;padding:7px 2px;border-bottom:1px solid #eef2f8;align-items:center}
+.v26-tab>div span:not(:first-child){text-align:center;font-weight:700;color:#14233d}.v26-tab>div span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700;color:#14233d}
+.v26-tab .h span{font-size:10.5px!important;color:#8a98a8!important;font-weight:800!important;text-transform:uppercase}
+.v26-res h3{margin-bottom:2px}.v26-rt{display:flex;flex-direction:column;max-height:52vh;overflow:auto;border:1px solid #dde4ee;border-radius:12px;margin:8px 0}
+.v26-rt>div{display:grid;grid-template-columns:52px 1fr 30px 30px;gap:6px;padding:7px 10px;border-bottom:1px solid #eef2f8;font-size:13.5px;align-items:center}
+.v26-rt>div span:nth-child(n+3){text-align:center}.v26-rt .h{font-size:10.5px;color:#8a98a8;font-weight:800;text-transform:uppercase;position:sticky;top:0;background:#fff}
+.v26-rt .me{background:#fff4e8;box-shadow:inset 4px 0 0 #e8590c;font-weight:800}.v26-rt .me em{font-style:normal;font-size:10.5px;background:#e8590c;color:#fff;border-radius:6px;padding:1px 6px}
+.v26-shl{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.v26-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important}
+.v26-gr>div{flex:1 1 auto;min-width:0}.v26-gr .cta{width:auto!important;flex:none!important;margin:0!important;padding:8px 16px!important;min-height:0}
+.v26-gr .eq-st{flex:none}
+/* Convites e acessos */
+#wsCard .eq-termos{display:none}
+.v26-cvi{margin-bottom:4px}
+.v26-acl{display:flex;flex-direction:column;gap:8px;margin:6px 0}
+.v26-ac{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border:1px solid #dde4ee;border-radius:14px;padding:10px 12px;background:#fff}
+.v26-ac .x{min-width:0}.v26-ac .x b{display:block;color:#14233d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.v26-ac .x small{display:block;color:#6b7689;font-size:12px;line-height:1.3}
+.v26-ac .y{display:flex;flex-direction:column;align-items:flex-end;gap:2px}.v26-ac .y .cta{width:auto!important;padding:7px 16px!important;margin:0!important}
+.v26-sair{font-size:12.5px;font-weight:700;color:#a52218;cursor:pointer;text-decoration:underline;text-underline-offset:2px;padding:2px 0}
+.v26-acv{background:#f3f5f9;border:1.5px dashed #c9d3e3;border-radius:12px;padding:12px;text-align:center;color:#56637a;font-size:13.5px;margin:6px 0}
+.v26-cvbtn{display:flex;align-items:center;justify-content:center;gap:8px}.v26-cvbtn svg{width:20px;height:20px}
+.v26-cvhow{margin-top:8px;border-top:1px solid #eef2f8;padding-top:8px}.v26-cvhow summary{font-weight:800;color:#775038;cursor:pointer;font-size:13.5px}
+.v26-cvhow>div{display:grid;grid-template-columns:96px 1fr;gap:8px;align-items:start;margin-top:8px}.v26-cvhow p{margin:0;font-size:13px;color:#33415a;line-height:1.4}.v26-cvhow p b{color:#14233d}
+.v26-cvhow .ws-tag{justify-self:start;text-align:center}.v26-tg{background:#e8590c!important;color:#fff!important}
+.v26-termos{padding:6px 6px 24px;text-align:center}.v26-termos .eyebrow{display:block;margin-bottom:4px}
+.v26-termos p{margin:0;font-size:12.5px;color:#775038;line-height:1.7}.v26-termos .v26-tl{background:none;border:0;padding:0;font:inherit;cursor:pointer;color:#775038;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.v26-danger{background:#c62828!important;border-color:#c62828!important;color:#fff!important}
+
+.v26-cvhow .ws-tag{font-size:10px;padding:3px 7px;white-space:nowrap}
+.v26-termos .v26-tl{display:inline!important;width:auto!important}
+.v26-termos .v26-tl{white-space:nowrap}
 </style>
 </body>
 </html>
