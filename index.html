@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.22";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.23";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -3830,7 +3830,7 @@ function makePoolPlan(n,randomize=false){const count=Math.ceil(n/4),base=Math.fl
  for(let i=0;i<count;i++){const size=sizes[i];groups.push({name:String.fromCharCode(65+i),positions:Array.from({length:size},()=>next++)})}
  const schedules=groups.map(g=>duplas(g.positions.length).rounds.map(r=>r.map(m=>m.map(side=>side.map(i=>g.positions[i])))));
  const rounds=[],labels=[];for(let r=0;r<Math.max(...schedules.map(x=>x.length));r++){rounds[r]=[];labels[r]=[];schedules.forEach((S,gi)=>(S[r]||[]).forEach(m=>{rounds[r].push(m);labels[r].push(gi)}))}return {groups,rounds,labels,qualify:2}}
-const roundsOf=t=>isPool(t)?t.poolPlan.rounds:SCH(t.fmt);
+const roundsOf=t=>t&&t.du?t.du.rounds:isPool(t)?t.poolPlan.rounds:SCH(t.fmt);
 function poolRest(t,r){const used=new Set(roundsOf(t)[r].flat(2));return t.order.map((_,i)=>i).filter(i=>!used.has(i))}
 function poolTables(t){const P=standings(t);function h2h(a,b){let v=0;roundsOf(t).forEach((r,ri)=>r.forEach((m,mi)=>{const x=t.order[m[0][0]],y=t.order[m[1][0]],sc=t.scores[ri][mi];if(!isDone(t,sc)||!((x===a&&y===b)||(x===b&&y===a)))return;const w=sc[0]>sc[1]?x:y;v+=w===a?1:w===b?-1:0}));return v}function compare(a,b){for(const k of critOn(t)){const d=k==='h2h'?-h2h(a.i,b.i):(b[k]||0)-(a[k]||0);if(d)return d}return a.i-b.i}return t.poolPlan.groups.map((g,i)=>({i,name:g.name,rows:P.filter(p=>g.positions.some(pos=>t.order[pos]===p.i)).sort(compare)}))}
 function poolTag(t,r,mi){return isPool(t)?'Grupo '+t.poolPlan.groups[t.poolPlan.labels[r][mi]].name+' · ':''}
@@ -3852,15 +3852,15 @@ function syncModernKO(t){if(isPool(t)&&!allDone(t)){if(t.kos){delete t.kos;retur
 function modernOrder(t,P){const M=t.kos.m,fin=koFinal(t),groups=[koWin(fin),koLose(fin)],semis=koSemis(t);if(semis.length===2){const losers=semis.flatMap(koLose),third=thirdTeam(t);if(third)groups.push(third,losers.filter(i=>!third.includes(i)));else groups.push(losers)}
  const max=fin.level;for(let level=max-2;level>=0;level--){const losers=M.filter(x=>x.level===level&&!x.bye&&x.a&&x.b).flatMap(koLose);if(losers.length)groups.push(losers)}const out=[],used=new Set();for(const ids of groups){const pos=out.length+1;P.filter(p=>ids.includes(p.i)).forEach(p=>{out.push({...p,pos});used.add(p.i)})}P.filter(p=>!used.has(p.i)).forEach(p=>out.push({...p,pos:out.length+1}));return out}
 function displayDuoOrder(t){const P=finalOrder(t);if(!isPool(t)||!koDone(t))return P;const A=new Map(P.map(p=>[p.i,{...p,j:0,v:0,e:0,gf:0,gc:0,sg:0}]));rsMatches(t).forEach(x=>[0,1].forEach(side=>x.s[side].forEach(i=>{const p=A.get(i);if(!p)return;p.j++;p.gf+=x.sc[side];p.gc+=x.sc[1-side];if(x.sc[side]>x.sc[1-side])p.v++;else if(x.sc[side]===x.sc[1-side])p.e++;p.sg=p.gf-p.gc})));return P.map(p=>A.get(p.i))}
-function poolPanelHTML(t){if(!isPool(t))return'';const chosen=poolChoice(t),tables=poolTables(t),done=allDone(t);return '<div class="duo-preview-card pool-panel"><span class="duo-preview-eyebrow">DUPLAS FIXAS · FASE DE GRUPOS</span><h3>Classificação dos grupos</h3><p class="pool-description">'+cnt(t.fmt)+' duplas · '+tables.length+' grupos · 2 avançam por grupo</p><div class="duo-stage-strip"><button data-poolview="all" class="'+(chosen==='all'?'on':'')+'">Todos</button>'+tables.map(g=>'<button data-poolview="'+g.i+'" class="'+(chosen===String(g.i)?'on':'')+'">'+g.name+'</button>').join('')+'</div>'+tables.filter(g=>chosen==='all'||chosen===String(g.i)).map(g=>'<div class="pool-table"><div class="duo-proposed-row duo-group-heading"><b>Grupo '+g.name+'</b><span>'+(done?'Concluído':'Em disputa')+'</span></div><div class="duo-group-row head"><b>#</b><b>DUPLA</b><b>V</b><b>D</b><b>SG</b></div>'+g.rows.map((p,k)=>'<div class="duo-group-row'+(done&&k<2?' qualified':'')+'"><span>'+(k+1)+'</span><b>'+esc(p.n)+'</b><span class="num">'+p.v+'</span><span class="num">'+(p.j-p.v-(p.e||0))+'</span><span class="num">'+(p.sg>0?'+':'')+p.sg+'</span></div>').join('')+'</div>').join('')+'<div class="duo-qualified">'+(done?'Classificação concluída: '+tables.length*2+' duplas na eliminatória.':'As 2 primeiras de cada grupo avançam após todos os jogos dos grupos.')+'</div><p class="note">Critérios dentro do grupo: '+critOn(t).map(k=>CRIT[k][0]).join(' → ')+'. '+(chosen==='all'?'Exibindo todos os grupos.':'Jogos abaixo filtrados pelo Grupo '+tables[+chosen].name+'; o progresso é geral.')+'</p></div>'}
+function poolPanelHTML(t){if(!isPool(t))return'';const chosen=poolChoice(t),tables=poolTables(t),done=allDone(t);return '<div class="duo-preview-card pool-panel"><span class="duo-preview-eyebrow">'+(t.simples?'SIMPLES 1X1':'DUPLAS FIXAS')+' · FASE DE GRUPOS</span><h3>Classificação dos grupos</h3><p class="pool-description">'+cnt(t.fmt)+(t.simples?' atletas · ':' duplas · ')+tables.length+' grupos · 2 avançam por grupo</p><div class="duo-stage-strip"><button data-poolview="all" class="'+(chosen==='all'?'on':'')+'">Todos</button>'+tables.map(g=>'<button data-poolview="'+g.i+'" class="'+(chosen===String(g.i)?'on':'')+'">'+g.name+'</button>').join('')+'</div>'+tables.filter(g=>chosen==='all'||chosen===String(g.i)).map(g=>'<div class="pool-table"><div class="duo-proposed-row duo-group-heading"><b>Grupo '+g.name+'</b><span>'+(done?'Concluído':'Em disputa')+'</span></div><div class="duo-group-row head"><b>#</b><b>DUPLA</b><b>V</b><b>D</b><b>SG</b></div>'+g.rows.map((p,k)=>'<div class="duo-group-row'+(done&&k<2?' qualified':'')+'"><span>'+(k+1)+'</span><b>'+esc(p.n)+'</b><span class="num">'+p.v+'</span><span class="num">'+(p.j-p.v-(p.e||0))+'</span><span class="num">'+(p.sg>0?'+':'')+p.sg+'</span></div>').join('')+'</div>').join('')+'<div class="duo-qualified">'+(done?'Classificação concluída: '+tables.length*2+' duplas na eliminatória.':'As 2 primeiras de cada grupo avançam após todos os jogos dos grupos.')+'</div><p class="note">Critérios dentro do grupo: '+critOn(t).map(k=>CRIT[k][0]).join(' → ')+'. '+(chosen==='all'?'Exibindo todos os grupos.':'Jogos abaixo filtrados pelo Grupo '+tables[+chosen].name+'; o progresso é geral.')+'</p></div>'}
 function koStageHTML(t){if(!modernKO(t)||!t.kos)return'';const current=DUO_VIEW.ko[t.id]||'all',levels=[...new Set(t.kos.m.map(x=>x.level))];return '<div class="duo-stage-strip ko-stage-strip"><button data-koview="all" class="'+(current==='all'?'on':'')+'">Todas as fases</button>'+levels.map(l=>{const x=t.kos.m.find(m=>m.level===l),n=x.stageSize;return '<button data-koview="'+l+'" class="'+(current===String(l)?'on':'')+'">'+(n===2?'Final':n===4?'Semi':n===8?'Quartas':n===16?'Oitavas · R16':'R'+n)+'</button>'}).join('')+'</div>'}
 function mountPoolPanels(){const t=T();for(const [target,id]of [['matches','poolGamesPanel'],['koRank','poolRankPanel']]){let box=$(id);if(!box){box=document.createElement('div');box.id=id;const ref=$(target);ref.parentNode.insertBefore(box,ref)}box.innerHTML=poolPanelHTML(t)}if(isPool(t)){const chosen=poolChoice(t);document.querySelectorAll('#matches .match[data-pool]').forEach(e=>e.hidden=chosen!=='all'&&e.dataset.pool!==chosen)}}
 function draftGroupSummary(){const n=draft.nd,g=Math.ceil(n/4),q=g*2,plan=makePoolPlan(n),games=plan.rounds.flat().length,extra=(draft.thirdPlace||'champion')==='match'?1:0;return '<div class="duo-plan"><b>'+g+' grupos → '+q+' classificadas</b><br>'+games+' jogos de grupos + '+(q-1+extra)+' jogos eliminatórios'+(extra?' (inclui o bronze)':'')+'.'+(q!==2**Math.ceil(Math.log2(q))?'<br>Isenções na primeira fase para completar a chave.':'')+'</div>'}
-function pdfPoolTables(P,t){if(!isPool(t))return;P.h2('Fase de grupos');P.p('Duas duplas por grupo avançam. Critérios: '+critOn(t).map(k=>CRIT[k][0]).join(', ')+'. Isenções, quando necessárias, priorizam a campanha dos primeiros colocados (vitórias e saldo por jogo).');poolTables(t).forEach(g=>{P.h2('Grupo '+g.name);P.table([{h:'#',w:10},{h:'DUPLA',w:96,bold:true},{h:'V',w:18,r:1},{h:'D',w:18,r:1},{h:'SG',w:40,r:1}],g.rows.map((p,k)=>[k+1,p.n,p.v,p.j-p.v-(p.e||0),p.sg]),false,{fit:true})})}
+function pdfPoolTables(P,t){if(!isPool(t))return;P.h2('Fase de grupos');P.p((t.simples?'Dois atletas':'Duas duplas')+' por grupo avançam. Critérios: '+critOn(t).map(k=>CRIT[k][0]).join(', ')+'. Isenções, quando necessárias, priorizam a campanha dos primeiros colocados (vitórias e saldo por jogo).');poolTables(t).forEach(g=>{P.h2('Grupo '+g.name);P.table([{h:'#',w:10},{h:t.simples?'ATLETA':'DUPLA',w:96,bold:true},{h:'V',w:18,r:1},{h:'D',w:18,r:1},{h:'SG',w:40,r:1}],g.rows.map((p,k)=>[k+1,p.n,p.v,p.j-p.v-(p.e||0),p.sg]),false,{fit:true})})}
 
-const restOf=(t,r)=>{if(isPool(t)){const a=poolRest(t,r);return a.length?a:null}if(typeof t.fmt==="string"){const x=duplas(cnt(t.fmt)).rests[r];return x.length?x:null}return t.fmt===10?S10R[r]:null};
+const restOf=(t,r)=>{if(t&&t.du)return null;if(isPool(t)){const a=poolRest(t,r);return a.length?a:null}if(typeof t.fmt==="string"){const x=duplas(cnt(t.fmt)).rests[r];return x.length?x:null}return t.fmt===10?S10R[r]:null};
 const isDirect=t=>!!t&&(t.ko==="direct"||t.ko==="direct8");
-const label=t=>isPool(t)?"Grupos + eliminatória ("+cnt(t.fmt)+" duplas)":typeof t.fmt==="string"?(isDirect(t)?"Chaveamento ("+cnt(t.fmt)+" duplas)":"Duplas ("+cnt(t.fmt)+")"):"Super "+t.fmt;
+const label=t=>t&&t.du?"Day Use · "+(t.du.kind==="simples"?"Simples 1x1":"Duplas"):t&&t.simples?"Simples 1x1 · "+(isPool(t)?"Grupos + mata-mata":isDirect(t)?"Mata-mata":"Todos contra todos")+" ("+cnt(t.fmt)+" atletas)":isPool(t)?"Grupos + eliminatória ("+cnt(t.fmt)+" duplas)":typeof t.fmt==="string"?(isDirect(t)?"Chaveamento ("+cnt(t.fmt)+" duplas)":"Duplas ("+cnt(t.fmt)+")"):"Super "+t.fmt;
 const sn=(t,side)=>side.map(p=>nm(t,p)).join(" / ");
 const restTxt=(t,rs)=>rs.map(p=>'<b>'+esc(nm(t,p))+'</b>').join(" e ");
 const DEFCFG={pts:[100,80,65,55,45,40,35,30,15,10,8,5],win:0,tie:0,part:0,champ:0,best:0};
@@ -4084,10 +4084,10 @@ function drawKo(){const t=T();const x=koMatch(t,ksh.i);const mx=t.target+1;const
   openM('<h3>'+x.st+'</h3><div class="pick"><b>'+esc(teamName(t,x.a))+'</b><div class="nums" style="grid-template-columns:repeat('+(mx+1)+',1fr)">'+row("a",ksh.a)+'</div></div><div class="pick" style="margin-top:10px"><b>'+esc(teamName(t,x.b))+'</b><div class="nums" style="grid-template-columns:repeat('+(mx+1)+',1fr)">'+row("b",ksh.b)+'</div></div>'+tbForm('ko',t,ksh.a,ksh.b,ksh.tb,[teamName(t,x.a),teamName(t,x.b)])+'<p class="note" id="kErr" style="color:var(--loss)"></p><div class="row2"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="kOk">Confirmar</button></div>')}
 const ruleHelp=t=>usesSetTB(t)?"Um set de 6 games. Em 5 × 5, vence em 7 × 5. Em 6 × 6, tie-break até 7 pontos com dois de vantagem; o set termina 7 × 6.":isSum(t)?"Cada jogo tem exatamente "+t.target+" games no total"+(t.target%2?". Ex.: "+Math.ceil(t.target/2)+"x"+Math.floor(t.target/2)+" ou "+(t.target-1)+"x1.":". Ex.: "+(t.target/2+1)+"x"+(t.target/2-1)+", "+(t.target-1)+"x1 ou "+t.target/2+"x"+t.target/2+". No empate ninguém ganha a vitória e os games contam no saldo."):"Vence quem chegar primeiro a "+t.target+" games"+(t.target>=6?" (pode ir a "+(t.target+1)+" no tie-break).":".");
 const nm=(t,pos)=>t.names[t.order[pos]];
-const nGames=t=>isPool(t)?roundsOf(t).flat().length+t.poolPlan.groups.length*2-1+(wantsBronze(t)?1:0):isDirect(t)?cnt(t.fmt)-1+(wantsBronze(t)?1:0):roundsOf(t).length*roundsOf(t)[0].length+(typeof t.fmt==="string"&&hasKO(t)?3+(wantsBronze(t)?1:0):0);
+const nGames=t=>t&&t.du?t.scores.flat().length:isPool(t)?roundsOf(t).flat().length+t.poolPlan.groups.length*2-1+(wantsBronze(t)?1:0):isDirect(t)?cnt(t.fmt)-1+(wantsBronze(t)?1:0):roundsOf(t).length*(roundsOf(t)[0]||[0]).length+(typeof t.fmt==="string"&&hasKO(t)?3+(wantsBronze(t)?1:0):0);
 const doneCount=t=>{const k=koMatches(t).filter(x=>x.a&&x.b&&koDoneM(t,x.sc)).length;return isDirect(t)?k:t.scores.flat().filter(sc=>isDone(t,sc)).length+(typeof t.fmt==="string"?k:0)};
 function QN(t,mi){const q=t&&t.quadras;if(q&&q.length)return String(q[mi%q.length]);return String(((t&&t.court)||1)+mi)}
-const courts=t=>{const n=roundsOf(t)[0].length;if(t.quadras&&t.quadras.length){const L=[];for(let i=0;i<n;i++)L.push(QN(t,i));return [...new Set(L)].map(x=>/^\d+$/.test(x)?"Q"+x:x).join(", ")}return "Q"+t.court+"–"+(t.court+n-1)};
+const courts=t=>{const n=(roundsOf(t)[0]||[0]).length;if(t.quadras&&t.quadras.length){const L=[];for(let i=0;i<n;i++)L.push(QN(t,i));return [...new Set(L)].map(x=>/^\d+$/.test(x)?"Q"+x:x).join(", ")}return "Q"+t.court+"–"+(t.court+n-1)};
 
 function critOn(t){const k=["v"].concat(t.crit.filter(c=>c.on&&c.k!=="v").map(c=>c.k));if(isSum(t)&&!t.crit.some(c=>c.k==="e")){const i=k.indexOf("v");k.splice(i<0?0:i+1,0,"e")}if(!isSum(t))return k.filter(x=>x!=="e");return k}
 function standings(t){
@@ -4117,7 +4117,7 @@ function pnImg(k){return k==="sp"?PN_SP:PN_PN}
 function pnName(k){return k==="sp"?"Saborr Pneu":"Pneu"}
 function pnEvents(t){const out=[];if(!t||!t.scores)return out;
   if(!isDirect(t))roundsOf(t).forEach((r,ri)=>r.forEach((m,mi)=>{const sc=t.scores[ri]&&t.scores[ri][mi];if(!sc||!isDone(t,sc))return;
-    [0,1].forEach(s=>{const k=pnKind(t,sc[s],sc[1-s]);if(k)out.push({k,team:m[s].map(p=>t.order[p]),opp:m[1-s].map(p=>t.order[p]),my:sc[s],op:sc[1-s],where:"Rodada "+(ri+1)+" · Quadra "+QN(t,mi)})})}));
+    [0,1].forEach(s=>{const k=pnKind(t,sc[s],sc[1-s]);if(k)out.push({k,team:m[s].map(p=>t.order[p]),opp:m[1-s].map(p=>t.order[p]),my:sc[s],op:sc[1-s],where:t.du?"Jogo "+(ri+1)+" · Quadra "+((t.du.meta[ri]||{}).q||""):"Rodada "+(ri+1)+" · Quadra "+QN(t,mi)})})}));
   if(t.kos&&t.kos.m)koMatches(t).forEach(x=>{if(!(x.a&&x.b&&koDoneM(t,x.sc)))return;
     [[x.a,x.b,0],[x.b,x.a,1]].forEach(([me,op,s])=>{const k=pnKind(t,x.sc[s],x.sc[1-s]);if(k)out.push({k,team:me,opp:op,my:x.sc[s],op:x.sc[1-s],where:x.st})})});
   return out}
@@ -4406,7 +4406,7 @@ $("slots").addEventListener("input",e=>{
   }
   renderPick();
 });
-const dFmt=()=>draft.mode==="duo"?"D"+draft.nd:draft.fmt;
+const dFmt=()=>draft.mode==="duo"?"D"+draft.nd:draft.mode==="simples"?"D"+Math.max(3,(window.__NX&&window.__NX.sel.length)||3):draft.fmt;
 function renderPreview(){if(draft.mode==="duo"&&draft.dfmt==="groups"){$("preview").innerHTML='<span class="eyebrow">Prévia antes de começar</span><b>Grupos + eliminatória · '+draft.nd+' duplas</b>'+draftGroupSummary();return}
   if(draft.mode==="duo"&&draft.dfmt==="ko"){
     $("preview").innerHTML='<span class="eyebrow">Prévia antes de começar</span><b>Chaveamento · '+draft.nd+' duplas</b><p>'+(draft.nd-1)+' jogos eliminatórios'+((draft.thirdPlace||"champion")==="match"?' + disputa do 3º lugar.':'.')+' O app sorteia os confrontos da primeira fase. Quem vence avança sozinho para o próximo jogo.</p>';
@@ -4415,9 +4415,9 @@ function renderPreview(){if(draft.mode==="duo"&&draft.dfmt==="groups"){$("previe
   const restN=typeof f==="string"?(draft.nd%2?1:0):(f===10?2:0);const mins=rounds*draft.mpr;
   const end=new Date(Date.now()+mins*60000);const hh=String(end.getHours()).padStart(2,"0")+":"+String(end.getMinutes()).padStart(2,"0");
   const c0=Math.max(1,parseInt($("nCourt").value)||1);
-  $("preview").innerHTML='<span class="eyebrow">'+(draft.mode==="duo"?'Prévia antes de começar':'Prévia antes de sortear')+'</span><div class="pv-grid"><div><b>'+rounds+'</b><small>Rodadas</small></div><div><b>'+games+'</b><small>Jogos</small></div><div><b>'+per+'</b><small>Quadras</small></div><div><b>'+Math.floor(mins/60)+'h'+String(mins%60).padStart(2,"0")+'</b><small>Duração</small></div></div>'+
-    '<div class="pv-row"><span>Minutos por rodada</span><div class="nstep"><button data-mpr="-5" aria-label="Menos minutos">−</button><b>'+draft.mpr+'</b><button data-mpr="5" aria-label="Mais minutos">+</button></div></div>'+
-    '<p>'+(window.__s8QPrev?window.__s8QPrev(c0,per):'Quadras '+c0)+'. '+(restN?restN+(restN>1?' atletas descansam':(typeof f==="string"?' dupla descansa':' atleta descansa'))+' por rodada, e o app avisa quem é. ':'Ninguém descansa: todos jogam todas as rodadas. ')+'Se começar agora, termina por volta das '+hh+'.</p>'}
+  $("preview").innerHTML='<span class="eyebrow">'+(draft.mode==="duo"?'Prévia antes de começar':'Prévia antes de sortear')+'</span><div class="pv-grid"><div><b>'+rounds+'</b><small>Rodadas</small></div><div><b>'+games+'</b><small>Jogos</small></div><div><b>'+per+'</b><small>Quadras</small></div><div><b>'+(typeof f==="string"?Math.max(1,draft.nd-1):Math.round(games*4/f))+'</b><small>Jogos por atleta</small></div></div>'+
+    
+    '<p>'+(window.__s8QPrev?window.__s8QPrev(c0,per):'Quadras '+c0)+'. '+(restN?restN+(restN>1?' atletas descansam':(typeof f==="string"?' dupla descansa':' atleta descansa'))+' por rodada, e o app avisa quem é. ':'Ninguém descansa: todos jogam todas as rodadas. ')+'<b>De onde sai a conta:</b> '+rounds+' rodadas × '+per+' jogos = '+games+' jogos.</p>'}
 $("nCourt").addEventListener("input",renderPreview);
 function cleanName(l){return l.replace(/^[\s\d.)\-–•*:]+/,"").replace(/[^\p{L}\p{N}\s/'.&-]/gu,"").replace(/\s+/g," ").trim()}
 $("pasteBtn").addEventListener("click",()=>{const g0=G(draft.gid)||curG();const telOf={};const lines=$("pasteTxt").value.split(/\n+/).map(l=>{const ph=(l.match(WAI_PH)||[])[0];if(!ph||draft.mode==="duo")return cleanName(l);const t=waiTel(ph,waiDDD());let n=waiName(l);if(t.ok){const a=[g0].concat(st.groups).filter(Boolean).map(gg=>gg.athletes.find(x=>x.tel&&waiK(x.tel)===waiK(t.d))).find(Boolean);if(a)n=a.n;if(n.length>1)telOf[norm(n)]=t.d}return n}).filter(x=>x.length>1);
@@ -4430,7 +4430,7 @@ $("pasteBtn").addEventListener("click",()=>{const g0=G(draft.gid)||curG();const 
   draft.fmt=n;draft.names=fixed.concat(draft.names.slice(n));renderNew();$("pasteBox").open=false;toast(n+" atletas · "+rec+" do cadastro, "+(n-rec)+" novos"+(ntel?" · "+ntel+(ntel>1?" telefones salvos":" telefone salvo"):""))});
 $("rulesBtn").addEventListener("click",()=>{if(draft.mode==="duo"&&draft.dfmt==="groups"){const p=makePoolPlan(draft.nd),q=p.groups.length*2;const text="🎾 "+($("nName").value.trim()||"Torneio")+" · "+draft.nd+" duplas\n"+p.groups.length+" grupos de 3 ou 4 duplas. Duas avançam por grupo.\nCritérios: "+draft.crit.filter(c=>c.on).map(c=>CRIT[c.k][0]).join(" → ")+".\n"+q+" classificadas para a eliminatória. Isenções, se necessárias, pela campanha dos líderes de grupo.\n3º lugar: "+((draft.thirdPlace||"champion")==="match"?"disputa entre os semifinalistas derrotados.":"dupla que perdeu a semifinal para os campeões.");navigator.clipboard.writeText(text).then(()=>toast("Regras copiadas"),()=>toast("Não foi possível copiar"));return}const f=dFmt();const R_=SCH(f);const on=draft.crit.filter(c=>c.on).map(c=>CRIT[c.k][0]);
   const koD=draft.mode==="duo"&&draft.dfmt==="ko";const txt="🎾 "+($("nName").value.trim()||"Torneio")+" · "+(draft.mode==="duo"?(koD?"Chaveamento":"Duplas")+" "+({male:"masculinas",female:"femininas",mixed:"mistas"}[draft.cat]||"")+" ("+draft.nd+" duplas)":"Super "+draft.fmt)+"\n"+
-   "• Jogos: "+ruleTxt(draft)+"\n"+(!koD&&draft.ko&&draft.ko!=="none"?"• Finais: "+koLbl({fmt:draft.mode==="duo"?"D":8,ko:draft.ko})+"\n":"")+"• Campeão por: "+on[0]+"\n• Desempate: "+(on.slice(1).join(" › ")||"—")+"\n"+(koD?"• Eliminação direta: "+(draft.nd-1)+" jogos, quem vence avança\n":"• "+R_.length+" rodadas, "+R_.length*R_[0].length+" jogos, ~"+draft.mpr+" min por rodada\n")+"• Placar lançado logo ao fim de cada jogo\nAcompanhe ao vivo pelo QR na arena.";
+   "• Jogos: "+ruleTxt(draft)+"\n"+(!koD&&draft.ko&&draft.ko!=="none"?"• Finais: "+koLbl({fmt:draft.mode==="duo"?"D":8,ko:draft.ko})+"\n":"")+"• Campeão por: "+on[0]+"\n• Desempate: "+(on.slice(1).join(" › ")||"—")+"\n"+(koD?"• Eliminação direta: "+(draft.nd-1)+" jogos, quem vence avança\n":"• "+R_.length+" rodadas, "+R_.length*R_[0].length+" jogos\n")+"• Placar lançado logo ao fim de cada jogo\nAcompanhe ao vivo pelo QR na arena.";
   try{navigator.clipboard.writeText(txt).then(()=>toast("Regras copiadas. É só colar no grupo"),()=>toast("No app final isso abre o WhatsApp"))}catch(e){toast("No app final isso abre o WhatsApp")}});
 $("drawBtn").addEventListener("click",()=>{
   const dateForNew=readNewTournamentDate();if(!dateForNew)return;
@@ -5054,7 +5054,7 @@ function renderTV(){const t=T();
     lastEl.innerHTML='<span class="eyebrow">Último resultado · Quadra '+L.q+' · Rodada '+L.r+(ago!==null?' · '+(ago<1?'agora':'há '+ago+' min'):'')+'</span><span class="w">'+esc(L.w)+'</span><span class="sc">'+feedScoreHTML(t,L)+'</span><span class="l">'+(L.tie?'empatou com ':'venceu ')+esc(L.l)+'</span>';
     if(lastEl.dataset.k&&lastEl.dataset.k!==key){lastEl.classList.remove("pop");void lastEl.offsetWidth;lastEl.classList.add("pop")}lastEl.dataset.k=key;lastEl.hidden=false}else lastEl.hidden=true;
   $("tvFeed").innerHTML=F.slice(1,6).map(f=>'<div><i>Q'+f.q+' · R'+f.r+'</i><span>'+esc(f.w)+(f.tie?' empatou com ':' venceu ')+esc(f.l)+'</span><b>'+feedScoreHTML(t,f)+'</b></div>').join("")||'<div><span>Os resultados aparecem aqui assim que cada jogo termina.</span></div>';
-  $("tvMatches").innerHTML=roundsOf(t)[r].map((m,mi)=>{const sc=t.scores[r][mi];const d=isDone(t,sc);
+  $("tvMatches").innerHTML=(roundsOf(t)[r]||[]).map((m,mi)=>{const sc=t.scores[r][mi];const d=isDone(t,sc);
     const tm=s=>'<div class="team'+(d&&sc[s]>sc[1-s]?' win':'')+'"><div class="names"><b>'+esc(sn(t,m[s]))+'</b></div><span class="score'+(sc[s]===null?' empty':'')+'">'+(sc[s]===null?'–':sc[s]+tbInline(tbRound(t,r,mi),s,sc))+'</span></div>';
     return '<div class="match" data-final="'+mi+'" role="button" tabindex="0" aria-label="Lançar placar da quadra '+QN(t,mi)+'"><div class="match-head"><span>Quadra '+QN(t,mi)+' · <span class="go">'+(d?'corrigir':'lançar')+'</span></span><span class="st'+(d?' ok':'')+'">'+(d?'Encerrado':has(sc)?'Em jogo':'Aguardando')+'</span></div>'+tm(0)+tm(1)+'</div>'}).join("")+(restOf(t,r)?'<div class="rest">Descanso: '+restTxt(t,restOf(t,r))+'</div>':'')}
 const openTV=()=>{const a=acct();if(!a||!$("auth").hidden||LS.get("s8-session")!==a.id||!st.ts.length)return;renderTV();$("tv").classList.add("on");try{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
@@ -5260,7 +5260,7 @@ document.addEventListener("click",async e=>{if(!pvCur)return;
 function rsIds(t,team){if(!t.pids)linkPids(t);return (team||[]).flatMap(i=>(t.pids&&t.pids[i])||[]).filter(Boolean)}
 function rsMatches(t){const out=[];if(!t||!t.scores)return out;if(!t.pids)linkPids(t);
   if(!isDirect(t))roundsOf(t).forEach((r,ri)=>r.forEach((m,mi)=>{const sc=t.scores[ri]&&t.scores[ri][mi];if(!sc||!isDone(t,sc))return;
-    out.push({t,s:[m[0].map(p=>t.order[p]),m[1].map(p=>t.order[p])],sc:[sc[0],sc[1]],where:"Rodada "+(ri+1),ri,mi,tb:tbRound(t,ri,mi)})}));
+    out.push({t,s:[m[0].map(p=>t.order[p]),m[1].map(p=>t.order[p])],sc:[sc[0],sc[1]],where:(t.du?"Jogo ":"Rodada ")+(ri+1),ri,mi,tb:tbRound(t,ri,mi)})}));
   if(t.kos&&t.kos.m)koMatches(t).forEach(x=>{if(!(x.a&&x.b&&koDoneM(t,x.sc)))return;out.push({t,s:[x.a,x.b],sc:[x.sc[0],x.sc[1]],where:x.st,tb:x.tb})});
   return out}
 function rsAgg(ms,mem){const M={};ms.forEach(x=>[0,1].forEach(s=>mem(x,s).forEach(({k,n})=>{const o=M[k]||(M[k]={k,n,j:0,v:0,e:0,d:0,gf:0,gc:0,pn:0,sp:0,ap:0});
@@ -6745,7 +6745,7 @@ const tmTrash=()=>{if(!Array.isArray(st.trash))st.trash=[];return st.trash};
 (function(){const lim=Date.now()-TM_DAYS*864e5;if(Array.isArray(st.trash))st.trash=st.trash.filter(x=>x&&x.t&&x.at>lim)})();
 const tmById=id=>st.ts.find(x=>x.id===id);
 const tmSolo=t=>{const g=G(t.gid);return !!(t.solo||g&&g.solo)};
-const tmBadge=t=>'<span class="tm-fmt" style="background:'+catColor(t.name)+'">'+cnt(t.fmt)+'<small>'+(typeof t.fmt==="string"?"DUPLAS":"SUPER")+'</small></span>';
+const tmBadge=t=>'<span class="tm-fmt" style="background:'+catColor(t.name)+'">'+cnt(t.fmt)+'<small>'+(t.du?"DAY USE":t.simples?"SIMPLES":typeof t.fmt==="string"?"DUPLAS":"SUPER")+'</small></span>';
 const tmSub=t=>(t.date?fmtDate(t.date)+" · ":"")+label(t)+" · "+doneCount(t)+"/"+nGames(t)+" jogos"+(t.closed?" · encerrado":"");
 const tmItem=(ic,b,s,attr,red)=>'<button type="button" class="tm-item'+(red?' red':'')+'" '+attr+'><i>'+TMI[ic]+'</i><span><b>'+b+'</b><small>'+s+'</small></span>'+TMI.chev+'</button>';
 function tmPeople(t){const out=[];t.names.forEach((x,i)=>String(x).split("/").map(y=>y.trim()).forEach((n,j)=>{if(n)out.push({i,j,n,k:i+"."+j})}));return out}
@@ -7290,12 +7290,12 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   function cardT(t){const [k,lbl]=estado(t),d=doneCount(t),n=nGames(t),pct=n?Math.round(d/n*100):0,g=G(t.gid);
     let ms="";
     if(isDirect(t)){ms='<div class="cn-ko">'+esc(koPhase(t))+' · '+d+' de '+n+' jogos</div>'}
-    else{const r=t.round,R=roundsOf(t);ms=R[r].map((m,mi)=>{const sc=t.scores[r][mi],dn=isDone(t,sc),w=dn?(sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1):-1;
+    else{const r=t.round,R=roundsOf(t);ms=(R[r]||[]).map((m,mi)=>{const sc=t.scores[r][mi],dn=isDone(t,sc),w=dn?(sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1):-1;
       const tm=s=>'<b class="'+(w===s?'w':'')+'">'+esc(sn(t,m[s]))+'</b><em class="'+(w===s?'w':'')+(sc[s]===null?' e':'')+'">'+(sc[s]===null?'–':sc[s]+tbInline(tbRound(t,r,mi),s,sc))+'</em>';
       return '<div class="cn-m"><span class="q">Q'+QN(t,mi)+'</span><div class="cn-tm">'+tm(0)+tm(1)+'</div><span class="cn-ms '+(dn?'ok':has(sc)?'on':'')+'">'+(dn?'Fim':has(sc)?'Em jogo':'Aguarda')+'</span></div>'}).join("")}
     let top="";try{const P=standings(t).slice(0,3);top=P.map((p,i)=>'<div class="cn-p p'+(i+1)+'"><i>'+(i+1)+'</i><b>'+esc(p.n)+'</b><small>'+p.v+'V · '+(p.sg>0?'+':'')+p.sg+'</small></div>').join("")}catch(e){}
     const ro=document.body.classList.contains("ws-atl");
-    return '<article class="cn-card st-'+k+'" style="--cc:'+catColor(t.name)+'"><header><span class="cn-fmt">'+cnt(t.fmt)+'<small>'+(typeof t.fmt==="string"?"DUPLAS":"SUPER")+'</small></span><div class="cn-tt"><b>'+esc(t.name)+'</b><small>'+(isDirect(t)?"Chaveamento":"Rodada "+(t.round+1)+" de "+roundsOf(t).length)+' · '+courts(t)+(g&&!g.solo?' · '+esc(g.name):'')+'</small></div><span class="cn-st '+k+'">'+lbl+'</span></header>'+
+    return '<article class="cn-card st-'+k+'" style="--cc:'+catColor(t.name)+'"><header><span class="cn-fmt">'+cnt(t.fmt)+'<small>'+(t.du?"DAY USE":t.simples?"SIMPLES":typeof t.fmt==="string"?"DUPLAS":"SUPER")+'</small></span><div class="cn-tt"><b>'+esc(t.name)+'</b><small>'+(isDirect(t)?"Chaveamento":"Rodada "+(t.round+1)+" de "+roundsOf(t).length)+' · '+courts(t)+(g&&!g.solo?' · '+esc(g.name):'')+'</small></div><span class="cn-st '+k+'">'+lbl+'</span></header>'+
       '<div class="cn-bar"><i style="width:'+pct+'%"></i></div><div class="cn-pn"><span>'+d+' de '+n+' jogos</span><span>'+pct+'%</span></div>'+
       '<div class="cn-list">'+ms+'</div>'+(top?'<div class="cn-top">'+top+'</div>':'')+
       '<footer>'+(ro?'':'<button class="cn-b pri" data-cen="games" data-id="'+t.id+'">'+IC.play+'Lançar placar</button>')+'<button class="cn-b" data-cen="rank" data-id="'+t.id+'">'+IC.rank+'Ranking</button><button class="cn-b" data-cen="tv" data-id="'+t.id+'">'+IC.tv+'TV</button>'+(ro?'':'<button class="cn-b dono-only" data-cen="mes" data-id="'+t.id+'">'+IC.mes+'Mesário</button>')+'</footer></article>'}
@@ -8206,14 +8206,14 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   try{qNovoPinta()}catch(e){}
   // Editar torneio: troca o "Primeira quadra" pelo seletor
   new MutationObserver(()=>{const stp=document.querySelector("#msheet .tm-stp");if(!stp||!ED)return;const t=tmById(ED.id);if(!t)return;const f=stp.closest(".tm-f");
-    const per=roundsOf(t)[0].length;if(!ED.quadras)ED.quadras=qPadrao(t,per);
+    const per=(roundsOf(t)[0]||[0]).length;if(!ED.quadras)ED.quadras=qPadrao(t,per);
     const box=document.createElement("div");box.className="v11-qed";const row=f.closest(".row2");(row||f).insertAdjacentElement("afterend",box);f.remove();
     qPicker(box,ED.quadras,per,s=>{ED.quadras=s;const n=s.find(x=>/^\d+$/.test(x));if(n)ED.court=+n;try{const ok=document.querySelector("#msheet .tm-sum, #tmSum");}catch(e){}})}).observe(document.body,{childList:true,subtree:true});
   // Jogos: barra "Quadras 3 e 4 · Trocar"
-  function qBar(){const m=$("matches");if(!m)return;const t=T&&T();let b=$("v11QBar");if(!t||!st.ts.some(x=>x.id===t.id)){if(b)b.hidden=true;return}
+  function qBar(){const m=$("matches");if(!m)return;const t=T&&T();let b=$("v11QBar");if(!t||t.du||!st.ts.some(x=>x.id===t.id)){if(b)b.hidden=true;return}
     if(!b){b=document.createElement("button");b.id="v11QBar";b.className="v11-qbar";m.insertAdjacentElement("beforebegin",b);b.onclick=()=>qTroca()}
-    const per=roundsOf(t)[0].length,h='<span class="ic">📍</span><span class="tx"><small>Onde está rolando</small><b>'+esc(qTxt(qPadrao(t,per)))+'</b></span>'+(t.closed?'':'<em>Trocar</em>');if(b.innerHTML!==h)b.innerHTML=h;b.hidden=false;b.disabled=!!t.closed}
-  function qTroca(){const t=T();if(!t||t.closed)return;const per=roundsOf(t)[0].length;let sel=qPadrao(t,per);
+    const per=(roundsOf(t)[0]||[0]).length,h='<span class="ic">📍</span><span class="tx"><small>Onde está rolando</small><b>'+esc(qTxt(qPadrao(t,per)))+'</b></span>'+(t.closed?'':'<em>Trocar</em>');if(b.innerHTML!==h)b.innerHTML=h;b.hidden=false;b.disabled=!!t.closed}
+  function qTroca(){const t=T();if(!t||t.closed)return;const per=(roundsOf(t)[0]||[0]).length;let sel=qPadrao(t,per);
     openM('<div class="nv-m v11-qm"><span class="eyebrow">'+esc(t.name)+'</span><h3>Trocar quadras</h3><p class="note">Uma quadra ficou ocupada? Toque para trocar. Vale na hora para os jogos que faltam, o painel da TV, os atletas e a torcida.</p><div id="v11QM"></div><button class="cta" id="v11QSalva">Salvar quadras</button><button class="linkbtn" data-mclose="1">Cancelar</button></div>');
     qPicker($("v11QM"),sel,per,s=>{sel=s});
     $("v11QSalva").onclick=()=>{if(sel.length<per)return toast("Escolha "+per+(per>1?" quadras.":" quadra."));t.quadras=sel.slice();const n=sel.find(x=>/^\d+$/.test(x));if(n)t.court=+n;save();closeM();try{renderMatches()}catch(e){}try{renderAll()}catch(e){}qBar();toast("Pronto: "+qTxt(sel)+". Atletas e torcida já veem.")}}
@@ -8458,7 +8458,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   const labels={n:'Nome',name:'Nome',sex:'Sexo',hand:'Mão dominante',lv:'Nível',ph:'Foto',tel:'WhatsApp',
     scores:'Placares',round:'Rodada selecionada',kos:'Mata-mata',undo:'Histórico de desfazer',feed:'Últimos resultados',
     tiebreaks:'Pontos de tie-break',lastRank:'Classificação atual',prevRank:'Classificação anterior',closed:'Torneio encerrado',closedAt:'Data de encerramento',
-    date:'Data do torneio',court:'Primeira quadra',target:'Games para vencer',order:'Ordem dos atletas',names:'Atletas',pids:'Atletas vinculados'};
+    date:'Data do torneio',court:'Primeira quadra',target:'Games para vencer',order:'Ordem dos atletas',names:'Atletas',pids:'Atletas vinculados',du:'Jogos do Day Use',simples:'Simples 1x1',gid:'Temporada',solo:'Torneio único',quadras:'Quadras'};
   const date=x=>{const d=new Date(x);return isNaN(d)?'Data indisponível':d.toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'})};
   function value(v){if(v===null||v===undefined)return 'Não informado';if(v&&typeof v==='object'&&v.resumo)return v.resumo;
     if(Array.isArray(v)&&v.length===2&&v.every(x=>x===null||typeof x==='number'))return v.map(x=>x===null?'—':x).join(' × ');
@@ -8575,6 +8575,368 @@ const _renderGroupsAll=renderAll;renderAll=function(){_renderGroupsAll.apply(thi
 const _renderGroupsMatches=renderMatches;renderMatches=function(){_renderGroupsMatches.apply(this,arguments);mountPoolPanels()};
 document.addEventListener('change',e=>{if(e.target.id==='duoCount'){draft.nd=Math.max(draft.finals?3:8,Math.min(draft.finals?8:64,+e.target.value||8));duoFit();renderNew()}});
 document.addEventListener('click',e=>{const pool=e.target.closest('[data-poolview]'),ko=e.target.closest('[data-koview]');if(pool){DUO_VIEW.pool[T().id]=pool.dataset.poolview;renderAll()}else if(ko){DUO_VIEW.ko[T().id]=ko.dataset.koview;renderAll()}});
+
+// ===== V10.23 · Simples 1x1 e Day Use =====
+/* V10.23 · Simples 1x1 (torneio) e Day Use (duplas e 1x1) */
+(function(){
+"use strict";
+const NX={qn:["1","2","3"],sel:[],cat:"mixed",sfmt:"",third:"champion",dkind:"duplas",courts:2,rule:"fica",adding:false};
+window.__NX=NX;
+const CATS=[["male","Masculino"],["female","Feminino"],["mixed","Mista"]];
+const catTxt=c=>({male:"Masculino",female:"Feminino",mixed:"Mista"}[c]||"Mista");
+const isNX=()=>draft.mode==="simples"||draft.mode==="dayuse";
+const ord=n=>n+"º";
+
+/* ---------- Criar torneio: botões novos no Modo de jogo ---------- */
+function ensureModeButtons(){const seg=$("segMode");if(!seg||seg.querySelector('[data-mode="simples"]'))return;
+  seg.classList.remove("two");seg.classList.add("four");
+  seg.insertAdjacentHTML("beforeend",'<button data-mode="simples">Simples 1x1<span class="nx-new">NOVO</span><small>Torneio com chave e pódio</small></button><button data-mode="dayuse">Day Use<span class="nx-new">NOVO</span><small>Resenha do dia, sem troféu</small></button>');
+  const box=document.createElement("div");box.className="field nx-panel";box.id="nxPanel";box.hidden=true;
+  $("fmtDuo").insertAdjacentElement("afterend",box)}
+
+function athletesOfDraft(){const g=G(draft.gid);return g?g.athletes:[]}
+function gridPick(selected,extraCls){const A=athletesOfDraft();const sel=selected;
+  return '<div class="nx-grid">'+A.map(a=>{const k=sel.indexOf(a.n);return '<button type="button" class="nx-c'+(k>=0?' on':'')+'" data-nxa="'+esc(a.n)+'" title="'+esc(a.n)+'">'+esc(a.n)+(k>=0?'<i>'+(k+1)+'</i>':'')+'</button>'}).join("")+
+    sel.filter(n=>!A.some(a=>norm(a.n)===norm(n))).map(n=>{const k=sel.indexOf(n);return '<button type="button" class="nx-c on" data-nxa="'+esc(n)+'" title="'+esc(n)+'">'+esc(n)+'<i>'+(k+1)+'</i></button>'}).join("")+
+    '<button type="button" class="nx-c add" data-nxadd="1">+ Novo</button></div>'+
+    (NX.adding?'<div class="nx-add"><input type="text" id="nxNew" maxlength="40" placeholder="Nome do atleta" aria-label="Nome do novo atleta"><button type="button" class="cta" id="nxNewOk" style="margin:0;width:auto;padding:0 16px">Incluir</button></div>':'')}
+
+/* sugestões de formato do Simples, pela quantidade */
+function simplesSug(n){if(n<=5)return "rr";return "groups"}
+function poolSizes(n){const p=makePoolPlan(n);return p.groups.map(g=>g.positions.length)}
+function simplesOrgHTML(n){if(n<3)return '<p class="note">Escolha pelo menos 3 atletas para ver as opções.</p>';
+  const sug=simplesSug(n);if(!NX.sfmtUser||!NX.sfmt||(NX.sfmt==="groups"&&n<6)||(NX.sfmt==="ko"&&n<4))NX.sfmt=sug;
+  const rrGames=n*(n-1)/2;let h='<div class="nx-org"><h4>Organização · '+n+' atletas</h4>';
+  const opt=(k,t,s)=>'<button type="button" class="nx-opt'+(NX.sfmt===k?' on':'')+'" data-nxsf="'+k+'"><span class="dot"></span><span><b>'+t+(sug===k?'<span class="tag">SUGERIDO</span>':'')+'</b><small>'+s+'</small></span></button>';
+  h+=opt("rr","Todos contra todos",rrGames+" jogos · cada atleta joga "+(n-1)+" vezes · campeão pela classificação");
+  if(n>=6){const sz=poolSizes(n),g=sz.length,q=g*2,gg=sz.reduce((s,x)=>s+x*(x-1)/2,0),ko=q-1+(NX.third==="match"?1:0);
+    h+=opt("groups","Grupos + mata-mata",g+" grupos ("+sz.join(", ")+" atletas) · "+gg+" jogos de grupo + "+ko+" de mata-mata · 2 passam por grupo"+(q!==2**Math.ceil(Math.log2(q))?" · BYE para os melhores":""))}
+  if(n>=4){const S=2**Math.ceil(Math.log2(n)),bye=S-n;h+=opt("ko","Mata-mata direto",(n-1+(NX.third==="match"?1:0))+" jogos · quem perde sai"+(bye?" · "+bye+" BYE"+(bye>1?"s":"")+" para completar a chave":""))}
+  let conta="";if(NX.sfmt==="rr")conta='<b>De onde sai a conta:</b> N × (N − 1) ÷ 2 = '+n+' × '+(n-1)+' ÷ 2 = <b>'+rrGames+' jogos</b>.';
+  else if(NX.sfmt==="groups"){const sz=poolSizes(n);conta='<b>De onde sai a conta:</b> em cada grupo, N × (N − 1) ÷ 2 ('+sz.map(x=>x+"→"+(x*(x-1)/2)).join(", ")+'). Depois, mata-mata com '+(sz.length*2)+' classificados = '+(sz.length*2-1)+' jogos'+(NX.third==="match"?' + disputa de 3º':'')+'.'}
+  else conta='<b>De onde sai a conta:</b> no mata-mata cada jogo elimina 1 atleta, então são N − 1 = <b>'+(n-1)+' jogos</b>'+(NX.third==="match"?' + disputa de 3º':'')+'.';
+  h+='<div class="nx-conta">'+conta+'</div></div>';
+  if(NX.sfmt!=="rr")h+='<div class="field"><span class="eyebrow">3º lugar</span><div class="nx-seg c2"><button type="button" data-nxth="champion" class="'+(NX.third!=="match"?"on":"")+'">Sem disputa<small>3º = quem perdeu para o campeão</small></button><button type="button" data-nxth="match" class="'+(NX.third==="match"?"on":"")+'">Disputa de 3º<small>Um jogo a mais</small></button></div></div>';
+  return h}
+
+function renderNX(){ensureModeButtons();const box=$("nxPanel");if(!box)return;const on=isNX();box.hidden=!on;if(draft.mode!=="dayuse"){const qb=$("v11QNovo");if(qb)qb.hidden=false;const r2=$("nCourt")&&$("nCourt").closest(".row2");if(r2&&(!on||draft.mode==="simples"))r2.hidden=false}if(!on)return;
+  const simples=draft.mode==="simples";const day=draft.mode==="dayuse";
+  $("fmtInd").hidden=true;$("fmtDuo").hidden=true;$("slots").parentElement.hidden=true;$("pickBox").hidden=true;$("pasteBox").hidden=true;
+  $("segKo").parentElement.hidden=true;$("segSc").parentElement.hidden=true;
+  afterDuoEls().forEach(el=>{if(el)el.hidden=false});$("segSc").parentElement.hidden=true;
+  draft.sc="first";
+  const n=NX.sel.length,min=day&&NX.dkind==="duplas"?4:day?2:3;
+  let h='';
+  if(day)h+='<div class="du-band"><span class="du-ic">☀</span><span><b>Day Use · sem troféu</b><small>Resenha do dia: você monta cada jogo, o ranking do dia soma a cada placar e só fecha em "Encerrar o dia".</small></span></div>'+
+    '<div class="field"><span class="eyebrow">Como vai ser</span><div class="nx-seg c2"><button type="button" data-nxk="duplas" class="'+(NX.dkind==="duplas"?"on":"")+'">Duplas<small>2 contra 2, duplas livres</small></button><button type="button" data-nxk="simples" class="'+(NX.dkind==="simples"?"on":"")+'">Simples 1x1<small>Desafio X1 e Rei da quadra</small></button></div></div>';
+  else h+='<p class="note" style="margin:0">Simples 1x1 é um torneio formal: um contra um, com classificação, mata-mata, pódio e PDF. Para jogar sem rodada definida, use o <b>Day Use</b>.</p>';
+  h+='<div class="field"><span class="eyebrow">Categoria</span><div class="nx-seg c3">'+CATS.map(([k,l])=>'<button type="button" data-nxcat="'+k+'" class="'+(NX.cat===k?"on":"")+'">'+l+'</button>').join("")+'</div></div>';
+  h+='<div class="field"><div class="nx-count"><span class="eyebrow" style="margin:0">'+(day?'Quem veio hoje':'Inscritos')+' · toque para escalar</span><span><b>'+n+'</b> '+(n===1?'atleta':'atletas')+'</span></div>'+gridPick(NX.sel)+'<p class="note">'+(n<min?'Escolha pelo menos '+min+' atletas.':day?'Dá para incluir quem chegar depois, durante o dia.':'Os números mostram a ordem de inscrição. O app sorteia só os confrontos.')+'</p></div>';
+  if(simples)h+=simplesOrgHTML(n);
+  if(day){h+='<div class="field"><span class="eyebrow">Quadras ao mesmo tempo</span><div class="nx-seg c3">'+[1,2,3].map(k=>'<button type="button" data-nxq="'+k+'" class="'+(NX.courts===k?"on":"")+'">'+k+(k>1?' quadras':' quadra')+'</button>').join("")+'</div><span class="eyebrow" style="display:block;margin-top:10px">Número de cada quadra</span><div class="nx-seg c3">'+Array.from({length:NX.courts},(_,i)=>'<input type="text" inputmode="numeric" maxlength="12" data-nxqn="'+i+'" value="'+esc(NX.qn[i]||String(i+1))+'" aria-label="Número da quadra '+(i+1)+'" style="text-align:center;font-weight:800">').join("")+'</div><p class="note">Fila única para todas as quadras.</p></div>';
+    h+='<div class="field"><span class="eyebrow">Sugestão do app para o próximo jogo</span><div class="nx-seg c3">'+[["fica","Quem ganha fica","Vencedor segue na quadra"],["roda","Todo mundo roda","Entra quem espera há mais tempo"],["livre","Livre","Você escolhe tudo"]].map(([k,l,s])=>'<button type="button" data-nxr="'+k+'" class="'+(NX.rule===k?"on":"")+'">'+l+'<small>'+s+'</small></button>').join("")+'</div><p class="note">É só sugestão: em cada jogo dá para trocar qualquer jogador.</p></div>';
+    h+='<p class="note" style="margin:0"><b>Placar:</b> igual às duplas fixas. Set de 6 games; em 6 × 6 abre o tie-break no mesmo cartão. No Desafio X1, melhor de 3 sets.</p>'}
+  box.innerHTML=h;{const qb=$("v11QNovo");if(qb)qb.hidden=day;const r2=$("nCourt").closest(".row2");if(r2&&day)r2.hidden=true}
+  $("drawBtn").innerHTML=drawSvg()+(day?"Abrir o dia":"Sortear confrontos e começar");
+  renderNXPreview()}
+
+function renderNXPreview(){const n=NX.sel.length;const p=$("preview");if(!p)return;
+  if(draft.mode==="dayuse"){p.innerHTML='<span class="eyebrow">Prévia antes de abrir</span><div class="pv-grid"><div><b>'+n+'</b><small>Atletas</small></div><div><b>'+NX.courts+'</b><small>Quadras</small></div><div><b>'+(NX.dkind==="duplas"?"2x2":"1x1")+'</b><small>Jogo</small></div></div><p>Sem rodadas definidas. O ranking do dia é individual: cada vitória conta para cada jogador.</p>';return}
+  if(n<3){p.innerHTML='<span class="eyebrow">Prévia antes de sortear</span><p>Escolha os atletas para ver a prévia.</p>';return}
+  const f=NX.sfmt;let games,txt;if(f==="rr"){games=n*(n-1)/2;txt="Todos contra todos"}else if(f==="groups"){const sz=poolSizes(n);games=sz.reduce((s,x)=>s+x*(x-1)/2,0)+sz.length*2-1+(NX.third==="match"?1:0);txt="Grupos + mata-mata"}else{games=n-1+(NX.third==="match"?1:0);txt="Mata-mata direto"}
+  p.innerHTML='<span class="eyebrow">Prévia antes de sortear</span><b>Simples 1x1 · '+txt+'</b><div class="pv-grid"><div><b>'+n+'</b><small>Atletas</small></div><div><b>'+games+'</b><small>Jogos</small></div><div><b>'+catTxt(NX.cat)+'</b><small>Categoria</small></div></div>'}
+
+const _renderNew=renderNew;
+renderNew=function(){ensureModeButtons();_renderNew.apply(this,arguments);try{renderNX()}catch(e){console.warn(e)}};
+const _renderPreview=renderPreview;
+renderPreview=function(){if(isNX())return renderNXPreview();return _renderPreview.apply(this,arguments)};
+
+document.addEventListener("click",e=>{let el;
+  if(!$("nxPanel")||$("nxPanel").hidden){}
+  if((el=e.target.closest("[data-nxa]"))){const n=el.dataset.nxa,k=NX.sel.indexOf(n);if(k>=0)NX.sel.splice(k,1);else NX.sel.push(n);return renderNew()}
+  if((el=e.target.closest("[data-nxadd]"))){NX.adding=true;renderNew();const i=$("nxNew");if(i)i.focus();return}
+  if(e.target.closest("#nxNewOk")){const v=cleanName($("nxNew").value||"");if(!v)return toast("Digite o nome");if(NX.sel.some(x=>norm(x)===norm(v)))return toast(v+" já está na lista");NX.sel.push(v);NX.adding=false;return renderNew()}
+  if((el=e.target.closest("[data-nxcat]"))){NX.cat=el.dataset.nxcat;return renderNew()}
+  if((el=e.target.closest("[data-nxsf]"))){NX.sfmt=el.dataset.nxsf;NX.sfmtUser=true;return renderNew()}
+  if((el=e.target.closest("[data-nxth]"))){NX.third=el.dataset.nxth;return renderNew()}
+  if((el=e.target.closest("[data-nxk]"))){NX.dkind=el.dataset.nxk;return renderNew()}
+  if((el=e.target.closest("[data-nxq]"))){NX.courts=+el.dataset.nxq;return renderNew()}
+  if((el=e.target.closest("[data-nxr]"))){NX.rule=el.dataset.nxr;return renderNew()}
+});
+document.addEventListener("input",e=>{const k=e.target.dataset&&e.target.dataset.nxqn;if(k!==undefined)NX.qn[+k]=e.target.value.trim()});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&e.target.id==="nxNew"){e.preventDefault();$("nxNewOk").click()}});
+
+/* começar: captura antes do handler original */
+document.addEventListener("click",e=>{if(!e.target.closest("#drawBtn")||!isNX())return;e.stopImmediatePropagation();e.preventDefault();
+  const date=readNewTournamentDate();if(!date)return;
+  if(draft.mode==="simples")startSimples(date);else startDay(date)},true);
+
+function baseT(date,extra){const name=$("nName").value.trim()||(draft.mode==="dayuse"?"Day Use "+fmtDate(date).slice(0,5):"Simples "+(st.ts.length+1));
+  try{s973SaveRegras()}catch(e){}
+  return Object.assign({name,gid:draft.gid,solo:!!draft.solo,date,category:NX.cat,crit:JSON.parse(JSON.stringify(draft.crit)),target:draft.target,sc:"first",court:Math.max(1,parseInt($("nCourt").value)||1),code:name.slice(0,2).toUpperCase()+"-"+(1000+Math.floor(Math.random()*9000))},extra)}
+function afterCreate(t,msg){t.created=new Date().toISOString();try{newDateManual=false;syncNewTournamentDate()}catch(e){}
+  const nov=linkPids(t);const tg=G(t.gid);if(NX.cat!=="mixed")(t.pids||[]).forEach(p=>p.forEach(id=>{const a=tg&&tg.athletes.find(x=>x.id===id);if(a&&!a.sex)a.sex=NX.cat}));
+  st.ts.unshift(t);st.cur=t.id;NX.sel=[];NX.adding=false;NX.sfmt="";NX.sfmtUser=false;save();renderAll();renderNew();go("v-games");
+  toast(msg+(nov.length?" "+nov.length+(nov.length>1?" atletas novos entraram":" atleta novo entrou")+" no cadastro":""))}
+function startSimples(date){const n=NX.sel.length;if(n<3)return toast("Escolha pelo menos 3 atletas");if(n>64)return toast("Máximo de 64 atletas");
+  let f=NX.sfmt||simplesSug(n);if((f==="ko"&&n<4)||(f==="groups"&&n<6))f=simplesSug(n);
+  const t=mk(baseT(date,{fmt:"D"+n,simples:1,mpr:draft.mpr,ko:f==="groups"?"groups":f==="ko"?"direct":"none",duoFormatVersion:2,thirdPlace:NX.third,quadras:window.__s8QNovo&&window.__s8QNovo(),names:NX.sel.slice()}));
+  afterCreate(t,f==="ko"?"Chave sorteada.":"Confrontos sorteados.")}
+function startDay(date){const n=NX.sel.length,min=NX.dkind==="duplas"?4:2;if(n<min)return toast("Escolha pelo menos "+min+" atletas");
+  const q=[];for(let i=0;i<NX.courts;i++)q.push((NX.qn[i]||String(i+1)).replace(/^quadra\s*/i,"")||String(i+1));if(new Set(q).size!==q.length)return toast("Duas quadras com o mesmo número");
+  const t=mk(baseT(date,{fmt:"U"+n,ko:"none",names:NX.sel.slice(),quadras:q.slice(),du:{kind:NX.dkind,courts:q,rule:NX.rule,rounds:[],meta:[]}}));
+  t.order=[...Array(n).keys()];t.scores=[];t.round=0;afterCreate(t,"Dia aberto. Monte o primeiro jogo!")}
+
+/* ---------- Day Use: estado ---------- */
+const DU=t=>t&&t.du;
+const gameDone=(t,ri)=>{const S=t.scores[ri]||[];if(t.du.meta[ri]&&t.du.meta[ri].kind==="x1"){const w=x1Sets(t,ri);return w[0]>=2||w[1]>=2}return S.length>0&&S.every(sc=>isDone(t,sc))};
+function x1Sets(t,ri){const w=[0,0];(t.scores[ri]||[]).forEach(sc=>{if(isDone(t,sc))w[sc[0]>sc[1]?0:1]++});return w}
+const liveGames=t=>t.du.rounds.map((_,ri)=>ri).filter(ri=>!gameDone(t,ri));
+const posIn=(t,ri)=>t.du.rounds[ri][0].flat();
+function busyMap(t){const m={};liveGames(t).forEach(ri=>posIn(t,ri).forEach(p=>m[p]=ri));return m}
+function courtGame(t,q){return liveGames(t).find(ri=>t.du.meta[ri].q===q)}
+function lastEnd(t){const L={},G_={};t.du.rounds.forEach((r,ri)=>{if(!gameDone(t,ri))return;const e=t.du.meta[ri].end||t.du.meta[ri].at||0;posIn(t,ri).forEach(p=>{L[p]=Math.max(L[p]||0,e);G_[p]=(G_[p]||0)+1})});return {L,G:G_}}
+function queue(t){const busy=busyMap(t),{L,G:Gm}=lastEnd(t);return t.order.map((_,i)=>i).filter(i=>busy[i]===undefined&&!(t.du.out||[]).includes(i)).sort((a,b)=>(L[a]||0)-(L[b]||0)||(Gm[a]||0)-(Gm[b]||0)||a-b)}
+const N=(t,p)=>t.names[t.order[p]];
+function sideTxt(t,side){return side.map(p=>N(t,p)).join(" / ")}
+function lastOnCourt(t,q){for(let ri=t.du.rounds.length-1;ri>=0;ri--){if(t.du.meta[ri].q===q&&gameDone(t,ri))return ri}return -1}
+function gameWinner(t,ri){const m=t.du.meta[ri];if(m.kind==="x1"){const w=x1Sets(t,ri);return w[0]>w[1]?0:1}const sc=t.scores[ri][0];return sc[0]>sc[1]?0:sc[1]>sc[0]?1:-1}
+
+/* sugestão para a quadra q */
+function suggest(t,q,kind){const per=t.du.kind==="duplas"?2:1;const Q=queue(t);let stay=[];
+  const lr=lastOnCourt(t,q);if(t.du.rule==="fica"&&lr>=0&&t.du.meta[lr].kind!=="x1"){const w=gameWinner(t,lr);if(w>=0)stay=t.du.rounds[lr][0][w].filter(p=>Q.includes(p))}
+  if(t.du.rule==="livre")return {a:Array(per).fill(null),b:Array(per).fill(null)};
+  const rest=Q.filter(p=>!stay.includes(p));
+  if(stay.length===per){return {a:stay.slice(),b:rest.slice(0,per).concat(Array(per).fill(null)).slice(0,per)}}
+  const pick=rest.slice(0,per*2);while(pick.length<per*2)pick.push(null);
+  return per===2?{a:[pick[0],pick[3]],b:[pick[1],pick[2]]}:{a:[pick[0]],b:[pick[1]]}}
+
+/* ---------- Day Use: tela Jogos ---------- */
+function duCourtHTML(t,q){const ri=courtGame(t,q);
+  if(ri===undefined){return '<div class="du-court free"><header><span>Quadra '+esc(q)+'</span><span class="k free">Livre</span></header><div class="du-empty">Nenhum jogo nesta quadra.</div><div class="du-act">'+(t.closed?'':'<button class="cta" data-dum="'+esc(q)+'">Montar jogo aqui</button>')+'</div></div>'}
+  const m=t.du.meta[ri],g=t.du.rounds[ri][0],kind=m.kind==="x1"?"Desafio X1 · melhor de 3":m.kind==="rei"?"Rei da quadra":"Em jogo";
+  let sets="";if(m.kind==="x1"){const S=t.scores[ri].map((sc,i)=>isDone(t,sc)?'<span'+(tbRound(t,ri,i)?' class="tb"':'')+'>Set '+(i+1)+': '+sc[0]+'x'+sc[1]+'</span>':'').join("");if(S)sets='<div class="du-sets">'+S+'</div>'}
+  return '<div class="du-court"><header><span>Quadra '+esc(q)+'</span><span class="k">'+kind+'</span></header><div class="du-vs"><div class="du-side">'+g[0].map(p=>'<span>'+esc(N(t,p))+'</span>').join("")+'</div><div class="du-x">x</div><div class="du-side">'+g[1].map(p=>'<span>'+esc(N(t,p))+'</span>').join("")+'</div></div>'+sets+
+    (m.val?'<div class="du-meta">Valendo: '+esc(m.val)+'</div>':'')+
+    (t.closed?'':'<div class="du-act"><button class="cta" data-dup="'+ri+'">Lançar placar</button><button class="cta ghost" data-dusw="'+ri+'">⇄ Trocar</button></div>')+'</div>'}
+function duDoneList(t){const L=t.du.rounds.map((_,ri)=>ri).filter(ri=>gameDone(t,ri)).reverse();if(!L.length)return '';
+  return '<div class="du-sec">Jogos de hoje · '+L.length+'</div><div class="du-list">'+L.map(ri=>{const m=t.du.meta[ri],g=t.du.rounds[ri][0],w=gameWinner(t,ri);let sc;
+    if(m.kind==="x1"){const s=x1Sets(t,ri);sc=s[0]+' x '+s[1]+' sets'}else{const x=t.scores[ri][0];sc=x[0]+' x '+x[1]}
+    const tb=t.scores[ri].some((_,i)=>tbRound(t,ri,i));
+    return '<div class="du-row"><small>Q'+esc(m.q)+' · J'+(ri+1)+'</small><span><span class="'+(w===0?'w':'')+'">'+esc(sideTxt(t,g[0]))+'</span> x <span class="'+(w===1?'w':'')+'">'+esc(sideTxt(t,g[1]))+'</span>'+(tb?'<span class="tb">TIE-BREAK</span>':'')+'</span><button class="linkbtn" data-dup="'+ri+'">'+sc+' · Corrigir</button></div>'}).join("")+'</div>'}
+function renderDU(t){
+  $("pdfGames").hidden=true;$("roundTitle").textContent="Day Use";$("gSub").textContent=t.name+" · "+(t.du.kind==="duplas"?"Duplas":"Simples 1x1")+" · "+catTxt(t.category);
+  const done=t.du.rounds.filter((_,ri)=>gameDone(t,ri)).length;$("roundState").textContent=done+(done===1?" jogo":" jogos");
+  $("advBox").innerHTML="";$("koBox").innerHTML="";
+  const Q=queue(t);
+  let h='<div class="du-band"><span class="du-ic">'+(t.closed?'✓':'☀')+'</span><span><b>'+(t.closed?'Dia encerrado':'Dia aberto')+' · '+done+(done===1?' jogo':' jogos')+'</b><small>'+(t.closed?'O ranking do dia está travado. Para corrigir, reabra no Ranking.':'Cada placar confirmado já entra no ranking do dia. Só "Encerrar o dia" trava e soma.')+'</small></span></div>';
+  h+='<div class="du-sec">Quadras</div>'+t.du.courts.map(q=>duCourtHTML(t,q)).join("");
+  if(!t.closed){h+='<div class="du-sec">Esperando · ordem da fila</div><div class="nx-grid">'+Q.map((p,k)=>'<span class="nx-c" title="'+esc(N(t,p))+'">'+esc(N(t,p))+'<i>'+(k+1)+'</i></span>').join("")+'<button class="nx-c add" data-duadd="1">+ Chegou alguém</button></div>'+(Q.length?'':'<p class="note">Todo mundo está em quadra.</p>')}
+  h+=duDoneList(t);
+  $("matches").innerHTML=h;
+  $("nextBox").classList.remove("end");
+  $("nextBox").innerHTML=t.closed?'<span class="eyebrow">Dia encerrado</span><div class="l">O ranking do dia e os destaques estão no Ranking.</div><button class="cta" id="seeFinal">Ver ranking do dia</button>':
+    '<button class="cta ghost" data-go="v-rank" style="margin-bottom:10px">Ver ranking '+(t.du.kind==="duplas"?"do dia":"1x1 do dia")+'</button><div class="du-end" style="margin-top:0"><span class="eyebrow">Só quando a galera for embora</span><p>Encerrar o dia trava o ranking e os destaques de hoje'+(G(t.gid)&&!G(t.gid).solo?' e soma na temporada <b>'+esc(G(t.gid).name)+'</b>':'')+'.</p><button class="cta" id="endT">Encerrar o dia</button></div>'}
+
+const _renderMatches=renderMatches;
+function duChrome(on){try{const rt=$("roundTabs");if(rt)rt.parentElement.hidden=on;const n=document.querySelector("#v-games > p.note");if(n)n.hidden=on;const ed=document.querySelector('#tmGbar [data-tmeditcur]');if(ed)ed.hidden=on;if(on){const b=$("v11QBar");if(b)b.hidden=true}}catch(e){}}
+renderMatches=function(){const t=T();duChrome(!!DU(t));if(DU(t))return renderDU(t);return _renderMatches.apply(this,arguments)};
+
+/* ---------- Montar jogo ---------- */
+let DM=null;
+function openMount(q,editRi){const t=T();if(t.closed)return toast(LOCKMSG);
+  const free=t.du.courts.filter(c=>courtGame(t,c)===undefined);
+  if(editRi===undefined&&!free.length)return toast("Todas as quadras estão em jogo. Lance um placar para liberar.");
+  if(editRi!==undefined){const m=t.du.meta[editRi],g=t.du.rounds[editRi][0];DM={edit:editRi,q:m.q,kind:m.kind,a:g[0].slice(),b:g[1].slice(),val:m.val||"",pick:null}}
+  else{const qq=q&&free.includes(q)?q:free[0];const kind=t.du.kind==="duplas"?"jogo":"rei";const s=suggest(t,qq,kind);DM={q:qq,kind,a:s.a,b:s.b,val:"",pick:null}}
+  paintMount()}
+function availFor(t){const busy=busyMap(t);const mine=new Set(DM.a.concat(DM.b).filter(p=>p!==null));
+  return t.order.map((_,i)=>i).filter(i=>(busy[i]===undefined||(DM.edit!==undefined&&busy[i]===DM.edit))&&!mine.has(i))}
+function paintMount(){const t=T();const simples=t.du.kind==="simples";let s=1;
+  let h='<div class="dm"><h3>'+(DM.edit!==undefined?'Trocar jogadores':'Montar jogo')+'</h3><p class="note2">Escolha a quadra e quem joga. Nada de resultado anterior aqui: só o próximo jogo.</p>';
+  if(DM.edit===undefined){h+='<div class="stp"><i>'+(s++)+'</i>Onde vai ser</div><div class="qgrid">'+t.du.courts.map(q=>{const ri=courtGame(t,q);const busy=ri!==undefined;return '<button type="button" class="qb'+(busy?' busy':'')+(DM.q===q?' on':'')+'" '+(busy?'disabled':'data-dmq="'+esc(q)+'"')+'>Quadra '+esc(q)+'<small>'+(busy?esc(t.du.rounds[ri][0].map(sd=>sd.map(p=>N(t,p)).join("/")).join(" x ")):'Livre')+'</small></button>'}).join("")+'</div>'}
+  if(simples){h+='<div class="stp"><i>'+(s++)+'</i>Tipo de jogo</div><div class="nx-seg c2"><button type="button" data-dmk="x1" class="'+(DM.kind==="x1"?"on":"")+'">Desafio X1<small>Melhor de 3 sets</small></button><button type="button" data-dmk="rei" class="'+(DM.kind==="rei"?"on":"")+'">Rei da quadra<small>1 set, quem ganha fica</small></button></div>'}
+  h+='<div class="stp"><i>'+(s++)+'</i>Quem joga</div><div class="vsb"><div class="vsr">';
+  const lr=lastOnCourt(t,DM.q);const stayH=t.du.rule==="fica"&&lr>=0&&t.du.meta[lr].kind!=="x1"&&DM.edit===undefined;
+  const col=(k,arr,hd)=>'<div><div class="sideh">'+hd+'</div>'+arr.map((p,i)=>'<button type="button" class="slot'+(p===null?' empty':'')+(DM.pick&&DM.pick[0]===k&&DM.pick[1]===i?' dmpick':'')+'" data-dms="'+k+':'+i+'"><span>'+(p===null?'Escolher':esc(N(t,p)))+'</span><b>⇄</b></button>').join("")+'</div>';
+  h+=col("a",DM.a,simples?(stayH?"Fica na quadra":"Jogador 1"):(stayH?"Fica na quadra":"Dupla 1"))+'<div class="x">x</div>'+col("b",DM.b,simples?(stayH?"Entra":"Jogador 2"):(stayH?"Entra":"Dupla 2"))+'</div>';
+  if(DM.pick){const A=availFor(t);h+='<p class="note2"><b>Toque em quem entra</b> no lugar escolhido:</p><div class="nx-grid" style="margin-top:6px">'+A.map(p=>'<button type="button" class="nx-c" data-dmp="'+p+'" title="'+esc(N(t,p))+'">'+esc(N(t,p))+'</button>').join("")+(DM.a.concat(DM.b)[0]!==undefined?'<button type="button" class="nx-c add" data-dmp="-1">Deixar vazio</button>':'')+'</div>'+(A.length?'':'<p class="note2">Ninguém livre agora.</p>')}
+  h+='<div class="acts">'+(simples&&lr>=0?'<button type="button" class="cta ghost" data-dmrev="1">Revanche</button>':'')+'<button type="button" class="cta ghost" data-dmdraw="1">'+(simples?'Sortear adversário':'Embaralhar duplas')+'</button></div></div>';
+  if(simples&&DM.kind==="x1")h+='<div class="field val" style="margin-top:12px"><label class="eyebrow" for="dmVal">Valendo o quê? (opcional)</label><input type="text" id="dmVal" maxlength="40" placeholder="Ex.: o açaí" value="'+esc(DM.val||"")+'"></div>';
+  h+='<div class="stp"><i>'+(s++)+'</i>Começar</div><div class="row2"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="dmGo">'+(DM.edit!==undefined?'Salvar troca':'Começar na Quadra '+esc(DM.q))+'</button></div>'+
+    (DM.edit!==undefined&&!t.scores[DM.edit].some(has)?'<button class="cta ghost" id="dmDel" style="margin-top:8px">Apagar este jogo</button>':'')+'</div>';
+  openM(h)}
+document.addEventListener("click",e=>{let el;const t=T();if(!DU(t))return;
+  if((el=e.target.closest("[data-dum]")))return openMount(el.dataset.dum);
+  if((el=e.target.closest("[data-dusw]")))return openMount(null,+el.dataset.dusw);
+  if((el=e.target.closest("[data-dup]")))return openScore(+el.dataset.dup);
+  if(e.target.closest("[data-duadd]"))return openM('<div class="dm"><h3>Chegou alguém?</h3><p class="note2">Toque no cadastro ou digite um nome novo. Entra no fim da fila.</p><div class="nx-grid" style="margin-top:10px">'+(G(t.gid)?G(t.gid).athletes:[]).filter(a=>!t.names.some(n=>norm(n)===norm(a.n))).map(a=>'<button type="button" class="nx-c" data-dua="'+esc(a.n)+'" title="'+esc(a.n)+'">'+esc(a.n)+'</button>').join("")+'</div><div class="nx-add" style="margin-top:10px"><input type="text" id="duNew" maxlength="40" placeholder="Nome novo"><button type="button" class="cta" id="duNewOk" style="margin:0;width:auto;padding:0 16px">Incluir</button></div><button class="cta ghost" data-mclose="1" style="margin-top:10px">Fechar</button></div>');
+  if((el=e.target.closest("[data-dua]"))||e.target.closest("#duNewOk")){const n=el?el.dataset.dua:cleanName(($("duNew")||{}).value||"");if(!n)return toast("Digite o nome");if(t.names.some(x=>norm(x)===norm(n)))return toast(n+" já está no dia");
+    t.names.push(n);t.order.push(t.names.length-1);t.fmt="U"+t.names.length;delete t.pids;linkPids(t);save();closeM();renderAll();return toast(n+" entrou na fila")}
+  if(!DM)return;
+  if((el=e.target.closest("[data-dmq]"))){DM.q=el.dataset.dmq;if(DM.edit===undefined){const s=suggest(t,DM.q,DM.kind);DM.a=s.a;DM.b=s.b}DM.pick=null;return paintMount()}
+  if((el=e.target.closest("[data-dmk]"))){keepVal();DM.kind=el.dataset.dmk;return paintMount()}
+  if((el=e.target.closest("[data-dms]"))){keepVal();const [k,i]=el.dataset.dms.split(":");DM.pick=DM.pick&&DM.pick[0]===k&&DM.pick[1]===+i?null:[k,+i];return paintMount()}
+  if((el=e.target.closest("[data-dmp]"))){keepVal();const p=+el.dataset.dmp;DM[DM.pick[0]][DM.pick[1]]=p<0?null:p;DM.pick=null;return paintMount()}
+  if(e.target.closest("[data-dmrev]")){keepVal();const lr=lastOnCourt(t,DM.q);if(lr<0)return;const g=t.du.rounds[lr][0];const busy=busyMap(t);if(g.flat().some(p=>busy[p]!==undefined&&busy[p]!==DM.edit))return toast("Alguém desse jogo já está em outra quadra");DM.a=g[0].slice();DM.b=g[1].slice();DM.pick=null;return paintMount()}
+  if(e.target.closest("[data-dmdraw]")){keepVal();const all=DM.a.concat(DM.b).filter(p=>p!==null);
+    if(t.du.kind==="simples"){const keep=DM.a[0];const pool=availFor(t).concat(DM.b.filter(p=>p!==null));const opp=shuffle(pool.slice())[0];DM.b=[opp===undefined?null:opp];if(keep===null&&pool.length>1){DM.a=[shuffle(pool.filter(p=>p!==DM.b[0]))[0]]}}
+    else{const s=shuffle(all.slice());while(s.length<4)s.push(null);DM.a=[s[0],s[1]];DM.b=[s[2],s[3]]}
+    DM.pick=null;return paintMount()}
+  if(e.target.closest("#dmDel")){const ri=DM.edit;t.du.rounds.splice(ri,1);t.du.meta.splice(ri,1);t.scores.splice(ri,1);reindexTB(t,ri);t.round=Math.max(0,t.du.rounds.length-1);DM=null;save();closeM();renderAll();return toast("Jogo apagado")}
+  if(e.target.closest("#dmGo")){keepVal();const sides=[DM.a,DM.b];if(sides.flat().some(p=>p===null))return toast("Complete os jogadores");
+    if(new Set(sides.flat()).size!==sides.flat().length)return toast("Um jogador está duas vezes");
+    if(DM.edit!==undefined){const ri=DM.edit;t.du.rounds[ri]=t.du.rounds[ri].map(()=>[DM.a.slice(),DM.b.slice()]);t.du.meta[ri].val=DM.val||"";}
+    else{const nm_=DM.kind==="x1"?3:1;t.du.rounds.push(Array.from({length:nm_},()=>[DM.a.slice(),DM.b.slice()]));t.scores.push(Array.from({length:nm_},()=>[null,null]));t.du.meta.push({q:DM.q,kind:DM.kind,val:DM.val||"",at:Date.now()});t.round=t.du.rounds.length-1}
+    const q=DM.q,ed=DM.edit;DM=null;save();closeM();renderAll();return toast(ed!==undefined?"Jogadores trocados":"Jogo começou na Quadra "+q)}
+});
+function keepVal(){const v=$("dmVal");if(v&&DM)DM.val=v.value.trim()}
+function reindexTB(t,removed){if(!t.tiebreaks)return;const nt={};Object.keys(t.tiebreaks).forEach(k=>{const [r,m]=k.split(":").map(Number);if(r===removed)return;nt[(r>removed?r-1:r)+":"+m]=t.tiebreaks[k]});t.tiebreaks=nt}
+
+/* ---------- Placar (um cartão, tie-break abre no mesmo cartão) ---------- */
+let SC=null;
+function openScore(ri){const t=T();const m=t.du.meta[ri];const g=t.du.rounds[ri][0];
+  const sets=t.scores[ri].map((sc,i)=>({a:sc[0],b:sc[1],tb:(tbRound(t,ri,i)||[null,null]).slice()}));
+  if(m.kind==="x1")while(sets.length<3)sets.push({a:null,b:null,tb:[null,null]});
+  SC={ri,sets};paintScore()}
+function paintScore(){const t=T(),ri=SC.ri,m=t.du.meta[ri],g=t.du.rounds[ri][0],x1=m.kind==="x1";
+  const nm=[sideTxt(t,g[0]),sideTxt(t,g[1])];
+  let h='<div class="dm"><h3>'+(x1?'Desafio X1 · Quadra '+esc(m.q):'Placar · Quadra '+esc(m.q))+'</h3><p class="note2">Lance o placar final. Se deu <b>6 × 6</b>, a coluna <b>TIE-BREAK</b> abre no mesmo cartão.</p>';
+  const show=x1?visibleSets():[0];
+  show.forEach(i=>{const s=SC.sets[i];const tb=usesSetTB(t)&&s.a===6&&s.b===6||(usesSetTB(t)&&s.tb&&s.tb[0]!==null&&Math.min(s.a??0,s.b??0)===6);
+    h+='<div class="pc2 '+(tb?'tb':'notb')+'" data-set="'+i+'">'+(x1?'<div class="st">Set '+(i+1)+'</div>':'')+'<div class="h"><span>'+(t.du.kind==="duplas"?'Dupla':'Jogador')+'</span><span>Games</span><span class="tbc">Tie-break</span></div>'+
+    [0,1].map(k=>'<div class="r"><span class="n" title="'+esc(nm[k])+'">'+esc(nm[k])+'</span><span><input type="number" inputmode="numeric" min="0" max="7" data-scg="'+i+':'+k+'" value="'+((k?s.b:s.a)??'')+'" aria-label="Games de '+esc(nm[k])+'"></span><span class="tbc"><input type="number" inputmode="numeric" min="0" data-sct="'+i+':'+k+'" value="'+(s.tb[k]??'')+'" aria-label="Pontos do tie-break de '+esc(nm[k])+'"></span></div>').join("")+'</div>'});
+  h+='<div class="vai" id="scVai"></div>';
+  if(x1&&m.val)h+='<p class="note2">Valendo: <b>'+esc(m.val)+'</b></p>';
+  h+='<div class="row2" style="margin-top:12px"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="scOk">Confirmar placar</button></div></div>';
+  openM(h);vai()}
+function visibleSets(){const t=T();const w=[0,0];const out=[0,1];for(let i=0;i<2;i++){const r=evalSet(i);if(r&&r.sc)w[r.sc[0]>r.sc[1]?0:1]++}if(w[0]===1&&w[1]===1)out.push(2);else if(SC.sets[2]&&SC.sets[2].a!==null&&!(w[0]===2||w[1]===2))out.push(2);return out}
+function evalSet(i){const t=T();const s=SC.sets[i];if(s.a===null||s.b===null)return null;const tb=(s.tb[0]!==null&&s.tb[1]!==null)?s.tb:null;const r=finishSet(t,s.a,s.b,tb);return r}
+function vai(){const t=T();const el=$("scVai");if(!el)return;const m=t.du.meta[SC.ri],g=t.du.rounds[SC.ri][0];const nm=[sideTxt(t,g[0]),sideTxt(t,g[1])];
+  if(m.kind!=="x1"){const r=evalSet(0);if(!r){el.className="vai";el.textContent="Vai ficar: lance os games dos dois lados.";return}
+    if(r.error){el.className="vai err";el.textContent=r.error;return}
+    if(!isDone(t,r.sc)){el.className="vai err";el.textContent="Placar parcial: o vencedor precisa fechar o set.";return}
+    const w=r.sc[0]>r.sc[1]?0:1;el.className="vai";el.innerHTML='Vai ficar: <b>'+esc(nm[w])+'</b> venceu '+r.sc[w]+'x'+r.sc[1-w]+(r.tb?' · <span class="tb">tie-break '+r.tb[w]+'-'+r.tb[1-w]+'</span>':'');return}
+  const w=[0,0],parts=[];for(const i of visibleSets()){const r=evalSet(i);if(!r)continue;if(r.error){el.className="vai err";el.textContent="Set "+(i+1)+": "+r.error;return}if(!isDone(t,r.sc))continue;w[r.sc[0]>r.sc[1]?0:1]++;parts.push(r.sc[0]+'x'+r.sc[1]+(r.tb?' <span class="tb">(TB '+r.tb[0]+'-'+r.tb[1]+')</span>':''))}
+  el.className="vai";if(w[0]>=2||w[1]>=2){const k=w[0]>w[1]?0:1;el.innerHTML='Vai ficar: <b>'+esc(nm[k])+'</b> venceu '+w[k]+' sets a '+w[1-k]+' · '+parts.join(", ")}else el.innerHTML='Sets: '+w[0]+' x '+w[1]+(parts.length?' · '+parts.join(", "):'')+' · o jogo segue em andamento'}
+document.addEventListener("input",e=>{if(!SC)return;const el=e.target;let k;
+  if((k=el.dataset.scg)){const [i,s]=k.split(":").map(Number);const v=el.value===""?null:Math.max(0,parseInt(el.value)||0);SC.sets[i][s?"b":"a"]=v;
+    const card=el.closest(".pc2");const tb=usesSetTB(T())&&SC.sets[i].a===6&&SC.sets[i].b===6;
+    if(card){card.classList.toggle("tb",tb);card.classList.toggle("notb",!tb)}if(!tb&&!(Math.min(SC.sets[i].a??0,SC.sets[i].b??0)===6&&Math.max(SC.sets[i].a??0,SC.sets[i].b??0)===7))SC.sets[i].tb=[null,null];
+    const before=document.querySelectorAll("#msBody .pc2").length;if(T().du.meta[SC.ri].kind==="x1"&&visibleSets().length!==before){const f=el.dataset.scg;paintScore();const n=document.querySelector('[data-scg="'+f+'"]');if(n){n.focus();try{n.setSelectionRange(9,9)}catch(_){}}}
+    return vai()}
+  if((k=el.dataset.sct)){const [i,s]=k.split(":").map(Number);SC.sets[i].tb[s]=el.value===""?null:Math.max(0,parseInt(el.value)||0);
+    const card=el.closest(".pc2");if(card){card.classList.add("tb");card.classList.remove("notb")}
+    if(T().du.meta[SC.ri].kind==="x1"&&visibleSets().length!==document.querySelectorAll("#msBody .pc2").length){const f=el.dataset.sct;paintScore();const n=document.querySelector('[data-sct="'+f+'"]');if(n){n.focus()}}
+    return vai()}});
+document.addEventListener("click",e=>{if(!e.target.closest("#scOk")||!SC)return;const t=T(),ri=SC.ri,m=t.du.meta[ri];
+  const before=standings(t).map(p=>p.i);const wasDone=gameDone(t,ri);
+  const idx=m.kind==="x1"?visibleSets():[0];const res=[];
+  for(const i of idx){const s=SC.sets[i];if(s.a===null&&s.b===null&&m.kind==="x1"&&i===2)continue;const r=evalSet(i);if(!r)return toast(m.kind==="x1"?"Lance os games do set "+(i+1):"Lance os games dos dois lados");if(r.error)return toast(r.error);if(!isDone(t,r.sc))return toast("O vencedor precisa fechar o set "+(i+1));res[i]=r}
+  
+  if(m.kind==="x1"){const w=[0,0];res.forEach(r=>{if(r)w[r.sc[0]>r.sc[1]?0:1]++});
+    const S=[];for(let i=0;i<3;i++){if(res[i]){S.push(res[i].sc);putTB(t,ri,i,res[i].tb)}else if(i<2||w[0]===1&&w[1]===1){S.push([null,null]);putTB(t,ri,i,null)}else putTB(t,ri,i,null)}
+    if(w[0]>=2||w[1]>=2){S.length=w[0]+w[1]}
+    while(S.length<2)S.push([null,null]);
+    t.scores[ri]=S;t.du.rounds[ri]=S.map(()=>[t.du.rounds[ri][0][0].slice(),t.du.rounds[ri][0][1].slice()])}
+  else{t.scores[ri][0]=res[0].sc;putTB(t,ri,0,res[0].tb)}
+  const done=gameDone(t,ri);if(done&&!m.end)m.end=Date.now();if(!done)delete m.end;
+  if(done&&!wasDone){t.prevRank=before}
+  SC=null;save();closeM();renderAll();
+  if(done&&!wasDone)setTimeout(()=>showEnded(t,ri,before),120);else toast(done?"Placar corrigido":"Placar salvo. O jogo segue")});
+
+/* ---------- Jogo encerrado › próximo jogo ---------- */
+function showEnded(t,ri,before){const m=t.du.meta[ri],g=t.du.rounds[ri][0],w=gameWinner(t,ri),nm=[sideTxt(t,g[0]),sideTxt(t,g[1])];
+  const P=standings(t),after=P.map(p=>p.i);let h='<div class="dm"><span class="eyebrow">Day Use · '+(t.du.kind==="duplas"?"Duplas":"Simples 1x1")+' · Quadra '+esc(m.q)+'</span><h3>Jogo encerrado</h3><div class="rs2">';
+  if(m.kind==="x1"){const s=x1Sets(t,ri);h+='<div class="top"><small>RESULTADO</small><b>'+esc(nm[w])+' venceu · '+s[w]+' sets a '+s[1-w]+'</b></div>'+t.scores[ri].map((sc,i)=>{const tb=tbRound(t,ri,i),sw=sc[0]>sc[1]?0:1;return '<div class="r'+(tb?' istb':'')+'"><small>SET '+(i+1)+'</small><span class="sc">'+sc[0]+'x'+sc[1]+'</span><span>'+esc(nm[sw])+(tb?'<span class="tb">TIE-BREAK '+tb[0]+'-'+tb[1]+'</span>':'')+'</span></div>'}).join("")}
+  else{const sc=t.scores[ri][0],tb=tbRound(t,ri,0);h+='<div class="top"><small>RESULTADO</small><b>'+esc(nm[w])+' venceu</b></div><div class="r'+(tb?' istb':'')+'"><small>PLACAR</small><span class="sc">'+sc[0]+'x'+sc[1]+'</span><span>'+(tb?'<span class="tb">TIE-BREAK '+tb[0]+'-'+tb[1]+'</span>':'Set de '+t.target+' games')+'</span></div>'}
+  h+='</div><div class="mv"><span class="eyebrow">Já entrou no ranking '+(t.du.kind==="duplas"?"do dia":"1x1 do dia")+'</span>'+g.flat().map(p=>{const id=t.order[p],b=before.indexOf(id),a=after.indexOf(id),won=g[w].includes(p),d=b-a;const pr=P[a];
+    const x1=m.kind==="x1",ss=x1?x1Sets(t,ri):null,side=g[0].includes(p)?0:1,first=!t.du.rounds.some((r_,k)=>k!==ri&&gameDone(t,k)&&r_[0].flat().includes(p));
+    return '<div><span>'+esc(t.names[id])+'<small>'+(x1?(won?'venceu o X1':'perdeu o X1')+' · +'+ss[side]+(ss[side]===1?' set vencido':' sets vencidos'):(won?'+1 vitória':'+1 derrota'))+' · '+ord(a+1)+' no dia</small></span><b class="'+(first?'eq':d>0?'up':d<0?'dn':'eq')+'">'+(first?'estreia':d>0?'▲'+d:d<0?'▼'+(-d):'=')+'</b></div>'}).join("")+'</div>';
+  h+='<div class="du-band" style="margin-top:10px"><span class="du-ic">☀</span><span><b>O dia continua aberto</b><small>'+(n=>n+(n===1?' jogo':' jogos'))(t.du.rounds.filter((_,i)=>gameDone(t,i)).length)+' até agora. O ranking só fecha em Encerrar o dia.</small></span></div>';
+  h+='<span class="eyebrow" style="display:block;margin:12px 0 6px">A Quadra '+esc(m.q)+' ficou livre</span><button class="cta" data-dum2="'+esc(m.q)+'">Montar o próximo jogo na Quadra '+esc(m.q)+'</button>';
+  if(m.kind==="x1"){const txt="🎾 Desafio X1 · "+t.name+"\n"+nm[w]+" venceu "+nm[1-w]+" por "+x1Sets(t,ri)[w]+" sets a "+x1Sets(t,ri)[1-w]+" ("+t.scores[ri].map((sc,i)=>{const tb=tbRound(t,ri,i);return sc[0]+"x"+sc[1]+(tb?" TB "+tb[0]+"-"+tb[1]:"")}).join(", ")+")"+(m.val?"\nValendo: "+m.val:"")+"\n\nsuper8arena.com.br";
+    h+='<a class="cta btn-wa" style="background:#25D366;background-image:none;color:#fff;box-shadow:0 4px 0 #128c4a;border:0;margin-top:8px;display:flex;align-items:center;justify-content:center;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(txt)+'">Mandar o resultado no WhatsApp</a>'}
+  h+='<div class="row2" style="margin-top:8px">'+(t.du.kind==="simples"?'<button class="cta ghost" data-durev="'+ri+'">Revanche</button>':'<button class="cta ghost" data-mclose="1">Fechar</button>')+'<button class="cta ghost" data-duseer="1">Ver ranking</button></div></div>';
+  openM(h)}
+document.addEventListener("click",e=>{let el;const t=T();if(!DU(t))return;
+  if((el=e.target.closest("[data-dum2]"))){closeM();return setTimeout(()=>openMount(el.dataset.dum2),60)}
+  if((el=e.target.closest("[data-durev]"))){const ri=+el.dataset.durev,g=t.du.rounds[ri][0],m=t.du.meta[ri];closeM();setTimeout(()=>{DM={q:m.q,kind:m.kind,a:g[1].slice(),b:g[0].slice(),val:m.val||"",pick:null};paintMount()},60);return}
+  if(e.target.closest("[data-duseer]")){closeM();return go("v-rank")}
+});
+
+/* ---------- Encerrar o dia / encerrar torneio Simples: somar na temporada ---------- */
+function seasonToggleHTML(t){const g=G(t.gid),inS=g&&!g.solo,S=seasonGroups();
+  return '<div class="nx-close" id="nxSea"><label><input type="checkbox" id="nxSeaOn"'+(inS?' checked':'')+'><span>Somar na temporada<small>Os pontos de hoje entram no ranking da temporada, da semana e do mês.</small></span></label><select id="nxSeaG" aria-label="Escolher a temporada"'+(inS?'':' hidden')+'>'+S.map(x=>'<option value="'+x.id+'"'+(g&&x.id===g.id?' selected':'')+'>'+esc(x.name)+'</option>').join("")+'</select></div>'}
+const _askClose=askClose;
+askClose=function(){const t=T();
+  if(DU(t)){const live=liveGames(t);if(live.some(ri=>t.scores[ri].some(has)))return toast("Termine o placar da Quadra "+t.du.meta[live.find(ri=>t.scores[ri].some(has))].q+" antes");
+    const done=t.du.rounds.filter((_,ri)=>gameDone(t,ri)).length;if(!done)return toast("Nenhum jogo terminou ainda");
+    return openM('<h3>Encerrar o dia?</h3><p>'+done+(done>1?' jogos entram':' jogo entra')+' no ranking do dia, que fica travado'+(live.length?'. '+(live.length>1?'Os '+live.length+' jogos sem placar serão apagados':'O jogo sem placar será apagado'):'')+'. Dá para reabrir no Ranking se precisar corrigir.</p>'+seasonToggleHTML(t)+'<div class="row2"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="endOk">Encerrar o dia</button></div>')}
+  const r=_askClose.apply(this,arguments);
+  if(t.simples&&$("endOk")&&!$("nxSea")){$("endOk").closest(".row2").insertAdjacentHTML("beforebegin",seasonToggleHTML(t))}
+  return r};
+document.addEventListener("change",e=>{if(e.target.id==="nxSeaOn"){const s=$("nxSeaG");if(s)s.hidden=!e.target.checked;if(e.target.checked&&!seasonGroups().length)toast("Crie uma temporada na tela de criar torneio")}});
+document.addEventListener("click",e=>{if(!e.target.closest("#endOk"))return;const t=T();
+  if(DU(t)){const live=liveGames(t).sort((a,b)=>b-a);live.forEach(ri=>{t.du.rounds.splice(ri,1);t.du.meta.splice(ri,1);t.scores.splice(ri,1);reindexTB(t,ri)});t.round=Math.max(0,t.du.rounds.length-1)}
+  const on=$("nxSeaOn");if(!on)return;const g=G(t.gid);let target=null;
+  if(on.checked){const id=$("nxSeaG")&&$("nxSeaG").value;target=id&&G(id)?G(id):null}else target=soloGroup();
+  if(target&&(!g||target.id!==g.id)){t.gid=target.id;t.solo=!!target.solo;delete t.pids;linkPids(t)}},true);
+
+/* pódio do Day Use: "1º do dia" */
+const _showFinal=showFinal;
+showFinal=function(t){const r=_showFinal.apply(this,arguments);if(DU(t)){const h=document.querySelector("#msBody h3");if(h){const P=podiumOf(t);h.textContent="☀ 1º do dia: "+(P[0]?P[0].n:"")}const s=document.querySelector("#msBody .final-sub");if(s)s.textContent=t.name+" · "+label(t)+" · dia encerrado · sem troféu";duWords($("msBody"))}return r};
+
+function duWords(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const v=n.nodeValue;const x=v.replace(/\bCampeões\b|\bCampeão\b/g,"1º do dia").replace(/\bCAMPEÕES\b|\bCAMPEÃO\b/g,"1º DO DIA").replace(/^Vice$/,"2º do dia").replace(/^VICE$/,"2º DO DIA");if(x!==v)n.nodeValue=x}}
+/* ranking: faixa Day Use */
+const _renderRank=renderRank;
+renderRank=function(){const r=_renderRank.apply(this,arguments);try{const t=T(),v=$("v-rank");let s=$("duRankStrip");
+  if(DU(t)){if(!s){s=document.createElement("div");s.id="duRankStrip";s.className="du-rank-strip";const h=v.querySelector(".sec-head");h.insertAdjacentElement("afterend",s)}
+    const done=t.du.rounds.filter((_,ri)=>gameDone(t,ri)).length;s.innerHTML='<span>Day Use · sem troféu</span><small>'+(t.du.kind==="duplas"?"Ranking do dia":"Ranking 1x1 do dia")+' · '+(t.closed?'encerrado':'ao vivo')+' · '+done+(done===1?' jogo':' jogos')+(t.du.kind==="simples"&&t.du.meta.some(x=>x.kind==="x1")?' · no Desafio X1, cada set vencido conta 1 vitória':'')+'</small>';s.hidden=false;duWords($("podium"));duWords($("s974Pod"));
+    if(!t.closed){const eb=$("endBox");if(eb)eb.innerHTML='<div class="du-end" style="margin:0 0 12px"><span class="eyebrow">Só quando a galera for embora</span><p>O ranking do dia segue aberto e muda a cada placar. Encerrar o dia trava o ranking e os destaques'+(G(t.gid)&&!G(t.gid).solo?' e soma na temporada <b>'+esc(G(t.gid).name)+'</b>':'')+'.</p><button class="cta" id="endT2">Encerrar o dia</button></div>';const rs=$("rSub");if(rs&&/encerrar/i.test(rs.textContent))rs.textContent=t.name+" · ao vivo"}}
+  else if(s)s.hidden=true}catch(e){console.warn(e)}return r};
+
+/* TV para Day Use: quadras em jogo */
+const _renderTV=renderTV;
+renderTV=function(){const t=T();if(!DU(t))return _renderTV.apply(this,arguments);
+  const r=_renderTV.apply(this,arguments);try{$("tvSub").textContent=label(t)+" · "+t.du.courts.map(q=>"Q"+q).join(", ");
+    $("tvMatches").innerHTML=t.du.courts.map(q=>{const ri=courtGame(t,q);if(ri===undefined)return '<div class="match"><div class="match-head"><span>Quadra '+esc(q)+'</span><span class="st">Livre</span></div></div>';const g=t.du.rounds[ri][0];
+      return '<div class="match"><div class="match-head"><span>Quadra '+esc(q)+'</span><span class="st">Em jogo</span></div><div class="team"><div class="names"><b>'+esc(sideTxt(t,g[0]))+'</b></div></div><div class="team"><div class="names"><b>'+esc(sideTxt(t,g[1]))+'</b></div></div></div>'}).join("")}catch(e){}return r};
+
+
+/* Simples 1x1: nas telas do motor de duplas, "dupla" vira "atleta" */
+const WORD=[[/\bDUPLAS\b/g,"ATLETAS"],[/\bDUPLA\b/g,"ATLETA"],[/\bDuplas\b/g,"Atletas"],[/\bDupla\b/g,"Atleta"],[/\bduplas\b/g,"atletas"],[/\bdupla\b/g,"atleta"],[/Campeões/g,"Campeão"],[/CAMPEÕES/g,"CAMPEÃO"]];
+function simplesWords(root){if(!root)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){const v=n.nodeValue;if(!/upla|ampe/i.test(v))continue;let x=v;WORD.forEach(([a,b])=>x=x.replace(a,b));if(x!==v)n.nodeValue=x}}
+function simplesFix(){try{const t=T();if(t&&t.simples){simplesWords($("v-games"));simplesWords($("v-rank"));simplesWords($("msBody"))}}catch(e){}}
+const _rA23=renderAll;renderAll=function(){const r=_rA23.apply(this,arguments);simplesFix();return r};
+const _rM23=renderMatches;renderMatches=function(){const r=_rM23.apply(this,arguments);simplesFix();return r};
+const _oM23=openM;openM=function(){const r=_oM23.apply(this,arguments);simplesFix();return r};
+
+
+/* Simples 1x1 (torneio): placar num cartão só, tie-break abre no mesmo cartão */
+let SS=null;
+const _openSheet=openSheet;
+openSheet=function(mi){const t=T();if(!t||!t.simples||t.closed)return _openSheet.apply(this,arguments);
+  const m=roundsOf(t)[t.round][mi],sc=t.scores[t.round][mi],tb=tbRound(t,t.round,mi);SS={mi,a:sc[0],b:sc[1],tb:tb?tb.slice():[null,null]};
+  const nm=[sn(t,m[0]),sn(t,m[1])],on=usesSetTB(t)&&(SS.a===6&&SS.b===6||!!tb);
+  openM('<div class="dm"><h3>Placar · Quadra '+esc(QN(t,mi))+'</h3><p class="note2">'+esc(poolTag(t,t.round,mi))+'Rodada '+(t.round+1)+'. Lance o placar final. Se deu <b>6 × 6</b>, a coluna <b>TIE-BREAK</b> abre no mesmo cartão.</p><div class="pc2 '+(on?'tb':'notb')+'" id="ssCard"><div class="h"><span>Jogador</span><span>Games</span><span class="tbc">Tie-break</span></div>'+
+    [0,1].map(k=>'<div class="r"><span class="n">'+esc(nm[k])+'</span><span><input type="number" inputmode="numeric" min="0" max="7" data-ssg="'+k+'" value="'+((k?SS.b:SS.a)??'')+'" aria-label="Games de '+esc(nm[k])+'"></span><span class="tbc"><input type="number" inputmode="numeric" min="0" data-sst="'+k+'" value="'+(SS.tb[k]??'')+'" aria-label="Pontos do tie-break de '+esc(nm[k])+'"></span></div>').join("")+'</div><div class="vai" id="ssVai"></div><div class="row2" style="margin-top:12px"><button class="cta ghost" data-mclose="1">Voltar</button><button class="cta" id="ssOk">Confirmar placar</button></div></div>');ssVai()};
+function ssEval(){const t=T();if(SS.a===null||SS.b===null)return null;const tb=SS.tb[0]!==null&&SS.tb[1]!==null?SS.tb:null;return finishSet(t,SS.a,SS.b,tb)}
+function ssVai(){const t=T(),el=$("ssVai");if(!el||!SS)return;const m=roundsOf(t)[t.round][SS.mi],nm=[sn(t,m[0]),sn(t,m[1])];const r=ssEval();
+  if(!r){el.className="vai";el.textContent="Vai ficar: lance os games dos dois lados.";return}if(r.error){el.className="vai err";el.textContent=r.error;return}
+  if(r.sc[0]===r.sc[1]||Math.max(...r.sc)<t.target){el.className="vai err";el.textContent="O vencedor precisa chegar a "+t.target+" games.";return}
+  const w=r.sc[0]>r.sc[1]?0:1;el.className="vai";el.innerHTML='Vai ficar: <b>'+esc(nm[w])+'</b> venceu '+r.sc[w]+'x'+r.sc[1-w]+(r.tb?' · <span class="tb">tie-break '+r.tb[w]+'-'+r.tb[1-w]+'</span>':'')}
+document.addEventListener("input",e=>{if(!SS)return;const d=e.target.dataset;if(d.ssg!==undefined){SS[+d.ssg?"b":"a"]=e.target.value===""?null:Math.max(0,parseInt(e.target.value)||0);const on=usesSetTB(T())&&SS.a===6&&SS.b===6;const c=$("ssCard");if(c&&(on||!(Math.min(SS.a??0,SS.b??0)===6&&Math.max(SS.a??0,SS.b??0)===7))){c.classList.toggle("tb",on);c.classList.toggle("notb",!on);if(!on)SS.tb=[null,null]}ssVai()}
+  else if(d.sst!==undefined){SS.tb[+d.sst]=e.target.value===""?null:Math.max(0,parseInt(e.target.value)||0);const c=$("ssCard");if(c){c.classList.add("tb");c.classList.remove("notb")}ssVai()}});
+document.addEventListener("click",e=>{if(!e.target.closest("#ssOk")||!SS)return;const t=T();const r=ssEval();if(!r)return toast("Lance os games dos dois lados");if(r.error)return toast(r.error);
+  if(r.sc[0]===r.sc[1])return toast("Um jogador precisa vencer");if(Math.max(...r.sc)<t.target)return toast("O vencedor precisa chegar a "+t.target+" games");
+  const sc=t.scores[t.round][SS.mi],was=isDone(t,sc);pushUndo(t,"placar");sc[0]=r.sc[0];sc[1]=r.sc[1];putTB(t,t.round,SS.mi,r.tb);const mi=SS.mi;SS=null;closeM();afterScore(t,mi,was)});
+
+/* ajuda: montar jogo a partir do Início/Central */
+window.__duOpenMount=openMount;
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>{ensureModeButtons()});else ensureModeButtons();
+})();
+
 
 
 })();
@@ -8890,5 +9252,136 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   setInterval(ensure,3000);
 })();
 </script>
+<style id="s8v1023css">
+/* V10.23 · Simples 1x1 e Day Use */
+:root{--du:#0e5c63;--du2:#0b4a50}
+#segMode.seg.four{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#segMode button .nx-new{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;background:var(--sun,#d84900);color:#fff;font-size:10px;font-weight:800;letter-spacing:.06em;vertical-align:2px}
+.nx-panel{display:flex;flex-direction:column;gap:14px}
+.nx-panel .field{margin:0}
+.nx-seg{display:grid;gap:8px}
+.nx-seg.c2{grid-template-columns:1fr 1fr}.nx-seg.c3{grid-template-columns:1fr 1fr 1fr}
+.nx-seg button{border:1.5px solid var(--line,#eadbcf);background:#fff;border-radius:12px;padding:10px 6px;font:700 14px var(--f-body);color:#14283a;line-height:1.15;box-shadow:0 2px 0 #e6d7c8}
+.nx-seg button small{display:block;font-weight:500;font-size:11.5px;color:#526375;margin-top:3px}
+.nx-seg button.on{background:#13283a;border-color:#13283a;color:#fff;box-shadow:0 2px 0 #06121c}
+.nx-seg button.on small{color:#c9d6e2}
+.nx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nx-grid .nx-c{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;border:1.5px solid var(--line,#eadbcf);background:#fff;border-radius:10px;padding:10px 6px;font:700 13.5px var(--f-body);color:#14283a;position:relative}
+.nx-grid .nx-c.on{background:#13283a;border-color:#13283a;color:#fff}
+.nx-grid .nx-c i{position:absolute;top:3px;right:4px;font-style:normal;background:var(--sun,#d84900);color:#fff;border-radius:9px;min-width:18px;height:18px;line-height:18px;font-size:11px;padding:0 4px}
+.nx-grid .nx-c.add{border-style:dashed;color:#775038;background:transparent}
+.nx-grid .nx-c.off{opacity:.42}
+.nx-grid .nx-c em{display:block;font-style:normal;font-weight:600;font-size:10.5px;color:#775038;margin-top:1px;letter-spacing:.04em}
+.nx-grid .nx-c.on em{color:#ffd2b0}
+.nx-count{display:flex;justify-content:space-between;align-items:center;font:600 13px var(--f-body);color:#526375}
+.nx-count b{color:#13283a;font-size:15px}
+.nx-add{display:flex;gap:8px}.nx-add input{flex:1;min-width:0}
+.nx-org{border:1.5px solid #13283a22;border-radius:14px;background:#fff;overflow:hidden}
+.nx-org h4{margin:0;padding:10px 12px;background:#13283a;color:#fff;font:800 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.nx-opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-top:1px solid #eadbcf;background:#fff;padding:11px 12px;font:500 13px var(--f-body);color:#14283a}
+.nx-opt:first-of-type{border-top:0}
+.nx-opt .dot{flex:0 0 18px;height:18px;border-radius:50%;border:2px solid #9aa7b3;margin-top:2px}
+.nx-opt.on{background:#f3f7fb}.nx-opt.on .dot{border:6px solid var(--sun,#d84900)}
+.nx-opt b{display:block;font-size:14.5px}
+.nx-opt .tag{display:inline-block;margin-left:6px;background:var(--sun,#d84900);color:#fff;border-radius:6px;padding:1px 6px;font-size:10px;font-weight:800;letter-spacing:.06em;vertical-align:2px}
+.nx-opt small{display:block;color:#526375;margin-top:2px;line-height:1.35}
+.nx-conta{background:#f6f1ea;border-top:1px solid #eadbcf;padding:10px 12px;font:500 12.5px/1.45 var(--f-body);color:#3a4b5a}
+.nx-conta b{color:#13283a}
+/* Day Use */
+.du-band{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px 14px;color:#fff;background:linear-gradient(135deg,#127079,var(--du) 55%,var(--du2));box-shadow:0 10px 22px -16px #0b4a50}
+.du-band b{display:block;font:800 13px var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.du-band small{display:block;font-size:13px;opacity:.92;margin-top:2px;line-height:1.35}
+.du-band .du-ic{flex:0 0 38px;height:38px;border-radius:50%;border:2px solid #ffffff88;display:grid;place-items:center;font-size:18px}
+.du-sec{font:800 12px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#775038;margin:16px 2px 8px}
+.du-court{border-radius:16px;background:#fff;border:1.5px solid #eadbcf;margin-bottom:10px;overflow:hidden;box-shadow:0 8px 18px -16px #6b3a1a}
+.du-court header{display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:#13283a;color:#fff;font:800 13px var(--f-body);letter-spacing:.08em;text-transform:uppercase}
+.du-court header span.k{font-size:11px;letter-spacing:.1em;padding:2px 8px;border-radius:8px;background:#ffffff1f}
+.du-court header span.k.free{background:var(--win,#1d9a5b)}
+.du-court .du-vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:12px}
+.du-court .du-side{text-align:center;font:700 14.5px var(--f-body);color:#14283a;min-width:0}
+.du-court .du-side span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.du-court .du-x{font:800 13px var(--f-body);color:#775038}
+.du-court .du-meta{padding:0 12px 10px;font:600 12px var(--f-body);color:#526375;text-align:center}
+.du-court .du-act{display:flex;gap:8px;padding:0 12px 12px}
+.du-court .du-act .cta{margin:0;flex:1}
+.du-court.free .du-empty{padding:14px 12px;text-align:center;color:#526375;font:600 13.5px var(--f-body)}
+.du-court .du-sets{display:flex;justify-content:center;gap:6px;padding:0 12px 10px}
+.du-court .du-sets span{font:700 12px var(--f-body);color:#13283a;background:#f3f7fb;border-radius:8px;padding:3px 8px}
+.du-court .du-sets span.tb{color:var(--sun,#d84900)}
+.du-list{background:#fff;border:1.5px solid #eadbcf;border-radius:14px;overflow:hidden}
+.du-list .du-row{display:grid;grid-template-columns:58px 1fr auto;gap:8px;align-items:center;padding:9px 12px;border-top:1px solid #eadbcf;font:600 13px var(--f-body);color:#14283a}
+.du-list .du-row:first-child{border-top:0}
+.du-list .du-row small{color:#775038;font-weight:800;letter-spacing:.06em;font-size:11px}
+.du-list .du-row .w{font-weight:800}
+.du-list .du-row .tb{display:block;color:var(--sun,#d84900);font-size:11px;font-weight:800;letter-spacing:.04em}
+.du-end{margin-top:16px;border:1.5px solid #eadbcf;border-radius:16px;background:#fff;padding:14px}
+.du-end .eyebrow{color:#775038}
+.du-end p{margin:6px 0 12px;color:#526375;font-size:14px;line-height:1.4}
+.du-end .cta{background:linear-gradient(160deg,#1d3a52,#13283a);box-shadow:0 4px 0 #06121c}
+/* Modal: montar jogo / placar */
+.dm h3{margin:0 0 4px}.dm .stp{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font:800 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#13283a}
+.dm .stp i{font-style:normal;width:22px;height:22px;border-radius:50%;background:#13283a;color:#fff;display:grid;place-items:center;font-size:12px;letter-spacing:0}
+.dm .qgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.dm .qb{border:1.5px solid #eadbcf;background:#fff;border-radius:12px;padding:9px 6px;text-align:center;font:800 14px var(--f-body);color:#13283a;min-width:0}
+.dm .qb small{display:block;font:600 11px var(--f-body);color:#1d9a5b;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm .qb.busy{background:#f4f1ec;color:#8a96a3}.dm .qb.busy small{color:#8a96a3}
+.dm .qb.on{background:#13283a;border-color:#13283a;color:#fff}.dm .qb.on small{color:#9ee6bd}
+.dm .vsb{border:1.5px solid #eadbcf;border-radius:14px;background:#fff;padding:10px}
+.dm .vsr{display:grid;grid-template-columns:1fr 28px 1fr;align-items:start;gap:6px}
+.dm .vsr .x{text-align:center;font:800 14px var(--f-body);color:#775038;padding-top:26px}
+.dm .sideh{font:800 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#775038;text-align:center;margin-bottom:6px}
+.dm .slot{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;border:1.5px solid #13283a33;background:#f7f9fb;border-radius:10px;padding:8px;margin-bottom:6px;font:700 13.5px var(--f-body);color:#13283a;min-width:0}
+.dm .slot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dm .slot b{flex:0 0 auto;color:var(--sun,#d84900);font-size:15px}
+.dm .slot.dmpick{border-color:var(--sun,#d84900);background:#fff4ec}
+.dm .slot.empty{border-style:dashed;color:#8a96a3}
+.dm .acts{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.dm .acts .cta{flex:1;margin:0;min-width:120px}
+.dm .note2{font:500 12.5px var(--f-body);color:#526375;margin:6px 0 0;line-height:1.4}
+.dm .val input{width:100%}
+/* placar */
+.pc2{border:1.5px solid #eadbcf;border-radius:14px;overflow:hidden;background:#fff;margin-top:10px}
+.pc2 .h{display:grid;grid-template-columns:1fr 76px 76px;background:#13283a;color:#fff;font:800 11px var(--f-body);letter-spacing:.1em;text-transform:uppercase;padding:8px 10px}
+.pc2 .h span:nth-child(n+2){text-align:center}
+.pc2.notb .h,.pc2.notb .r{grid-template-columns:1fr 76px}
+.pc2.notb .tbc{display:none}
+.pc2 .h .tbc{color:#fff}
+.pc2.tb .h .tbc{color:#ffb27a}
+.pc2 .r{display:grid;grid-template-columns:1fr 76px 76px;align-items:center;padding:8px 10px;border-top:1px solid #eadbcf}
+.pc2 .r .n{font:700 14px var(--f-body);color:#14283a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pc2 input{width:64px;margin:0 auto;display:block;text-align:center;font:800 20px var(--f-num);padding:6px 2px;border-radius:10px}
+.pc2 .tbc input{border-color:var(--sun,#d84900);color:var(--sun,#d84900)}
+.pc2 .st{background:#f6f1ea;font:800 11px var(--f-body);letter-spacing:.12em;color:#775038;padding:6px 10px;text-transform:uppercase}
+.vai{margin-top:10px;border-radius:12px;background:#f3f7fb;padding:9px 12px;font:600 13.5px var(--f-body);color:#13283a}
+.vai.err{background:#fff0ee;color:#b3261e}
+.vai .tb{color:var(--sun,#d84900);font-weight:800}
+/* resultado */
+.rs2{border:1.5px solid #eadbcf;border-radius:14px;overflow:hidden;background:#fff}
+.rs2 .top{display:flex;justify-content:space-between;align-items:center;gap:8px;background:#13283a;color:#fff;padding:10px 12px}
+.rs2 .top small{font:800 11px var(--f-body);letter-spacing:.12em;color:#ffc58f}
+.rs2 .top b{font:800 16px var(--f-body);text-align:right}
+.rs2 .r{display:grid;grid-template-columns:62px 60px 1fr;align-items:center;padding:9px 12px;border-top:1px solid #eadbcf;font:700 14px var(--f-body);color:#14283a}
+.rs2 .r small{font:800 11px var(--f-body);letter-spacing:.1em;color:#775038}
+.rs2 .r .sc{font:800 20px var(--f-num)}
+.rs2 .r .tb{display:block;color:var(--sun,#d84900);font:800 11px var(--f-body);letter-spacing:.06em}
+.rs2 .r.istb{background:#fff8f2}
+.mv{margin-top:10px;border:1.5px solid #eadbcf;border-radius:14px;background:#fff;padding:4px 12px}
+.mv .eyebrow{display:block;margin:8px 0 2px;color:#775038}
+.mv div{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #eadbcf;font:700 14px var(--f-body);color:#14283a}
+.mv div:first-of-type{border-top:0}
+.mv div small{display:block;font-weight:500;color:#526375;font-size:12.5px}
+.mv .up{color:var(--win,#1d9a5b)}.mv .dn{color:var(--loss,#e03e3e)}.mv .eq{color:#8a96a3}
+#msBody a.cta.btn-wa,#msBody .btn-wa,.btn-wa{background:#25D366!important;background-image:none!important;color:#fff!important;box-shadow:0 4px 0 #128c4a!important;border:0!important}
+/* ranking Day Use */
+.du-rank-strip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0 0 10px;border-radius:12px;padding:8px 12px;background:linear-gradient(135deg,#127079,var(--du));color:#fff;font:800 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.du-rank-strip small{font-weight:600;letter-spacing:.02em;text-transform:none;opacity:.92}
+.du-tag{display:inline-block;background:var(--du);color:#fff;border-radius:6px;padding:1px 6px;font:800 10px var(--f-body);letter-spacing:.06em;vertical-align:1px}
+.nx-close{margin:10px 0 6px;border:1.5px solid #eadbcf;border-radius:12px;padding:10px 12px;background:#fff}
+.nx-close label{display:flex;gap:10px;align-items:flex-start;font:600 14px var(--f-body);color:#13283a}
+.nx-close input[type=checkbox]{width:20px;height:20px;margin-top:1px;accent-color:#13283a}
+.nx-close small{display:block;font-weight:500;color:#526375;font-size:12.5px;margin-top:2px}
+.nx-close select{margin-top:8px;width:100%}
+.nx-seg input{min-width:0;width:100%;box-sizing:border-box}
+
+</style>
 </body>
 </html>
