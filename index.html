@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.26";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -7108,14 +7108,15 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     if(stat==="termo"&&ses&&org){c.innerHTML='<h3>Nuvem</h3>'+chip()+'<p class="note">O termo de privacidade mudou porque agora seus dados também ficam guardados na nuvem. Leia e aceite <b>uma única vez</b> para continuar sincronizando. Sem aceitar, tudo continua funcionando neste aparelho.</p><button class="cta" id="nvTermo">Ler e aceitar o termo</button>';return}
     if(!ses||!org){c.innerHTML='<h3>Nuvem · acesso de qualquer lugar</h3><p class="note">Ligue a nuvem para abrir seus torneios em outro celular ou no computador. Os dados que já estão neste aparelho <b>continuam aqui</b>: antes de enviar, o app faz uma cópia de segurança e depois confere tudo.</p><button class="cta" id="nvLigar">Ligar a nuvem</button>';return}
     const mig=LS.get(NVK.mig),pl=info&&info.org;
-    c.innerHTML='<h3>Nuvem</h3>'+chip()+(lastErr?'<p class="note" style="color:var(--loss)">'+esc(lastErr)+'</p>':'')+
-      '<p class="note">Conta online: <b>'+esc(ses.email||"")+'</b>'+(pl?'<br>'+esc(pl.nome||"")+' · '+(pl.plano==="ilimitado"?"plano ilimitado (parceiro)":(pl.plano==="online"?"plano online":"período de teste")+(pl.plano_ate?" até "+fmtDia(pl.plano_ate):""))+(window.__s8MeuId?'<br>ID da conta: <b>'+esc(window.__s8MeuId)+'</b>':""):"")+'</p>'+
+    {let nT=0,nA=0,nG=0;try{nT=(st.ts||[]).filter(x=>!x.demo).length;nG=(st.groups||[]).length;(st.groups||[]).forEach(g=>nA+=(g.athletes||[]).length)}catch(_){}
+    c.innerHTML='<span class="eyebrow">Seus dados</span><div class="v27-nvh"><span class="ic">☁️</span><div><b>'+(stat==="vencido"?"Nuvem pausada":"Tudo salvo na nuvem")+'</b>'+chip()+'</div></div>'+(lastErr?'<p class="note" style="color:var(--loss)">'+esc(lastErr)+'</p>':'')+
+      '<div class="v27-kv"><div><b>'+nT+'</b><small>torneios</small></div><div><b>'+nA+'</b><small>atletas</small></div><div><b>'+nG+'</b><small>'+(nG===1?"grupo":"grupos")+'</small></div></div>'+
+      '<div class="v27-acc"><span>👤</span><span>Conta <b>'+esc(ses.email||"")+'</b> · abra em qualquer celular com o mesmo e-mail e senha.</span></div>'+
       (mig==="enviando"?'<p class="note"><b>Envio em andamento.</b> Continua sozinho quando houver internet.</p>':'')+
-      '<div class="row2"><button class="cta sm" id="nvAgora">Sincronizar agora</button><button class="cta ghost sm" id="nvSair">Sair da nuvem neste aparelho</button></div>'+
+      '<button class="cta sm" id="nvAgora">Sincronizar agora</button>'+
       (stat==="login"?'<button class="cta sm" id="nvLigar">Entrar de novo</button>':'')+
-      (stat==="vencido"||(pl&&!pl.plano_ativo)?'<div class="nv-box"><b>Continuar online</b><p class="note">Fale com a equipe do Super 8 Arena para liberar o plano online. Depois digite o código de liberação aqui.</p>'+(window.__s8MeuId?'<p class="v12-id">Seu ID: <b>'+esc(window.__s8MeuId)+'</b> · vai junto na mensagem, para a equipe achar sua conta.</p>':'')+'<button class="cta sm nv-wa" id="nvWa">Falar no WhatsApp</button><button class="linkbtn" id="nvCod">Tenho um código de liberação</button></div>':'<button class="linkbtn" id="nvCod" style="align-self:flex-start">Tenho um código de liberação</button>')+
-      '<details class="howto"><summary>Como a nuvem funciona</summary><ol><li><b>O aparelho continua sendo a casa dos dados.</b> Tudo é salvo aqui primeiro e enviado logo depois.</li><li><b>Sem internet</b> o app funciona igual; o que ficou pendente sobe sozinho quando o sinal voltar.</li><li><b>Outro celular ou computador:</b> entre com o mesmo e-mail e senha e seus torneios aparecem.</li><li><b>Se dois aparelhos mexerem no mesmo item</b>, vale o que chegou primeiro na nuvem e a versão do outro aparelho fica guardada em Pontos de restauração.</li></ol></details>'+
-      '<button class="linkbtn dim" id="nvDesfazer" style="align-self:flex-start">Desfazer o envio (apagar a cópia na nuvem)</button>'}
+      '<details class="howto"><summary>Como a nuvem funciona</summary><ol><li><b>Cada placar é salvo no celular</b> e enviado para a nuvem logo depois.</li><li><b>Sem internet</b> o app funciona igual; o que ficou pendente sobe sozinho quando o sinal voltar.</li><li><b>Outro celular ou computador:</b> entre com o mesmo e-mail e senha e seus torneios aparecem.</li><li><b>Se dois aparelhos mexerem no mesmo item</b>, vale o que chegou primeiro na nuvem e a versão do outro aparelho fica guardada em Pontos de restauração.</li></ol></details>'+
+      '<details class="v27-adv"><summary>Opções avançadas · trocar de celular ou sair da nuvem</summary><p class="note">Sair da nuvem neste aparelho não apaga nada: seus dados continuam guardados na nuvem e voltam quando você entrar de novo.</p><button class="cta ghost sm" id="nvSair">Sair da nuvem neste aparelho</button><button class="linkbtn dim" id="nvDesfazer" style="align-self:flex-start">Desfazer o envio (apagar a cópia na nuvem)</button></details>'}}
 
   function formLogin(modo){if(!termoOk()&&window.__s8Termo){window.__s8Termo("organizador",()=>formLogin(modo));return}const a=acct()||{};modo=modo||"in";
     openM('<div class="nv-m"><div class="nv-ic">'+IC_CLOUD+'</div><h3>'+(modo==="new"?"Criar conta online":"Seu app agora é online")+'</h3><p class="note">'+(modo==="new"?"Use o seu e-mail e crie uma senha para a nuvem.":"Entre ou crie sua conta para acessar de qualquer aparelho. Os dados que já estão neste celular <b>continuam aqui</b>.")+'</p>'+
@@ -7203,7 +7204,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     else if(id==="nvSoNuvem"){closeM();baixarTudo(true)}
     else if(id==="nvCod")telaCodigo();
     else if(id==="nvCodOk"){const v=($("nvCodIn").value||"").trim();if(!v)return;el.disabled=true;try{info=await rpc("s8_liberar",{p_org:org,p_codigo:v});jset(NVK.info,info);closeM();toast(info.org.plano==="ilimitado"?"Plano ilimitado liberado. Bem-vindo, parceiro!":"Plano online liberado até "+fmtDia(info.org.plano_ate));sync("liberou")}catch(x){const er=$("nvErr");if(er)er.textContent=amigavel(x);el.disabled=false}}
-    else if(id==="nvWa"){if(window.__s8TelaPlano)return window.__s8TelaPlano();const a=acct()||{};const msg="Olá! Quero assinar o plano online do Super 8 Arena (R$ 39,90 por mês)."+(a.name?" Nome: "+a.name+".":"")+(ses&&ses.email?" E-mail da conta: "+ses.email+".":"")+(window.__s8MeuId?" ID da conta: "+window.__s8MeuId+".":"");window.open("https://wa.me/5511953525141?text="+encodeURIComponent(msg),"_blank")}});
+    else if(id==="nvWa"){if(window.__s8TelaPlano)return window.__s8TelaPlano();const a=acct()||{};const msg="Olá! Quero assinar o plano online do Super 8 Arena (R$ 29,90 por mês)."+(a.name?" Nome: "+a.name+".":"")+(ses&&ses.email?" E-mail da conta: "+ses.email+".":"")+(window.__s8MeuId?" ID da conta: "+window.__s8MeuId+".":"");window.open("https://wa.me/5511953525141?text="+encodeURIComponent(msg),"_blank")}});
   document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target&&(e.target.id==="nvPass"||e.target.id==="nvPass2")){const b=$("nvGo");if(b)b.click()}});
 
   // ---------- aviso no sininho e convite na primeira abertura
@@ -7528,36 +7529,70 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   window.__eqAviso=()=>{if(WS||!cfgOk()||!logado())return null;const n=+LS.get("s8-eq-pend")||0;return n?{k:"eq-pend",sev:2,ic:"app",t:n+(n===1?" atleta pediu":" atletas pediram")+" para entrar",d:"Confira o nome e aprove ou recuse em Configurações.",btn:"Ver",act:"equipe"}:null};
 
   // ---------- convite: código + login + termo + ligação ao cadastro
+  // ---------- convite (V10.27): conta deste celular vira online sozinha, código guardado até o fim
   let authEstava=false;
-  function convite(cod){const au=$("auth");authEstava=!!(au&&!au.hidden);if(authEstava)au.hidden=true;
-    const s=logado();
-    openM('<div class="nv-m eq-m"><div class="nv-ic">'+(IC.mes||'')+'</div><h3>Recebi um convite</h3><p class="note">Digite o código que o organizador mandou. Mesário começa com <b>MS</b>, atleta com <b>AT</b>.</p>'+
-      '<div class="au-form"><label>Código<input id="cvCod" autocomplete="off" style="text-transform:uppercase" value="'+esc(cod||"")+'" placeholder="MS-XXXXX ou AT-XXXXX"></label>'+
-      '<label id="cvTelL"'+(/^AT/i.test(cod||"")?'':' hidden')+'>Seu WhatsApp (para achar seu cadastro)<input id="cvTel" inputmode="tel" data-mask="phone" placeholder="(11) 99999-9999"></label>'+
-      (s?'<p class="note">Entrando como <b>'+esc(NV.ses().email||"")+'</b>.</p>':'<label>E-mail<input type="email" id="cvMail" autocomplete="email"></label><label>Senha<input class="pw" type="password" id="cvPass" autocomplete="current-password" placeholder="Mínimo de 6 caracteres"></label><div class="seg two" id="cvModo"><button'+(LS.get("s8-convite")?'':' class="on"')+' data-cvm="new">Criar acesso</button><button'+(LS.get("s8-convite")?' class="on"':'')+' data-cvm="in">Já tenho acesso</button></div>')+
-      '</div><p class="note" id="cvErr" style="color:var(--loss)"></p><button class="cta" id="cvGo">Continuar</button><button class="linkbtn" id="cvVolta">Voltar</button></div>');
-    $("cvCod").oninput=e=>{$("cvTelL").hidden=!/^AT/i.test(e.target.value.trim())};
-    $("cvVolta").onclick=()=>{closeM();if(authEstava)$("auth").hidden=false};
-    document.querySelectorAll("[data-cvm]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-cvm]").forEach(x=>x.classList.toggle("on",x===b))});
+  const V27C={info:{}};
+  function v27Fundo(on){let f=$("v27Fundo");if(!f){f=document.createElement("div");f.id="v27Fundo";f.hidden=true;document.body.appendChild(f)}f.hidden=!on;
+    if(on){const m=$("msheet");const ob=new MutationObserver(()=>{if(!m.classList.contains("on")){ob.disconnect();setTimeout(()=>{if(!m.classList.contains("on")){f.hidden=true;if(authEstava&&!(NV.WS))$("auth").hidden=false}},60)}});ob.observe(m,{attributes:true,attributeFilter:["class"]})}}
+  async function v27Info(cod){if(!cod)return null;if(V27C.info[cod]!==undefined)return V27C.info[cod];let r=null;try{r=await NV.rpcAnon("s8_convite_info",{p_codigo:cod})}catch(e){}V27C.info[cod]=r||null;return r}
+  window.__s8ConviteInfo=v27Info;
+  const V27I={tk:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M9 9.5l2 2 4-4" transform="translate(0 1.5)"/></svg>',ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>'};
+  const iniciais=n=>String(n||"?").trim().split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"?";
+  function v27Ticket(cod,inf){const tp=/^MS/i.test(cod)?"mesário":"atleta";
+    return '<div class="v27-tk"><span class="ic">'+V27I.tk+'</span><div><small>Você recebeu um convite</small><b>'+(inf&&inf.org_nome?esc(inf.org_nome):"Convite de "+tp)+(inf&&inf.torneio_nome?' · '+esc(inf.torneio_nome):'')+'</b><em>'+esc(cod)+' · '+tp+'</em></div></div>'}
+  function convite(cod){cod=String(cod||LS.get("s8-convite")||"").trim().toUpperCase();if(/^(AT|MS)-/.test(cod))LS.set("s8-convite",cod);
+    const au=$("auth");authEstava=!!(au&&!au.hidden);if(authEstava)au.hidden=true;v27Fundo(authEstava||!acct());
+    const s=logado(),a=acct&&acct(),at=!/^MS/i.test(cod);const em=s?(NV.ses().email||""):(a&&a.email)||"";
+    const me=s?'<div class="v27-me"><span class="av">'+esc(iniciais(a&&a.name||em))+'</span><div><b>'+esc(a&&a.name||"Sua conta online")+'</b><small>'+esc(em)+'</small><span class="tg">✓ Conta online</span></div></div>'+
+        '<p class="v27-dica">Não precisa de cadastro novo. É só confirmar: o grupo entra em <b>Meus grupos</b> e os jogos vão para a sua carreira.</p>'
+      :a?'<div class="v27-me"><span class="av">'+esc(iniciais(a.name))+'</span><div><b>'+esc(a.name||"")+'</b><small>'+esc(a.email||"")+'</small><span class="tg loc">Conta deste celular</span></div></div>'+
+        '<p class="v27-dica">Digite a <b>senha desta conta</b>. Se ela ainda não é online, o app cria a conta online agora, com o mesmo e-mail e senha. Seus torneios deste celular continuam aqui.</p>':'';
+    openM('<div class="nv-m eq-m v27-cv">'+(cod?v27Ticket(cod,V27C.info[cod]):'')+
+      '<h3>'+(cod?(s?"Entrar no grupo":"Aceitar o convite"):"Recebi um convite")+'</h3>'+
+      (cod?'':'<p class="note">Digite o código que veio na mensagem. Atleta começa com <b>AT</b>, mesário com <b>MS</b>.</p>')+me+
+      '<div class="au-form">'+
+      '<label'+(cod?' hidden':'')+'>Código do convite<input id="cvCod" data-v26="1" autocomplete="off" style="text-transform:uppercase" value="'+esc(cod)+'" placeholder="AT-XXXXX ou MS-XXXXX"></label>'+
+      (s?'':'<label>E-mail<input type="email" id="cvMail" autocomplete="email" value="'+esc(em)+'" placeholder="voce@email.com"></label><label>Senha<input class="pw" type="password" id="cvPass" autocomplete="current-password" placeholder="'+(a?"A senha desta conta":"Mínimo de 6 caracteres")+'"></label>')+
+      '<label id="cvTelL"'+(at?'':' hidden')+'>Seu WhatsApp (o mesmo do cadastro no grupo)<input id="cvTel" inputmode="tel" data-mask="phone" value="'+esc(a&&a.phone||"")+'" placeholder="(11) 99999-9999"></label>'+
+      (!s&&!a?'<p class="v27-dica"><b>Primeira vez?</b> Ponha seu e-mail e crie uma senha: a conta é criada agora, com <b>45 dias grátis</b>. <b>Já tem conta online?</b> Use o mesmo e-mail e senha.</p>':'')+
+      '</div><p class="err" id="cvErr" style="color:var(--loss);margin:0"></p><button class="cta" id="cvGo">'+(s?"Entrar no grupo":"Entrar e aceitar o convite")+'</button>'+
+      (s?'<button class="linkbtn" id="v27Troca">Não é você? Trocar de conta</button>':'')+
+      (cod?'<button class="linkbtn" id="v27OutroCod">Tenho outro código</button>':'')+'<button class="linkbtn" id="cvVolta">Voltar</button></div>');
+    if(cod&&V27C.info[cod]===undefined)v27Info(cod).then(i=>{const tk=document.querySelector("#msheet .v27-tk");if(tk&&i){const w=document.createElement("div");w.innerHTML=v27Ticket(cod,i);tk.replaceWith(w.firstChild)}});
+    $("cvCod").oninput=e=>{$("cvTelL").hidden=/^MS/i.test(e.target.value.trim())};
+    $("cvVolta").onclick=()=>{closeM()};
+    if($("v27OutroCod"))$("v27OutroCod").onclick=()=>{LS.set("s8-convite","");convite("")};
+    if($("v27Troca"))$("v27Troca").onclick=()=>{const h="#convite="+$("cvCod").value.trim();localStorage.removeItem("s8-nv-ses");localStorage.removeItem("s8-ws");location.hash=h;location.reload()};
+    if(s&&at)NV.rpc("s8_perfil_ver").then(p=>{const t=$("cvTel");if(t&&p&&p.tel&&!t.value){t.value=p.tel;t.dispatchEvent(new Event("input",{bubbles:true}))}}).catch(()=>{});
     $("cvGo").onclick=seguir}
   window.__s8Convite=convite;
-  async function seguir(){const cod=($("cvCod").value||"").trim().toUpperCase(),tel=$("cvTel")?$("cvTel").value:"",b=$("cvGo");$("cvErr").textContent="";
+  async function seguir(){const cod=($("cvCod").value||"").trim().toUpperCase(),tel=$("cvTel")&&!$("cvTelL").hidden?$("cvTel").value:"",b=$("cvGo");$("cvErr").textContent="";
     const tipo=/^MS-/.test(cod)?"mesario":/^AT-/.test(cod)?"atleta":/^TV-/.test(cod)?"painel":null;
-    if(!tipo)return $("cvErr").textContent="Confira o código: ele começa com MS, AT ou TV.";
+    if(!tipo){const l=$("cvCod").closest("label");if(l)l.hidden=false;return fieldError("cvCod",cod?"Confira o código: ele começa com AT, MS ou TV.":"Digite o código do convite.")}
     if(tipo==="painel"){location.hash="#tv="+cod;location.reload();return}
     if(!cfgOk())return $("cvErr").textContent="A nuvem ainda não foi ligada nesta instalação do app.";
-    b.disabled=true;b.textContent="Conferindo…";
-    try{if(!logado()){const em=($("cvMail").value||"").trim(),pw=$("cvPass").value||"",modo=(document.querySelector("[data-cvm].on")||{}).dataset.cvm||"new";
-        if(!/^\S+@\S+\.\S+$/.test(em)||pw.length<6)throw new Error("Informe e-mail e senha (mínimo de 6 caracteres).");
-        let r;try{r=await NV.autentica(modo,em,pw)}catch(x){if(modo==="new"&&/already|exists/i.test(String(x.message)+x.code)){r=await NV.autentica("in",em,pw)}else throw x}
-        if(r==="confirmar"){LS.set("s8-convite",cod);openM('<div class="nv-m"><h3>Confirme seu e-mail</h3><p class="note">Mandamos um link para <b>'+esc(em)+'</b>. Confirme e volte aqui: o código <b>'+esc(cod)+'</b> fica guardado.</p><button class="cta" data-mclose="1">Entendi</button></div>');return}}
+    LS.set("s8-convite",cod);
+    const er=[];if(!logado()){const em=($("cvMail").value||"").trim().toLowerCase(),pw=$("cvPass").value||"";
+      if(!em)er.push(["cvMail","Informe o e-mail."]);else if(!validEmail(em))er.push(["cvMail","E-mail incompleto. Exemplo: nome@gmail.com"]);
+      if(pw.length<6)er.push(["cvPass",pw?"Senha curta: tem "+pw.length+" de no mínimo 6 caracteres.":"Digite a senha."])}
+    if(tel&&String(tel).replace(/\D/g,"").length<10)er.push(["cvTel","WhatsApp incompleto: use DDD + número."]);
+    if(fieldErrors(er))return;
+    b.disabled=true;b.textContent="Conferindo…";const volta=()=>{if(b){b.disabled=false;b.textContent=logado()?"Entrar no grupo":"Entrar e aceitar o convite"}};
+    try{if(!logado()){const em=$("cvMail").value.trim().toLowerCase(),pw=$("cvPass").value,a=acct&&acct();let r,criou=false;
+        try{r=await NV.autentica("in",em,pw)}catch(x){const m=String(x&&x.message)+(x&&x.code);
+          if(/not.?confirmed/i.test(m)){r="confirmar"}
+          else if(/invalid|credentials/i.test(m)){
+            try{r=await NV.autentica("new",em,pw);criou=true}catch(y){if(/already|exists|registered/i.test(String(y&&y.message)+(y&&y.code))){volta();return fieldError("cvPass","Este e-mail já tem conta online com outra senha. Use a senha da conta online.")}throw y}}
+          else throw x}
+        if(r==="confirmar"){openM('<div class="nv-m v27-cv"><div class="v27-tk"><span class="ic">✉️</span><div><small>Falta 1 passo</small><b>Confirme seu e-mail</b><em>'+esc(cod)+' guardado</em></div></div><p class="note">Mandamos um link para <b>'+esc(em)+'</b>. Abra o e-mail, confirme e volte aqui: o convite continua guardado e abre sozinho.</p><p class="v27-dica">Já tinha conta online com este e-mail? Então a senha não confere: volte e use a senha da conta online.</p><button class="cta" id="v27CfOk">Já confirmei</button><button class="linkbtn" data-mclose="1">Fechar</button></div>');$("v27CfOk").onclick=()=>convite(cod);return}
+        if(criou||a)try{await NV.rpc("s8_perfil_salvar",{p_nome:(a&&a.name)||null,p_tel:tel||(a&&a.phone)||null,p_modo:a?"os_dois":"jogador"})}catch(e){}}
       const conta=await atualizaAcessos()||{};
       const temAceite=(conta.aceites||[]).some(a=>a.termo===tipo);
-      const usar=async()=>{try{await usarCodigo(cod,tel)}catch(x){openM('<div class="nv-m"><h3>Não deu certo</h3><p class="note">'+esc(NV.amigavel(x))+'</p><button class="cta" id="cvTenta">Tentar de novo</button></div>');$("cvTenta").onclick=()=>convite(cod)}};
+      const usar=async()=>{try{await usarCodigo(cod,tel)}catch(x){openM('<div class="nv-m v27-cv"><h3>Não deu certo</h3><p class="note">'+esc(NV.amigavel(x))+'</p><button class="cta" id="cvTenta">Tentar de novo</button><button class="linkbtn" data-mclose="1">Fechar</button></div>');$("cvTenta").onclick=()=>convite(cod)}};
       if(!temAceite)return telaTermo(tipo,async()=>{try{await NV.rpc("s8_aceitar",{p_termo:tipo,p_versao:TERMOS[tipo].v});await usar()}catch(x){toast(NV.amigavel(x))}},tipo==="mesario"?'Código de mesário <b>'+esc(cod)+'</b>. Falta só aceitar o termo, uma única vez.':'Código de atleta <b>'+esc(cod)+'</b>. Falta só aceitar o termo, uma única vez.');
       await usar()}
-    catch(e){if($("cvErr"))$("cvErr").textContent=e.code||/sem_|_/.test(e.message)?NV.amigavel(e):e.message;if(b){b.disabled=false;b.textContent="Continuar"}}}
-  async function usarCodigo(cod,tel){const r=await NV.rpc("s8_usar_codigo",{p_codigo:cod,p_tel:tel||null});LS.set("s8-convite","");
+    catch(e){volta();if($("cvErr"))$("cvErr").textContent=e.code||/sem_|_/.test(e.message)?NV.amigavel(e):e.message}}
+  async function usarCodigo(cod,tel){let r;try{r=await NV.rpc("s8_usar_codigo",{p_codigo:cod,p_tel:tel||null})}catch(x){if(/codigo_invalido|codigo_da_propria/.test(String(x&&x.message)))LS.set("s8-convite","");throw x}LS.set("s8-convite","");
     if(r.tipo==="mesario")return entrar({org:r.org,papel:"mesario",orgNome:r.org_nome,tid:r.torneio_id,tnome:r.torneio_nome,perm:r.permissoes});
     if(r.etapa==="escolher")return escolher(cod,tel,r);
     if(r.status==="ativo")return entrar({org:r.org,papel:"atleta",orgNome:r.org_nome,aid:r.atleta_id});
@@ -7854,7 +7889,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   window.__s8MeuId=LS.get("s8-meu-id")||"";
   setTimeout(meuId,1500);setInterval(meuId,120000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)meuId()});
   // ----- plano: janela "Super 8 Arena Online", janela do código, cartão em Configurações, aviso de vencimento
-  const PRECO="R$ 39,90 por mês";
+  const PRECO="R$ 29,90 por mês";
   function plano(){const N=window.__nv;if(!N||!N.configured()||!N.ses()||!N.org()||NV.WS)return null;const i=N.info&&N.info();const o=i&&i.org;if(!o||!o.plano_ate)return null;
     const ate=new Date(o.plano_ate),ilim=o.plano==="ilimitado"||ate.getFullYear()>=9999,dias=Math.ceil((ate-Date.now())/864e5);
     return {o,ate,ilim,dias,teste:o.plano==="teste",venc:!ilim&&dias<=0}}
@@ -7868,7 +7903,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   function faixa(P){if(P.ilim)return '<div class="v12p-fx il">♾️ <span><b>Plano ilimitado de parceiro.</b> Sua conta não vence. Obrigado pela parceria!</span></div>';
     if(P.venc)return '<div class="v12p-fx vc">⛔ <span><b>Seu plano online venceu em '+dt(P.ate)+'.</b> Seus dados continuam salvos neste aparelho, mas a nuvem parou de sincronizar.</span></div>';
     if(P.dias<=5)return '<div class="v12p-fx al">🔒 <span><b>Seu plano online vence '+diasTx(P.dias)+'</b> ('+dt(P.ate)+'). Renove para a nuvem não parar.</span></div>';
-    if(P.teste)return '<div class="v12p-fx te">🎁 <span><b>Você está na cortesia de 30 dias.</b> Faltam '+P.dias+' dias (até '+dt(P.ate)+'). Depois, '+PRECO+'.</span></div>';
+    if(P.teste)return '<div class="v12p-fx te">🎁 <span><b>Você está na cortesia de 45 dias.</b> Faltam '+P.dias+' dias (até '+dt(P.ate)+'). Depois, '+PRECO+'.</span></div>';
     return '<div class="v12p-fx ok">✅ <span><b>Plano online ativo até '+dt(P.ate)+'.</b> Faltam '+P.dias+' dias.</span></div>'}
   const LIB=[["Backup automático na nuvem","cada placar, torneio e cadastro é copiado para um servidor seguro, fora do celular. Trocou ou perdeu o aparelho, entra na conta e está tudo lá."],
     ["Vários aparelhos na mesma conta","celular, tablet e computador sincronizados em tempo real."],
@@ -7882,7 +7917,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       '<p class="v12p-t">O que o plano online libera:</p><ul class="v12p-l">'+LIB.map(([b,t])=>'<li><i>✓</i><span><b>'+b+'</b>: '+t+'</span></li>').join("")+'</ul>'+
       '<p class="v12p-off">Sem o plano, o app continua funcionando completo <b>neste aparelho</b> (modo offline). Nada se perde.</p>'+
       (P.ilim?idCard(true)+'<button class="cta ghost" data-mclose="1">Fechar</button></div>':
-      '<p class="v12p-k">Escolha seu plano</p><div class="v12p-pl"><button class="on">1 mês<small>R$ 39,90</small></button><button disabled>6 meses<small>em breve</small></button><button disabled>12 meses<small>em breve</small></button></div>'+
+      '<p class="v12p-k">Escolha seu plano</p><div class="v12p-pl"><button class="on">1 mês<small>R$ 29,90</small></button><button disabled>6 meses<small>em breve</small></button><button disabled>12 meses<small>em breve</small></button></div>'+
       idCard(true)+
       '<button class="cta eq-wa v12p-wa" data-v12ass="1">'+WA_IC+'Assinar pelo WhatsApp do Super 8 Arena</button>'+
       '<div class="v12p-como"><b>Como funciona</b><ol><li>Toque no botão verde e envie a mensagem. Ela já vai com o seu ID.</li><li>Depois do pagamento, a equipe manda o <b>código de ativação</b> no seu WhatsApp.</li><li>Toque em <b>Ativar plano</b> e digite o código.</li></ol><small>O tempo do plano começa a contar na ativação. Os dias que faltam aparecem em Configurações.</small></div>'+
@@ -7905,7 +7940,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
     let b=old;if(!b){b=document.createElement("div");b.id="v12Plano";b.className="card v12p-card"}
     if(b.nextElementSibling!==c)c.parentNode.insertBefore(b,c);
     const st=P.ilim?["il","♾️","Ilimitado · parceiro","Sua conta não vence"]:P.venc?["vc","⛔","Plano vencido","Venceu em "+dt(P.ate)+" · a nuvem está pausada"]:
-      [P.dias<=5?"al":P.teste?"te":"ok",P.teste?"🎁":"✨",P.teste?"Cortesia ativa · 30 dias":"Online ativo · 1 mês","⏳ "+restam(P.dias)+" · expira "+dt(P.ate)];
+      [P.dias<=5?"al":P.teste?"te":"ok",P.teste?"🎁":"✨",P.teste?"Cortesia ativa · 45 dias":"Online ativo · 1 mês","⏳ "+restam(P.dias)+" · expira "+dt(P.ate)];
     const h='<span class="eyebrow">✨ Super 8 Arena Online</span><div class="v12p-st '+st[0]+'"><span class="ic">'+st[1]+'</span><div><b>'+st[2]+'</b><small>'+st[3]+'</small></div></div>'+
       (window.__s8MeuId?'<div class="v12p-mini">ID da conta <b>'+esc(window.__s8MeuId)+'</b><button data-v12cpid="1">Copiar</button></div>':'')+
       (P.ilim?'<button class="cta ghost" data-v12plano="1">Ver o que o plano libera</button>':'<button class="cta" data-v12plano="1">🔄 '+(P.venc?"Reativar plano":P.teste?"Assinar plano":"Renovar plano")+'</button><button class="linkbtn" data-v12cod="1">Já tenho um código</button>');
@@ -9364,9 +9399,9 @@ function barras(L,ano){const M=Array(12).fill(0);L.forEach(x=>{M[x.mes-1]+=x.v})
   return '<div class="v26-bars"><div class="v26-yax"><span>'+top+'</span><span>'+Math.round(top/2)+'</span><span>0</span></div><div class="v26-bgrid">'+M.map((v,i)=>'<div class="v26-b'+(v&&i===best?" best":"")+'"><em>'+(v||"")+'</em><i style="height:'+(v?Math.max(4,v/top*100):0)+'%"></i><span>'+MES[i].charAt(0).toUpperCase()+MES[i].slice(1,3)+'</span></div>').join("")+'</div></div>'+
     '<div class="v26-leg"><span><i class="az"></i>vitórias no mês</span><span><i class="lj"></i>melhor mês</span><span>Eixo: número de vitórias</span></div>'}
 function abaResumo(){const D=CAR.dados,f=CAR.f;const L=filtra(D.L,f);const k=soma(L);
-  let cmp="";if(f.ano){const P=filtra(D.L,Object.assign({},f,{ano:String(+f.ano-1)}));if(P.length){const kp=soma(P);const dv=k.v-kp.v;cmp=dv>0?'<span class="up">▲ '+dv+' vs '+(+f.ano-1)+'</span>':dv<0?'<span class="dn">▼ '+(-dv)+' vs '+(+f.ano-1)+'</span>':'<span>= '+(+f.ano-1)+'</span>'}else cmp='<span>sem '+(+f.ano-1)+' para comparar</span>'}
+  let cmp="";if(f.ano){const P=filtra(D.L,Object.assign({},f,{ano:String(+f.ano-1)}));if(P.length){const kp=soma(P);const dv=k.v-kp.v;cmp=dv>0?'<span class="up">▲ '+dv+' vs '+(+f.ano-1)+'</span>':dv<0?'<span class="dn">▼ '+(-dv)+' vs '+(+f.ano-1)+'</span>':'<span class="nt">= '+(+f.ano-1)+'</span>'}else cmp='<span class="nt">sem '+(+f.ano-1)+'</span>'}
   if(!D.L.length)return '<div class="v26-vazio"><b>Sua carreira começa no primeiro torneio encerrado.</b><p class="note">Assim que um organizador encerrar um torneio em que você jogou, ele aparece aqui, com colocação, vitórias e premiações.</p></div>';
-  return filtrosHTML()+(L.length?'<div class="v26-kpi3"><div class="k1"><small>Vitórias</small><b>'+k.v+'</b>'+cmp+'</div><div><small>Aproveitamento</small><b>'+k.ap+'%</b><span>'+k.v+' de '+k.j+' jogos</span></div><div><small>Torneios</small><b>'+k.tor+'</b><span>🥇 '+k.tit+' título'+(k.tit===1?"":"s")+'</span></div></div>'+
+  return filtrosHTML()+(L.length?'<div class="v27-kpi"><div class="kv"><small>Vitórias</small><b>'+k.v+'</b>'+cmp+'</div><div class="ka"><small>Aproveitamento</small><b>'+k.ap+'%</b><span class="nt">'+k.v+' de '+k.j+' jogos</span></div><div class="kt"><small>Torneios</small><b>'+k.tor+'</b><span class="'+(k.tit?'gd':'nt')+'">🏆 '+k.tit+' título'+(k.tit===1?"":"s")+'</span></div></div>'+
     '<button class="v26-vm" data-v26vm="1">'+(CAR.mais?"Ver menos":"Ver mais números")+' <span>'+(CAR.mais?"▴":"▾")+'</span></button>'+
     (CAR.mais?'<div class="v26-kmais">'+[["Jogos",k.j],["Derrotas",k.d],["Empates",k.e],["Pódios (1º a 3º)",k.pod],["Melhor colocação",k.mel?k.mel+"º":"–"],["Colocação média",k.med?fmt1(k.med)+"º":"–"],["Grupos",new Set(L.map(x=>x.org)).size],["Day Use",L.filter(x=>x.du).length]].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("")+'</div>':'')+
     (f.ano?'<div class="card v26-evo"><h3>Vitórias por mês · '+f.ano+'</h3>'+barras(L,f.ano)+'</div>':'')+
@@ -9374,10 +9409,13 @@ function abaResumo(){const D=CAR.dados,f=CAR.f;const L=filtra(D.L,f);const k=som
     '<details class="v26-como"><summary>Como ler esta tela</summary><p><b>Vitórias</b>: jogos vencidos, somando grupos e mata-mata. A seta compara com o ano anterior, com os mesmos filtros.</p><p><b>Aproveitamento</b>: vitórias ÷ jogos.</p><p><b>Torneios</b>: torneios encerrados em que você jogou; 🥇 = campeão.</p><p><b>Day Use</b> aparece em verde-petróleo e não conta troféu.</p><p>Só você vê esta tela. Cada grupo continua vendo só os próprios jogos.</p></details>'
     :'<p class="note v26-nada">Nada com estes filtros. <button class="linkbtn" data-v26flimpa="1">Limpar filtros</button></p>')}
 const med=p=>p===1?"🥇":p===2?"🥈":p===3?"🥉":"";
-function linhaT(x){const [y,m,d]=x.date.split("-");return '<button class="v26-tr'+(x.du?" du":"")+'" data-v26t="'+esc(x.org+"~"+x.tid)+'"><span class="dt"><b>'+(+d)+'</b><small>'+MES[+m-1].toUpperCase()+' '+y.slice(2)+'</small></span><span class="i"><b>'+esc(x.nome)+'</b><small>'+esc(x.orgNome)+' · '+tipoTx(x.tipo,x.t)+(x.cat?' · '+catTx(x.cat):'')+(x.par?' · com '+esc(x.par):'')+'</small></span><span class="p">'+(x.du?'<em class="du">Day Use</em>':(med(x.pos)?'<i>'+med(x.pos)+'</i>':''))+'<b>'+x.pos+'º</b><small>de '+x.de+'</small></span></button>'}
+function linhaT(x){const [y,m,d]=x.date.split("-");const pc=x.du?"du":x.pos<=3?"p"+x.pos:"pn";
+  return '<button class="v26-tr v27-tr'+(x.du?" du":"")+'" data-v26t="'+esc(x.org+"~"+x.tid)+'"><span class="dt"><b>'+(+d)+'</b><small>'+MES[+m-1].toUpperCase()+'</small><em>'+y+'</em></span>'+
+    '<span class="i"><b>'+esc(x.nome)+'</b><small>'+esc(x.orgNome)+'</small><small class="tp">'+tipoTx(x.tipo,x.t)+(x.cat?' · '+catTx(x.cat):'')+(x.par?' · com <u>'+esc(x.par)+'</u>':'')+'</small></span>'+
+    '<span class="ps '+pc+'">'+(x.du?'<b>'+x.pos+'º</b><small>Day Use</small>':'<b>'+x.pos+'º</b><small>de '+x.de+'</small>')+'</span></button>'}
 function abaPremios(){const D=CAR.dados;const L=filtra(D.L,CAR.f);const P=L.filter(x=>!x.du&&x.pos<=3);const c=[1,2,3].map(n=>P.filter(x=>x.pos===n).length);const pr=CAR.pr;
   const lst=pr==="todos"?L:pr==="du"?L.filter(x=>x.du):L.filter(x=>!x.du&&x.pos===+pr);
-  return filtrosHTML()+'<div class="v26-med">'+[["🥇","Campeão",c[0],"1"],["🥈","Vice",c[1],"2"],["🥉","3º lugar",c[2],"3"]].map(x=>'<button data-v26pr="'+x[3]+'" class="'+(pr===x[3]?"on":"")+'"><i>'+x[0]+'</i><b>'+x[2]+'</b><small>'+x[1]+'</small></button>').join("")+'</div>'+
+  return filtrosHTML()+'<div class="v26-med">'+[["🥇","Campeão",c[0],"1"],["🥈","Vice",c[1],"2"],["🥉","3º lugar",c[2],"3"]].map(x=>'<button data-v26pr="'+x[3]+'" class="m'+x[3]+(pr===x[3]?" on":"")+'"><i>'+x[0]+'</i><b>'+x[2]+'</b><small>'+x[1]+'</small></button>').join("")+'</div>'+
     '<div class="v26-prt">'+[["todos","Todos"],["1","1º"],["2","2º"],["3","3º"],["du","Day Use"]].map(x=>'<button data-v26pr="'+x[0]+'" class="'+(pr===x[0]?"on":"")+'">'+x[1]+'</button>').join("")+'</div>'+
     '<div class="card"><div class="v26-tl">'+(lst.length?lst.map(linhaT).join(""):'<p class="note">Nenhum resultado aqui ainda.</p>')+'</div></div><p class="note v26-leg2">Toque num torneio para ver a classificação com a sua linha marcada. Day Use (verde-petróleo) é resenha: entra nas vitórias, mas não dá troféu.</p>'}
 function agrupa(L,key,lab){const m={};L.forEach(x=>{const k=key(x);if(!k)return;const o=m[k]||(m[k]={k,n:lab(x),tor:0,v:0,j:0,tit:0});o.tor++;o.v+=x.v;o.j+=x.j;if(!x.du&&x.pos===1)o.tit++});return Object.values(m).map(o=>Object.assign(o,{ap:o.j?Math.round(o.v/o.j*100):0}))}
@@ -9480,6 +9518,266 @@ try{cardModo()}catch(e){}try{cardTut()}catch(e){}try{termosFim();ligaObsW()}catc
 const _rAll=renderAll;renderAll=function(){const r=_rAll.apply(this,arguments);try{cardModo();cardTut();cardCarHome();termosFim();ligaObsW()}catch(e){}return r};
 window.__s8V26={devInfo,abrirGuia,erroNome,erroEmail,erroTel,modoJogador,modoOrganizador,abrirCarreira,carregar,CAR};
 })();
+
+// ================= V10.27 · Configurações organizada em seções + conta com convites =================
+(function(){
+const WSx=(window.__nv&&window.__nv.WS)||null;
+const ICv={
+  rec:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5 12 13l8-5.5"/><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M15 17.5h5M17.5 15v5"/></svg>',
+  inv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.6"/><path d="M2.5 20c.9-3.6 3.5-5.6 6.5-5.6s5.6 2 6.5 5.6"/><path d="M18.5 8v6M15.5 11h6"/></svg>',
+  tv:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/><circle cx="12" cy="11" r="2.2" fill="currentColor"/></svg>'};
+const SEC=[
+  ["conta","Minha conta",["acctCard"]],
+  ["conv","Convites e acessos",["eqCard","wsCard"]],
+  ["plano","Plano e nuvem",["v27Plano","v12Plano","nvCard"]],
+  ["torneio","Torneio aberto",[".needT"]],
+  ["dados","Dados e backup",["protCard","consentRev"]],
+  ["ajuda","Ajuda",["contactCard","installCard","v26TutIns","learnCard","v11TutCard","demoCard"]]];
+function sec(k,t){let h=document.getElementById("v27s-"+k);if(!h){h=document.createElement("div");h.id="v27s-"+k;h.className="v27-sec";h.innerHTML='<span>'+t+'</span>'}return h}
+function titulo(){const m=$("v-more");if(!m||WSx)return;const tt=$("moreTitle");if(!tt)return;const w=tt.parentElement;if(!w||w.querySelector("#v27Rec"))return;w.classList.add("v27-top");
+  const b=document.createElement("button");b.id="v27Rec";b.className="v27-rec";b.innerHTML=ICv.rec+'<span>Recebi um<br>convite</span>';b.onclick=()=>window.__s8Convite&&window.__s8Convite(LS.get("s8-convite")||"");w.appendChild(b)}
+function contaBox(){const c=$("acctCard");if(!c||WSx)return;if(!c.querySelector(".v27-conv")){const t=c.querySelector(".acct-top");const d=document.createElement("div");d.className="v27-conv";
+    d.innerHTML='<span class="v27-cl">Convites</span>'+
+      '<button class="v27-ct r" data-v27c="rec"><i>'+ICv.rec+'</i><b>Recebi um convite</b><small>Código de outra arena ou torneio. Entra na mesma conta, sem cadastro novo.</small></button>'+
+      '<button class="v27-ct n" data-v27c="inv"><i>'+ICv.inv+'</i><b>Quero convidar</b><small>Atletas e mesários do seu grupo, com o que cada um pode fazer.</small></button>'+
+      '<button class="v27-ct t" data-v27c="tv"><i>'+ICv.tv+'</i><b>Liberar acesso · torcida e TV</b><small>Um link para a torcida e a TV acompanharem o placar ao vivo.</small></button>';
+    const rows=c.querySelectorAll(".row2");if(rows[0])rows[0].before(d);else c.appendChild(d);
+    const ml=document.createElement("span");ml.className="v27-cl";ml.textContent="Perfil e segurança";d.after(ml)}
+  // seletor Jogador | Organizador dentro da conta
+  const mc=$("v26ModoCard");if(mc&&!c.querySelector(".v26-seg")){const seg=mc.querySelector(".v26-seg");const btn=mc.querySelector("[data-v26car]");const top=c.querySelector(".acct-top");
+    if(seg&&top){const w=document.createElement("div");w.className="v27-modo";w.innerHTML='<span class="v27-cl">Como você usa o app</span>';w.appendChild(seg);if(btn){btn.className="linkbtn v27-carl";btn.textContent="Minha carreira de jogador ›";w.appendChild(btn)}top.after(w);mc.hidden=true}}
+  const n=$("acNote");const a=acct();if(n&&a){let em="";try{em=(window.__nv.ses()||{}).email||""}catch(e){}n.textContent=em?"Conta online ("+em+"): abra em qualquer celular com o mesmo e-mail e senha. Seus torneios ficam na nuvem e neste aparelho.":"Conta guardada neste aparelho desde "+new Date(a.created).toLocaleDateString("pt-BR")+". Ligue a nuvem em Plano e nuvem para abrir em qualquer celular."}}
+function organiza(){const m=$("v-more");if(!m||WSx)return;
+  const r2=m.querySelector(":scope > .row2");if(r2&&/Jogos/.test(r2.textContent)&&/Atletas/.test(r2.textContent))r2.classList.add("v27-off");
+  // QR antigo do torneio (local, ninguém escaneia): sai de Configurações
+  m.querySelectorAll(":scope > .needT").forEach(x=>{if(x.querySelector(".qrbox"))x.classList.add("v27-off")});
+  const join=$("s8aJoin");const titleW=($("moreTitle")||{}).parentElement;if(join&&titleW&&titleW.parentElement===m)titleW.after(join);
+  let after=join&&join.parentElement===m?join:titleW;
+  SEC.forEach(([k,t,ids])=>{const els=[];ids.forEach(id=>{if(id[0]===".")m.querySelectorAll(":scope > "+id).forEach(x=>{if(!x.classList.contains("v27-off"))els.push(x)});else{const e=$(id);if(e&&e.parentElement===m)els.push(e)}});
+    const vis=els.filter(e=>!e.hidden&&getComputedStyle(e).display!=="none");const h=sec(k,t);
+    if(!vis.length){h.hidden=true}else h.hidden=false;
+    if(after)after.after(h);else m.prepend(h);after=h;els.forEach(e=>{after.after(e);after=e})});
+  const foot=m.querySelector(":scope > .s8a-foot"),ter=$("v26Termos");if(foot)m.appendChild(foot);if(ter)m.appendChild(ter)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v27c]");if(!b)return;e.preventDefault();const k=b.dataset.v27c;
+  if(k==="rec")return window.__s8Convite&&window.__s8Convite(LS.get("s8-convite")||"");
+  if(k==="inv"){const c=$("eqCard");if(c&&!c.hidden){c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.add("v27-pisca");setTimeout(()=>c.classList.remove("v27-pisca"),1600)}else toast("Ligue a nuvem em Plano e nuvem para convidar atletas e mesários.");return}
+  if(k==="tv"){const t=st.ts.find(x=>x.id===st.cur&&!x.closed)||st.ts.find(x=>!x.closed);if(!t)return toast("Abra um torneio primeiro: o link da torcida é de cada dia de torneio.");st.cur=t.id;try{save()}catch(_){}go("v-games");setTimeout(()=>{const v=$("tvBtn");if(v)v.click()},350)}});
+function tudo(){try{titulo();contaBox();organiza()}catch(e){console.warn("v27cfg",e)}}
+tudo();const _rA27=renderAll;renderAll=function(){const r=_rA27.apply(this,arguments);tudo();return r};
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[data-go="v-more"]'))setTimeout(tudo,60)});
+setTimeout(tudo,1500);setTimeout(tudo,5000);
+window.__s8OrgCfg=tudo;
+})();
+
+// ================= V10.27 · telas de fora do app: visual atual, convite em destaque, textos novos =================
+{const NV27=window.__nv||{};
+ const ICr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 14h3"/><path d="M16 13.5l1.5 1.5 3-3"/></svg>';
+ // guarda o código do link na hora (não se perde no login, no confirmar e-mail ou ao fechar o app)
+ {const m=/^#convite=([^&]+)/i.exec(location.hash||"");if(m){const c=decodeURIComponent(m[1]).trim().toUpperCase();if(/^(AT|MS)-/.test(c))LS.set("s8-convite",c)}}
+ const TK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M9 11l2 2 4-4"/></svg>';
+ const codPend=()=>{const c=String(LS.get("s8-convite")||"");return /^(AT|MS)-/.test(c)?c:""};
+ function decora(){const card=document.querySelector("#auth .auth-card");if(!card)return;const a=acct(),cod=codPend();
+   // botão grande "Recebi um convite"
+   const rb=$("auConvite");if(rb&&!rb.classList.contains("v27-rcv")){rb.className="v27-rcv";rb.innerHTML='<span class="ic">'+ICr+'</span><span><b>Recebi um convite</b><small>Link do WhatsApp ou código AT / MS</small></span><span class="go">›</span>';
+     const ou=document.createElement("div");ou.className="v27-ou";ou.id="v27Ou";ou.textContent="ou";rb.before(ou)}
+   if(rb&&$("v27Ou")&&!rb.dataset.v27pos){const pv=card.querySelector(".au-priv");if(pv){pv.before($("v27Ou"),rb);rb.dataset.v27pos="1"}}
+   // faixa do convite no topo
+   let tk=$("v27AuTk");if(cod){if(!tk){tk=document.createElement("button");tk.id="v27AuTk";tk.type="button";tk.style.cssText="all:unset;display:block;cursor:pointer";const h=card.querySelector(".auth-head");(h||card.firstChild).after(tk);tk.onclick=()=>window.__s8Convite&&window.__s8Convite(cod)}
+       const pinta=i=>{tk.innerHTML='<div class="v27-tk"><span class="ic">'+TK+'</span><div><small>Você recebeu um convite</small><b>'+(i&&i.org_nome?esc(i.org_nome):"Convite de "+(/^MS/.test(cod)?"mesário":"atleta"))+'</b><em>'+esc(cod)+' · toque para aceitar ›</em></div></div>'};
+       if(!tk.dataset.c||tk.dataset.c!==cod){tk.dataset.c=cod;pinta(null);if(window.__s8ConviteInfo)window.__s8ConviteInfo(cod).then(i=>{if(i)pinta(i)})}}
+   else if(tk)tk.remove();
+   // textos novos
+   const pv=card.querySelector(".au-priv");if(pv)pv.innerHTML=auMode==="new"?'<span>🔒</span><span>Senha protegida com criptografia. A conta é <b>online</b>: abre em qualquer celular com o mesmo e-mail e senha.</span>':
+     a?'<span>📱</span><span>Esta é a <b>conta deste celular</b>. Recebeu um convite? Toque em <b>Recebi um convite</b>: o app transforma esta conta em online com o mesmo e-mail e senha, sem perder nada.</span>':
+     '<span>🔒</span><span>Senha protegida com criptografia. Com a conta online, seus dados ficam guardados e abrem em qualquer celular.</span>';
+   const fg=$("auForgot");if(fg&&fg.textContent!=="Esqueci a senha")fg.textContent="Esqueci a senha";const bk=$("auBack");if(bk&&bk.textContent!=="Voltar")bk.textContent="Voltar";
+   const semLoc=auMode==="in"&&!a&&!!$("v26Jin");$("auth").classList.toggle("v27-semloc",semLoc);if(semLoc){const sb=$("auSub");if(sb)sb.textContent="Já usa o app em outro celular? Entre com o mesmo e-mail e senha da sua conta online."}
+   if(auMode==="in"&&a){const sb=$("auSub");if(sb)sb.textContent=cod?"Entre com a sua senha. Depois o convite abre sozinho.":"Digite sua senha para abrir o app.";}
+   // cortesia de 45 dias no criar conta
+   const gf=$("v27Gift");if(auMode==="new"){if(!gf){const g=document.createElement("div");g.id="v27Gift";g.className="v27-gift";g.innerHTML='<i>🎁</i><span><b>45 dias grátis</b> com tudo liberado. Depois, R$ 29,90 por mês, preço promocional de lançamento.</span>';const sb=$("auSub");if(sb&&sb.parentElement)sb.parentElement.after(g)}}else if(gf)gf.remove();
+   if(auMode==="forgot"){const n=[...document.querySelectorAll("#auForm .note")].find(x=>/servidor/.test(x.textContent));if(n)n.innerHTML='Este código recupera a <b>conta deste celular</b>. Se a sua conta é <b>online</b>, não precisa dele: entre com o mesmo e-mail e senha em qualquer celular.'}
+   const rs=$("auReset");if(rs)rs.classList.add("v27-lk")}
+ const _rA27=renderAuth;renderAuth=function(){const r=_rA27.apply(this,arguments);try{decora()}catch(e){console.warn(e)}return r};
+ // depois de entrar com a senha deste celular, o convite guardado abre sozinho
+ const _eA27=enterApp;enterApp=function(){const r=_eA27.apply(this,arguments);try{const c=codPend();if(c&&!(NV27.WS))setTimeout(()=>{const m=$("msheet");if(!(m&&m.classList.contains("on"))&&window.__s8Convite)window.__s8Convite(c)},900)}catch(e){}return r};
+ setTimeout(()=>{try{decora()}catch(e){}},50);setTimeout(()=>{try{decora()}catch(e){}},1200)}
+
+// ================= V10.27 · plano por pessoa (45 dias, R$ 29,90), cartão premium, aviso dos últimos dias, trava "só o essencial" =================
+{const NVp=window.__nv||{};try{window.__s8ParcOcultos=new Set((localStorage.getItem("s8-parc-ocultos")||"").split(",").filter(Boolean))}catch(e){}const DIAS=45,PRECO="R$ 29,90",K="s8-plano27";
+ const WA27='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+ let P27=null;try{P27=JSON.parse(LS.get(K)||"null")}catch(e){}
+ const logN=()=>{try{return !!(NVp.configured&&NVp.configured()&&NVp.ses&&NVp.ses())}catch(e){return false}};
+ const dt=d=>d.toLocaleDateString("pt-BR");const dm=d=>d.toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"});
+ const meuId=()=>(P27&&P27.cod)||window.__s8MeuId||"";
+ async function busca0(){if(!logN())return null;try{const r=await NVp.rpc("s8_meu_plano");P27=Object.assign({fonte:"pessoa",em:Date.now()},r);LS.set(K,JSON.stringify(P27));if(r&&r.cod){window.__s8MeuId=r.cod;LS.set("s8-meu-id",r.cod)}}
+   catch(e){if(/PGRST202|Could not find|42883|does not exist|s8_meu_plano/i.test(String(e&&e.message)))P27={fonte:"sem10"}}
+   try{tudo()}catch(e){}return P27}
+ function mk(ate,plano,ini,local){ate=new Date(ate);const ilim=plano==="ilimitado"||ate.getFullYear()>=9999,teste=plano==="teste"||!plano;const dias=Math.ceil((ate-Date.now())/864e5);
+   let i0=ini?new Date(ini):null;if(!teste||!i0||(ate-i0)/864e5>400){const per=teste?DIAS:30;i0=new Date(+ate-Math.max(per,Math.ceil(Math.max(dias,1)/30)*30)*864e5);if(teste)i0=new Date(+ate-DIAS*864e5)}
+   const pct=Math.max(0,Math.min(1,(Date.now()-i0)/(ate-i0||1)));
+   return {ate,ini:i0,ilim,teste,dias,venc:!ilim&&+ate<=Date.now(),pct,local:!!local}}
+ // estado do plano de quem está usando o app (null = não se aplica)
+ function estado(){if(window.__s8Painel||document.body.classList.contains("painel-on"))return null;
+   if(logN()){if(P27&&P27.fonte==="pessoa"&&P27.plano_ate)return mk(P27.plano_ate,P27.plano,P27.criado_em);
+     try{const i=NVp.info&&NVp.info(),o=i&&i.org;if(o&&o.plano_ate&&!NVp.WS)return mk(o.plano_ate,o.plano,null)}catch(e){}return null}
+   const a=acct();if(!a)return null;let ini=LS.get("s8-plano-local-ini");if(!ini){ini=new Date().toISOString();LS.set("s8-plano-local-ini",ini)}
+   return mk(+new Date(ini)+DIAS*864e5,"teste",ini,true)}
+ window.__s8Plano=()=>estado();
+ // ----- assinar pelo WhatsApp
+ function waAssinar(S){const a=acct()||{},s=logN()?NVp.ses():null;
+   const m="Olá! Quero assinar o *Super 8 Arena Completo* (1 mês, "+PRECO+", preço promocional de lançamento)."+(meuId()?"\n*ID da conta: "+meuId()+"*":"")+(a.name?"\nNome: "+a.name:"")+(s&&s.email?"\nE-mail: "+s.email:"")+(S&&!S.ilim?(S.venc?"\nMeu plano venceu em "+dt(S.ate)+".":"\nMeu plano vence em "+dt(S.ate)+"."):"");
+   window.open("https://wa.me/5511953525141?text="+encodeURIComponent(m),"_blank")}
+ const copia=t=>{try{navigator.clipboard.writeText(t);toast("ID copiado")}catch(e){prompt("Copie:",t)}};
+ const PIX27='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.6 6.3 7.3h1.1c.9 0 1.7.3 2.3 1l2.3 2.3 2.3-2.3c.6-.6 1.4-1 2.3-1h1.1zm-8 8L1.6 12l2.4 2.4h3.4c.5 0 .9-.2 1.3-.5L11 11.6 8.7 9.3a1.8 1.8 0 0 0-1.3-.5zm9.7 0-2.4 2.4 2.4 2.4c.3.3.8.5 1.3.5h3.4l2.4-2.4L20 9.6h-3.4c-.5 0-.9.2-1.3.5zM12 13.4l-2.3 2.3c-.6.6-1.4 1-2.3 1H6.3L12 22.4l5.7-5.7h-1.1c-.9 0-1.7-.4-2.3-1z"/></svg>';
+ const promo='<span class="v27p-promo">🚀 Preço promocional de lançamento</span>';
+ // ----- cartão premium (Configurações › Plano e nuvem)
+ function heroHTML(S,compacto){if(S.ilim)return '<div class="v27p-hero"><span class="v27p-tag ok">♾️ Parceiro · ilimitado</span><div class="h1">Super 8 Arena <em>Completo</em></div><div class="sub">Sua conta não vence. Obrigado pela parceria!</div>'+idHTML()+'</div>';
+   const al=!S.venc&&S.dias<=5;
+   const tag=S.venc?'<span class="v27p-tag off">⛔ Plano vencido</span>':al?'<span class="v27p-tag warn">⏳ Faltam '+S.dias+(S.dias===1?' dia':' dias')+'</span>':S.teste?'<span class="v27p-tag">🎁 Cortesia · '+DIAS+' dias grátis</span>':'<span class="v27p-tag ok">✅ Plano ativo · mensal</span>';
+   const sub=S.venc?"Seus dados estão guardados. Assine para voltar a usar tudo.":S.teste?"Tudo liberado enquanto a cortesia durar.":"Obrigado por apoiar o Super 8 Arena!";
+   const big=S.venc?'':'<div class="v27p-big"><b>'+S.dias+'</b><span>'+(S.teste?(S.dias===1?"dia grátis<br>restante":"dias grátis<br>restantes"):(S.dias===1?"dia até<br>renovar":"dias até<br>renovar"))+'</span></div><div class="v27p-bar'+(S.teste?"":" g")+(al?" r":"")+'"><i style="width:'+Math.round(S.pct*100)+'%"></i></div><div class="v27p-barl"><span>'+(S.teste?"Começou ":"Pago em ")+dm(S.ini)+'</span><span>'+(S.teste?"Termina ":"Vale até ")+dt(S.ate)+'</span></div>';
+   const preco=(S.teste||S.venc||al)?'<div class="v27p-price">'+promo+'<b>'+PRECO+'<small> /mês</small></b><span>'+(S.teste?"depois da cortesia · um plano só para jogar e organizar":"30 dias corridos por pagamento · um plano para tudo")+'</span></div>':'';
+   const cta=S.local?'<button class="cta v27p-cta" data-v27nuvem="1">Ligar a conta online para assinar</button>':
+     (S.venc||al)?'<button class="cta v27p-pay" data-v27pay="1">'+PIX27+'Pagar com Pix · '+PRECO+'</button>':S.teste?'<button class="cta v27p-cta" data-v27pl="1">Assinar agora · '+PRECO+'/mês</button>':'<button class="cta ghost v27p-gh" data-v27pay="1">Renovar com Pix</button>';
+   return '<div class="v27p-hero'+(S.venc?" vc":"")+'">'+tag+'<div class="h1">Super 8 Arena <em>Completo</em></div><div class="sub">'+sub+'</div>'+big+preco+cta+(S.local?'':'<button class="cta ghost v27p-gh" data-v27cod="1">Já tenho um código</button>')+(compacto?'':idHTML())+'</div>'}
+ const idHTML=()=>meuId()?'<div class="v27p-id"><span>ID da conta</span><b>'+esc(meuId())+'</b><button data-v27cpid="1">Copiar</button></div>':'';
+ function cartao(){const nv=$("nvCard");const S=estado();let c=$("v27Plano");
+   if(!S||!nv){if(c)c.remove();return}
+   if(!c){c=document.createElement("div");c.id="v27Plano";c.className="v27p-card"}
+   const an=($("v12Plano")&&$("v12Plano").parentNode===nv.parentNode)?$("v12Plano"):nv;if(c.nextElementSibling!==an&&an.parentNode)an.parentNode.insertBefore(c,an);
+   const h=heroHTML(S)+(S.venc?'':'<div class="card v27p-inc"><h3>O que está incluído</h3><div class="v27p-grid">'+[["🎾","Modo Jogador","grupos, rankings e carreira"],["📋","Modo Organizador","torneios, temporadas, Day Use"],["🏆","Minha carreira","todos os grupos juntos"],["✉️","Convites","atletas, mesários, torcida"],["☁️","Nuvem","qualquer celular, sem perder nada"],["📄","PDFs e imagens","Instagram e WhatsApp"]].map(x=>'<div><i>'+x[0]+'</i><span>'+x[1]+'<small>'+x[2]+'</small></span></div>').join("")+'</div></div>');
+   if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}}
+ // ----- janela: como assinar + como funciona
+ function telaPlano(){const S=estado();if(!S)return toast("Entre na sua conta online para ver o plano.");
+   if(S.local)return toast("Primeiro ligue a conta online em Configurações › Plano e nuvem.");
+   openM('<div class="nv-m v27p-m"><div class="v27p-mh"><span class="eyebrow">Super 8 Arena Completo</span><button class="x" data-mclose="1" aria-label="Fechar">✕</button></div>'+
+     '<h3>Como assinar em 3 passos</h3><div class="v27p-steps">'+
+     '<div class="st"><span class="n">1</span><div><b>Pague com Pix</b><small>QR code ou Pix copia e cola: '+PRECO+' por 30 dias.</small>'+promo+'</div></div>'+
+     '<div class="st"><span class="n">2</span><div><b>Envie o comprovante</b><small>Pelo botão verde do WhatsApp. A mensagem já vai com o seu ID'+(meuId()?' ('+esc(meuId())+')':'')+'.</small></div></div>'+
+     '<div class="st"><span class="n">3</span><div><b>Cole o código que você receber</b><small>Em "Já tenho o código". Libera na hora, em todos os seus aparelhos.</small></div></div></div>'+
+     '<button class="cta v27p-pay" data-v27pay="1">'+PIX27+'Pagar com Pix · '+PRECO+'</button><button class="cta ghost" data-v27cod="1">Já tenho o código</button>'+
+     '<div class="v27p-faq"><h4>Como funciona</h4>'+
+     '<details open><summary>'+DIAS+' dias grátis para todo mundo</summary><p>Toda conta nova, de jogador ou de organizador, começa com '+DIAS+' dias corridos de tudo liberado.</p></details>'+
+     '<details open><summary>Um pagamento cobre tudo</summary><p>'+PRECO+' por mês libera jogar e organizar na mesma conta. Não precisa pagar duas vezes.</p></details>'+
+     '<details open><summary>Cada pagamento vale 30 dias corridos</summary><p>Conta a partir do dia em que o código é liberado. Renove quando quiser: os dias novos somam aos que faltam.</p></details>'+
+     '<details><summary>E se a cortesia ou o plano acabar?</summary><p>Nada é apagado. Fica liberado só o seu resumo e a tela de assinar. Torneios, rankings e carreira continuam guardados e voltam completos assim que você assinar. O torneio que estava rolando no dia pode terminar.</p></details></div></div>')}
+ // ----- janela do código
+ const mascara=v=>{let c=String(v||"").toUpperCase().replace(/[^A-Z0-9]/g,"");if(c&&!/^S(8|$)/.test(c))return String(v||"").toUpperCase().replace(/\s+/g,"");if(c==="S")return "S";if(c.startsWith("S8"))c=c.slice(2);let pre="S8-";if(c.startsWith("ILIM")){pre="S8-ILIM-";c=c.slice(4)}c=c.slice(0,8);return c?pre+(c.length>4?c.slice(0,4)+"-"+c.slice(4):c):(String(v||"").trim()?pre:"")};
+ function telaCodigo(){const S=estado();if(S&&S.local)return toast("Primeiro ligue a conta online em Configurações › Plano e nuvem.");
+   openM('<div class="nv-m v27p-m"><div class="v27p-mh"><span class="eyebrow">Ativar o plano</span><button class="x" data-mclose="1" aria-label="Fechar">✕</button></div><h3>Cole o código que você recebeu</h3>'+
+     '<p class="note">Depois do comprovante, o Super 8 Arena manda um código no seu WhatsApp. Vale para jogar e organizar, em todos os seus aparelhos.</p>'+
+     (meuId()?'<div class="v27p-idd"><span>ID da conta</span><b>'+esc(meuId())+'</b></div>':'')+
+     '<div class="au-form"><label>Código de ativação<input id="v27CodIn" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="S8-XXXX-XXXX"></label></div>'+
+     '<p class="err" id="v27CodErr" style="color:var(--loss);margin:0"></p><button class="cta" id="v27CodOk">Ativar plano</button>'+
+     '<button class="linkbtn" data-v27pay="1">Ainda não paguei: pagar com Pix</button></div>');
+   const i=$("v27CodIn");i.oninput=()=>{const v=mascara(i.value);if(v!==i.value)i.value=v;$("v27CodErr").textContent=""};i.focus();
+   $("v27CodOk").onclick=async()=>{const v=i.value.trim(),b=$("v27CodOk");if(!/^S8-/.test(v))return fieldError("v27CodIn","Confira o código: ele começa com S8-.");b.disabled=true;b.textContent="Ativando…";
+     try{let r;try{r=await NVp.rpc("s8_liberar_conta",{p_codigo:v})}catch(x){if(/PGRST202|Could not find|42883/i.test(String(x&&x.message))&&NVp.org&&NVp.org())r=await NVp.rpc("s8_liberar",{p_org:NVp.org(),p_codigo:v});else throw x}
+       await busca();try{if(NVp.org&&NVp.org()){const m=await NVp.rpc("s8_minha_conta");if(m&&m.org){const inf=NVp.info&&NVp.info();if(inf){inf.org=m.org;localStorage.setItem("s8-nv-info",JSON.stringify(inf))}}}}catch(e){}
+       if(r&&r.alvo==="parceiro"){PARC=r.parceiro||null;closeM();tudo();const pa=PARC&&PARC.ate?new Date(PARC.ate):null;return openM('<div class="nv-m v27p-m"><div class="av-ok"><i>✓</i><b>Pagamento confirmado</b><small>Seu perfil de parceiro está no ar'+(pa?" até "+dt(pa):"")+'. Obrigado pela parceria!</small></div><button class="cta" data-mclose="1">Continuar</button></div>')}
+       const S=estado();closeM();trava();tudo();openM('<div class="nv-m v27p-m"><div class="av-ok"><i>✓</i><b>'+(S&&S.ilim?"Plano ilimitado liberado":"Pagamento confirmado")+'</b><small>'+(S&&!S.ilim?"Tudo liberado até "+dt(S.ate)+". ":"")+'Obrigado por apoiar o Super 8 Arena!</small></div><button class="cta" data-mclose="1">Continuar</button></div>')}
+     catch(x){b.disabled=false;b.textContent="Ativar plano";const m=String(x&&x.message||"");$("v27CodErr").textContent=/codigo_outro_id/.test(m)?"Este código foi feito para outra conta. Confira o ID que você mandou.":/codigo_invalido/.test(m)?"Código não encontrado ou já usado. Confira as letras e os números.":(NVp.amigavel?NVp.amigavel(x):m)}}}
+
+ // ----- Pix: QR estático (BR Code), copia e cola, comprovante pelo WhatsApp
+ const PIX={chave:"brunorizzieri86@gmail.com",nome:"Bruno Rodrigues Rizzieri",cidade:"SAO PAULO"};let PAY27="",PARC=null,PAYV=29.9,PAYA="pessoa";
+ const tlv=(id,v)=>id+String(v.length).padStart(2,"0")+v;
+ function crc16(t){let c=0xFFFF;for(let i=0;i<t.length;i++){c^=t.charCodeAt(i)<<8;for(let j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021)&0xFFFF:(c<<1)&0xFFFF}return c.toString(16).toUpperCase().padStart(4,"0")}
+ const semAc=x=>String(x).normalize("NFD").replace(/[̀-ͯ]/g,"");
+ function brcode(valor,txid){const tx=(String(txid||"").toUpperCase().replace(/[^A-Z0-9]/g,"")||"***").slice(0,25);
+   const p=tlv("00","01")+tlv("26",tlv("00","br.gov.bcb.pix")+tlv("01",PIX.chave))+tlv("52","0000")+tlv("53","986")+tlv("54",Number(valor).toFixed(2))+tlv("58","BR")+tlv("59",semAc(PIX.nome).slice(0,25))+tlv("60",semAc(PIX.cidade).slice(0,15))+tlv("62",tlv("05",tx))+"6304";
+   return p+crc16(p)}
+ window.__s8BrCode=brcode;
+ const reais=v=>"R$ "+Number(v).toFixed(2).replace(".",",");
+ const copiaT=(t,msg)=>{try{navigator.clipboard.writeText(t).then(()=>toast(msg),()=>prompt("Copie:",t))}catch(e){prompt("Copie:",t)}};
+ const TIPOS={professor:"Professor",loja:"Loja",arena:"Arena",destaque:"Destaque",master:"Master"};
+ function desenhaQR(){const q=$("v27Qr");if(!q)return;const f=()=>{if(!$("v27Qr"))return;if(window.QRCode){try{q.innerHTML="";new QRCode(q,{text:PAY27,width:200,height:200,colorDark:"#0d1820",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});return}catch(e){}}q.innerHTML='<div class="v7-qrno">Sem internet para desenhar o QR agora. Use o Pix copia e cola abaixo.</div>'};
+   if(window.QRCode)f();else{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";sc.onload=f;sc.onerror=f;document.head.appendChild(sc)}}
+ function telaPagar(alvo){const S=estado();if(alvo!=="parc"&&S&&S.local)return toast("Primeiro ligue a conta online em Configurações › Plano e nuvem.");
+   if(!meuId())return toast("Entre na sua conta online para pagar.");
+   PAYA=alvo==="parc"?"parc":"pessoa";PAYV=PAYA==="parc"?Number(PARC&&PARC.valor||79.9):29.9;PAY27=brcode(PAYV,meuId());
+   const tit=PAYA==="parc"?"Perfil de parceiro"+(PARC&&PARC.tipo&&TIPOS[PARC.tipo]?" · "+TIPOS[PARC.tipo]:""):"Super 8 Arena Completo";
+   openM('<div class="nv-m v27p-m v27x"><div class="v27p-mh"><span class="eyebrow">Pagar com Pix</span><button class="x" data-mclose="1" aria-label="Fechar">✕</button></div>'+
+     '<div class="v27x-top"><span>'+esc(tit)+'</span><b>'+reais(PAYV)+'</b><small>30 dias corridos'+(PAYA==="parc"?" com o perfil no ar":" · jogar e organizar")+'</small>'+(PAYA==="parc"?'':promo)+'</div>'+
+     '<div class="v27x-qr"><div id="v27Qr"></div><small>Abra o app do seu banco › Pix › Ler QR code</small></div>'+
+     '<div class="v27x-cc"><span class="eyebrow">Pix copia e cola</span><code>'+esc(PAY27)+'</code><button class="cta ghost" data-v27pcp="cc">Copiar código Pix</button></div>'+
+     '<div class="v27x-kv"><div><span>Chave Pix (e-mail)</span><b>'+esc(PIX.chave)+'</b><button data-v27pcp="chave">Copiar</button></div><div><span>Favorecido</span><b>'+esc(PIX.nome)+'</b></div><div><span>ID da conta</span><b>'+esc(meuId())+'</b></div></div>'+
+     '<div class="v27p-steps sm"><div class="st"><span class="n">1</span><div><b>Pague o Pix</b><small>O valor já vem preenchido no QR e no copia e cola.</small></div></div>'+
+     '<div class="st"><span class="n">2</span><div><b>Envie o comprovante</b><small>No botão verde. A mensagem já leva seu nome, ID e valor.</small></div></div>'+
+     '<div class="st"><span class="n">3</span><div><b>Cole o código</b><small>Você recebe um código S8 no WhatsApp. Cole em "Já tenho o código".</small></div></div></div>'+
+     '<button class="cta v27p-wa" data-v27envia="'+PAYA+'">'+WA27+'Enviar comprovante</button><button class="cta ghost" data-v27cod="1">Já tenho o código</button></div>');
+   desenhaQR()}
+ function enviaComp(alvo){const a=acct()||{},s=logN()?NVp.ses():null,d=new Date();const parc=alvo==="parc";
+   const nome=(parc&&PARC&&PARC.nome)||a.name||(s&&s.email)||"";
+   const m="Olá! Paguei o *"+(parc?"perfil de parceiro"+(PARC&&PARC.tipo&&TIPOS[PARC.tipo]?" ("+TIPOS[PARC.tipo]+")":""):"Super 8 Arena Completo")+"*.\n*ID da conta: "+meuId()+"*"+(nome?"\nNome: "+nome:"")+"\nValor: "+reais(parc?PAYV:29.9)+" (30 dias corridos)\nPago em: "+dt(d)+" às "+d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"})+"\nSegue o comprovante 👇";
+   window.open("https://wa.me/5511953525141?text="+encodeURIComponent(m),"_blank")}
+ window.__s8TelaPagar=telaPagar;
+ // ----- painel do parceiro (só aparece para quem tem perfil de parceiro)
+ async function buscaParc(){if(!logN())return null;try{PARC=await NVp.rpc("s8_parceiro_meu")}catch(e){PARC=null}try{cartaoParc()}catch(e){}return PARC}
+ function cartaoParc(){const nv=$("v27Plano")||$("nvCard");let c=$("v27Parc");if(!PARC||!PARC.cod||!nv){if(c)c.remove();return}
+   if(!c){c=document.createElement("div");c.id="v27Parc";c.className="card v27pc"}if(c.nextElementSibling!==nv)nv.parentNode.insertBefore(c,nv);
+   const ate=new Date(PARC.ate),dias=Math.ceil((ate-Date.now())/864e5),ar=dias>0,cort=PARC.criado_em&&(ate-new Date(PARC.criado_em))/864e5<=46;
+   const tag=!ar?'<span class="v27p-tag off">🙈 Perfil oculto</span>':dias<=5?'<span class="v27p-tag warn">⏳ No ar por mais '+dias+(dias===1?' dia':' dias')+'</span>':cort?'<span class="v27p-tag">🎁 Cortesia · '+dias+' dias no ar</span>':'<span class="v27p-tag ok">✅ No ar · '+dias+' dias</span>';
+   const h='<span class="eyebrow">Painel do parceiro</span>'+tag+'<h3>'+esc(PARC.nome||"Seu perfil")+'</h3><p class="note">'+(TIPOS[PARC.tipo]||"Parceiro")+' · '+(ar?'aparece para os atletas até '+dt(ate)+'.':'seu perfil saiu dos anúncios em '+dt(ate)+'. Nada foi apagado: volta assim que o pagamento for confirmado.')+'</p>'+
+     '<div class="v27pc-pr"><b>'+reais(PARC.valor||79.9)+'</b><span>por 30 dias corridos</span></div>'+
+     '<button class="cta v27p-pay" data-v27pay="parc">'+PIX27+(ar?'Pagar com Pix':'Pagar e voltar ao ar')+'</button><button class="cta ghost" data-v27cod="1">Já tenho o código</button>';
+   if(c.dataset.h!==h){c.dataset.h=h;c.innerHTML=h}}
+ // ----- parceiro vencido some dos anúncios (parceiros.json com "conta")
+ async function parcOcultos(){try{const cfg=window.S8Ads&&window.S8Ads.config&&window.S8Ads.config();const L=(cfg&&cfg.parceiros)||[];const cods=[...new Set(L.map(x=>x&&x.conta).filter(Boolean).map(x=>String(x).toUpperCase().trim()))];if(!cods.length||!NVp.rpcAnon)return;
+   const r=await NVp.rpcAnon("s8_parceiros_ativos",{p_cods:cods});const set=new Set(cods.filter(c=>{const x=(r||[]).find(y=>y.cod===c);return !x||!x.no_ar}));
+   const novo=[...set].sort().join(",");if(novo===(window.__s8ParcOcultos?[...window.__s8ParcOcultos].sort().join(","):""))return;window.__s8ParcOcultos=set;LS.set("s8-parc-ocultos",novo);window.S8Ads.reload&&window.S8Ads.reload()}catch(e){}}
+ setTimeout(parcOcultos,2500);setInterval(parcOcultos,1800000);
+ window.__s8TelaPlano=telaPlano;window.__s8TelaCodigo=telaCodigo;
+ // os botões antigos do plano (V10.12) abrem as telas novas
+ document.addEventListener("click",e=>{const t=e.target.closest&&e.target.closest("[data-v27pay],[data-v27envia],[data-v27pcp],[data-v12plano],[data-v12cod],[data-v12ass],[data-v27pl],[data-v27cod],[data-v27ass],[data-v27cpid],[data-v27nuvem],#nvWa,#nvCod");if(!t)return;
+   e.stopImmediatePropagation();e.preventDefault();
+   if(t.matches("[data-v27pay]"))return telaPagar(t.dataset.v27pay==="parc"?"parc":"pessoa");
+   if(t.matches("[data-v27envia]"))return enviaComp(t.dataset.v27envia);
+   if(t.matches("[data-v27pcp]"))return copiaT(t.dataset.v27pcp==="chave"?PIX.chave:PAY27,t.dataset.v27pcp==="chave"?"Chave Pix copiada":"Pix copia e cola copiado");
+   if(t.matches("[data-v27cpid]"))return copia(meuId());
+   if(t.matches("[data-v12ass],[data-v27ass],#nvWa"))return waAssinar(estado());
+   if(t.matches("[data-v12cod],[data-v27cod],#nvCod"))return telaCodigo();
+   if(t.matches("[data-v27nuvem]")){closeM();const b=document.createElement("button");b.id="nvLigar";b.hidden=true;document.body.appendChild(b);setTimeout(()=>{b.click();b.remove()},60);return}
+   telaPlano()},true);
+ // ----- aviso dos últimos dias (5 dias ou menos): faixa no Início + janela 1x por dia
+ function aviso(){const S=estado(),h=$("v-home");let d=$("v27Venc");if(!S||S.ilim||S.venc||S.dias>5||!h){if(d)d.remove();return}
+   if(!d){d=document.createElement("button");d.id="v27Venc";d.type="button";d.className="v27p-faixa";d.dataset.v27pl="1";h.insertAdjacentElement("afterbegin",d)}
+   const t='<b>⏳ '+(S.teste?"Sua cortesia":"Seu plano")+' termina '+(S.dias<=0?"hoje":S.dias===1?"amanhã":"em "+S.dias+" dias")+'</b><span>Assine para não parar · '+PRECO+'/mês ›</span>';if(d.dataset.h!==t){d.dataset.h=t;d.innerHTML=t}
+   const k="s8-v27-aviso",hoje=new Date().toISOString().slice(0,10);const au=$("auth");if(LS.get(k)===hoje||(au&&!au.hidden)||$("msheet").classList.contains("on"))return;LS.set(k,hoje);
+   openM('<div class="nv-m v27p-m v27p-sh"><span class="v27p-tag warn lt">⏳ Faltam '+Math.max(S.dias,0)+(S.dias===1?' dia':' dias')+'</span><h3>'+(S.teste?"Sua cortesia":"Seu plano")+' termina em '+dm(S.ate)+'</h3><p class="note">Para continuar jogando, vendo sua carreira e organizando torneios, assine o Super 8 Arena Completo.</p>'+
+     promo+'<div class="v27p-pr"><b>'+PRECO+'</b><span>por mês · um plano para tudo</span></div>'+
+     '<div class="v27p-grid sm"><div><i>🎾</i><span>Jogador</span></div><div><i>📋</i><span>Organizador</span></div><div><i>🏆</i><span>Carreira</span></div><div><i>☁️</i><span>Nuvem</span></div></div>'+
+     (S.local?'<button class="cta" data-v27nuvem="1">Ligar a conta online para assinar</button>':'<button class="cta v27p-pay" data-v27pay="1">'+PIX27+'Pagar com Pix · '+PRECO+'</button><button class="cta ghost" data-v27cod="1">Já tenho um código</button>')+'<button class="linkbtn" data-mclose="1">Lembrar depois</button></div>')}
+ // ----- trava "só o essencial" (opção B): fica o resumo e a assinatura; nada é apagado
+ function torneioDoDia(S){try{if(Date.now()-S.ate>864e5)return false;return (st.ts||[]).some(t=>!t.closed&&!t.demo&&(!t.date||t.date>=new Date(+S.ate-864e5).toISOString().slice(0,10)))}catch(e){return false}}
+ function resumo(){let a=0,g=0,t=0;try{t=(st.ts||[]).filter(x=>!x.demo).length;g=(st.groups||[]).length;(st.groups||[]).forEach(x=>a+=(x.athletes||[]).length)}catch(e){}
+   let car=null;try{const D=window.__s8V26&&window.__s8V26.CAR&&window.__s8V26.CAR.dados;if(D&&D.L&&D.L.length){const L=D.L;car={v:L.reduce((s,x)=>s+(x.v||0),0),tit:L.filter(x=>!x.du&&x.pos===1).length,tor:L.length}}}catch(e){}
+   const kv=car?[[car.v,"vitórias"],[car.tit,car.tit===1?"título":"títulos"],[car.tor,"torneios"]]:[[t,"torneios"],[a,"atletas"],[g,g===1?"grupo":"grupos"]];
+   return '<div class="card v27p-res"><span class="eyebrow">Seu resumo</span><div class="v27p-kv">'+kv.map(x=>'<div><b>'+x[0]+'</b><small>'+x[1]+'</small></div>').join("")+'</div><p class="note">✅ Tudo isso continua guardado. Assinou, volta completo na hora.</p></div>'}
+ function trava(){const S=estado();let T=$("v27Trava");const au=$("auth");
+   const deve=S&&S.venc&&!torneioDoDia(S)&&!(au&&!au.hidden)&&!window.__s8Painel;
+   document.body.classList.toggle("v27-travado",!!deve);
+   if(!deve){if(T)T.remove();return}
+   if(!T){T=document.createElement("div");T.id="v27Trava";document.body.appendChild(T);try{window.__s8V26&&window.__s8V26.carregar&&window.__s8V26.carregar().then(()=>{const r=T.querySelector(".v27p-res");if(r){const w=document.createElement("div");w.innerHTML=resumo();r.replaceWith(w.firstChild)}}).catch(()=>{})}catch(e){}}
+   const a=acct()||{};const h='<div class="v27t-in"><div class="v27t-brand">Super <span>8</span> Arena</div>'+
+     '<div class="v27p-hero vc"><span class="v27p-tag off">⛔ '+(S.teste?"Cortesia encerrada":"Plano vencido")+'</span><div class="h1">Assine para liberar o app de novo.</div><div class="sub">'+(S.teste?"Seus "+DIAS+" dias grátis terminaram em ":"Seu plano venceu em ")+dt(S.ate)+'. Nada foi apagado.</div>'+
+     '<div class="v27p-price">'+promo+'<b>'+PRECO+'<small> /mês</small></b><span>30 dias corridos por pagamento · um plano para jogar e organizar</span></div>'+
+     (S.local?'<button class="cta v27p-cta" data-v27nuvem="1">Ligar a conta online para assinar</button>':'<button class="cta v27p-pay" data-v27pay="1">'+PIX27+'Pagar com Pix · '+PRECO+'</button><button class="cta ghost v27p-gh" data-v27cod="1">Já tenho um código</button>')+idHTML()+'</div>'+
+     resumo()+
+     '<div class="card v27p-lk"><span class="eyebrow">Liberado de novo ao assinar</span><p>🔒 Rankings, temporadas e torneios dos grupos</p><p>🔒 Criar torneio, Day Use e lançar placar</p><p>🔒 Convites, PDFs, imagens e WhatsApp</p><p>🔒 Carreira completa, Raio-X e premiações</p><p>🔒 Nuvem entre aparelhos</p></div>'+
+     '<button class="linkbtn v27t-out" data-v27pl="1">Como funciona o plano</button></div>';
+   if(T.dataset.h!==h){T.dataset.h=h;T.innerHTML=h}}
+ function desTrava(){const T=$("v27Trava");if(T)T.remove();document.body.classList.remove("v27-travado")}
+ function faixaFolga(){const S=estado(),h=$("v-home");let d=$("v27Folga");if(!(S&&S.venc&&torneioDoDia(S))||!h){if(d)d.remove();return}
+   if(!d){d=document.createElement("button");d.id="v27Folga";d.type="button";d.className="v27p-faixa vc";d.dataset.v27pl="1";h.insertAdjacentElement("afterbegin",d)}
+   d.innerHTML='<b>⛔ '+(S.teste?"Sua cortesia":"Seu plano")+' venceu</b><span>Pode terminar o torneio de hoje. Depois, só com o plano ›</span>'}
+ function tudo(){try{cartao()}catch(e){console.warn(e)}try{cartaoParc()}catch(e){}try{aviso()}catch(e){}try{faixaFolga()}catch(e){}try{trava()}catch(e){}}
+ window.__s8PlanoAtualiza=()=>busca();
+ async function busca(){const r=await busca0();buscaParc();return r}
+ const _ra27=renderAll;renderAll=function(){const r=_ra27.apply(this,arguments);try{tudo()}catch(e){}return r};
+ const _ea27=enterApp;enterApp=function(){const r=_ea27.apply(this,arguments);setTimeout(()=>{busca().then(tudo)},400);return r};
+ {const mv=$("v-more");if(mv)new MutationObserver(()=>{const c=$("nvCard"),p=$("v27Plano");if(!c)return;const an=($("v12Plano")&&$("v12Plano").parentNode===c.parentNode)?$("v12Plano"):c;if(!p||p.nextElementSibling!==an)try{cartao()}catch(e){}}).observe(mv,{childList:true,subtree:true})}
+ setTimeout(()=>{busca();tudo()},1600);setInterval(()=>{try{tudo()}catch(e){}},30000);setInterval(busca,600000);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){busca()}})}
 
 })();
 </script>
@@ -9756,11 +10054,11 @@ function start(){
   document.querySelectorAll("main .view").forEach(function(s){mo.observe(s,{attributes:true,attributeFilter:["class"]})});
 }
 function norm(j){if(!j||typeof j!=="object")return DEF;var o={whatsapp_captacao:j.whatsapp_captacao||DEF.whatsapp_captacao,selo:j.selo||DEF.selo,parceiros:Array.isArray(j.parceiros)?j.parceiros:[]};
-  o.parceiros=o.parceiros.map(function(p){if(!p||typeof p!=="object")return null;var q={};for(var k in p)q[k]=p[k];q.tipo=String(q.tipo||"").toLowerCase().trim();return q}).filter(Boolean);return o}
+  o.parceiros=o.parceiros.map(function(p){if(!p||typeof p!=="object")return null;var q={};for(var k in p)q[k]=p[k];q.tipo=String(q.tipo||"").toLowerCase().trim();try{if(q.conta&&window.__s8ParcOcultos&&window.__s8ParcOcultos.has(String(q.conta).toUpperCase().trim()))q.ativo=false}catch(_){}return q}).filter(Boolean);return o}
 try{var c=localStorage.getItem("s8-parceiros");if(c)CFG=norm(JSON.parse(c))}catch(_){}
 function load(){try{fetch("parceiros.json?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(j){if(!j)return;var n=norm(j);
   var same=JSON.stringify(n)===JSON.stringify(CFG);CFG=n;try{localStorage.setItem("s8-parceiros",JSON.stringify(n))}catch(_){}if(!same)refreshAll()}).catch(function(){})}catch(_){}}
-window.S8Ads={refresh:refreshAll,config:function(){return CFG},open:open};
+window.S8Ads={refresh:refreshAll,config:function(){return CFG},open:open,reload:load};
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){start();load()});else{start();load()}
 })();
 </script>
@@ -10169,6 +10467,248 @@ body.v26-carop,body.v26-jog{overflow:hidden}
 .v26-cvhow .ws-tag{font-size:10px;padding:3px 7px;white-space:nowrap}
 .v26-termos .v26-tl{display:inline!important;width:auto!important}
 .v26-termos .v26-tl{white-space:nowrap}
+</style>
+<style id="v1027">/* V10.27 · Minha carreira: cartões do mesmo tamanho, cores e colocações em destaque */
+:root{--v27-navy:#14233d;--v27-blue:#2f6fe0;--v27-or:#e8590c;--v27-gold:#c8961a;--v27-silver:#8593a6;--v27-bronze:#b06a3b;--v27-green:#178a4c;--v27-teal:#0e5c63}
+/* três cartões iguais */
+.v27-kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch}
+.v27-kpi>div{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;text-align:center;gap:4px;min-width:0;min-height:118px;padding:14px 6px 12px;background:#fff;border:1.5px solid #dde4ee;border-radius:16px;box-shadow:0 4px 12px -8px rgba(20,35,61,.35);overflow:hidden}
+.v27-kpi>div:before{content:"";position:absolute;left:0;right:0;top:0;height:5px}
+.v27-kpi .kv:before{background:var(--v27-navy)}.v27-kpi .ka:before{background:var(--v27-or)}.v27-kpi .kt:before{background:var(--v27-gold)}
+.v27-kpi small{display:block;width:100%;font-size:11.5px;font-weight:800;color:#56637a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:0}
+.v27-kpi b{display:block;font-size:34px;line-height:1;font-weight:900;color:var(--v27-navy);font-variant-numeric:tabular-nums}
+.v27-kpi .ka b{color:var(--v27-or)}
+.v27-kpi span{display:inline-block;max-width:100%;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:auto}
+.v27-kpi span.up{background:#e4f5eb;color:var(--v27-green)}.v27-kpi span.dn{background:#fdecea;color:#b3261e}
+.v27-kpi span.nt{background:#eef2f8;color:#56637a}.v27-kpi span.gd{background:#fbf1d9;color:#8a6410}
+/* lista de torneios */
+.v27-tr{grid-template-columns:52px minmax(0,1fr) 58px!important;gap:10px!important;padding:8px!important;border:1.5px solid #dde4ee!important;border-left-width:1.5px!important;border-radius:14px!important;align-items:stretch!important}
+.v27-tr .dt{justify-content:center;gap:1px;background:var(--v27-navy);border-radius:10px;padding:6px 0}
+.v27-tr .dt b{color:#fff!important;font-size:19px!important;line-height:1}
+.v27-tr .dt small{color:#ff9a4d!important;font-size:10.5px!important;font-weight:900!important;letter-spacing:.06em}
+.v27-tr .dt em{font-style:normal;font-size:9.5px;color:#c9d3e3;font-weight:700}
+.v27-tr.du .dt{background:var(--v27-teal)}
+.v27-tr .i{display:flex;flex-direction:column;justify-content:center;gap:1px}
+.v27-tr .i b{font-size:14.5px!important}
+.v27-tr .i small{color:#56637a!important;font-weight:700}
+.v27-tr .i small.tp{color:#6b7689!important;font-weight:600;white-space:normal!important;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.v27-tr .i small.tp u{text-decoration:none;color:var(--v27-blue);font-weight:800}
+.v27-tr .ps{display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:10px;padding:4px 0;text-align:center}
+.v27-tr .ps b{font-size:19px;font-weight:900;line-height:1.05}
+.v27-tr .ps small{font-size:10.5px;font-weight:800}
+.v27-tr .ps.p1{background:var(--v27-gold)}.v27-tr .ps.p2{background:var(--v27-silver)}.v27-tr .ps.p3{background:var(--v27-bronze)}
+.v27-tr .ps.p1 *,.v27-tr .ps.p2 *,.v27-tr .ps.p3 *{color:#fff}
+.v27-tr .ps.pn{background:#e8eef8}.v27-tr .ps.pn b{color:var(--v27-navy)}.v27-tr .ps.pn small{color:#56637a}
+.v27-tr .ps.du{background:var(--v27-teal)}.v27-tr .ps.du *{color:#fff}.v27-tr .ps.du small{font-size:9px}
+/* premiações */
+.v26-med button{position:relative;overflow:hidden;min-height:104px;justify-content:center;border-width:1.5px!important}
+.v26-med button:before{content:"";position:absolute;left:0;right:0;top:0;height:5px}
+.v26-med .m1:before{background:var(--v27-gold)}.v26-med .m2:before{background:var(--v27-silver)}.v26-med .m3:before{background:var(--v27-bronze)}
+.v26-med .m1 b{color:var(--v27-gold)}.v26-med .m2 b{color:var(--v27-silver)}.v26-med .m3 b{color:var(--v27-bronze)}
+.v26-med button.on{box-shadow:none!important}
+.v26-med .m1.on{background:var(--v27-gold);border-color:var(--v27-gold)}.v26-med .m2.on{background:var(--v27-silver);border-color:var(--v27-silver)}.v26-med .m3.on{background:var(--v27-bronze);border-color:var(--v27-bronze)}
+.v26-med button.on b,.v26-med button.on small{color:#fff!important}
+/* Raio-X */
+.v26-rx{grid-auto-rows:1fr}
+.v26-rx .c{position:relative;overflow:hidden;align-items:flex-start;justify-content:center;gap:2px;padding:14px 12px 12px!important;min-height:84px}
+.v26-rx .c:before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:var(--v27-navy)}
+.v26-rx .c:nth-child(2):before{background:var(--v27-gold)}.v26-rx .c:nth-child(3):before{background:var(--v27-blue)}.v26-rx .c.lj:before{background:var(--v27-or)}
+.v26-rx .c small{color:#56637a!important;letter-spacing:.02em!important}.v26-rx .c b{font-size:19px!important;font-weight:900}
+.v26-rx .c.lj{border-color:#dde4ee!important}.v26-rx .c.lj b{color:var(--v27-or)}
+.v26-tab .h{background:var(--v27-navy);border-radius:10px;border-bottom:0!important;padding:7px 8px!important}
+.v26-tab .h span{color:#fff!important}
+.v26-tab>div:not(.h){padding:8px 8px!important}.v26-tab>div:not(.h):nth-child(odd){background:#f6f8fc}
+.v26-tab>div:not(.h) span:nth-child(4){color:var(--v27-or)!important;font-weight:900!important}
+/* Meus grupos */
+.v26-gr{border-left:5px solid var(--v27-navy)!important}
+.v26-aqui{background:var(--v27-or)!important}
+/* filtros e abas: mais contraste */
+.v26-fsel,.v26-fmais{border-color:#b9c5d8}
+.v26-ctabs{background:#e3e9f2}
+/* V10.27 · Configurações em seções */
+.v27-off{display:none!important}
+.v27-top{display:grid!important;grid-template-columns:1fr auto;align-items:center;gap:4px 10px}
+.v27-top .eyebrow{grid-column:1}.v27-top h2{grid-column:1;margin:0}
+.v27-rec{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:8px;border:0;background:linear-gradient(180deg,#f07a2c,#e8590c);color:#fff;border-radius:14px;padding:9px 12px;font:800 12.5px/1.15 var(--f-body,inherit);text-align:left;cursor:pointer;box-shadow:0 8px 18px -8px rgba(232,89,12,.7)}
+.v27-rec svg{width:24px;height:24px;flex:none}
+.v27-sec{display:flex;align-items:center;gap:10px;margin:14px 4px -2px;font-size:11.5px;font-weight:900;letter-spacing:.12em;text-transform:uppercase;color:#775038}
+.v27-sec:after{content:"";flex:1;height:1.5px;background:#e6dccf}
+.v27-sec[hidden]{display:none}
+#acctCard{border:1.5px solid #14233d;box-shadow:0 10px 26px -16px rgba(20,35,61,.55)}
+.v27-cl{display:block;font-size:10.5px;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:#775038;margin:12px 0 6px}
+.v27-modo .v26-seg{margin:0}.v27-carl{display:block;margin:6px 0 0 auto;font-weight:800}
+.v27-conv{display:flex;flex-direction:column;gap:8px}
+.v27-ct{display:grid;grid-template-columns:44px 1fr;gap:2px 12px;align-items:center;text-align:left;border-radius:16px;padding:12px 14px;cursor:pointer;font:inherit;border:1.5px solid transparent}
+.v27-ct i{grid-row:1/3;width:44px;height:44px;border-radius:12px;display:grid;place-items:center}.v27-ct i svg{width:24px;height:24px}
+.v27-ct b{font-size:15px}.v27-ct small{font-size:12px;line-height:1.3}
+.v27-ct.r{background:linear-gradient(180deg,#f07a2c,#e8590c);color:#fff;box-shadow:0 10px 22px -12px rgba(232,89,12,.8)}.v27-ct.r i{background:rgba(255,255,255,.2)}.v27-ct.r small{color:#ffe6d4}
+.v27-ct.n{background:#14233d;color:#fff}.v27-ct.n i{background:rgba(255,255,255,.12)}.v27-ct.n small{color:#c9d3e3}
+.v27-ct.t{background:#fff;border-color:#0e5c63;color:#0e5c63}.v27-ct.t i{background:#0e5c63;color:#fff}.v27-ct.t small{color:#33555a}
+.v27-pisca{animation:v27p 1.5s}@keyframes v27p{0%,60%{box-shadow:0 0 0 4px #e8590c}100%{box-shadow:none}}
+.v27-carl{background:none!important;border:0!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;color:#e8590c!important;padding:4px 0!important;min-height:0!important;width:auto!important;font-size:13.5px!important}
+#installSteps{display:none!important}#v26TutIns{display:none!important}
+/* ===== V10.27 · telas de fora do app no visual atual (azul-marinho + laranja, cartões premium) ===== */
+#auth.auth{background:linear-gradient(180deg,#0b1526 0,#14233d 210px,#eef2f7 210px,#f3f5f9 100%)!important}
+#auth .auth-in{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
+#auth .auth-card{background:#fff!important;border:1.5px solid #dde4ee!important;border-radius:24px!important;box-shadow:0 22px 44px -26px rgba(11,21,38,.55)!important;gap:14px!important}
+#auth .auth-head{min-height:118px!important;background:radial-gradient(120% 120% at 100% 0%,#2b4a7a 0%,#14233d 58%,#0b1526 100%)!important;border-bottom:3px solid #e8590c;overflow:hidden}
+#auth .auth-head:after{content:"";position:absolute;right:-50px;top:-60px;width:190px;height:190px;border-radius:50%;background:radial-gradient(circle,rgba(255,154,77,.38),transparent 70%);z-index:-1}
+#auth .auth-art{opacity:.42!important;mix-blend-mode:screen;filter:saturate(1.2)}
+#auth .auth-head .brand-name{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.35)!important}
+#auth .auth-head .brand-name span{color:#ff9a4d!important}
+#auth .auth-head .brand-mark{box-shadow:0 6px 16px -6px rgba(0,0,0,.6);border:2px solid rgba(255,255,255,.25)}
+#auth h1{color:#14233d!important;font-weight:900!important;letter-spacing:-.02em}
+#auth #auSub{color:#56637a!important}
+#auth .au-form label{color:#14233d!important;font-weight:800!important;font-size:13.5px!important}
+#auth .au-form input,#msheet .v27-cv input{background:#f6f8fc!important;border:1.5px solid #dde4ee!important;border-radius:14px!important;color:#14233d!important;box-shadow:none!important}
+#auth .au-form input:focus,#msheet .v27-cv input:focus{border-color:#14233d!important;background:#fff!important;box-shadow:0 0 0 3px rgba(20,35,61,.12)!important}
+#auth .seg.two{background:#eef2f7;border:1.5px solid #dde4ee;border-radius:16px;padding:4px}
+#auth .seg.two button{border-radius:12px!important;font-weight:800}
+#auth .seg.two button.on{background:#14233d!important;color:#fff!important;box-shadow:0 6px 14px -8px rgba(11,21,38,.8)!important}
+#auth .keepc{flex-direction:row!important;justify-content:flex-start!important;align-items:center!important;text-align:left!important;font-weight:700;color:#14233d!important}
+#auth .keepc input{width:20px!important;height:20px!important;margin:0!important;accent-color:#14233d}
+#auth .keepc span{text-align:left}
+/* links simples, sem cara de botão */
+#auth .au-links .linkbtn,#auth #v26AuIns,#msheet .v27-cv .linkbtn,#msheet .v27-cv .v26-auins{all:unset;cursor:pointer;font:700 14px var(--f-body);color:#2f6fe0;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;display:inline-block}
+#auth .au-links .linkbtn,#auth #v26AuIns,#msheet .v27-cv .linkbtn,#msheet .v27-cv .v26-auins{box-shadow:none!important;border:0!important;background:none!important;min-height:0!important;letter-spacing:0!important;text-transform:none!important}
+#auth .au-links .linkbtn:after,#auth .au-links .linkbtn:before,#msheet .v27-cv .linkbtn:after,#msheet .v27-cv .linkbtn:before{display:none!important}
+#msheet .v27-cv .linkbtn{margin-right:14px}
+.v27-tk .ic svg{width:24px;height:24px}
+#auth .au-links{justify-content:space-between!important;align-items:center}
+#auth #v26AuIns{display:block;text-align:center;color:#56637a;margin:2px auto 0}
+#auth .au-priv{display:flex;gap:8px;align-items:flex-start;text-align:left!important;background:#f6f8fc;border:1px solid #e3e9f2;border-radius:14px;padding:10px 12px;font-size:12.8px!important;color:#56637a!important;line-height:1.4}
+/* faixa de cortesia no criar conta */
+.v27-gift{display:flex;align-items:center;gap:10px;border-radius:14px;padding:10px 12px;background:linear-gradient(135deg,#14233d,#2b4a7a);color:#fff;font-size:13px;line-height:1.3}
+.v27-gift i{font-style:normal;font-size:20px}.v27-gift b{color:#ffb27a}
+/* botão grande "Recebi um convite" */
+#auth #auConvite.v27-rcv,.v27-rcv{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:44px 1fr 18px;gap:12px;align-items:center;width:100%;padding:12px 14px;border-radius:18px;background:#fff7f0;border:1.5px solid #f3b27a;box-shadow:0 8px 18px -14px rgba(232,89,12,.8)}
+.v27-rcv .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(180deg,#f07a2c,#e8590c);color:#fff}
+.v27-rcv .ic svg{width:22px;height:22px}
+.v27-rcv b{display:block;font:900 16px var(--f-body);color:#14233d}.v27-rcv small{display:block;font:600 12.5px var(--f-body);color:#775038;margin-top:2px}
+.v27-rcv .go{color:#e8590c;font-weight:900;font-size:20px}
+.v27-ou{display:flex;align-items:center;gap:10px;color:#8a95a8;font:800 11px var(--f-body);letter-spacing:.12em;text-transform:uppercase}.v27-ou:before,.v27-ou:after{content:"";flex:1;height:1px;background:#e3e9f2}
+/* faixa "Você recebeu um convite" no topo */
+.v27-tk{position:relative;display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;border-radius:18px;padding:13px 14px;color:#fff;background:linear-gradient(135deg,#a5430a,#e8590c 60%,#f07a2c);box-shadow:0 12px 24px -14px rgba(232,89,12,.9);overflow:hidden}
+.v27-tk:after{content:"";position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:rgba(255,255,255,.12)}
+.v27-tk .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:22px}
+.v27-tk small{display:block;font:900 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;opacity:.9}
+.v27-tk b{display:block;font:900 17px var(--f-body);line-height:1.15;margin-top:2px}
+.v27-tk em{display:inline-block;font-style:normal;font:800 12px var(--f-num);background:rgba(0,0,0,.22);border-radius:999px;padding:3px 9px;margin-top:5px;letter-spacing:.06em}
+/* janela do convite */
+#msheet .v27-cv h3{font-size:22px;color:#14233d;margin:2px 0 0}
+#msheet .v27-cv .note{color:#56637a}
+.v27-cv .au-form label{display:flex;flex-direction:column;gap:5px;font:800 13.5px var(--f-body);color:#14233d}
+.v27-me{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;background:#f6f8fc;border:1.5px solid #dde4ee;border-radius:16px;padding:10px 12px}
+.v27-me .av{width:44px;height:44px;border-radius:50%;background:#14233d;color:#fff;display:grid;place-items:center;font:900 16px var(--f-body)}
+.v27-me b{display:block;font-size:15px;color:#14233d}.v27-me small{display:block;font-size:12.5px;color:#56637a}
+.v27-me .tg{display:inline-block;margin-top:3px;font:900 10px var(--f-body);letter-spacing:.1em;text-transform:uppercase;border-radius:999px;padding:3px 8px;background:#e4f5eb;color:#178a4c}
+.v27-me .tg.loc{background:#fff4e8;color:#a5430a}
+.v27-passos{display:flex;gap:6px;margin:2px 0 4px}.v27-passos span{flex:1;height:5px;border-radius:3px;background:#e3e9f2}.v27-passos span.on{background:#e8590c}
+.v27-dica{font-size:12.5px;color:#56637a;background:#f6f8fc;border-radius:12px;padding:9px 11px;line-height:1.4;margin:0}
+.v27-dica b{color:#14233d}
+#v27Fundo{position:fixed;inset:0;z-index:60;background:radial-gradient(120% 60% at 100% 0%,#2b4a7a 0%,#14233d 55%,#0b1526 100%)}
+#v27Fundo[hidden]{display:none}
+#auth .consent-chk{flex-direction:row!important;align-items:flex-start!important;justify-content:flex-start!important;text-align:left!important;padding:11px 12px!important;gap:10px!important}
+#auth .consent-chk input{margin:2px 0 0!important}#auth .consent-chk span{text-align:left!important}
+#auth #auReset{text-transform:none!important;letter-spacing:0!important;font:800 14px var(--f-body)!important}
+#auth.v27-semloc #auForm>label,#auth.v27-semloc #auForm>.keepc,#auth.v27-semloc #auGo{display:none!important}
+#auth.v27-semloc .v26-jin{border:1.5px solid #dde4ee!important;border-style:solid!important;background:#f6f8fc!important;border-radius:18px!important}
+/* V10.27 · níveis de acesso: letra nítida no selecionado e barrinhas dentro do cartão */
+.v9-perm .v25-lv button,.v9-perm .v25-lv button *{text-shadow:none!important;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;filter:none!important}
+.v9-perm .v25-lv button{overflow:hidden}
+.v9-perm .v25-lv button.on b{color:#fff!important;font-weight:800!important;font-family:var(--f-body)!important;letter-spacing:0!important}
+.v9-perm .v25-lv button.on small{color:#e3eaf3!important;font-weight:500!important;font-family:var(--f-body)!important;letter-spacing:0!important;opacity:1!important}
+.v9-perm .v25-lv button b{font-family:var(--f-body)!important;letter-spacing:0!important}
+.v9-perm .v25-lv button small{font-family:var(--f-body)!important;letter-spacing:0!important}
+.v9-perm .v25-lv .pw{all:unset;display:flex!important;gap:4px!important;margin-top:8px!important;width:100%!important;box-sizing:border-box!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;min-height:0!important}
+.v9-perm .v25-lv .pw i{flex:1;height:5px;border-radius:3px;background:#dfe6ef}
+.v9-perm .v25-lv .pw i.f{background:#14233d}
+.v9-perm .v25-lv button.on .pw i{background:#38506a}.v9-perm .v25-lv button.on .pw i.f{background:#ff8a3d}
+/* ===== V10.27 · plano premium ===== */
+#v12Plano,#v12Venc{display:none!important}
+.v27p-card{display:flex;flex-direction:column;gap:12px}
+.v27p-hero{position:relative;overflow:hidden;border-radius:22px;padding:18px 16px 16px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#2b4a7a 0%,#14233d 55%,#0b1526 100%);box-shadow:0 18px 34px -18px rgba(11,21,38,.8)}
+.v27p-hero.vc{background:radial-gradient(120% 90% at 100% 0%,#5a1d17 0%,#2a1512 55%,#140b0a 100%)}
+.v27p-hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,rgba(255,154,77,.35),transparent 70%);pointer-events:none}
+.v27p-tag{display:inline-flex;align-items:center;gap:6px;font:900 10.5px var(--f-body);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(255,178,122,.16);color:#ffb27a;border:1px solid rgba(255,178,122,.4)}
+.v27p-tag.ok{background:rgba(37,166,90,.18);color:#7fe0a5;border-color:rgba(127,224,165,.45)}.v27p-tag.warn{background:rgba(255,154,77,.2);color:#ffc08f}.v27p-tag.off{background:rgba(255,120,120,.18);color:#ffb0b0;border-color:rgba(255,160,160,.45)}
+.v27p-tag.lt{background:#fff4e8;color:#a5430a;border-color:#f3b27a}
+.v27p-hero .h1{font:900 26px/1.06 var(--f-body);margin:10px 0 3px;letter-spacing:-.01em;color:#fff}.v27p-hero .h1 em{font-style:normal;color:#ff9a4d}
+.v27p-hero .sub{font-size:13.5px;color:#c9d3e3}
+.v27p-big{display:flex;align-items:flex-end;gap:10px;margin:14px 0 6px}.v27p-big b{font:900 52px/.9 var(--f-body)}.v27p-big span{font-size:13px;color:#c9d3e3;font-weight:700;padding-bottom:4px}
+.v27p-bar{height:10px;border-radius:6px;background:rgba(255,255,255,.14);overflow:hidden}.v27p-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#ff9a4d,#e8590c)}
+.v27p-bar.g i{background:linear-gradient(90deg,#5fd48e,#1e8a4c)}.v27p-bar.r i{background:#ff7a7a}
+.v27p-barl{display:flex;justify-content:space-between;font-size:11.5px;color:#aab6c8;font-weight:700;margin-top:6px}
+.v27p-price{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:14px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.v27p-price b{font:900 26px/1.05 var(--f-body);color:#fff;margin-top:4px}.v27p-price b small{font-size:13px;color:#c9d3e3}.v27p-price span{font-size:12px;color:#c9d3e3;font-weight:600}
+.v27p-promo{display:inline-flex;align-items:center;gap:5px;font:900 10.5px var(--f-body);letter-spacing:.08em;text-transform:uppercase;padding:4px 9px;border-radius:999px;background:linear-gradient(90deg,#ffb27a,#e8590c);color:#fff;white-space:nowrap;align-self:flex-start}
+.v27p-hero .cta{width:100%;margin-top:12px}
+.v27p-hero .v27p-gh{background:transparent!important;border:1.5px solid rgba(255,255,255,.35)!important;color:#fff!important;box-shadow:none!important;margin-top:8px!important}
+.v27p-wa,.v27p-hero .v27p-wa{background:#25D366!important;border-color:#25D366!important;color:#fff!important;box-shadow:0 10px 22px -10px rgba(37,211,102,.8)!important}
+.v27p-wa svg{width:20px;height:20px;margin-right:6px;vertical-align:-4px}
+.v27p-id{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;color:#aab6c8;font-weight:700}
+.v27p-id b{flex:1;font:900 15px var(--f-num);letter-spacing:.08em;color:#fff}
+.v27p-id button{all:unset;cursor:pointer;font:800 12px var(--f-body);color:#ffb27a;border:1px solid rgba(255,178,122,.45);border-radius:999px;padding:4px 10px}
+.v27p-inc h3{margin:0 0 10px;font-size:17px}
+.v27p-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.v27p-grid div{display:flex;gap:8px;align-items:flex-start;background:#f6f8fc;border:1px solid #e3e9f2;border-radius:12px;padding:9px 10px;font-size:12.5px;font-weight:800;color:#14233d;line-height:1.25}
+.v27p-grid i{font-style:normal;width:24px;height:24px;flex:none;border-radius:8px;background:#14233d;display:grid;place-items:center;font-size:12px}
+.v27p-grid small{display:block;font-weight:600;color:#6b7689;font-size:11px}
+.v27p-grid.sm{margin:10px 0 2px}
+.v27p-m h3{font-size:21px;color:#14233d;margin:4px 0 10px}
+.v27p-mh{display:flex;justify-content:space-between;align-items:center}.v27p-mh .x{all:unset;cursor:pointer;font-size:18px;color:#56637a;padding:4px 8px}
+.v27p-steps{display:flex;flex-direction:column;gap:12px;margin-bottom:4px}.v27p-steps .st{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start}
+.v27p-steps .n{width:32px;height:32px;border-radius:50%;background:#e8590c;color:#fff;font-weight:900;display:grid;place-items:center}
+.v27p-steps b{display:block;font-size:14.5px;color:#14233d}.v27p-steps small{display:block;font-size:12.5px;color:#56637a;line-height:1.35;margin-bottom:4px}
+.v27p-idd{display:flex;align-items:center;gap:10px;margin-top:6px;border:1.5px dashed #9fb0c8;border-radius:12px;padding:8px 10px;background:#f6f8fc}
+.v27p-idd span{font-size:12px;font-weight:800;color:#56637a}.v27p-idd b{flex:1;font:900 17px var(--f-num);letter-spacing:.08em;color:#14233d}
+.v27p-idd button{all:unset;cursor:pointer;font:800 12.5px var(--f-body);color:#2f6fe0}
+.v27p-faq{margin-top:14px}.v27p-faq h4{margin:0 0 4px;font-size:16px;color:#14233d}
+.v27p-faq summary{font-weight:800;font-size:14px;cursor:pointer;padding:9px 0;border-top:1px solid #eef2f8;list-style:none;color:#14233d}.v27p-faq summary::-webkit-details-marker{display:none}.v27p-faq summary:before{content:"+ ";color:#e8590c;font-weight:900}
+.v27p-faq p{margin:0 0 8px;font-size:13px;color:#56637a;line-height:1.4}
+.v27p-pr{display:flex;align-items:baseline;gap:6px;margin:6px 0 2px}.v27p-pr b{font:900 34px var(--f-body);color:#14233d;white-space:nowrap}.v27p-pr span{font-size:13px;color:#56637a}
+.v27p-faixa{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:2px;width:100%;margin:0 0 12px;padding:11px 14px;border-radius:16px;color:#fff;background:linear-gradient(135deg,#a5430a,#e8590c);box-shadow:0 10px 20px -14px rgba(232,89,12,.9)}
+.v27p-faixa.vc{background:linear-gradient(135deg,#6e1a14,#b3261e)}
+.v27p-faixa b{font:900 15px var(--f-body)}.v27p-faixa span{font-size:12.5px;opacity:.92;font-weight:600}
+/* trava */
+#v27Trava{position:fixed;inset:0;z-index:62;overflow:auto;background:#f3f5f9;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(24px + env(safe-area-inset-bottom,0px))}
+.v27t-in{max-width:480px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.v27t-brand{text-align:center;font:900 24px var(--f-body);color:#14233d;margin:2px 0 2px}.v27t-brand span{color:#e8590c}
+body.v27-travado .nav,body.v27-travado .top{visibility:hidden}
+.v27p-res .v27p-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 8px}.v27p-kv div{background:#f6f8fc;border:1px solid #e3e9f2;border-radius:12px;padding:9px 6px;text-align:center}
+.v27p-kv b{display:block;font:900 22px var(--f-body);color:#14233d}.v27p-kv small{font-size:11px;color:#6b7689;font-weight:700}
+.v27p-lk p{margin:5px 0;font-size:13.5px;font-weight:700;color:#7a2a22}
+.v27t-out{align-self:center}
+/* Seus dados (nuvem) */
+.v27-nvh{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+.v27-nvh .ic{width:52px;height:52px;border-radius:16px;background:#e4f5eb;display:grid;place-items:center;font-size:24px}
+.v27-nvh b{display:block;font-size:17px;color:#14233d}
+.v27-kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:2px}.v27-kv div{background:#f6f8fc;border:1px solid #e3e9f2;border-radius:12px;padding:8px;text-align:center}.v27-kv b{display:block;font:900 20px var(--f-body);color:#14233d}.v27-kv small{font-size:11px;color:#6b7689;font-weight:700}
+.v27-acc{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:12px;background:#f6f8fc;font-size:12.5px;color:#56637a;line-height:1.4}.v27-acc b{color:#14233d}
+.v27-adv summary{font-size:13px;color:#56637a;font-weight:700;cursor:pointer;padding:6px 0}
+.v27-adv[open]{display:flex;flex-direction:column;gap:8px}
+#msheet .cta.v27p-wa,#v27Trava .cta.v27p-wa,.v27p-card .cta.v27p-wa,.cta.v27p-wa{background:#25D366!important;background-image:none!important;border-color:#1fb457!important;color:#fff!important;box-shadow:0 4px 0 #1a9e4b,0 10px 22px -10px rgba(37,211,102,.8)!important}
+/* V10.27 · Pix */
+.cta.v27p-pay,#msheet .cta.v27p-pay,#v27Trava .cta.v27p-pay,.v27p-card .cta.v27p-pay{background:linear-gradient(180deg,#f47a2a,#e8590c)!important;border-color:#c94d0a!important;color:#fff!important;box-shadow:0 4px 0 #b44508,0 10px 22px -10px rgba(232,89,12,.8)!important;white-space:nowrap}
+.v27p-pay svg{width:18px;height:18px;margin-right:6px;vertical-align:-3px}
+.v27x .v27x-top{background:linear-gradient(160deg,#14233d,#1d3a66);color:#fff;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:3px;margin-bottom:12px}
+.v27x .v27x-top span{font-size:12.5px;font-weight:800;color:#c9d6ec;text-transform:uppercase;letter-spacing:.06em}
+.v27x .v27x-top b{font:900 32px var(--f-num);white-space:nowrap}.v27x .v27x-top small{color:#dbe4f3;font-size:12.5px}
+.v27x .v27x-top .v27p-promo{align-self:flex-start;margin-top:6px}
+.v27x-qr{display:flex;flex-direction:column;align-items:center;gap:8px;margin:4px 0 12px}
+#v27Qr{background:#fff;padding:10px;border-radius:14px;border:1.5px solid #dbe2ee;min-width:200px;min-height:200px;display:grid;place-items:center}
+#v27Qr img,#v27Qr canvas{display:block}.v27x-qr small{font-size:12px;color:#56637a;text-align:center}
+.v27x-cc{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.v27x-cc code{display:block;background:#f6f8fc;border:1.5px dashed #9fb0c8;border-radius:12px;padding:9px 10px;font:600 11px/1.35 ui-monospace,Menlo,monospace;color:#14233d;word-break:break-all;max-height:64px;overflow:auto}
+.v27x-kv{display:flex;flex-direction:column;border:1.5px solid #dbe2ee;border-radius:14px;margin-bottom:14px;overflow:hidden}
+.v27x-kv>div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:9px 12px;border-top:1px solid #e8edf5}.v27x-kv>div:first-child{border-top:0}
+.v27x-kv span{grid-column:1;font-size:11.5px;font-weight:800;color:#56637a;text-transform:uppercase;letter-spacing:.04em}
+.v27x-kv b{grid-column:1;font-size:14.5px;color:#14233d;word-break:break-all}
+.v27x-kv button{all:unset;grid-column:2;grid-row:1/3;align-self:center;cursor:pointer;font:800 12.5px var(--f-body);color:#2f6fe0}
+.v27p-steps.sm{margin-bottom:12px}.v27p-steps.sm .n{width:28px;height:28px;font-size:13px}
+.v27pc{display:flex;flex-direction:column;gap:6px;border:1.5px solid #dbe2ee}
+.v27pc .v27p-tag{align-self:flex-start}.v27pc h3{margin:2px 0 0}
+.v27pc-pr{display:flex;align-items:baseline;gap:8px;margin:4px 0}.v27pc-pr b{font:900 24px var(--f-num);color:#14233d;white-space:nowrap}.v27pc-pr span{font-size:12.5px;color:#56637a}
+.v27pc .v27p-tag{background:#eef3fb;color:#1d3a66;border-color:#c9d6ec}.v27pc .v27p-tag.ok{background:#e9f8ef;color:#146c3a;border-color:#9fd8b5}.v27pc .v27p-tag.warn{background:#fff4e8;color:#a5430a;border-color:#f3b27a}.v27pc .v27p-tag.off{background:#fdecec;color:#a51d1d;border-color:#f2b0b0}
 </style>
 </body>
 </html>

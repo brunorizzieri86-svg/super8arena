@@ -1,6 +1,6 @@
 {
   "_leia_me": [
-    "PARCEIROS DO SUPER 8 ARENA (V9.5). Edite este arquivo no GitHub e salve: o app pega a lista nova sozinho.",
+    "PARCEIROS DO SUPER 8 ARENA (V10.27). Edite este arquivo no GitHub e salve: o app pega a lista nova sozinho.",
     "Sem parceiros com \"ativo\": true, o app mostra só os banners de captação (que abrem o seu WhatsApp).",
     "tipo: arena, loja, professor ou marca.",
     "whatsapp: o número DO PARCEIRO, com DDD (ex.: 11999998888). O jogador fala direto com ele.",
@@ -10,6 +10,7 @@
     "oficial: true coloca o parceiro em 'Patrocinadores oficiais' no final das telas (plano Master).",
     "premio: preencha (ex.: Camiseta UV Pro) para a loja aparecer como 'Prêmio do campeão' no Ranking.",
     "ate: data em que o anúncio sai do ar sozinho, no formato AAAA-MM-DD (ex.: 2027-01-31). Opcional.",
+    "conta: o ID da conta do parceiro no app (ex.: S8-AB12C). Com ele, o anúncio sai do ar sozinho quando os dias pagos acabam e volta quando você liberar um código de parceiro no gerador. Opcional.",
     "ativo: true mostra no app; false esconde (os exemplos abaixo estão desligados).",
     "Cuidado com as vírgulas: cada parceiro fica entre { } e há uma vírgula entre um parceiro e o próximo."
   ],
