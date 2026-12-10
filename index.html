@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.10";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.11";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -10656,7 +10656,8 @@ function join(){var tl=function(k,t,s){return'<div class="s8a-tl s8a-tap"'+attr(
   '<div class="s8a-grid">'+tl("arena","Tenho uma arena","Divulgar arena")+tl("loja","Tenho uma loja","Exibir produtos")+tl("marca","Sou uma marca","Patrocinar")+tl("professor","Sou professor","Captar alunos")+'</div></div></div>'}
 
 /* ---------- indicar o aplicativo a um amigo ---------- */
-function shareAppCard(){
+function shareAppCard(){if(window.__s8Indica)return window.__s8Indica.html("home");return shareAppCardV1()}
+function shareAppCardV1(){
   var msg="🎾 Conheça o *Super8 Arena*!\n\nOrganize torneios de beach tennis entre amigos, lance placares e acompanhe rankings e temporadas. Os atletas podem acompanhar seu desempenho online, e a torcida também pode ficar por dentro dos resultados! 🏆\n\nBora levar essa competição para a nossa turma?\nAcesse o aplicativo:\nhttps://super8arena.com.br/";
   var url="https://wa.me/?text="+encodeURIComponent(msg);
   return '<section class="s8-share-app" id="s8ShareApp" aria-labelledby="s8ShareTitle"><div class="s8-share-content"><div class="s8-share-brand"><img src="icons/icon-192.png" alt="" width="48" height="48"><div><b>Super<span>8</span> Arena</b><div class="s8-share-label">Gostou do nosso aplicativo?</div></div></div><h3 id="s8ShareTitle">Jogo bom é com <em>a turma reunida.</em></h3><p>Envie o Super8 Arena para um amigo e transforme o próximo encontro em torneio.</p><div class="s8-share-benefits" aria-label="Recursos do aplicativo"><span>Torneios entre amigos</span><span>Rankings</span><span>Resultados ao vivo</span></div></div><div class="s8-share-action"><a class="s8-share-wa" href="'+url+'" target="_blank" rel="noopener noreferrer">'+IC.wa+'<span>Enviar pelo WhatsApp</span></a><div class="s8-share-note">Um convite seu pode começar o próximo torneio.</div></div></section>';
@@ -11986,6 +11987,205 @@ body.v26-jog #eqCard,body.v26-jog #v9EqPerm,body.ws-atl #bkBanner{display:none!i
 #acctCard.c10-org .c10-id{padding:9px 10px;gap:8px}
 #acctCard.c10-org .c10-id span{font-size:10px}
 #msheet .cta.c10-danger{background:#a3241b!important;background-image:none!important;color:#fff!important;box-shadow:0 4px 0 #6e1712!important}
+</style>
+<style id="s8-indica">.s8-share-wa{background:linear-gradient(180deg,#30d77a,#25D366 45%,#18b15e)}
+.s8i-sm{padding:18px 18px 16px!important;margin-top:18px}
+.s8i-sm .s8-share-brand{margin-bottom:12px;gap:10px}.s8i-sm .s8-share-brand img{width:38px;height:38px;border-radius:11px}
+.s8i-sm .s8-share-brand b{font-size:15px}.s8i-sm .s8-share-label{font-size:11px;margin-top:1px}
+.s8i-sm h3{font-size:23px!important;margin-bottom:8px!important}
+.s8i-sm p{font-size:13.5px!important;margin-bottom:14px!important}
+.s8i-sm .s8-share-wa{min-height:48px;font-size:16px}.s8i-sm .s8-share-note{margin-top:9px}
+#v26J .s8i{margin:18px 0 8px}
+</style>
+<script>/* V10.27.x · Gostou do app? Indique a um amigo. Mesmo cartão de antes, texto novo; menor nas áreas do atleta. Sem SQL. */
+(function(){
+  var LINK="https://super8arena.com.br/";
+  var MSG="🎾 Conhece o *Super 8 Arena*?\n\nÉ o app que eu uso nos torneios de beach tennis: sorteio das duplas, placar na hora e ranking automático. Dá pra acompanhar tudo pelo celular.\n\nMonte o próximo Super 8 da sua turma:\n"+LINK;
+  var WA='<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.29Z"/></svg>';
+  function atleta(){try{var w=JSON.parse(localStorage.getItem("s8-ws")||"null");return !!(w&&w.papel&&w.papel!=="dono")}catch(_){return false}}
+  function html(onde){
+    var sm=onde==="area"||atleta();
+    return '<section class="s8-share-app s8i'+(sm?' s8i-sm':'')+'" id="'+(onde==="area"?"s8iArea":"s8ShareApp")+'" aria-labelledby="s8iT'+onde+'"><div class="s8-share-content">'+
+    '<div class="s8-share-brand"><img src="icons/icon-192.png" alt="" width="48" height="48"><div><b>Super<span>8</span> Arena</b><div class="s8-share-label">Leve o app para a sua turma</div></div></div>'+
+    '<h3 id="s8iT'+onde+'">Gostou do app? <em>Indique a um amigo.</em></h3>'+
+    '<p>Envie o Super 8 Arena para quem joga com você e transforme o próximo encontro em torneio.</p>'+
+    (sm?'':'<div class="s8-share-benefits" aria-label="Recursos do aplicativo"><span>Torneios entre amigos</span><span>Rankings</span><span>Resultados ao vivo</span></div>')+
+    '</div><div class="s8-share-action"><a class="s8-share-wa" data-s8i="wa" href="https://wa.me/?text='+encodeURIComponent(MSG)+'" target="_blank" rel="noopener noreferrer">'+WA+'<span>Enviar pelo WhatsApp</span></a>'+
+    '<div class="s8-share-note">Abre o WhatsApp com o convite pronto. Você escolhe o amigo.</div></div></section>'}
+  window.__s8Indica={html:html,msg:MSG,link:LINK};
+  function poe(){var v=document.getElementById("s8ShareApp");if(v&&!v.classList.contains("s8i")){var d=document.createElement("div");d.innerHTML=html("home");v.replaceWith(d.firstChild)}
+    var J=document.getElementById("v26J");if(J&&!J.hidden&&!document.getElementById("s8iArea")){var s=J.querySelector(".v273-sair");if(s&&s.parentNode){var d2=document.createElement("div");d2.innerHTML=html("area");s.parentNode.insertBefore(d2.firstChild,s)}}}
+  new MutationObserver(function(){poe()}).observe(document.documentElement,{childList:true,subtree:true});poe();
+})();
+</script>
+<script id="v102711js">
+// ================= V10.27.11 · Tutorial do atleta (modo Jogador) =================
+// Primeiro acesso guiado e pulável + Ajuda em Minha conta. Sem SQL. Não mexe em nada do organizador.
+(function(){
+  const LSG=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSS=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+  const VK="s8-jtut-vistos",PK="s8-jtut-1a";
+  const vistos=()=>{try{return JSON.parse(LSG(VK)||"{}")}catch(e){return {}}};
+  const $=id=>document.getElementById(id);
+  const dorme=ms=>new Promise(r=>setTimeout(r,ms));
+  const vis=e=>!!(e&&e.getClientRects().length);
+  const q=s=>{if(typeof s==="function")return s();for(const x of String(s).split("||")){const e=document.querySelector(x.trim());if(vis(e))return e}return null};
+  async function acha(sel,ms){const fim=Date.now()+(ms||1600);while(Date.now()<fim){const e=q(sel);if(e)return e;await dorme(90)}return null}
+  const ehAtleta=()=>{const W=window.__nv&&window.__nv.WS;return !!(W&&W.papel==="atleta")||document.body.classList.contains("ws-atl")};
+  const nomeGrupo=()=>{const W=window.__nv&&window.__nv.WS;return (W&&W.orgNome)||"seu grupo"};
+  const primeiroNome=()=>{const b=document.querySelector(".atl-card .atl-t b,.c10-nome");const n=(b&&b.textContent||"").trim();return n?n.split(" ")[0]:""};
+
+  const IC={
+    play:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5z" fill="currentColor"/></svg>',
+    live:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19V9M9.5 19V5M15 19v-7M20.5 19v-4"/></svg>',
+    car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v4a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 12v4M8.5 20h7M10 16h4"/></svg>',
+    user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1-4 4-6 7.5-6s6.5 2 7.5 6"/></svg>',
+    grp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.4"/><path d="M2.5 20c.9-3.5 3.4-5.4 6.5-5.4s5.6 1.9 6.5 5.4"/><path d="M16 5.3a3.3 3.3 0 0 1 0 6.4M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>',
+    pix:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 9 9-9 9-9-9z"/><path d="m8 12 4-4 4 4-4 4z"/></svg>',
+    chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+    ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'};
+
+  // ---------- telas que o tutorial abre sozinho
+  const fechaTudo=()=>{try{const C=$("v26C");if(C&&!C.hidden){const b=C.querySelector(".v26-back");b?b.click():(C.hidden=true,document.body.classList.remove("v26-carop"))}}catch(e){}
+    try{if(typeof closeM==="function")closeM();else document.querySelectorAll("#msheet [data-mclose]").forEach(x=>x.click())}catch(e){}};
+  const aba=v=>async()=>{fechaTudo();await dorme(120);const b=document.querySelector('.nav [data-go="'+v+'"]');if(b)b.click();scrollTo(0,0)};
+  const TELAS={
+    inicio:aba("v-home"),jogos:aba("v-games"),ranking:aba("v-rank"),temporada:aba("v-season"),torneios:aba("v-tour"),
+    conta:async()=>{fechaTudo();await dorme(150);const b=document.querySelector("[data-wsconta]");if(b)b.click();await acha(".ws-conta,#msheet .nv-m",2200)},
+    car:k=>async()=>{if(!$("v26C")||$("v26C").hidden){fechaTudo();await dorme(120);window.__s8Carreira&&window.__s8Carreira(k)}else{const b=document.querySelector('[data-v26caba="'+k+'"]');b&&b.click()}await acha(".v26-ctabs",3500);await dorme(300)}};
+  const NAV=v=>'.nav [data-go="'+v+'"]';
+
+  // [tela, alvo (|| = alternativas), título, texto, opcional?]
+  const TUTS=[
+   {id:"inicio",ic:IC.play,t:"Primeiros passos",d:"Onde ficam seus jogos, o ranking, a carreira e a sua conta.",p:[
+     ["inicio",null,"Bem-vindo à sua área de atleta","Você entrou pelo convite do grupo. Aqui você acompanha <b>seus jogos, o ranking e o seu desempenho</b>, sem precisar pedir print para ninguém."],
+     ["inicio","#wsBar","Você está no grupo","O selo <b>ATLETA</b> mostra que você entrou como jogador. Ao lado, o nome do grupo que você está vendo agora.",1],
+     ["inicio",".atl-card","Minha área","<b>Meu desempenho</b>: seus números só neste grupo. <b>Editar meu cadastro</b>: nome, foto, WhatsApp e mão. Só você muda o seu.",1],
+     ["inicio","#v26CarHome||.v1279-car||[data-v26car]","Minha carreira","Todos os seus grupos juntos: vitórias, aproveitamento, premiações, melhores duplas, pneus aplicados e tomados e o <b>Raio-X</b>.",1],
+     ["jogos",NAV("v-games"),"Jogos ao vivo","Placar de cada jogo, rodada por rodada. <b>Atualiza sozinho</b> a cada placar lançado na arena."],
+     ["ranking",NAV("v-rank"),"Ranking do torneio","Muda a cada placar. <b>Vitórias contam primeiro</b>; depois vêm os desempates que o organizador escolheu."],
+     ["temporada",NAV("v-season"),"Temporada","A soma dos torneios do grupo, <b>sempre por pontos</b>. Em <b>Exibir</b> você vê Pneu e Saborr, vitórias e a Média S8."],
+     ["torneios",NAV("v-tour"),"Torneios","Todos os torneios do grupo. Os concluídos ficam em azul-marinho, com o campeão."],
+     ["inicio","[data-wsconta]","Minha conta","Seus grupos, convite de outro grupo, plano e Pix, segurança e a troca para Organizador. <b>Este tutorial fica lá, em Ajuda.</b>"]]},
+   {id:"carreira",ic:IC.car,t:"Minha carreira e Raio-X",d:"Pontos, aproveitamento, premiações, duplas e pneus.",p:[
+     ["car:resumo",".v26-ctabs","Quatro abas","<b>Resumo</b>, <b>Premiações</b>, <b>Raio-X</b> e <b>Meus grupos</b>. Tudo junta os grupos em que você joga."],
+     ["car:resumo",".v26-frow","Filtros","Escolha o <b>ano</b> e o <b>tipo</b> de torneio: Super 8, duplas, simples ou Day Use.",1],
+     ["car:resumo",".h79||.v27-kpi||.v26-kpi","Seu rendimento","Vitórias, aproveitamento e pontos do ano. Toque em <b>Ver mais números</b> para saldo e pneus.",1],
+     ["car:premios",'[data-v26caba="premios"]',"Premiações","Títulos, pódios e os destaques que você ganhou: Rei do Pneu, Saborr, Carrasco e mais."],
+     ["car:raiox",'[data-v26caba="raiox"]',"Raio-X","Com quem você mais ganha, contra quem mais perde e os <b>pneus aplicados e tomados</b>. Toque num nome para ver os jogos."],
+     ["car:grupos",'[data-v26caba="grupos"]',"Meus grupos","Cada grupo em que você joga. Você escolhe quais entram na sua carreira."],
+     ["car:grupos",".v26-back","Voltar","Toque em <b>Voltar</b> para sair da carreira. O botão voltar do celular também funciona."]]},
+   {id:"grupos",ic:IC.grp,t:"Grupos, convites e Organizador",d:"Outro grupo, trocar de grupo e virar organizador.",p:[
+     ["conta",".c10-info","Uma conta para todos os grupos","Joga em mais de uma arena? É <b>a mesma conta</b>. Cada grupo que te convida entra na sua lista.",1],
+     ["conta",".c10-agora","Você está vendo agora","Mostra o grupo aberto neste momento.",1],
+     ["conta",'.c10-lst .c10-ln:not([data-c10])||[data-v26jhome]',"Meus grupos","Toque para <b>trocar de grupo</b>. Seus números de cada grupo ficam separados.",1],
+     ["conta",'[data-c10="conv"]||[data-v26codigo]',"Recebi um convite","Recebeu o link de outro grupo? Abra o link ou digite o código aqui. <b>Não precisa de cadastro novo.</b>",1],
+     ["conta",".c10-seg||.v26-seg","Jogador ou Organizador","Quer montar seus próprios torneios? Toque em <b>Organizador</b>. Para voltar, toque em <b>Jogador</b>. Nada se perde.",1]]},
+   {id:"plano",ic:IC.pix,t:"Plano e pagamento",d:"45 dias grátis, depois Pix. Código e o que o plano cobre.",p:[
+     ["conta",".c10-plano","Seu plano","Toda conta começa com <b>45 dias grátis</b>. Aqui você vê quantos dias faltam.",1],
+     ["conta",'[data-c10="pix"]',"Pagar com Pix","Abre o QR e o copia e cola. Pagou, o plano renova. <b>Uma conta só vale para todos os grupos.</b>",1],
+     ["conta",'[data-c10="cod"]',"Já tenho um código","Ganhou um código do organizador ou de um parceiro? Digite aqui.",1],
+     ["conta",'[data-c10="atu"]',"Atualizar agora","O app atualiza sozinho pela nuvem. Se quiser na hora, toque aqui.",1]]}];
+
+  // ---------- motor (mesmo visual do tutorial do organizador)
+  let TU=null;
+  function ui(){let o=$("jtTut");if(o)return o;o=document.createElement("div");o.id="jtTut";o.className="tour v11-tut jt-tut";o.hidden=true;
+    o.innerHTML='<div class="tour-hole" id="jtH"></div><div class="tour-tip" id="jtT"><div class="v11-tthd"><span class="eyebrow" id="jtN"></span><span class="v11-dots" id="jtD"></span></div><b id="jtTit"></b><p id="jtP"></p><div class="tour-btns"><button class="linkbtn dim" id="jtSair">Sair</button><span style="flex:1"></span><button class="linkbtn" id="jtVolta">Voltar</button><button class="cta" id="jtProx">Próximo</button></div></div>';
+    document.body.appendChild(o);
+    $("jtProx").onclick=()=>{if(!TU)return;if(TU.i>=TU.p.length-1)return fim(true);TU.i++;TU.dir=1;mostra()};
+    $("jtVolta").onclick=()=>{if(TU&&TU.i>0){TU.i--;TU.dir=-1;mostra()}};
+    $("jtSair").onclick=()=>fim(false);
+    addEventListener("resize",()=>{if(TU)pos()});return o}
+  async function mostra(){const s=TU.p[TU.i],[tela,sel,tit,txt,opc]=s,n=TU.p.length,my=++TU.v;
+    $("jtN").textContent="Passo "+(TU.i+1)+" de "+n;$("jtD").innerHTML=TU.p.map((_,j)=>'<i class="'+(j===TU.i?"on":j<TU.i?"ok":"")+'"></i>').join("");
+    $("jtTit").textContent=tit;$("jtP").innerHTML=txt;$("jtVolta").style.visibility=TU.i?"visible":"hidden";$("jtProx").textContent=TU.i===n-1?"Entendi":"Próximo";
+    $("jtTut").classList.add("carregando");
+    if(tela!==TU.tela){TU.tela=tela;try{await (TELAS[tela]||TELAS.car(tela.slice(4)))()}catch(e){}await dorme(350)}
+    if(my!==TU.v)return;TU.el=sel?await acha(sel,1500):null;if(my!==TU.v)return;
+    if(sel&&!TU.el&&opc){const j=TU.i+(TU.dir||1);if(j>=0&&j<n){TU.i=j;return mostra()}}
+    if(TU.el&&!TU.el.closest(".nav")&&!TU.el.closest(".ws-bar"))TU.el.scrollIntoView({block:"center"});
+    $("jtTut").classList.remove("carregando");setTimeout(pos,80);setTimeout(pos,420);setTimeout(pos,900)}
+  function pos(){if(!TU)return;const h=$("jtH"),tip=$("jtT"),el=TU.el,pad=6;
+    if(!el){Object.assign(h.style,{left:"50%",top:"50%",width:"0px",height:"0px"});tip.style.top=Math.max(12,(innerHeight-(tip.offsetHeight||180))/2)+"px";tip.classList.add("meio");return}
+    tip.classList.remove("meio");const r=el.getBoundingClientRect();
+    Object.assign(h.style,{left:(r.left-pad)+"px",top:(r.top-pad)+"px",width:(r.width+pad*2)+"px",height:(Math.min(r.height,innerHeight*.5)+pad*2)+"px"});
+    const th=tip.offsetHeight||190,below=Math.min(r.bottom,r.top+innerHeight*.5)+pad+14;tip.style.top=(below+th<innerHeight-10?below:Math.max(10,r.top-pad-14-th))+"px"}
+  function comeca(id){const t=TUTS.find(x=>x.id===id);if(!t)return;fechaBoas();ui().hidden=false;TU={id,p:t.p,i:0,v:0,dir:1,tela:null,el:null};mostra()}
+  function fim(ok){if(!TU)return;const id=TU.id,tela=TU.tela;$("jtTut").hidden=true;TU=null;const V=vistos();V[id]=1;LSS(VK,JSON.stringify(V));LSS(PK,"1");
+    if(tela&&(/^car:/.test(tela)||tela==="conta"))fechaTudo();
+    if(id==="inicio")TELAS.inicio();
+    if(ok&&typeof toast==="function")toast("Pronto! Os tutoriais ficam em Minha conta › Ajuda.")}
+  window.__s8TutAtleta=comeca;window.__s8TutsAtleta=TUTS;
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-jtut]");if(!b)return;e.preventDefault();e.stopPropagation();comeca(b.dataset.jtut)},true);
+
+  // ---------- 1º acesso: boas-vindas (uma vez, pulável, sem empilhar janela)
+  function fechaBoas(){const o=$("jtBoas");if(o)o.remove()}
+  function boas(){if($("jtBoas"))return;const nm=primeiroNome(),n=TUTS[0].p.length;
+    const o=document.createElement("div");o.id="jtBoas";o.className="jt-boas";
+    o.innerHTML='<div class="jt-bx" role="dialog" aria-label="Boas-vindas">'+
+      '<div class="jt-hd"><span class="jt-eb">Primeiro acesso · Atleta</span><b>'+(nm?'Bem-vindo, '+nm+'!':'Bem-vindo!')+'</b><small>Você entrou no grupo <em>'+nomeGrupo().replace(/[<>&]/g,"")+'</em>. Em 1 minuto o app mostra onde fica cada coisa.</small></div>'+
+      '<div class="jt-it"><i>'+IC.live+'</i><span><b>Jogos e ranking ao vivo</b><small>Mudam sozinhos a cada placar.</small></span></div>'+
+      '<div class="jt-it"><i>'+IC.car+'</i><span><b>Minha carreira e Raio-X</b><small>Todos os grupos juntos, premiações e duplas.</small></span></div>'+
+      '<div class="jt-it"><i>'+IC.user+'</i><span><b>Meu cadastro</b><small>Foto, nome e WhatsApp. Só você muda.</small></span></div>'+
+      '<div class="jt-it"><i>'+IC.grp+'</i><span><b>Minha conta</b><small>Grupos, plano de 45 dias grátis e Pix.</small></span></div>'+
+      '<button class="cta jt-go" data-jtut="inicio">Começar o passo a passo</button><p class="jt-leg">'+n+' passos · dá para sair quando quiser</p>'+
+      '<button class="cta ghost jt-nao" id="jtNao">Agora não</button><p class="jt-leg">Fica guardado em Minha conta › Ajuda</p></div>';
+    document.body.appendChild(o);
+    $("jtNao").onclick=()=>{LSS(PK,"1");fechaBoas();typeof toast==="function"&&toast("O tutorial fica em Minha conta › Ajuda.")};
+    o.querySelector(".jt-go").addEventListener("click",()=>LSS(PK,"1"))}
+  const livre=()=>!document.querySelector("#msheet.on,.scrim.on,.sheet.on")&&!vis($("auth"))&&!TU&&!vis($("v11Tut"))&&!vis(document.querySelector("#tour"))&&!($("v26C")&&!$("v26C").hidden)&&!/^#(tv|painel|convite)/i.test(location.hash);
+  let tent=0;(function espera(){if(LSG(PK)||tent++>40)return;if(ehAtleta()&&livre()){setTimeout(()=>{if(ehAtleta()&&livre()&&!LSG(PK))boas();else setTimeout(espera,1500)},900);return}setTimeout(espera,1500)})();
+
+  // ---------- Ajuda em Minha conta (e atalho no cartão Minha área)
+  const linha=t=>{const V=vistos();return '<button type="button" class="c10-ln jt-ln'+(V[t.id]?" ok":"")+'" data-jtut="'+t.id+'"><i>'+t.ic+'</i><span><b>'+t.t+'</b><small>'+t.d+'</small></span><em class="jt-st">'+(V[t.id]?IC.ok+"Visto":t.p.length+" passos")+'</em></button>'};
+  function ajuda(){if(!ehAtleta())return;const m=document.querySelector("#msheet .ws-conta");if(!m||m.querySelector("#jtAj"))return;
+    const d=document.createElement("div");d.id="jtAj";
+    d.innerHTML='<div class="c10-sec"><span>Ajuda · como usar</span></div><p class="jt-aj-n">O app mostra na tela, um passo de cada vez. Menos de 1 minuto cada.</p><div class="c10-lst">'+TUTS.map(linha).join("")+'</div>';
+    const secs=[...m.querySelectorAll(".c10-sec")],seg=secs.find(x=>/segurança/i.test(x.textContent));
+    if(seg)seg.insertAdjacentElement("beforebegin",d);else{const f=m.querySelector(".c10-sair,.c10-fechar,[data-mclose]");f?f.insertAdjacentElement("beforebegin",d):m.appendChild(d)}}
+  function atalho(){if(!ehAtleta())return;const c=document.querySelector(".atl-card");if(!c||$("jtAt"))return;
+    const b=document.createElement("button");b.id="jtAt";b.className="jt-at";b.dataset.jtut="inicio";
+    b.innerHTML='<i>'+IC.play+'</i><span><b>Como usar o app</b><small>Passo a passo de 1 minuto</small></span><em>'+IC.chev+'</em>';c.insertAdjacentElement("afterend",b)}
+  new MutationObserver(()=>{try{ajuda();atalho()}catch(e){}}).observe(document.body,{childList:true,subtree:true});
+  setTimeout(()=>{try{ajuda();atalho()}catch(e){}},800);
+})();
+
+</script>
+<style id="v102711">/* ===== V10.27.11 · tutorial do atleta ===== */
+.jt-boas{position:fixed;inset:0;z-index:110;background:rgba(8,16,28,.62);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
+.jt-bx{width:100%;max-width:440px;background:#fff;border-radius:22px;padding:0 16px 14px;box-shadow:0 24px 50px -16px rgba(0,0,0,.55);overflow:hidden;animation:jtUp .28s ease-out}
+@keyframes jtUp{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.jt-hd{margin:0 -16px 12px;padding:18px 18px 16px;background:linear-gradient(150deg,#14233d,#1f3a5f);color:#fff;border-bottom:4px solid #ff6a1f}
+.jt-eb{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffb27f}
+.jt-hd b{display:block;font-family:var(--f-num);font-size:26px;font-weight:800;margin-top:4px;line-height:1.1}
+.jt-hd small{display:block;font-size:14px;color:#d5e0ec;line-height:1.4;margin-top:6px}
+.jt-hd em{font-style:normal;font-weight:800;color:#fff}
+.jt-it{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px solid #edf1f6}
+.jt-it:last-of-type{border-bottom:0}
+.jt-it i,.jt-at i{flex:0 0 36px;height:36px;border-radius:11px;display:grid;place-items:center;background:#14233d;color:#fff}
+.jt-it i svg,.jt-at i svg{width:19px;height:19px}
+.jt-it span{flex:1;min-width:0}
+.jt-it b{display:block;font-size:14.5px;color:#14233d}
+.jt-it small{display:block;font-size:12.5px;color:#5b6779;line-height:1.3}
+.jt-bx .jt-go{margin-top:12px}
+.jt-bx .jt-nao{margin-top:6px}
+.jt-leg{margin:4px 0 0;text-align:center;font-size:12px;color:#5b6779}
+.jt-at{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 4px;padding:10px 12px;border-radius:16px;border:1.5px solid #e0e6ef;background:#fff;color:#14233d;text-align:left;font:inherit;box-shadow:0 3px 0 #dfe5ee}
+.jt-at:active{transform:translateY(2px);box-shadow:0 1px 0 #dfe5ee}
+.jt-at span{flex:1;min-width:0}.jt-at b{display:block;font-size:15px}.jt-at small{display:block;font-size:12.5px;color:#5b6779}
+.jt-at em{flex:0 0 18px;color:#e0560b}.jt-at em svg{width:18px;height:18px}
+#jtAj .jt-aj-n{margin:0 2px 2px;font-size:12.5px;color:#5b6779;line-height:1.35}
+.jt-ln .jt-st{flex:0 0 auto!important;width:auto!important;display:flex;align-items:center;gap:3px;font-style:normal;font-size:11.5px;font-weight:800;color:#e0560b;white-space:nowrap}
+.jt-ln.ok .jt-st{color:#1c7a45}.jt-ln .jt-st svg{width:14px;height:14px}
+/* sem a Minha conta nova (V10.27.10): as mesmas linhas */
+#jtAj .c10-lst{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+#jtAj .c10-ln{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:16px;border:1.5px solid #e0e6ef;background:#fff;color:#14233d;text-align:left;font:inherit}
+#jtAj .c10-ln i{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#14233d;color:#fff}
+#jtAj .c10-ln i svg{width:20px;height:20px}#jtAj .c10-ln span{flex:1;min-width:0}
+#jtAj .c10-ln b{display:block;font-size:15px}#jtAj .c10-ln small{display:block;font-size:12.5px;color:#5b6779;line-height:1.3}
+#jtAj .c10-sec{margin:20px 2px 8px;display:flex;align-items:center;gap:10px}
+#jtAj .c10-sec span{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#14233d;white-space:nowrap}
+#jtAj .c10-sec:after{content:"";flex:1;height:1px;background:#d6dde8}
+.jt-tut #jtP{font-size:15.5px;line-height:1.45;color:#22343e}
 </style>
 </body>
 </html>
