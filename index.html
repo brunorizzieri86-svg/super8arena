@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.1";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -7166,7 +7166,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       marca("conf","ok");LS.set(NVK.mig,"feito");seq=0;await receber();lastOk=Date.now();LS.set(NVK.last,String(lastOk));
       window.__nvTent9=0;if($("nvEta"))$("nvEta").textContent="Concluído e conferido";if($("nvPct"))$("nvPct").textContent="Pronto: 100%";if($("nvBar"))$("nvBar").style.width="100%";
       const m=$("nvMsg");if(m)m.innerHTML='<b style="color:var(--win,#1d9a5b)">Tudo conferido.</b> '+c.res.ts+' torneios, '+c.jogos+' jogos ('+c.placares+' com placar), '+c.res.ath+' atletas e '+c.res.gr+' grupos estão na nuvem, iguais ao aparelho.';
-      const d=$("nvDesfazer2");if(d){d.outerHTML='<button class="cta" data-mclose="1">Concluir</button><button class="linkbtn dim" id="nvDesfazer">Desfazer e voltar como estava</button>'}
+      const d=$("nvDesfazer2");if(d){d.outerHTML='<button class="cta" data-mclose="1">Concluir</button><button class="linkbtn dim" id="nvDesfazer2">Desfazer e voltar como estava</button>'}
       busy=false;pend=0;setStat("ok","")}
     catch(e){busy=false;const m=$("nvMsg");const off=e.code==="offline";if(m)m.innerHTML=off?'<b>Sem internet.</b> O envio parou em '+(($("nvPct")||{}).textContent||"").replace("Enviando… ","")+' e continua sozinho quando o sinal voltar. Pode fechar esta tela.':esc(e.code==="conf"?e.message:amigavel(e));
       pend=pendentes();setStat(off?"offline":"erro",off?"":amigavel(e));if($("nvEta"))$("nvEta").textContent=off?"Parado: sem internet":"Falhou";
@@ -7443,7 +7443,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       (atl?'<p class="note">'+(M&&M.a?'<b>'+esc(M.a.n)+'</b> · ':'')+'Seu acesso não expira. Você acompanha todos os torneios, rankings e temporadas do grupo.</p>':'<p class="note">Convite do torneio <b>'+esc(WS.tnome||"")+'</b>. Vale até o organizador encerrar o torneio.</p>')+
       '<div class="ws-lst">'+(atl?'<button data-atl="edit">Editar meu cadastro<small>Nome, WhatsApp, mão e foto</small></button><button data-atl="perf">Meu desempenho<small>Resultados, evolução e parceiros</small></button>':'')+
       '<button data-wsatu="1">Atualizar agora<small>Busca o que mudou na nuvem</small></button><button data-wstermo="1">Termo de privacidade<small>O que vai e o que não vai para a nuvem</small></button>'+
-      '<button data-wsvoltar="1">Ir para os meus próprios torneios<small>Este acesso fica salvo. Para voltar: Configurações › Convites e acessos</small></button></div>'+
+      '<button data-wsvoltar="1">Ir para os meus próprios torneios<small>Este acesso fica salvo. Para voltar: Minha conta › Jogador</small></button></div>'+
       '<button class="cta ghost" data-mclose="1" style="margin-top:10px">Fechar</button></div>')}
   window.__s8MinhaConta=minhaConta;
   document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-wsconta],[data-wsatu],[data-wstermo]");if(!b)return;e.preventDefault();
@@ -8492,7 +8492,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
 
   // --- Configurações › Atletas e mesários: botão de permissões padrão
   {const _ce2=cardEquipe;cardEquipe=async function(){const r=await _ce2.apply(this,arguments);try{const c=$("eqCard");if(c&&!c.hidden&&!$("v9EqPerm")&&$("eqAtWa")){const b=document.createElement("button");b.id="v9EqPerm";b.className="v9-pbtn";
-      await permCarrega();const R=permRotulo(PERMS.padrao);b.innerHTML='<span><b>O que os atletas podem fazer</b><small>Permissões padrão e de cada atleta</small></span><em class="v9-tag '+R[0]+'">'+R[1]+'</em>';
+      await permCarrega();if($("v9EqPerm"))return r;const R=permRotulo(PERMS.padrao);b.innerHTML='<span><b>O que os atletas podem fazer</b><small>Permissões padrão e de cada atleta</small></span><em class="v9-tag '+R[0]+'">'+R[1]+'</em>';
       b.onclick=()=>permTela(null,null,()=>{cardEquipe(true)});const l=$("eqAtLista")||$("eqAtWa").closest(".row2");l.insertAdjacentElement("afterend",b)}}catch(e){}return r}}
 
   {const io=document.querySelector("#v-ath .athio")||document.querySelector(".athio");if(io&&!$("v8CvBtn")&&!WS){const b=document.createElement("button");b.id="v8CvBtn";b.className="v8-cvbtn";b.innerHTML=WA_IC+"Convidar atletas para o app";b.onclick=()=>convidarLista();io.insertBefore(b,io.firstChild)}}
@@ -9568,9 +9568,14 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[da
 setTimeout(tudo,1500);setTimeout(tudo,5000);
 window.__s8OrgCfg=tudo;
 })();
+// V10.27.1: "Recebi um convite" só uma vez em Configurações (fica o cartão de Minha conta; sai o botão repetido de Convites e acessos)
+new MutationObserver(()=>{const b=$("eqTenho");if(b&&!b.hidden&&document.querySelector("#v-more .v27-conv [data-v27c=rec]"))b.hidden=true}).observe(document.body,{childList:true,subtree:true});
+// V10.27.1: segurança extra, se duas atualizações chegarem juntas fica só um botão de permissões
+new MutationObserver(()=>{const c=$("eqCard");if(!c)return;const L=c.querySelectorAll("#v9EqPerm");for(let i=1;i<L.length;i++)L[i].remove()}).observe(document.body,{childList:true,subtree:true});
+new MutationObserver(()=>{const b=$("v27Rec");if(b&&!b.hidden&&document.querySelector("#v-more .v27-conv [data-v27c=rec]"))b.hidden=true}).observe(document.body,{childList:true,subtree:true});
 
 // ================= V10.27 · telas de fora do app: visual atual, convite em destaque, textos novos =================
-{const NV27=window.__nv||{};
+(()=>{const NV27=window.__nv||{};
  const ICr='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 14h3"/><path d="M16 13.5l1.5 1.5 3-3"/></svg>';
  // guarda o código do link na hora (não se perde no login, no confirmar e-mail ou ao fechar o app)
  {const m=/^#convite=([^&]+)/i.exec(location.hash||"");if(m){const c=decodeURIComponent(m[1]).trim().toUpperCase();if(/^(AT|MS)-/.test(c))LS.set("s8-convite",c)}}
@@ -9600,10 +9605,10 @@ window.__s8OrgCfg=tudo;
  const _rA27=renderAuth;renderAuth=function(){const r=_rA27.apply(this,arguments);try{decora()}catch(e){console.warn(e)}return r};
  // depois de entrar com a senha deste celular, o convite guardado abre sozinho
  const _eA27=enterApp;enterApp=function(){const r=_eA27.apply(this,arguments);try{const c=codPend();if(c&&!(NV27.WS))setTimeout(()=>{const m=$("msheet");if(!(m&&m.classList.contains("on"))&&window.__s8Convite)window.__s8Convite(c)},900)}catch(e){}return r};
- setTimeout(()=>{try{decora()}catch(e){}},50);setTimeout(()=>{try{decora()}catch(e){}},1200)}
+ setTimeout(()=>{try{decora()}catch(e){}},50);setTimeout(()=>{try{decora()}catch(e){}},1200)})();
 
 // ================= V10.27 · plano por pessoa (45 dias, R$ 29,90), cartão premium, aviso dos últimos dias, trava "só o essencial" =================
-{const NVp=window.__nv||{};try{window.__s8ParcOcultos=new Set((localStorage.getItem("s8-parc-ocultos")||"").split(",").filter(Boolean))}catch(e){}const DIAS=45,PRECO="R$ 29,90",K="s8-plano27";
+(()=>{const NVp=window.__nv||{};try{window.__s8ParcOcultos=new Set((localStorage.getItem("s8-parc-ocultos")||"").split(",").filter(Boolean))}catch(e){}const DIAS=45,PRECO="R$ 29,90",K="s8-plano27";
  const WA27='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
  let P27=null;try{P27=JSON.parse(LS.get(K)||"null")}catch(e){}
  const logN=()=>{try{return !!(NVp.configured&&NVp.configured()&&NVp.ses&&NVp.ses())}catch(e){return false}};
@@ -9777,7 +9782,42 @@ window.__s8OrgCfg=tudo;
  const _ea27=enterApp;enterApp=function(){const r=_ea27.apply(this,arguments);setTimeout(()=>{busca().then(tudo)},400);return r};
  {const mv=$("v-more");if(mv)new MutationObserver(()=>{const c=$("nvCard"),p=$("v27Plano");if(!c)return;const an=($("v12Plano")&&$("v12Plano").parentNode===c.parentNode)?$("v12Plano"):c;if(!p||p.nextElementSibling!==an)try{cartao()}catch(e){}}).observe(mv,{childList:true,subtree:true})}
  setTimeout(()=>{busca();tudo()},1600);setInterval(()=>{try{tudo()}catch(e){}},30000);setInterval(busca,600000);
- document.addEventListener("visibilitychange",()=>{if(!document.hidden){busca()}})}
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden){busca()}})})();
+
+// ================= V10.27.2 · modo Jogador limpo (nada de organizador) + Meu plano para o jogador =================
+(function(){
+const IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18M7 15h4"/></svg>';
+const atl=()=>document.body.classList.contains("ws-atl");
+function planoTxt(){let S=null;try{S=window.__s8Plano&&window.__s8Plano()}catch(e){}
+  if(!S)return "Cortesia, pagamento e código";
+  if(S.ilim)return "Parceiro · ilimitado";
+  if(S.venc)return "Plano vencido · toque para renovar";
+  const d=S.dias+(S.dias===1?" dia":" dias");return S.teste?"Cortesia · faltam "+d:"Plano ativo · faltam "+d}
+function abrePlano(){try{if(window.__s8PlanoAtualiza)window.__s8PlanoAtualiza()}catch(e){}
+  if(window.__s8TelaPlano)return window.__s8TelaPlano();toast("Plano indisponível agora. Tente de novo em instantes.")}
+// 1) grupo vazio no modo Jogador: nada de "monte seu primeiro torneio" nem demonstração
+const T={home:["Ainda não há torneios neste grupo","Quando o organizador criar um torneio, ele aparece aqui, com jogos e ranking ao vivo."],
+  games:["Nenhum jogo ainda","Os jogos aparecem aqui assim que o organizador sortear um torneio."],
+  rank:["Ranking vazio","A classificação aparece aqui assim que o primeiro torneio do grupo começar."]};
+function vazio(){if(!atl())return;[["v-home","home"],["v-games","games"],["v-rank","rank"]].forEach(([v,k])=>{const e=document.querySelector("#"+v+" > .empty-state");if(!e||e.dataset.v10272)return;
+  const h=e.querySelector("h2"),p=e.querySelector(":scope > p");e.dataset.v10272="1";if(h){h.dataset.orig=h.textContent;h.textContent=T[k][0]}if(p){p.dataset.orig=p.textContent;p.textContent=T[k][1]}
+  const ey=e.querySelector(".eyebrow");if(ey)ey.textContent="Modo Jogador"})}
+// 2) Minha conta do jogador (dentro do grupo): Meu plano + caminho de volta certo
+function conta(){const m=document.querySelector("#msheet .ws-conta");if(!m)return;
+  const v=m.querySelector("[data-wsvoltar] small");if(v&&/Convites e acessos/.test(v.textContent))v.textContent="Este acesso fica salvo. Para voltar: Minha conta › Jogador";
+  if(!atl()||m.querySelector("#v10272Pl"))return;const ref=m.querySelector("[data-wsatu]");if(!ref)return;
+  const b=document.createElement("button");b.id="v10272Pl";b.type="button";b.innerHTML="Meu plano<small>"+esc(planoTxt())+"</small>";b.onclick=e=>{e.preventDefault();abrePlano()};ref.before(b)}
+// 3) Minha área (modo Jogador sem grupo aberto): cartão Meu plano
+function area(){const J=document.getElementById("v26J");if(!J||J.hidden||J.querySelector("#v10272Area"))return;const sair=J.querySelector("#v26JSair");if(!sair)return;
+  const c=document.createElement("div");c.className="card v10272-pl";c.id="v10272Area";
+  c.innerHTML='<div class="v10272-row"><i>'+IC+'</i><div><h3>Meu plano</h3><small>'+esc(planoTxt())+'</small></div></div><button class="cta ghost sm" type="button" data-v10272pl="1">Ver meu plano</button>';
+  sair.before(c)}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v10272pl]");if(!b)return;e.preventDefault();abrePlano()});
+function tudo(){try{vazio();conta();area()}catch(e){console.warn("v10272",e)}}
+new MutationObserver(tudo).observe(document.body,{childList:true,subtree:true});
+setTimeout(tudo,800);setTimeout(tudo,3000);
+window.__s8V10272={planoTxt,tudo};
+})();
 
 })();
 </script>
@@ -10547,6 +10587,11 @@ body.v26-carop,body.v26-jog{overflow:hidden}
 .v27-pisca{animation:v27p 1.5s}@keyframes v27p{0%,60%{box-shadow:0 0 0 4px #e8590c}100%{box-shadow:none}}
 .v27-carl{background:none!important;border:0!important;box-shadow:none!important;text-transform:none!important;letter-spacing:0!important;color:#e8590c!important;padding:4px 0!important;min-height:0!important;width:auto!important;font-size:13.5px!important}
 #installSteps{display:none!important}#v26TutIns{display:none!important}
+#v-more:has(.v27-conv [data-v27c=rec]) #eqTenho{display:none!important}
+#v-more:has(.v27-conv [data-v27c=rec]) #v27Rec{display:none!important}
+/* V10.27.1: "Ativar demonstração" no laranja de ação (pedido do Bruno) */
+#demoCard .cta.ghost[data-act="demo"]{background:linear-gradient(180deg,#f47a2a,#e8590c)!important;border:1px solid #c94d0a!important;color:#fff!important;text-shadow:none!important;box-shadow:0 4px 0 #b44508,0 10px 22px -12px rgba(232,89,12,.8)!important}
+#demoCard .cta.ghost[data-act="demo"]:active{transform:translateY(3px);box-shadow:0 1px 0 #b44508!important}
 /* ===== V10.27 · telas de fora do app no visual atual (azul-marinho + laranja, cartões premium) ===== */
 #auth.auth{background:linear-gradient(180deg,#0b1526 0,#14233d 210px,#eef2f7 210px,#f3f5f9 100%)!important}
 #auth .auth-in{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
@@ -10709,6 +10754,19 @@ body.v27-travado .nav,body.v27-travado .top{visibility:hidden}
 .v27pc .v27p-tag{align-self:flex-start}.v27pc h3{margin:2px 0 0}
 .v27pc-pr{display:flex;align-items:baseline;gap:8px;margin:4px 0}.v27pc-pr b{font:900 24px var(--f-num);color:#14233d;white-space:nowrap}.v27pc-pr span{font-size:12.5px;color:#56637a}
 .v27pc .v27p-tag{background:#eef3fb;color:#1d3a66;border-color:#c9d6ec}.v27pc .v27p-tag.ok{background:#e9f8ef;color:#146c3a;border-color:#9fd8b5}.v27pc .v27p-tag.warn{background:#fff4e8;color:#a5430a;border-color:#f3b27a}.v27pc .v27p-tag.off{background:#fdecec;color:#a51d1d;border-color:#f2b0b0}
+/* V10.27.1: botões secundários do cartão do plano em BRANCO com letra azul-marinho (pedido do Bruno) */
+.v27p-hero .cta.v27p-gh,#v27Trava .v27p-hero .cta.v27p-gh,.v27p-card .v27p-hero .cta.v27p-gh{background:#fff!important;background-image:none!important;border:1.5px solid #fff!important;color:#14233d!important;text-shadow:none!important;box-shadow:0 4px 0 #b9c6da,0 10px 22px -12px rgba(0,0,0,.6)!important;margin-top:10px!important;font-weight:800}
+.v27p-hero .cta.v27p-gh:active{transform:translateY(3px);box-shadow:0 1px 0 #b9c6da!important}
+</style>
+<style id="v10272">/* V10.27.2 · modo Jogador limpo */
+body.ws-atl [data-act="demo"],body.ws-atl .es-home .es-steps,body.ws-atl .es-home > .note,body.ws-atl .es-home .row2,
+body.ws-atl #eqCard,body.ws-atl #v9EqPerm,body.ws-atl .v27-conv [data-v27c="inv"],body.ws-atl .v27-conv [data-v27c="tv"],
+body.v26-jog #eqCard,body.v26-jog #v9EqPerm,body.ws-atl #bkBanner{display:none!important}
+.v10272-pl{display:flex;flex-direction:column;gap:10px}
+.v10272-row{display:flex;align-items:center;gap:12px}
+.v10272-row i{flex:0 0 40px;height:40px;border-radius:12px;background:#14233d;color:#fff;display:grid;place-items:center}
+.v10272-row i svg{width:22px;height:22px}
+.v10272-row h3{margin:0}.v10272-row small{color:#5b6779;font-weight:600}
 </style>
 </body>
 </html>
