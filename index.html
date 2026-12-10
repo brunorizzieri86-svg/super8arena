@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.7";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.10";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -4200,13 +4200,31 @@ function pnSeason(tab,g,f){const on=pnF.s||"all";const nP=tab.filter(a=>a.pn>0).
   if($("pnPremS"))$("pnPremS").innerHTML=pnPremHTML("s",{k:on,duo:false,groups:pnGroups(tab,on),where,title:on==="sp"?"Troféu Saborr Pneu da temporada":"Rei do Pneu da temporada",note:"No fim da temporada esta é a lista pronta para a premiação."});
   return tab.filter(a=>a[on]>0)}
 // perfil do atleta
-function pnAth(id,E){const g=curG();const out=[];E.forEach(t=>{const idx=athIdx(t,id);if(idx<0)return;const duo=pnIsDuo(t);
-  pnEvents(t).forEach(e=>{if(!e.team.includes(idx))return;const mate=duo?(t.pids[idx]||[]).filter(x=>x!==id).map(x=>athName(g,x)).join(" / "):e.team.filter(x=>x!==idx).map(x=>t.names[x]).join(" / ");
-    out.push({k:e.k,my:e.my,op:e.op,mate,opp:e.opp.map(x=>t.names[x]).join(" / "),t,where:e.where})})});
+// perfil do atleta: Pneu e Saborr Pneu dos DOIS lados (V10.27.9). lado "deu" = venceu de 7x0/6x0 (pneu) ou 6x1 (Saborr); "tomou" = perdeu assim.
+function pnAth(id,E){const g=curG();const out=[];E.forEach(t=>{const idx=athIdx(t,id);if(idx<0)return;const duo=pnIsDuo(t);const nm=i=>t.names[i];
+  const mate=side=>duo?(t.pids[idx]||[]).filter(x=>x!==id).map(x=>athName(g,x)).join(" / "):side.filter(x=>x!==idx).map(nm).join(" / ");
+  pnEvents(t).forEach(e=>{if(e.team.includes(idx))out.push({lado:"tomou",k:e.k,my:e.my,op:e.op,mate:mate(e.team),opp:e.opp.map(nm).join(" / "),oppN:e.opp.map(nm),t,where:e.where});
+    else if(e.opp.includes(idx))out.push({lado:"deu",k:e.k,my:e.op,op:e.my,mate:mate(e.opp),opp:e.team.map(nm).join(" / "),oppN:e.team.map(nm),t,where:e.where})})});
   return out.sort((a,b)=>(b.t.date||"").localeCompare(a.t.date||""))}
-function pnProfileHTML(id){const L=pnAth(id,etapas());const n=L.filter(x=>x.k==="pn").length,s=L.filter(x=>x.k==="sp").length;
-  return '<div class="pfpn"><div class="pn"><img src="'+PN_PN+'" alt=""><span><b>'+n+'</b><small>'+(n===1?'Pneu':'Pneus')+' · 7x0</small></span></div><div class="sp"><img src="'+PN_SP+'" alt=""><span><b>'+s+'</b><small>Saborr '+(s===1?'Pneu':'Pneus')+' · 6x1</small></span></div></div>'+
-    (L.length?'<p class="note" style="margin:6px 0 0">Já incluídos nas derrotas (V-E-D).</p><div class="pfhist">'+L.slice(0,8).map(x=>'<div class="h"><img src="'+pnImg(x.k)+'" alt=""><span><b>'+x.my+' x '+x.op+'</b> '+(x.mate?'com '+esc(x.mate)+' ':'')+'contra '+esc(x.opp)+'<small>'+esc(x.t.name)+' · '+esc(x.where)+(x.t.date?' · '+fmtDate(x.t.date):'')+'</small></span></div>').join("")+'</div>':'<p class="note" style="margin:6px 0 0">Nenhum pneu tomado neste período.</p>')}
+// troféus da Zona do Pneu ganhos em cada etapa (empate conta para todos os empatados)
+function pnTrofAth(id,E){const r={ca:0,rei:0,sab:0,caT:[],reiT:[],sabT:[]};E.forEach(t=>{const idx=athIdx(t,id);if(idx<0)return;const c={};const o=i=>c[i]||(c[i]={pn:0,sp:0,ap:0});
+  pnEvents(t).forEach(e=>{e.team.forEach(i=>o(i)[e.k]++);if(e.k==="pn")e.opp.forEach(i=>o(i).ap++)});const me=c[idx];if(!me)return;
+  [["ap","ca"],["pn","rei"],["sp","sab"]].forEach(([k,n])=>{const mx=Math.max(0,...Object.values(c).map(x=>x[k]));if(mx>0&&me[k]===mx){r[n]++;r[n+"T"].push(t.name)}})});return r}
+function pnCont(L,lado){const m={};L.filter(x=>x.lado===lado).forEach(x=>{const ns=x.oppN.length===1&&/ \/ /.test(x.oppN[0])?x.oppN[0].split(" / "):x.oppN;ns.forEach(n=>{const o=m[n]||(m[n]={n,pn:0,sp:0});o[x.k]++})});
+  return Object.values(m).sort((a,b)=>b.pn-a.pn||b.sp-a.sp||a.n.localeCompare(b.n))}
+function pnLinha(x){const d=x.lado==="deu";return '<div class="zp-l '+(d?"d":"t")+'"><img src="'+pnImg(x.k)+'" alt=""><span><em>'+(d?(x.k==="sp"?"Aplicou Saborr":"Aplicou pneu"):(x.k==="sp"?"Tomou Saborr":"Tomou pneu"))+'</em><b>'+x.my+' x '+x.op+'</b> '+(x.mate?'com '+esc(x.mate)+' ':'')+'contra '+esc(x.opp)+'<small>'+esc(x.t.name)+' · '+esc(x.where)+(x.t.date?' · '+fmtDate(x.t.date):'')+'</small></span></div>'}
+function pnProfileHTML(id){const E=etapas();const L=pnAth(id,E);const q=(l,k)=>L.filter(x=>x.lado===l&&x.k===k).length;const dP=q("deu","pn"),tP=q("tomou","pn"),dS=q("deu","sp"),tS=q("tomou","sp");
+  const T=pnTrofAth(id,E);const V=pnCont(L,"deu"),C=pnCont(L,"tomou");const sal=dP-tP;const D=L.filter(x=>x.lado==="deu"),Tm=L.filter(x=>x.lado==="tomou");
+  const tr=(n,lab,sub,cls)=>'<div class="zp-tr '+cls+'"><b>'+n+'x</b><span>'+lab+'<small>'+sub+'</small></span></div>';
+  return '<div class="zp"><div class="zp-hd"><img src="'+PN_PN+'" alt=""><div><em>Zona do Pneu</em><b>Aplicou x Tomou</b></div><span class="zp-sal '+(sal>0?"up":sal<0?"dn":"")+'"><small>Saldo de pneus</small>'+(sal>0?"+":"")+sal+'</span></div>'+
+    '<div class="zp-tb"><div class="h"><span></span><span class="d">Aplicou</span><span class="t">Tomou</span></div>'+
+      '<div><span><img src="'+PN_PN+'" alt=""><b>Pneu</b><small>7x0 · duplas 6x0</small></span><span class="d"><b>'+dP+'</b></span><span class="t"><b>'+tP+'</b></span></div>'+
+      '<div><span><img src="'+PN_SP+'" alt=""><b>Saborr Pneu</b><small>6x1</small></span><span class="d"><b>'+dS+'</b></span><span class="t"><b>'+tS+'</b></span></div></div>'+
+    '<div class="zp-trs">'+tr(T.ca,"Carrasco do torneio","quem mais aplicou pneu","ca")+tr(T.rei,"Rei do Pneu","quem mais tomou pneu","rei")+tr(T.sab,"Troféu Saborr","quem mais tomou 6x1","sab")+'</div>'+
+    '<div class="zp-vc"><div><small>Sua maior vítima</small><b>'+(V[0]?esc(V[0].n):"Ninguém ainda")+'</b><i>'+(V[0]?V[0].pn+" pneu"+(V[0].pn===1?"":"s")+" · "+V[0].sp+" Saborr":"você ainda não aplicou")+'</i></div><div class="t"><small>Seu carrasco</small><b>'+(C[0]?esc(C[0].n):"Ninguém")+'</b><i>'+(C[0]?C[0].pn+" pneu"+(C[0].pn===1?"":"s")+" · "+C[0].sp+" Saborr":"você nunca tomou")+'</i></div></div>'+
+    '<div class="zp-sec"><h4><i class="d"></i>Aplicou ('+D.length+')</h4>'+(D.length?D.map(pnLinha).join(""):'<p class="note">Nenhum pneu ou Saborr aplicado neste período.</p>')+'</div>'+
+    '<div class="zp-sec"><h4><i class="t"></i>Tomou ('+Tm.length+')</h4>'+(Tm.length?Tm.map(pnLinha).join(""):'<p class="note">Nenhum pneu ou Saborr tomado neste período.</p>')+'</div>'+
+    '<p class="zp-lg"><b>Aplicou</b>: você venceu de 7x0 (duplas 6x0) ou 6x1. <b>Tomou</b>: você perdeu assim. Já contam como vitória ou derrota normal no V-E-D. <b>Carrasco</b>, <b>Rei do Pneu</b> e <b>Troféu Saborr</b>: quantas etapas você terminou na frente desse quesito (empate conta para todos).</p></div>'}
 // PDF
 function pnPdfIcon(X,k,x,y,h){try{const w=k==="sp"?h*4/3:h*119/128;X.doc.addImage(pnImg(k),"PNG",x,y,w,h)}catch(e){}}
 function pnPdfLegend(X,duo){X.need(24);const d=X.doc;pnPdfIcon(X,"pn",14,X.y-3.5,7);d.setFont("helvetica","bold");d.setFontSize(9.5);d.text("PNEU",26,X.y);d.setFont("helvetica","normal");d.text(pdfTxt("= perdeu de 7 x 0 (nas duplas, 6 x 0). Perder sem fazer nenhum game."),38,X.y);X.y+=8;
@@ -6108,7 +6126,7 @@ function pdfCards(P,items){const doc=P.doc,M=14,W=210,n=4,gap=3,w=(W-2*M-gap*(n-
 function pdfProfile(id){const A=athFull(id);if(!A)return;const g=curG(),per=perLbl(st.season,g,d=>d?d.split("-").reverse().join("/"):"");closeProfile();
   buildPDF("Rendimento_"+A.a.n.replace(/\s+/g,"_")+".pdf",A.a.n,g.name+" · "+per,P=>{
     P.p(A.a.n+" está em "+A.pos+"º no ranking do grupo "+g.name+" ("+per+"), com "+A.a.pts+" pontos em "+A.a.cnt+(A.a.cnt===1?" etapa":" etapas")+".");
-    pdfCards(P,[[A.a.pts,"Pontos"],[A.pos+"º","No ranking"],[A.a.cnt,"Etapas"],[A.a.titles,"Títulos"],[s974F1(s974S8(A.a).s8),"Média por Super 8"],[A.j,"Jogos"],[A.v,"Vitórias"],[A.apr+"%","Aproveitamento"],[(A.sg>0?"+":"")+A.sg,"Saldo de games"],[A.v+"-"+A.e+"-"+A.d,"V-E-D"],[A.j?(A.gf/A.j).toFixed(1):"0","Games feitos/jogo"],[A.j?(A.gc/A.j).toFixed(1):"0","Games sofridos/jogo"],[bestStreak(A),"Seq. de vitórias"]].concat((()=>{const L=pnAth(id,etapas());return [[L.filter(x=>x.k==="pn").length,"Pneus (7x0)"],[L.filter(x=>x.k==="sp").length,"Saborr Pneus (6x1)"]]})()));
+    pdfCards(P,[[A.a.pts,"Pontos"],[A.pos+"º","No ranking"],[A.a.cnt,"Etapas"],[A.a.titles,"Títulos"],[s974F1(s974S8(A.a).s8),"Média por Super 8"],[A.j,"Jogos"],[A.v,"Vitórias"],[A.apr+"%","Aproveitamento"],[(A.sg>0?"+":"")+A.sg,"Saldo de games"],[A.v+"-"+A.e+"-"+A.d,"V-E-D"],[A.j?(A.gf/A.j).toFixed(1):"0","Games feitos/jogo"],[A.j?(A.gc/A.j).toFixed(1):"0","Games sofridos/jogo"],[bestStreak(A),"Seq. de vitórias"]].concat((()=>{const L=pnAth(id,etapas());return (()=>{const T=pnTrofAth(id,etapas());const q=(l,k)=>L.filter(x=>x.lado===l&&x.k===k).length;return [[q("deu","pn"),"Pneus aplicados (7x0)"],[q("tomou","pn"),"Pneus tomados (7x0)"],[q("deu","sp"),"Saborr aplicados (6x1)"],[q("tomou","sp"),"Saborr tomados (6x1)"],[T.ca+"x","Carrasco do torneio"],[T.rei+"x","Rei do Pneu"]]})()})()));
     s97PdfProfile(P,id);if(A.R.length){P.h2("Colocação torneio a torneio");pdfEvo(P,[{R:A.R,rgb:[255,106,31]}]);P.h2("Pontos acumulados na temporada");pdfAcc(P,A.R)}
     {const T=[{h:"#",w:10,r:1},{h:"ATLETA",w:62},{h:"J",w:18,r:1},{h:"V",w:18,r:1},{h:"D",w:18,r:1},{h:"SALDO",w:24,r:1},{h:"APROV.",w:24,r:1}];
      const rw=(o,i)=>[i+1,athName(g,o.id),o.j,o.w,o.l,(o.s>0?"+":"")+o.s,o.ap+"%"];
@@ -7661,7 +7679,7 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
       if(!temAceite)return telaTermo(tipo,async()=>{try{await NV.rpc("s8_aceitar",{p_termo:tipo,p_versao:TERMOS[tipo].v});await usar()}catch(x){toast(NV.amigavel(x))}},tipo==="mesario"?'Código de mesário <b>'+esc(cod)+'</b>. Falta só aceitar o termo, uma única vez.':'Código de atleta <b>'+esc(cod)+'</b>. Falta só aceitar o termo, uma única vez.');
       await usar()}
     catch(e){volta();if($("cvErr"))$("cvErr").textContent=e.code||/sem_|_/.test(e.message)?NV.amigavel(e):e.message}}
-  async function usarCodigo(cod,tel){let r;try{r=await NV.rpc("s8_usar_codigo",{p_codigo:cod,p_tel:tel||null})}catch(x){if(/codigo_invalido|codigo_da_propria/.test(String(x&&x.message)))LS.set("s8-convite","");throw x}LS.set("s8-convite","");
+  async function usarCodigo(cod,tel){let r;try{r=await NV.rpc("s8_usar_codigo",{p_codigo:cod,p_tel:tel||null})}catch(x){if(/codigo_invalido|codigo_da_propria/.test(String(x&&x.message)))LS.set("s8-convite","");throw x}LS.set("s8-convite","");localStorage.removeItem("s8-convite-visto");
     if(r.tipo==="mesario")return entrar({org:r.org,papel:"mesario",orgNome:r.org_nome,tid:r.torneio_id,tnome:r.torneio_nome,perm:r.permissoes});
     if(r.etapa==="escolher")return escolher(cod,tel,r);
     if(r.status==="ativo")return entrar({org:r.org,papel:"atleta",orgNome:r.org_nome,aid:r.atleta_id});
@@ -7719,10 +7737,26 @@ document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="tmSwa
   document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest('[data-act="equipe"]')){go("v-more");setTimeout(()=>{const c=$("eqCard");if(c)c.scrollIntoView({behavior:"smooth",block:"start"})},300)}});
   // botão no cadastro/entrada: recebi um convite
   {const card=document.querySelector("#auth .auth-card");if(card&&!$("auConvite")){const b=document.createElement("button");b.id="auConvite";b.className="cta ghost au-conv";b.innerHTML=(IC.mes||'')+"Recebi um convite (atleta ou mesário)";b.onclick=()=>convite(LS.get("s8-convite")||"");card.appendChild(b)}}
+  // V10.27.8 · convite já usado não volta: limpa o link da barra, confere se já está no grupo e mostra o pendente só 1 vez
+  const v278Url=()=>{try{if(/^#convite=/i.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(_){}};
+  const v278N=x=>String(x||"").trim().toLowerCase().replace(/\s+/g," ");
+  async function v278JaEsta(cod){if(!cfgOk()||!logado())return null;const inf=await v27Info(cod);if(!inf||!inf.org_nome)return null;
+    const r=await atualizaAcessos();let A=(r&&r.acessos)||null;if(!A){try{A=JSON.parse(LS.get("s8-nv-acessos")||"[]")}catch(e){A=[]}}
+    const tp=/^MS/i.test(cod)?"mesario":"atleta";
+    return A.find(a=>a.status==="ativo"&&a.papel===tp&&v278N(a.org_nome)===v278N(inf.org_nome)&&(tp!=="mesario"||!inf.torneio_nome||v278N(a.torneio_nome)===v278N(inf.torneio_nome)))||null}
+  async function v278Auto(cod,doLink){cod=String(cod||"").trim().toUpperCase();v278Url();if(!/^(AT|MS)-/.test(cod))return convite(cod);
+    if(logado()&&cfgOk()){let a=null;try{a=await v278JaEsta(cod)}catch(_){}
+      if(a){LS.set("s8-convite","");localStorage.removeItem("s8-convite-visto");const nm=a.org_nome||"";
+        if(WS&&WS.org===a.org&&WS.papel===a.papel){toast("Você já está no grupo "+nm+". Tudo certo!");return}
+        toast("Você já está no grupo "+nm+". Abrindo…");try{await entrar({org:a.org,papel:a.papel,orgNome:a.org_nome,tid:a.torneio_id,tnome:a.torneio_nome,perm:a.permissoes,aid:a.atleta_id})}catch(x){closeM();toast(NV.amigavel(x))}return}
+      if(!doLink&&LS.get("s8-convite-visto")===cod)return;
+      LS.set("s8-convite-visto",cod)}
+    convite(cod)}
+  window.__s8V278Auto=v278Auto;
   const h=location.hash;
   if(/^#tv=/i.test(h))painelOnline(decodeURIComponent(h.slice(4)));
-  else if(/^#convite=/i.test(h))setTimeout(()=>convite(decodeURIComponent(h.slice(9)).toUpperCase()),700);
-  else if(LS.get("s8-convite"))setTimeout(()=>convite(LS.get("s8-convite")),900);
+  else if(/^#convite=/i.test(h))setTimeout(()=>v278Auto(decodeURIComponent(h.slice(9)).toUpperCase(),true),700);
+  else if(LS.get("s8-convite"))setTimeout(()=>v278Auto(LS.get("s8-convite"),false),900);
   if(logado()&&!WS&&cfgOk()&&NV.org())setTimeout(()=>{atualizaAcessos();cardEquipe(true)},4000);
   if(!/^#(tv|convite)=/i.test(h)&&cfgOk()&&logado()&&!WS)setTimeout(async()=>{const au=$("auth");if(!au||au.hidden)return;const r=await atualizaAcessos();const A=(r&&r.acessos)||[];
     const at=A.filter(a=>a.status==="ativo"),pd=A.filter(a=>a.status==="pendente");const ab=a=>({org:a.org,papel:a.papel,orgNome:a.org_nome,tid:a.torneio_id,tnome:a.torneio_nome,perm:a.permissoes,aid:a.atleta_id});
@@ -9625,8 +9659,7 @@ const obsC=new MutationObserver(()=>{const m=document.querySelector(".ws-conta")
   d.innerHTML=segModo(WS26&&WS26.papel==="atleta"?"jogador":"organizador")+'<p class="note">'+(acct()?'Organizador abre os seus próprios torneios. Nada daqui se mistura.':'Quer organizar torneios também? Toque em Organizador: o app cria o seu grupo, com a mesma conta.')+'</p>';
   if(h)h.after(d);const l=m.querySelector(".ws-lst");if(l&&WS26&&WS26.papel==="atleta"){l.insertAdjacentHTML("afterbegin",'<button data-v26car="1">Minha carreira<small>Todos os seus grupos juntos, premiações e Raio-X</small></button><button data-v26car="grupos">Meus grupos<small>Trocar de grupo, entrar em outro, o que soma na carreira</small></button>')}});
 try{obsC.observe($("msheet")||document.body,{childList:true,subtree:true})}catch(e){}
-function cardCarHome(){if(!WS26||WS26.papel!=="atleta")return;const h=$("v-home");if(!h||$("v26CarHome"))return;const c=document.querySelector("#v-home .atl-card");const b=document.createElement("button");b.id="v26CarHome";b.className="v26-carh";b.dataset.v26car="1";
-  b.innerHTML='<span><b>Minha carreira</b><small>Todos os seus grupos juntos · premiações · Raio-X</small></span><em>›</em>';if(c)c.after(b);else h.prepend(b)}
+function cardCarHome(){if(!WS26||WS26.papel!=="atleta")return;const h=$("v-home");if(!h)return;let b=$("v26CarHome");if(!b){const c=document.querySelector("#v-home .atl-card");b=document.createElement("button");b.type="button";b.id="v26CarHome";b.dataset.v26car="1";if(c)c.after(b);else h.prepend(b)}if(b.dataset.c79)return;b.dataset.c79="1";b.className="v26-carh";cartao79(b);atualiza79()}
 
 // =============== 7) MINHA CARREIRA ===============
 const CAR={dados:null,f:{ano:String(new Date().getFullYear()),tipo:"",grupo:"",cat:"",troféu:""},aba:"resumo",pr:"todos",mais:false,filtros:false};
@@ -9641,11 +9674,11 @@ function linhasDe(S,a){const out=[];const aids=new Set([a.atleta_id].concat(a.vi
       let kw=0,kl=0;try{if(hasKO(t)&&!isDirect(t)&&koDone(t))koMatches(t).forEach(x=>{if(koWin(x).includes(p.i))kw++;else if(koLose(x).includes(p.i))kl++})}catch(e){}
       const me=(t.pids[p.i]||[]).find(pid=>aids.has(t.gid+"|"+pid));const par=(t.pids[p.i]||[]).filter(pid=>pid!==me);const tp=tipoDe(t);
       out.push({org:a.org,orgNome:a.org_nome,gid:t.gid,gname:g?g.name:"",tid:t.id,t,nome:t.name,date:t.date,ano:t.date.slice(0,4),mes:+t.date.slice(5,7),tipo:tp,cat:t.category||"",pos:p.pos,de:fo.length,v:p.v+kw,j:p.j+kw+kl,e:p.e||0,
-        pi:p.i,par:par.map(x=>athName(g,x)).join(" / "),parId:par.join("+"),du:tp==="du"})}catch(e){console.warn("carreira",t&&t.name,e)}})}finally{st=keep}
+        pi:p.i,par:par.map(x=>athName(g,x)).join(" / "),parId:par.join("+"),du:tp==="du",pt:pts79(g,p.pos,p.v+kw,p.e),...(()=>{const o={pnD:0,pnT:0,spD:0,spT:0};try{pnEvents(t).forEach(e=>{if(e.team.includes(p.i))o[e.k+"T"]++;else if(e.opp.includes(p.i))o[e.k+"D"]++})}catch(_){}return o})()})}catch(e){console.warn("carreira",t&&t.name,e)}})}finally{st=keep}
   return out}
 async function carregar(forca){if(CAR.dados&&!forca)return CAR.dados;let r={},p={};try{r=await rpc("s8_minha_conta")||{}}catch(e){}try{p=await rpc("s8_perfil_ver")||{}}catch(e){}
   const A=(r.acessos||[]).filter(a=>a.papel==="atleta"&&a.status==="ativo");const off=new Set(p.carreira_off||[]);const L=[];const grupos=[];
-  for(const a of A){let S=null;try{S=WS26&&WS26.org===a.org&&WS26.papel==="atleta"?st:await baixarOrg(a.org)}catch(e){console.warn(e)}const rows=S?linhasDe(S,a):[];grupos.push({a,rows:rows.length,on:!off.has(a.org)});if(!off.has(a.org))rows.forEach(x=>L.push(x))}
+  for(const a of A){let S=null;try{S=WS26&&WS26.org===a.org&&WS26.papel==="atleta"?st:await baixarOrg(a.org)}catch(e){console.warn(e)}const rows=S?linhasDe(S,a):[];grupos.push({a,rows:rows.length,on:!off.has(a.org),k:soma(rows),rk:(()=>{try{return rank79(S,a)}catch(e){return null}})()});if(!off.has(a.org))rows.forEach(x=>L.push(x))}
   L.sort((x,y)=>y.date.localeCompare(x.date));CAR.dados={L,grupos,off:[...off],todos:(r.acessos||[]).filter(a=>a.papel==="atleta"),perfil:p};return CAR.dados}
 function filtra(L,f,semAno){return L.filter(x=>(semAno||!f.ano||x.ano===f.ano)&&(!f.tipo||x.tipo===f.tipo)&&(!f.grupo||x.org===f.grupo)&&(!f.cat||x.cat===f.cat)&&(!f.trofeu||(f.trofeu==="sim"?(!x.du&&x.pos<=3):x.du)))}
 function soma(L){const k={tor:L.length,v:0,j:0,e:0,tit:0,pod:0,mel:0,med:0};L.forEach(x=>{k.v+=x.v;k.j+=x.j;k.e+=x.e;if(!x.du&&x.pos===1)k.tit++;if(!x.du&&x.pos<=3)k.pod++});k.d=k.j-k.v-k.e;k.ap=k.j?Math.round(k.v/k.j*100):0;
@@ -9667,10 +9700,16 @@ function barras(L,ano){const M=Array(12).fill(0);L.forEach(x=>{M[x.mes-1]+=x.v})
   const top=Math.ceil(mx/5)*5||5;
   return '<div class="v26-bars"><div class="v26-yax"><span>'+top+'</span><span>'+Math.round(top/2)+'</span><span>0</span></div><div class="v26-bgrid">'+M.map((v,i)=>'<div class="v26-b'+(v&&i===best?" best":"")+'"><em>'+(v||"")+'</em><i style="height:'+(v?Math.max(4,v/top*100):0)+'%"></i><span>'+MES[i].charAt(0).toUpperCase()+MES[i].slice(1,3)+'</span></div>').join("")+'</div></div>'+
     '<div class="v26-leg"><span><i class="az"></i>vitórias no mês</span><span><i class="lj"></i>melhor mês</span><span>Eixo: número de vitórias</span></div>'}
+function hero79(L,k,cmp,f){const r=resumo79(L);const d=r.dupla;
+  return '<div class="h79"><div class="h79-hd"><em>Rendimento · '+(f.ano||'todos os anos')+'</em>'+cmp+'</div>'+
+    '<div class="h79-kp"><span><b>'+k.v+'</b><small>Vitórias</small></span><span><b>'+k.ap+'%</b><small>Aproveit.</small><i>'+k.v+' de '+k.j+' jogos</i></span><span><b>'+n79(r.pts)+'</b><small>Pontos</small><i>de temporada</i></span><span><b>'+k.tor+'</b><small>Torneios</small><i>'+(new Set(L.map(x=>x.org)).size)+' grupo'+(new Set(L.map(x=>x.org)).size===1?'':'s')+'</i></span></div>'+
+    '<div class="h79-ln"><button class="h79-pr" data-v26caba="premios"><small>Premiações</small>'+medalhas79(r.md)+'</button>'+
+    '<button class="h79-dp" data-v26caba="raiox"><small>'+IC79.dupla+'Melhor dupla</small><b>'+(d?esc(d.n):'Sem dupla ainda')+'</b><i>'+(d?d.ap+'% · '+d.tor+(d.tor===1?' torneio':' torneios'):'joga em duplas para aparecer')+'</i></button></div>'+
+    '<p class="h79-lg">Pontos: soma das regras de pontos da temporada de cada grupo. Toque em Premiações ou Melhor dupla para ver tudo.</p></div>'}
 function abaResumo(){const D=CAR.dados,f=CAR.f;const L=filtra(D.L,f);const k=soma(L);
   let cmp="";if(f.ano){const P=filtra(D.L,Object.assign({},f,{ano:String(+f.ano-1)}));if(P.length){const kp=soma(P);const dv=k.v-kp.v;cmp=dv>0?'<span class="up">▲ '+dv+' vs '+(+f.ano-1)+'</span>':dv<0?'<span class="dn">▼ '+(-dv)+' vs '+(+f.ano-1)+'</span>':'<span class="nt">= '+(+f.ano-1)+'</span>'}else cmp='<span class="nt">sem '+(+f.ano-1)+'</span>'}
   if(!D.L.length)return '<div class="v26-vazio"><b>Sua carreira começa no primeiro torneio encerrado.</b><p class="note">Assim que um organizador encerrar um torneio em que você jogou, ele aparece aqui, com colocação, vitórias e premiações.</p></div>';
-  return filtrosHTML()+(L.length?'<div class="v27-kpi"><div class="kv"><small>Vitórias</small><b>'+k.v+'</b>'+cmp+'</div><div class="ka"><small>Aproveitamento</small><b>'+k.ap+'%</b><span class="nt">'+k.v+' de '+k.j+' jogos</span></div><div class="kt"><small>Torneios</small><b>'+k.tor+'</b><span class="'+(k.tit?'gd':'nt')+'">🏆 '+k.tit+' título'+(k.tit===1?"":"s")+'</span></div></div>'+
+  return filtrosHTML()+(L.length?hero79(L,k,cmp,f)+
     '<button class="v26-vm" data-v26vm="1">'+(CAR.mais?"Ver menos":"Ver mais números")+' <span>'+(CAR.mais?"▴":"▾")+'</span></button>'+
     (CAR.mais?'<div class="v26-kmais">'+[["Jogos",k.j],["Derrotas",k.d],["Empates",k.e],["Pódios (1º a 3º)",k.pod],["Melhor colocação",k.mel?k.mel+"º":"–"],["Colocação média",k.med?fmt1(k.med)+"º":"–"],["Grupos",new Set(L.map(x=>x.org)).size],["Day Use",L.filter(x=>x.du).length]].map(x=>'<div><small>'+x[0]+'</small><b>'+x[1]+'</b></div>').join("")+'</div>':'')+
     (f.ano?'<div class="card v26-evo"><h3>Vitórias por mês · '+f.ano+'</h3>'+barras(L,f.ano)+'</div>':'')+
@@ -9691,7 +9730,7 @@ function agrupa(L,key,lab){const m={};L.forEach(x=>{const k=key(x);if(!k)return;
 function tabela(R,col){return R.length?'<div class="v26-tab"><div class="h"><span>'+col+'</span><span>Torn.</span><span>Vit.</span><span>Aprov.</span><span>🥇</span></div>'+R.map(o=>'<div><span>'+esc(o.n)+'</span><span>'+o.tor+'</span><span>'+o.v+'</span><span>'+o.ap+'%</span><span>'+o.tit+'</span></div>').join("")+'</div>':'<p class="note">Sem dados ainda.</p>'}
 function abaRaio(){const D=CAR.dados;const f=Object.assign({},CAR.f);const L=filtra(D.L,f,true);if(!L.length)return filtrosHTML()+'<p class="note v26-nada">Sem torneios para o Raio-X.</p>';
   const anos=agrupa(L,x=>x.ano,x=>x.ano).sort((a,b)=>b.v-a.v||b.ap-a.ap);const tipos=agrupa(L,x=>x.tipo,x=>tipoTx(x.tipo)).sort((a,b)=>b.v-a.v);const gr=agrupa(L,x=>x.org,x=>x.orgNome).sort((a,b)=>b.v-a.v);
-  const pa=agrupa(L.filter(x=>x.parId),x=>x.org+"|"+x.parId,x=>x.par).sort((a,b)=>b.tor-a.tor||b.ap-a.ap);const bp=pa.filter(o=>o.tor>=2).sort((a,b)=>b.ap-a.ap)[0];
+  const pa=agrupa(L.filter(x=>x.parId),x=>x.par.toLowerCase().trim(),x=>x.par).sort((a,b)=>b.tor-a.tor||b.ap-a.ap);const bp=pa.filter(o=>o.tor>=2).sort((a,b)=>b.ap-a.ap)[0];
   const S=L.filter(x=>!x.du);const best=S.slice().sort((a,b)=>a.pos/a.de-b.pos/b.de)[0];
   return filtrosHTML().replace(/<div class="v26-fsel"><span>Ano<\/span>[\s\S]*?<\/select><\/div>/,'')+'<p class="note">O Raio-X usa todos os anos. Os outros filtros valem.</p>'+
     '<div class="v26-rx">'+(anos[0]?'<div class="c"><small>Melhor temporada</small><b>'+anos[0].n+'</b><span>'+anos[0].v+' vitórias · '+anos[0].ap+'%</span></div>':'')+
@@ -9699,18 +9738,84 @@ function abaRaio(){const D=CAR.dados;const f=Object.assign({},CAR.f);const L=fil
     (pa[0]?'<div class="c"><small>Parceiro mais frequente</small><b>'+esc(pa[0].n)+'</b><span>'+pa[0].tor+(pa[0].tor===1?' torneio':' torneios')+' · '+pa[0].ap+'%</span></div>':'')+
     (bp?'<div class="c lj"><small>Craque · melhor parceria</small><b>'+esc(bp.n)+'</b><span>'+bp.ap+'% de aproveitamento</span></div>':'')+'</div>'+
     '<div class="card"><h3>Por temporada</h3>'+tabela(anos,"Ano")+'</div><div class="card"><h3>Por tipo de torneio</h3>'+tabela(tipos,"Tipo")+'</div><div class="card"><h3>Por grupo</h3>'+tabela(gr,"Grupo")+'</div>'+
-    (pa.length?'<div class="card"><h3>Parceiros (duplas)</h3>'+tabela(pa.slice(0,8),"Parceiro")+'</div>':'')}
-function abaGrupos(){const D=CAR.dados;const on=new Map(D.grupos.map(g=>[g.a.org,g]));
-  return '<p class="note">Cada grupo vê só os próprios jogos. A carreira junta tudo <b>só para você</b>. Desligue um grupo para não somar.</p><div class="card"><div class="v26-gl">'+
-    (D.todos.length?D.todos.map(a=>{const g=on.get(a.org);const ativo=a.status==="ativo";return '<div class="v26-gr"><div><b>'+esc(a.org_nome||"Grupo")+(WS26&&WS26.org===a.org?' <span class="v26-aqui">aberto agora</span>':'')+'</b><small>'+(ativo?((g?g.rows:0)===1?'1 torneio seu':(g?g.rows:0)+' torneios seus')+' · '+(g&&g.on?'soma na carreira':'fora da carreira'):a.status==="pendente"?'Aguardando aprovação':'Acesso desligado')+'</small></div>'+
-      (ativo?'<label class="v26-sw"><input type="checkbox" data-v26goff="'+esc(a.org)+'"'+(g&&g.on?' checked':'')+'><i></i></label>':'')+(ativo&&!(WS26&&WS26.org===a.org)?'<button class="cta sm ghost" data-v26abre="'+esc(a.membro)+'">Abrir</button>':'')+'</div>'}).join(""):'<p class="note">Nenhum grupo ainda.</p>')+'</div><div id="v26CSug"></div><button class="cta ghost sm" data-v26codigo="1">Tenho um código de convite</button></div>'}
+    (pa.length?'<div class="card"><h3>Parceiros (duplas)</h3>'+tabela(pa.slice(0,8),"Parceiro")+'</div>':'')+pnCar79(L)}
+/* ===== V10.27.9 · Minha carreira premium (funções dentro do bloco V10.26) ===== */
+const IC79={trof:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>',
+  seta:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  rank:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>',
+  key:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="m10.8 12.2 8.7-8.7M16 6l2.5 2.5M13.5 8.5 16 11"/></svg>',
+  dupla:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><circle cx="16.5" cy="9" r="2.6"/><path d="M3.5 20c.8-3.6 3-5.6 5.5-5.6s4.7 2 5.5 5.6M14.5 14.6c2.6-.4 5 1.3 6 5.4"/></svg>',
+  relo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
+  grp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.3"/><path d="M3 20c.8-3.8 3.2-5.8 6-5.8s5.2 2 6 5.8M16 4.5a3.2 3.2 0 0 1 0 6.3M18 14.5c1.6.6 2.7 2.4 3 5.5"/></svg>'};
+const n79=n=>(+n||0).toLocaleString("pt-BR");
+/* pontos de temporada de uma linha, pelas regras do grupo dela */
+function pts79(g,pos,v,e){const c=(g&&g.cfg)||{};const P=c.pts||[];return (+P[pos-1]||0)+(+c.win||0)*v+(+c.tie||0)*(e||0)+(+c.part||0)+(pos===1?(+c.champ||0):0)}
+/* posição do atleta na temporada do grupo (por pontos, como a aba Temporada) */
+function rank79(S,a){if(!S||!a||!a.atleta_id)return null;const [gid]=String(a.atleta_id).split("|");const g=(S.groups||[]).find(x=>x.id===gid);if(!g)return null;
+  const aids=new Set([a.atleta_id].concat(a.vinculos||[]).filter(Boolean));const ano=String(new Date().getFullYear());const ini=g.start||ano+"-01-01",fim=g.end||ano+"-12-31";
+  const T={};const keep=st;let n=0;
+  try{st=S;(S.ts||[]).forEach(t=>{try{if(t.gid!==gid||!t.closed||t.finals||!t.date||t.date<ini||t.date>fim)return;if(!t.pids)linkPids(t);n++;const fo=finalOrder(t);
+      const kw={},kl={};try{if(hasKO(t)&&!isDirect(t)&&koDone(t))koMatches(t).forEach(x=>{koWin(x).forEach(i=>kw[i]=(kw[i]||0)+1);koLose(x).forEach(i=>kl[i]=(kl[i]||0)+1)})}catch(e){}
+      fo.forEach(p=>(t.pids[p.i]||[]).forEach(pid=>{const o=T[pid]||(T[pid]={pid,n:athName(g,pid),r:[],v:0});const v=p.v+(kw[p.i]||0);o.r.push(pts79(g,p.pos,v,p.e));o.v+=v}))}catch(e){}})}finally{st=keep}
+  if(!n)return {temp:g.name,et:0};const best=+(g.cfg&&g.cfg.best)||0;
+  const L=Object.values(T).map(o=>{const s=o.r.slice().sort((x,y)=>y-x);o.pts=(best?s.slice(0,best):s).reduce((x,y)=>x+y,0);return o}).sort((x,y)=>y.pts-x.pts||y.v-x.v||x.n.localeCompare(y.n));
+  const i=L.findIndex(o=>aids.has(gid+"|"+o.pid));return {temp:g.name,et:n,pos:i+1,de:L.length,pts:i>=0?L[i].pts:0,lider:L[0]&&L[0].n,lpts:L[0]&&L[0].pts,eu:i===0}}
+/* melhor dupla: junta o mesmo parceiro de grupos diferentes pelo nome */
+function dupla79(L){const m={};L.forEach(x=>{if(!x.par)return;const k=x.par.toLowerCase().trim();const o=m[k]||(m[k]={n:x.par,tor:0,v:0,j:0,tit:0});o.tor++;o.v+=x.v;o.j+=x.j;if(!x.du&&x.pos===1)o.tit++});
+  const R=Object.values(m).map(o=>Object.assign(o,{ap:o.j?Math.round(o.v/o.j*100):0}));return R.sort((a,b)=>(b.tor>=2)-(a.tor>=2)||b.ap-a.ap||b.v-a.v)[0]||null}
+function resumo79(L){const k=soma(L);const md=[1,2,3].map(p=>L.filter(x=>!x.du&&x.pos===p).length);return {tor:k.tor,v:k.v,j:k.j,ap:k.ap,pts:L.reduce((s,x)=>s+(x.pt||0),0),md,dupla:dupla79(L),ult:L[0]?{nome:L[0].nome,pos:L[0].pos,de:L[0].de,du:L[0].du}:null}}
+function medalhas79(md,cls){return '<span class="m79 '+(cls||"")+'">'+[["1","Campeão"],["2","Vice"],["3","3º lugar"]].map((x,i)=>'<span class="md'+x[0]+'" title="'+x[1]+'"><i>'+x[0]+'</i><b>'+md[i]+'</b></span>').join("")+'</span>'}
+/* ---------- 1) cartão Minha carreira (Início do atleta e Minha área) ---------- */
+const CK79="s8-car-k79";
+function cartao79(el){if(!el)return;let K=null;try{K=JSON.parse(LS.get(CK79)||"null")}catch(e){}
+  el.classList.add("c79");
+  const vz=K&&!K.tor;const num=(v,suf)=>K?n79(v)+(suf||""):"<i class='sk'></i>";
+  el.innerHTML='<span class="c79-hd"><span class="c79-ic">'+IC79.trof+'</span><span class="c79-t"><em>Minha carreira'+(K&&K.ng?' · '+K.ng+(K.ng===1?' grupo':' grupos'):'')+'</em><b>'+(vz?'Sua carreira começa no 1º torneio':'Seu rendimento completo')+'</b></span></span>'+
+    (vz?'<span class="c79-vz">Assim que um torneio em que você jogou for encerrado, aparecem aqui suas vitórias, pontos, premiações e melhores duplas.</span>':
+    '<span class="c79-kp"><span><b>'+num(K&&K.v)+'</b><small>Vitórias</small></span><span><b>'+num(K&&K.ap,"%")+'</b><small>Aproveit.</small></span><span><b>'+num(K&&K.pts)+'</b><small>Pontos</small></span><span><b>'+num(K&&K.tor)+'</b><small>Torneios</small></span></span>'+
+    '<span class="c79-ln"><span class="c79-pr"><small>Premiações</small>'+medalhas79(K?K.md:[0,0,0],K?"":"ld")+'</span><span class="c79-dp"><small>'+IC79.dupla+'Melhor dupla</small><b>'+(K&&K.dupla?esc(K.dupla.n)+' · '+K.dupla.ap+'%':K?'ainda sem dupla':'…')+'</b></span></span>')+
+    '<span class="c79-go"><span>Ver minha carreira</span>'+IC79.seta+'</span><small class="c79-lg">Resumo, premiações, Raio-X e seus grupos</small>'}
+function guarda79(){const D=CAR.dados;if(!D)return;const k=resumo79(D.L);k.ng=D.grupos.length;try{LS.set(CK79,JSON.stringify(k))}catch(e){}document.querySelectorAll(".c79").forEach(cartao79)}
+let carga79=null;
+function atualiza79(){if(carga79||!logadoN())return;let K=null;try{K=JSON.parse(LS.get(CK79)||"null")}catch(e){}
+  carga79=(CAR.dados?Promise.resolve():carregar()).then(guarda79).catch(()=>{});}
+window.__s8CarCartao=el=>{cartao79(el);atualiza79()};
+/* ---------- 2) Meus grupos ---------- */
+function abaGrupos(){const D=CAR.dados;const on=new Map(D.grupos.map(g=>[g.a.org,g]));const at=D.todos.filter(a=>a.status==="ativo");const somam=D.grupos.filter(g=>g.on).length;
+  const topo='<div class="g79-top"><div><em>Meus grupos</em><b>'+(D.todos.length?at.length+(at.length===1?' grupo ativo':' grupos ativos'):'Nenhum grupo ainda')+'</b><small>'+(at.length?somam+(somam===1?' soma':' somam')+' na sua carreira':'Entre com o convite do organizador')+'</small></div><span class="g79-big">'+IC79.grp+'</span></div>'+
+    '<p class="g79-dica">Cada grupo vê só os próprios jogos. A carreira junta tudo <b>só para você</b>.</p>';
+  const card=a=>{const g=on.get(a.org);const ativo=a.status==="ativo";const aqui=WS26&&WS26.org===a.org;
+    if(!ativo)return '<div class="g79 off"><div class="g79-hd"><span class="g79-ic">'+IC79.relo+'</span><div class="g79-nm"><b>'+esc(a.org_nome||"Grupo")+'</b><small>'+(a.status==="pendente"?'Aguardando o organizador aprovar':'Acesso desligado pelo organizador')+'</small></div><span class="g79-st wait">'+(a.status==="pendente"?'Aguardando':'Desligado')+'</span></div></div>';
+    const k=g&&g.k||{tor:0,v:0,ap:0,tit:0};const r=g&&g.rk;const ligado=!!(g&&g.on);
+    const rk=r&&r.et?'<div class="g79-rk"><span class="p"><b>'+(r.pos?r.pos+'º':'–')+'</b><small>de '+r.de+'</small></span><span class="t"><small>Temporada · '+esc(r.temp)+'</small><b>'+(r.pos?n79(r.pts)+' pts':'Sem pontos ainda')+'</b><small>'+(r.eu?'Você é o líder':'Líder: '+esc(r.lider||'–')+' · '+n79(r.lpts)+' pts')+'</small></span></div>':
+      '<div class="g79-rk nd"><span class="t"><small>Temporada'+(r&&r.temp?' · '+esc(r.temp):'')+'</small><b>Nenhuma etapa encerrada ainda</b></span></div>';
+    return '<div class="g79'+(aqui?' aqui':'')+(ligado?'':' fora')+'"><div class="g79-hd"><span class="g79-ic">'+IC79.trof+'</span><div class="g79-nm"><b>'+esc(a.org_nome||"Grupo")+'</b><small>Atleta · '+(k.tor===1?'1 torneio seu':k.tor+' torneios seus')+'</small></div>'+(aqui?'<span class="g79-st on">Aberto agora</span>':'')+'</div>'+
+      '<div class="g79-kp"><span><b>'+k.tor+'</b><small>Torneios</small></span><span><b>'+k.v+'</b><small>Vitórias</small></span><span><b>'+k.ap+'%</b><small>Aproveit.</small></span><span><b>'+(k.tit||0)+'</b><small>Títulos</small></span></div>'+rk+
+      '<div class="g79-ac"><button class="g79-b" data-v79ir="'+esc(a.membro)+'" data-v="v-rank">'+IC79.rank+'<span>Ranking<small>do torneio</small></span></button><button class="g79-b" data-v79ir="'+esc(a.membro)+'" data-v="v-season">'+IC79.cal+'<span>Temporada<small>pontos do ano</small></span></button>'+
+        (aqui?'':'<button class="g79-b go" data-v26abre="'+esc(a.membro)+'"><span>Abrir<small>entrar no grupo</small></span>'+IC79.seta+'</button>')+'</div>'+
+      '<label class="g79-sw"><span class="v26-sw"><input type="checkbox" data-v26goff="'+esc(a.org)+'"'+(ligado?' checked':'')+'><i></i></span><span><b>'+(ligado?'Soma na minha carreira':'Fora da minha carreira')+'</b><small>'+(ligado?'Desligue para tirar estes jogos dos seus números. O grupo não muda.':'Ligue para os jogos deste grupo voltarem a somar.')+'</small></span></label></div>'};
+  const vazio='<div class="g79-vazio"><span>'+IC79.trof+'</span><b>Entre no seu primeiro grupo</b><p>Toque no link de convite que o organizador mandou no WhatsApp, ou digite o código abaixo. Seus jogos passam a contar aqui.</p></div>';
+  return topo+(D.todos.length?D.todos.map(card).join(""):vazio)+'<div id="v26CSug"></div>'+
+    '<button class="g79-cod" data-v26codigo="1"><span class="k">'+IC79.key+'</span><span><b>Tenho um código de convite</b><small>O organizador manda pelo WhatsApp (começa com AT-)</small></span>'+IC79.seta+'</button>'}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v79ir]");if(!b)return;e.preventDefault();const v=b.dataset.v;let A=[];try{A=JSON.parse(LS.get("s8-nv-acessos")||"[]")}catch(x){}
+  const a=(A.length?A:(CAR.dados?CAR.dados.todos:[])).find(x=>x.membro===b.dataset.v79ir);if(!a)return;
+  if(WS26&&WS26.org===a.org){const C=$("v26C");if(C)C.hidden=true;document.body.classList.remove("v26-carop");const g=document.querySelector('[data-go="'+v+'"]');if(g)g.click();return}
+  LS.set("s8-v79-ir",JSON.stringify({org:a.org,v}));abrirGrupo(a)});
+/* Zona do Pneu na carreira (todos os grupos juntos) */
+function pnCar79(L){const s={dP:0,tP:0,dS:0,tS:0};L.forEach(x=>{s.dP+=x.pnD||0;s.tP+=x.pnT||0;s.dS+=x.spD||0;s.tS+=x.spT||0});const sal=s.dP-s.tP;
+  return '<div class="card zpc"><h3>Zona do Pneu</h3><div class="zp-tb"><div class="h"><span>Saldo '+(sal>0?"+":"")+sal+'</span><span class="d">Aplicou</span><span class="t">Tomou</span></div>'+
+    '<div><span><img src="'+PN_PN+'" alt=""><b>Pneu</b><small>7x0 · duplas 6x0</small></span><span class="d"><b>'+s.dP+'</b></span><span class="t"><b>'+s.tP+'</b></span></div>'+
+    '<div><span><img src="'+PN_SP+'" alt=""><b>Saborr Pneu</b><small>6x1</small></span><span class="d"><b>'+s.dS+'</b></span><span class="t"><b>'+s.tS+'</b></span></div></div>'+
+    '<p class="zp-lg" style="margin-top:8px"><b>Aplicou</b>: você venceu de 7x0 (duplas 6x0) ou 6x1. <b>Tomou</b>: você perdeu assim. A lista jogo a jogo fica na ficha do atleta de cada grupo.</p></div>'}
+
 async function abrirCarreira(aba){if(!logadoN())return loginNuvem({titulo:"Entre para ver sua carreira",depois:()=>abrirCarreira(aba)});CAR.aba=typeof aba==="string"?aba:CAR.aba||"resumo";
   let C=$("v26C");if(!C){C=document.createElement("div");C.id="v26C";C.className="v26-scr v26-car";document.body.appendChild(C)}C.hidden=false;document.body.classList.add("v26-carop");try{closeM()}catch(_){}
   C.innerHTML='<div class="v26-scr-in">'+topoCar("Minha carreira")+'<div class="v26-load"><span class="nv-ck wait"></span>Juntando os seus grupos…</div></div>';
   try{await carregar(!CAR.dados)}catch(e){C.querySelector(".v26-load").textContent=amig(e);return}pintaCar()}
 function pintaCar(){const C=$("v26C");if(!C||!CAR.dados)return;const y=C.scrollTop;
   C.innerHTML='<div class="v26-scr-in">'+topoCar(CAR.aba==="grupos"?"Meus grupos":CAR.aba==="premios"?"Premiações":CAR.aba==="raiox"?"Raio-X do atleta":"Minha carreira")+
-    '<div class="v26-cb">'+(CAR.aba==="premios"?abaPremios():CAR.aba==="raiox"?abaRaio():CAR.aba==="grupos"?abaGrupos():abaResumo())+'</div></div>';C.scrollTop=y;
+    '<div class="v26-cb">'+(CAR.aba==="premios"?abaPremios():CAR.aba==="raiox"?abaRaio():CAR.aba==="grupos"?abaGrupos():abaResumo())+'</div></div>';C.scrollTop=y;try{guarda79()}catch(_){}
   if(CAR.aba==="grupos")rpc("s8_carreira_sugestoes").then(s=>{const b=$("v26CSug");if(b&&s&&s.length)b.innerHTML='<div class="v26-sug"><b>Achamos você nestes grupos</b><small>Pelo seu WhatsApp nos cadastros dos organizadores.</small>'+s.map(x=>'<div class="v26-sgr"><span>'+esc(x.org_nome)+'</span><button class="cta sm" data-v26junta="'+esc(x.org)+'">Entrar</button></div>').join("")+'</div>'}).catch(()=>{})}
 window.__s8Carreira=abrirCarreira;
 function verTorneio(key){const [org,tid]=key.split("~");const x=CAR.dados.L.find(r=>r.org===org&&r.tid===tid);if(!x)return;
@@ -10125,7 +10230,7 @@ function monta(){const J=document.getElementById("v26J");if(!J||J.hidden)return;
   // 3) Minha carreira
   let car=In.querySelector(":scope > [data-v26car]");const temCar=!!car;
   if(!car){car=document.createElement("button");car.type="button";car.dataset.v273carv="1";const gg=In.querySelector(".v273-grupos");if(gg)gg.after(car);else In.appendChild(car)}
-  car.className="v273-car"+(temCar?"":" off");car.innerHTML='<i>'+IC.trof+'</i><span><b>Minha carreira</b><small>Seus jogos, vitórias, títulos e ranking em todos os grupos, num lugar só.</small>'+(temCar?'':'<em>Começa a contar quando você entrar no primeiro grupo</em>')+'</span>'+IC.seta;
+  car.className="v273-car"+(temCar?"":" off");car.innerHTML='<i>'+IC.trof+'</i><span><b>Minha carreira</b><small>Seus jogos, vitórias, títulos e ranking em todos os grupos, num lugar só.</small>'+(temCar?'':'<em>Começa a contar quando você entrar no primeiro grupo</em>')+'</span>'+IC.seta;if(temCar&&window.__s8CarCartao){car.className="v26-carh";window.__s8CarCartao(car)}
   // 4) Instalar o app: linha compacta
   const ins=cards.find(c=>/Instalar o app/.test((c.querySelector("h3")||{}).textContent||""));
   if(ins){const b=ins.querySelector("[data-v26guia]");const row=document.createElement("button");row.className="v273-row";row.dataset.v26guia="1";row.innerHTML='<i>'+IC.cel+'</i><span><b>Instalar o app</b><small>Tela cheia e login lembrado</small></span>'+IC.seta;ins.replaceWith(row)}
@@ -10201,6 +10306,130 @@ function tudo(){try{monta();plCard();legOrg();perfil();codigos()}catch(e){consol
 new MutationObserver(tudo).observe(document.body,{childList:true,subtree:true});
 setInterval(()=>{try{plCard()}catch(e){}},30000);
 window.__s8V273=tudo;
+})();
+
+// V10.27.10 · Minha conta como central do usuário (atleta convidado e organizador). Sem SQL novo.
+(function(){
+// ---- textos do plano num lugar só: quando a regra de cobrança mudar, troca aqui ----
+const PLANO_TX={
+  preco:"R$ 29,90",periodo:"30 dias",
+  cobre:[
+    ["Uma conta só","Vale para todos os grupos e arenas em que você joga ou organiza. Convite novo não cobra de novo."],
+    ["Tudo ao vivo","Placar, ranking, temporadas e a sua carreira atualizando sozinhos."],
+    ["Na nuvem","Seus dados guardados e abertos em qualquer celular com o mesmo e-mail."]],
+  depois:"Depois da cortesia, R$ 29,90 a cada 30 dias. Não renova sozinho: nada para cancelar, você paga só se quiser continuar."};
+const N=()=>window.__nv||{};
+const WSc=()=>{try{return N().WS||null}catch(e){return null}};
+const sesMail=()=>{try{return (N().ses&&N().ses()||{}).email||""}catch(e){return ""}};
+const meuId=()=>window.__s8MeuId||LS.get("s8-meu-id")||"";
+const MAO={R:"Destro",D:"Destro",L:"Canhoto",E:"Canhoto",C:"Canhoto"};
+const I=(p,f)=>'<svg viewBox="0 0 24 24" fill="'+(f?'currentColor':'none')+'" stroke="'+(f?'none':'currentColor')+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const IC={
+  user:I('<circle cx="12" cy="8.5" r="4"/><path d="M4 20.5c1.2-4 4.4-6.2 8-6.2s6.8 2.2 8 6.2"/>'),
+  pen:I('<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>'),
+  chart:I('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'),
+  trophy:I('<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8.5 20.5h7M10 17h4"/>'),
+  groups:I('<circle cx="9" cy="8.5" r="3.4"/><path d="M2.5 20c.9-3.5 3.5-5.4 6.5-5.4s5.6 1.9 6.5 5.4"/><circle cx="17.5" cy="9.5" r="2.6"/><path d="M17 14.6c2.4.2 4 1.8 4.6 4.4"/>'),
+  mail:I('<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5 12 13l8-5.5"/><path d="M15 17.5h5M17.5 15v5"/>'),
+  card:I('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>'),
+  key:I('<rect x="4" y="10.5" width="16" height="10" rx="2.2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/>'),
+  shield:I('<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6z"/><path d="m9 12 2.2 2.2L15.5 10"/>'),
+  sync:I('<path d="M20 11a8 8 0 0 0-14.3-4.6L4 8.5M4 4v4.5h4.5M4 13a8 8 0 0 0 14.3 4.6l1.7-2.1M20 20v-4.5h-4.5"/>'),
+  doc:I('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'),
+  out:I('<path d="M14 4h4.5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5H14"/><path d="M10 16.5 5.5 12 10 7.5M5.5 12H15"/>'),
+  board:I('<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
+  ok:I('<path d="m5 12.5 4.5 4.5L19 7.5"/>'),
+  pix:I('<path d="M12 1.6 6.3 7.3h1.1c.9 0 1.7.3 2.3 1l2.3 2.3 2.3-2.3c.6-.6 1.4-1 2.3-1h1.1zm-8 8L1.6 12l2.4 2.4h3.4c.5 0 .9-.2 1.3-.5L11 11.6 8.7 9.3a1.8 1.8 0 0 0-1.3-.5zm9.7 0-2.4 2.4 2.4 2.4c.3.3.8.5 1.3.5h3.4l2.4-2.4L20 9.6h-3.4c-.5 0-1 .2-1.3.5zM12 13.4l-2.3 2.3c-.6.6-1.4 1-2.3 1H6.3l5.7 5.7 5.7-5.7h-1.1c-.9 0-1.7-.3-2.3-1z"/>',1),
+  tag:I('<path d="M3 12V4.5A1.5 1.5 0 0 1 4.5 3H12l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.4"/>'),
+  chev:I('<path d="m9 6 6 6-6 6"/>')};
+const av=(foto)=>'<span class="c10-av">'+(foto?'<img src="'+foto+'" alt="">':IC.user)+'</span>';
+const dt=d=>{try{return new Date(d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit",year:"numeric"})}catch(e){return ""}};
+const linha=(attr,ic,t,leg,extra)=>'<button type="button" class="c10-ln'+(extra||'')+'" '+attr+'><i>'+ic+'</i><span><b>'+t+'</b><small>'+leg+'</small></span><em>'+IC.chev+'</em></button>';
+const sec=(t,leg)=>'<div class="c10-sec"><span>'+t+'</span>'+(leg?'<small>'+leg+'</small>':'')+'</div>';
+
+function meuAtl(){const W=WSc();if(!W||W.papel!=="atleta"||!W.aid)return null;const [gid,aid]=String(window.__s8AidSel||W.aid).split("|");
+  const g=(st.groups||[]).find(x=>x.id===gid);const a=g&&(g.athletes||[]).find(x=>x.id===aid);return a?{g,a}:null}
+
+// ---- plano ----
+function planoBloco(compacto){let S=null;try{S=window.__s8Plano&&window.__s8Plano()}catch(e){}
+  let tag,tit,sub,cls="",pct=0;
+  if(!S){tag="Plano";tit="Ainda carregando";sub="Toque em Atualizar agora se não aparecer.";}
+  else if(S.ilim){tag="Parceiro";tit="Ilimitado";sub="Plano de parceiro, sem vencimento.";cls=" ilim";pct=1}
+  else if(S.venc){tag="Vencido";tit="Plano vencido";sub="Venceu em "+dt(S.ate)+". Nada foi apagado: pague para liberar tudo de novo.";cls=" venc";pct=1}
+  else{tag=S.teste?"Cortesia":"Plano ativo";tit=(S.dias===1?"Falta 1 dia":"Faltam "+S.dias+" dias");sub=(S.teste?"Cortesia de boas-vindas":"Pago")+" · vence em "+dt(S.ate);cls=S.dias<=5?" fim":"";pct=S.pct||0}
+  const barra=S&&!S.ilim?'<div class="c10-bar'+cls+'"><i style="width:'+Math.round(Math.min(1,Math.max(.04,pct))*100)+'%"></i></div>':'';
+  const ac=S&&S.ilim?'':
+    '<div class="c10-pay"><button type="button" class="c10-btn act" data-c10="pix">'+IC.pix+'Pagar com Pix</button><button type="button" class="c10-btn wh" data-c10="cod">'+IC.tag+'Já tenho um código</button></div>'+
+    '<p class="c10-leg"><b>Pagar com Pix</b> abre o QR e o copia e cola de '+PLANO_TX.preco+' ('+PLANO_TX.periodo+'). <b>Já tenho um código</b> é para colar o código que você recebe depois de pagar.</p>';
+  const cobre=compacto?'':'<div class="c10-cobre"><span class="c10-cl">O que o plano cobre hoje</span>'+PLANO_TX.cobre.map(([t,l])=>'<div class="c10-ck"><i>'+IC.ok+'</i><p><b>'+t+'.</b> '+l+'</p></div>').join("")+'<p class="c10-dep">'+PLANO_TX.depois+'</p></div>';
+  return '<div class="c10-plano'+cls+'"><div class="c10-pt"><span class="c10-tag'+cls+'">'+tag+'</span><button type="button" class="c10-mini" data-c10="plano">Detalhes</button></div>'+
+    '<b class="c10-pd">'+tit+'</b><small class="c10-ps">'+sub+'</small>'+barra+
+    (meuId()?'<div class="c10-id"><span>ID da conta</span><b>'+esc(meuId())+'</b><button type="button" data-c10="cpid">Copiar</button></div>':'')+ac+cobre+'</div>'}
+
+// ---- central do ATLETA (abre no botão Minha conta do grupo) ----
+function htmlAtleta(){const W=WSc()||{};const M=meuAtl();const a=M&&M.a||{};const mail=sesMail();
+  const meta=[a.lv?'Nível '+esc(a.lv):'',a.hand?esc(MAO[a.hand]||a.hand):''].filter(Boolean).join(' · ');
+  const temAcct=!!acct();
+  return '<span hidden id="v10272Pl"></span><span hidden data-wsatu="x"></span>'+
+  '<div class="c10-hero">'+av(a.ph)+'<div class="c10-who"><span class="c10-eb">Minha conta</span><b class="c10-nome">'+esc(a.n||((acct()||{}).name)||"Atleta")+'</b>'+
+    (meta?'<small>'+meta+'</small>':'')+'<small>'+(a.tel?esc(a.tel):'sem WhatsApp')+'</small>'+(mail?'<small class="c10-mail">'+esc(mail)+'</small>':'')+'</div></div>'+
+  '<button type="button" class="c10-edit" data-atl="edit">'+IC.pen+'<span><b>Editar meu cadastro</b><small>Nome, WhatsApp, mão e foto</small></span></button>'+
+  sec('Como você usa o app')+
+  '<div class="c10-seg"><button data-v26modo="jogador" class="on">'+IC.user+'Jogador</button><button data-v26modo="organizador">'+IC.board+'Organizador</button></div>'+
+  '<p class="c10-leg"><b>Jogador</b>: você vê os grupos em que joga. <b>Organizador</b>: você cria os seus próprios torneios, com a mesma conta. Nada se mistura.</p>'+
+  sec('Meu jogo')+
+  '<div class="c10-two"><button type="button" class="c10-tile" data-atl="perf"><i>'+IC.chart+'</i><b>Meu desempenho</b><small>Só neste grupo: resultados, evolução e parceiros</small></button>'+
+  '<button type="button" class="c10-tile" data-v26car="1"><i>'+IC.trophy+'</i><b>Minha carreira</b><small>Todos os grupos juntos, premiações e Raio-X</small></button></div>'+
+  sec('Meus grupos e convites')+
+  '<div class="c10-info"><b>Uma conta para todos os grupos.</b> Cada arena tem o seu ranking. Convite de outra arena entra nesta mesma conta, sem cadastro novo, e a sua carreira junta tudo.</div>'+
+  '<div class="c10-agora"><span class="c10-chip">Atleta</span><span><small>Você está vendo agora</small><b>'+esc(W.orgNome||(M&&M.g.name)||"Grupo")+'</b></span></div>'+
+  '<div class="c10-lst">'+linha('data-v26car="grupos"',IC.groups,'Meus grupos','Trocar de grupo e escolher o que soma na carreira')+
+  linha('data-c10="conv"',IC.mail,'Recebi um convite','Digitar o código de outra arena ou grupo')+'</div>'+
+  sec('Meu plano e pagamento')+planoBloco(false)+
+  sec('Segurança e privacidade')+
+  '<div class="c10-lst">'+(temAcct?linha('data-c10="senha"',IC.key,'Trocar senha','Pede a senha atual e a nova')+linha('data-c10="rec"',IC.shield,'Código de recuperação','Para entrar se esquecer a senha'):'')+
+  linha('data-c10="atu"',IC.sync,'Atualizar agora','Busca na hora o que mudou na nuvem')+linha('data-wstermo="1"',IC.doc,'Termo de privacidade','O que vai e o que não vai para a nuvem')+'</div>'+
+  '<button type="button" class="c10-sair" data-c10="sair">'+IC.out+'<span><b>Sair da conta</b><small>Sai só deste celular. Nada é apagado.</small></span></button>'+
+  '<button class="cta ghost c10-fechar" data-mclose="1">Fechar</button>'}
+
+function montaAtleta(m){m.classList.add("c10-m");m.dataset.v26="1";m.dataset.c10="1";m.innerHTML=htmlAtleta();const sc=m.closest("#msheet");if(sc)sc.classList.add("c10-sheet")}
+new MutationObserver(()=>{const m=document.querySelector("#msheet .ws-conta");if(!m||m.dataset.c10)return;const W=WSc();if(!W||W.papel!=="atleta")return;montaAtleta(m)}).observe(document.body,{childList:true,subtree:true});
+// tira a marca quando outra janela abre no lugar
+new MutationObserver(()=>{const s=$("msheet");if(s&&s.classList.contains("c10-sheet")&&!s.querySelector(".c10-m"))s.classList.remove("c10-sheet")}).observe(document.body,{childList:true,subtree:true});
+
+// ---- ações ----
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-c10]");if(!b)return;e.preventDefault();const k=b.dataset.c10;
+  if(k==="pix"){try{window.__s8PlanoAtualiza&&window.__s8PlanoAtualiza()}catch(x){}return window.__s8TelaPagar?window.__s8TelaPagar():toast("Pagamento indisponível agora. Tente de novo em instantes.")}
+  if(k==="cod")return window.__s8TelaCodigo?window.__s8TelaCodigo():toast("Tente de novo em instantes.");
+  if(k==="plano"){try{window.__s8PlanoAtualiza&&window.__s8PlanoAtualiza()}catch(x){}return window.__s8TelaPlano?window.__s8TelaPlano():toast("Plano indisponível agora.")}
+  if(k==="cpid"){const t=meuId();try{navigator.clipboard.writeText(t);toast("ID copiado")}catch(x){prompt("Copie:",t)}return}
+  if(k==="conv"){closeM();return window.__s8Convite&&window.__s8Convite("")}
+  if(k==="senha"){const x=$("acPass");return x?x.click():null}
+  if(k==="rec"){const x=$("acCode");return x?x.click():null}
+  if(k==="atu"){closeM();toast("Atualizando…");return Promise.resolve(N().sync&&N().sync()).then(()=>{try{renderAll()}catch(_){}toast("Tudo atualizado")}).catch(()=>toast("Sem conexão agora. Tente de novo em instantes."))}
+  if(k==="perfil"){const x=$("acEdit");return x?x.click():null}
+  if(k==="sair"){openM('<div class="nv-m"><h3>Sair da conta?</h3><p class="note">Você sai só deste celular. Seus grupos, resultados e o plano continuam guardados. Para voltar, entre com o mesmo e-mail e senha.</p><button class="cta c10-danger" id="c10SairOk">Sair da conta</button><button class="cta ghost" data-mclose="1">Cancelar</button></div>');
+    $("c10SairOk").onclick=()=>{["s8-nv-ses","s8-modo","s8-ws"].forEach(x=>localStorage.removeItem(x));if(!WSc()){LS.set("s8-session","");LS.set("s8-keep","")}location.hash="";location.reload()};return}
+});
+
+// ---- ORGANIZADOR: Configurações › Minha conta ganha cartão de perfil azul-marinho e o plano ----
+function org(){const c=$("acctCard");if(!c||WSc())return;const a=acct();if(!a)return;
+  let h=$("c10OrgHero");if(!h){h=document.createElement("div");h.id="c10OrgHero";c.prepend(h);c.classList.add("c10-org")}
+  const mail=sesMail()||a.email||"";const sig=[a.name,a.photo,mail,a.phone,a.arena,meuId()].join("|");
+  if(h.dataset.sig!==sig){h.dataset.sig=sig;
+    h.innerHTML='<div class="c10-hero">'+av(a.photo)+'<div class="c10-who"><span class="c10-eb">Minha conta · Organizador</span><b class="c10-nome">'+esc(a.name||"Organizador")+'</b>'+
+      (a.arena?'<small>'+esc(a.arena)+(a.city?' · '+esc(a.city):'')+'</small>':'')+(a.phone?'<small>'+esc(a.phone)+'</small>':'')+(mail?'<small class="c10-mail">'+esc(mail)+'</small>':'')+'</div></div>'}
+  const top=c.querySelector(".acct-top");if(top)top.hidden=true;
+  // plano dentro de Minha conta (o cartão grande continua em Plano e nuvem)
+  let p=$("c10OrgPlano");const S=(()=>{try{return window.__s8Plano&&window.__s8Plano()}catch(e){return null}})();
+  if(!S){if(p)p.remove();return}
+  if(!p){p=document.createElement("div");p.id="c10OrgPlano";const ref=c.querySelector(".v27-modo");(ref||h).after(p)}
+  const sig2=JSON.stringify([S.dias,S.venc,S.ilim,S.teste,meuId()]);if(p.dataset.sig!==sig2){p.dataset.sig=sig2;p.innerHTML=sec('Meu plano e pagamento')+planoBloco(false)}
+  // Sair separado, no fim do cartão
+  const o=$("acOut");if(o&&!o.dataset.c10){o.dataset.c10="1"}}
+let t0=0;new MutationObserver(()=>{if(t0)return;t0=setTimeout(()=>{t0=0;try{org()}catch(e){console.warn("c10",e)}},60)}).observe(document.body,{childList:true,subtree:true});
+setTimeout(()=>{try{org()}catch(e){}},900);
+window.__s8C10={montaAtleta,org,PLANO_TX};
 })();
 
 })();
@@ -11474,6 +11703,289 @@ body.v26-jog #eqCard,body.v26-jog #v9EqPerm,body.ws-atl #bkBanner{display:none!i
 .v128j strong{font:800 15px/1 var(--f-num,inherit);color:#14233d;white-space:nowrap}
 .v128b{display:grid;grid-template-columns:1fr 1.4fr;gap:8px;margin-top:12px}
 .v128b .cta{min-height:44px;font-size:13.5px}
+</style>
+<style id="v10278">/* V10.27.8 · linha "Atualizado há X" do convidado */
+.v278-sync{display:flex;align-items:center;gap:10px;margin:10px 0 12px;padding:9px 10px 9px 14px;border-radius:14px;background:#fff;border:1.5px solid #d9dfea;box-shadow:0 2px 6px -3px rgba(15,30,60,.18)}
+.v278-sync .dt{flex:none;width:10px;height:10px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.v278-sync[data-st=run] .dt{background:#1b2a4a;animation:v278p 1s infinite}
+.v278-sync[data-st=off] .dt{background:#9aa4b5;box-shadow:none}
+.v278-sync[data-st=bad] .dt{background:#c0392b;box-shadow:none}
+@keyframes v278p{50%{opacity:.25}}
+.v278-sync .tx{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.v278-sync .tx b{font:700 14px Barlow,sans-serif;color:#1b2a4a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v278-sync .tx small{font:500 11.5px Barlow,sans-serif;color:#5b6678;margin-top:2px}
+.v278-bt{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:11px;background:#fff;border:1.5px solid #1b2a4a;color:#1b2a4a;box-shadow:0 2px 0 #1b2a4a22}
+.v278-bt svg{width:16px;height:16px}
+.v278-bt span{display:flex;flex-direction:column;align-items:flex-start;font:800 13px Barlow,sans-serif;line-height:1.05}
+.v278-bt small{font:500 10.5px Barlow,sans-serif;color:#5b6678}
+.v278-bt:disabled{opacity:.55}
+.v278-sync[data-st=run] .v278-bt svg{animation:v278g 1s linear infinite}
+@keyframes v278g{to{transform:rotate(360deg)}}
+
+/* ===== V10.27.9 · Minha carreira premium ===== */
+/* cartão Minha carreira (Início do atleta e Minha área) */
+.v26-carh.c79{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%;margin:12px 0 6px;padding:16px 16px 12px;border:0;border-radius:22px;text-align:left;cursor:pointer;font:inherit;color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(120% 90% at 100% 0%,rgba(226,182,90,.20) 0%,rgba(226,182,90,0) 55%),linear-gradient(150deg,#1b3157 0%,#14233d 55%,#0c1628 100%);box-shadow:0 14px 28px -16px rgba(12,22,40,.75),inset 0 1px 0 rgba(255,255,255,.08)}
+.v26-carh.c79:before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--s8a-gold,linear-gradient(90deg,#fbe7b0,#e2b65a,#b8860b))}
+.c79 .c79-hd{display:flex;align-items:center;gap:12px;min-width:0}
+.c79 .c79-ic{flex:none;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;color:#f3d58a;background:rgba(226,182,90,.14);box-shadow:inset 0 0 0 1.5px rgba(226,182,90,.55)}
+.c79 .c79-ic svg{width:24px;height:24px}
+.c79 .c79-t{display:flex;flex-direction:column;min-width:0}
+.c79 .c79-t em{font-style:normal;font:800 11px var(--f-display,inherit);letter-spacing:.12em;text-transform:uppercase;color:#e9c46a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c79 .c79-t b{font-size:18px;line-height:1.2;color:#fff;font-weight:800}
+.c79 .c79-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:10px 2px}
+.c79 .c79-kp>span{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 2px}
+.c79 .c79-kp>span+span{border-left:1px solid rgba(255,255,255,.12)}
+.c79 .c79-kp b{font-size:24px;line-height:1.05;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c79 .c79-kp small{font-size:11px;font-weight:700;color:#b9c6d8;margin-top:3px;white-space:nowrap}
+.c79 .sk{display:inline-block;width:30px;height:20px;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.10),rgba(255,255,255,.25),rgba(255,255,255,.10));background-size:200% 100%;animation:sk79 1.2s infinite linear;vertical-align:middle}
+@keyframes sk79{to{background-position:-200% 0}}
+.c79 .c79-ln{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:stretch}
+.c79 .c79-pr,.c79 .c79-dp{display:flex;flex-direction:column;justify-content:center;gap:5px;min-width:0;border-radius:14px;padding:8px 10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.c79 .c79-pr small{font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b9c6d8}
+.c79 .c79-dp small{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b9c6d8}
+.c79 .c79-dp small svg{width:14px;height:14px;color:#e9c46a}
+.c79 .c79-dp b{font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c79 .c79-go{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px;background:linear-gradient(180deg,#f7883c,#e8590c);box-shadow:0 4px 0 #b44408,0 10px 18px -10px rgba(232,89,12,.8);color:#fff;font:800 16px var(--f-display,inherit);letter-spacing:.01em}
+.c79 .c79-go svg{width:18px;height:18px}
+.c79 .c79-lg{display:block;text-align:center;font-size:11.5px;color:#9fb0c6;margin-top:-4px}
+.c79 .c79-vz{font-size:13.5px;line-height:1.4;color:#c9d4e3}
+/* medalhas (ouro, prata, bronze) */
+.m79{display:inline-flex;gap:6px}
+.m79>span{display:flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px 3px 3px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14)}
+.m79 i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:900 11.5px var(--f-display,inherit);color:#3b2a05;box-shadow:inset 0 -2px 0 rgba(0,0,0,.18)}
+.m79 .md1 i{background:linear-gradient(135deg,#fbe7b0,#e2b65a 50%,#b8860b)}.m79 .md2 i{background:linear-gradient(135deg,#f4f6f9,#bcc5d1 55%,#8593a6);color:#26313f}.m79 .md3 i{background:linear-gradient(135deg,#f3c9a6,#c98552 55%,#8f5329);color:#3a1d07}
+.m79 b{font-size:15px;font-weight:900;color:#fff;font-variant-numeric:tabular-nums}
+.m79.ld b{opacity:.4}
+/* Resumo: faixa de rendimento */
+.h79{position:relative;overflow:hidden;border-radius:20px;padding:14px 14px 12px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,rgba(226,182,90,.18) 0%,rgba(226,182,90,0) 55%),linear-gradient(150deg,#1b3157,#14233d 55%,#0c1628);box-shadow:0 12px 24px -16px rgba(12,22,40,.7)}
+.h79:before{content:"";position:absolute;left:14px;right:14px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--s8a-gold,#e2b65a)}
+.h79-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.h79-hd em{font-style:normal;font:800 11px var(--f-display,inherit);letter-spacing:.12em;text-transform:uppercase;color:#e9c46a}
+.h79-hd span{font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px;white-space:nowrap}
+.h79-hd .up{background:rgba(37,180,100,.18);color:#7fe0a8}.h79-hd .dn{background:rgba(255,99,90,.16);color:#ffb1ab}.h79-hd .nt{background:rgba(255,255,255,.10);color:#c9d4e3}
+.h79-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);border-radius:16px;padding:10px 2px}
+.h79-kp>span{display:flex;flex-direction:column;align-items:center;min-width:0;padding:0 2px;text-align:center}
+.h79-kp>span+span{border-left:1px solid rgba(255,255,255,.12)}
+.h79-kp b{font-size:26px;line-height:1.05;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap}
+.h79-kp small{font-size:11px;font-weight:800;color:#dfe6f0;margin-top:3px;white-space:nowrap}
+.h79-kp i{font-style:normal;font-size:10.5px;color:#9fb0c6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.h79-ln{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;margin-top:10px}
+.h79-ln button{display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0;text-align:left;font:inherit;color:#fff;cursor:pointer;border-radius:14px;padding:8px 10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.h79-ln small{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#b9c6d8}
+.h79-ln small svg{width:14px;height:14px;color:#e9c46a}
+.h79-dp b{font-size:15px;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.h79-dp i{font-style:normal;font-size:11.5px;color:#9fb0c6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.h79-lg{margin:8px 2px 0;font-size:11px;line-height:1.35;color:#9fb0c6}
+/* abas da carreira: mesmo azul-marinho com fio dourado na ativa */
+.v26-car .v26-ctabs{background:#fff;border:1.5px solid #dde4ee;border-radius:14px;padding:4px;box-shadow:0 4px 12px -10px rgba(20,35,61,.4)}
+.v26-car .v26-ctabs button.on{background:linear-gradient(180deg,#1b3157,#14233d);box-shadow:inset 0 -3px 0 #e2b65a}
+/* Premiações: medalhas com moldura */
+.v26-car .v26-med button{border-radius:18px;box-shadow:0 6px 14px -12px rgba(20,35,61,.5)}
+.v26-car .v26-med button.on{border-color:#14233d;box-shadow:0 0 0 2px #14233d inset,0 0 0 4px rgba(226,182,90,.35)}
+/* Raio-X: cartões no padrão (fio de cor em cima, número forte) */
+.v26-car .v26-rx .c{position:relative;border-radius:16px;padding:14px 12px 12px;box-shadow:0 6px 14px -12px rgba(20,35,61,.5);overflow:hidden}
+.v26-car .v26-rx .c:before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#14233d}
+.v26-car .v26-rx .c:nth-child(2):before{background:linear-gradient(90deg,#e2b65a,#b8860b)}
+.v26-car .v26-rx .c.lj{border-color:#dde4ee}.v26-car .v26-rx .c.lj:before{background:linear-gradient(90deg,#e2b65a,#b8860b)}.v26-car .v26-rx .c.lj small{color:#8a6410}
+.v26-car .v26-rx b{font-size:19px}
+.v26-car .v26-tab .h{background:#14233d;border-radius:10px}
+.v26-car .v26-tab>div:not(.h) span:nth-child(4){color:#14233d!important}
+.v26-car .v26-tab .h span{color:#dfe6f0!important}
+.v26-car .v26-rx .c.lj b{color:#14233d}
+#v26CSug .v26-sgr{display:flex;align-items:center;justify-content:space-between;gap:10px}#v26CSug .v26-sgr .cta{width:auto!important;flex:none!important;margin:0!important;padding:9px 20px!important;min-height:0}
+/* Meus grupos */
+.g79-top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:20px;padding:14px 16px;color:#fff;position:relative;overflow:hidden;background:linear-gradient(150deg,#1b3157,#14233d 60%,#0c1628)}
+.g79-top:before{content:"";position:absolute;left:14px;right:14px;top:0;height:3px;border-radius:0 0 3px 3px;background:var(--s8a-gold,#e2b65a)}
+.g79-top em{font-style:normal;font:800 11px var(--f-display,inherit);letter-spacing:.12em;text-transform:uppercase;color:#e9c46a}
+.g79-top b{display:block;font-size:20px;font-weight:900}.g79-top small{display:block;color:#b9c6d8;font-size:12.5px}
+.g79-big{flex:none;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#f3d58a;background:rgba(226,182,90,.14);box-shadow:inset 0 0 0 1.5px rgba(226,182,90,.5)}.g79-big svg{width:26px;height:26px}
+.g79-dica{margin:0 2px;font-size:13px;color:#56637a;line-height:1.4}
+.g79{background:#fff;border:1.5px solid #dde4ee;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 18px -14px rgba(20,35,61,.45);position:relative}
+.g79.aqui{border-color:#14233d;box-shadow:0 0 0 1px #14233d,0 8px 18px -14px rgba(20,35,61,.6)}
+.g79.fora .g79-kp,.g79.fora .g79-rk{opacity:.55}
+.g79-hd{display:flex;align-items:center;gap:12px;min-width:0}
+.g79-ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#f3d58a;background:linear-gradient(150deg,#1b3157,#14233d)}.g79-ic svg{width:22px;height:22px}
+.g79-nm{flex:1;min-width:0}.g79-nm b{display:block;font-size:17px;color:#14233d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g79-nm small{display:block;font-size:12.5px;color:#6b7689}
+.g79-st{flex:none;font-size:11px;font-weight:800;border-radius:999px;padding:4px 9px;white-space:nowrap}
+.g79-st.on{background:#e4f5eb;color:#178a4c;box-shadow:inset 0 0 0 1px #b9e3c9}.g79-st.on:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#1fa45a;margin-right:5px;vertical-align:1px}
+.g79-st.wait{background:#eef2f8;color:#56637a}
+.g79-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#f5f7fb;border-radius:14px;padding:9px 2px}
+.g79-kp>span{display:flex;flex-direction:column;align-items:center;min-width:0}.g79-kp>span+span{border-left:1px solid #e1e7f0}
+.g79-kp b{font-size:20px;font-weight:900;color:#14233d;font-variant-numeric:tabular-nums}.g79-kp small{font-size:11px;font-weight:700;color:#6b7689}
+.g79-rk{display:flex;align-items:center;gap:12px;border:1.5px solid #e6d3a3;background:linear-gradient(180deg,#fffaf0,#fff);border-radius:14px;padding:9px 12px}
+.g79-rk .p{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;width:56px;height:56px;border-radius:14px;color:#fff;background:linear-gradient(150deg,#1b3157,#14233d);box-shadow:inset 0 -3px 0 #e2b65a}
+.g79-rk .p b{font-size:22px;line-height:1;font-weight:900}.g79-rk .p small{font-size:10.5px;color:#c9d4e3}
+.g79-rk .t{display:flex;flex-direction:column;min-width:0}.g79-rk .t small{font-size:11.5px;color:#6b7689;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.g79-rk .t small:first-child{font-weight:800;color:#8a6410;text-transform:uppercase;letter-spacing:.05em;font-size:10.5px}
+.g79-rk .t b{font-size:17px;color:#14233d}
+.g79-rk.nd{border-color:#dde4ee;background:#f8fafc}.g79-rk.nd .t small:first-child{color:#6b7689}.g79-rk.nd .t b{font-size:14px;color:#56637a}
+.g79-ac{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;gap:8px}
+.g79-b{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;border-radius:13px;padding:8px 6px;font:inherit;cursor:pointer;background:#fff;border:1.5px solid #c9d3e3;color:#14233d;box-shadow:0 2px 0 #c9d3e3}
+.g79-b svg{flex:none;width:18px;height:18px}.g79-b span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;font-weight:800;font-size:14px;min-width:0}
+.g79-b small{font-size:10.5px;font-weight:600;color:#6b7689;white-space:nowrap}
+.g79-b.go{background:linear-gradient(180deg,#f7883c,#e8590c);border-color:#d65208;color:#fff;box-shadow:0 2px 0 #b44408}.g79-b.go small{color:#ffe2cf}
+.g79-sw{display:flex;align-items:center;gap:12px;border-top:1px solid #eef2f8;padding-top:10px;cursor:pointer}
+.g79-sw>span:last-child{display:flex;flex-direction:column;min-width:0}.g79-sw b{font-size:14px;color:#14233d}.g79-sw small{font-size:11.5px;color:#6b7689;line-height:1.3}
+.g79.off{background:#f8fafc;box-shadow:none}.g79.off .g79-ic{background:#c9d3e3;color:#fff}
+.g79-cod{display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;cursor:pointer;border-radius:18px;padding:12px 14px;background:#fff;border:1.5px dashed #9fb0c6;color:#14233d}
+.g79-cod .k{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#14233d;color:#f3d58a}.g79-cod .k svg{width:20px;height:20px}
+.g79-cod>span:nth-child(2){flex:1;display:flex;flex-direction:column;min-width:0}.g79-cod b{font-size:15.5px}.g79-cod small{font-size:12px;color:#6b7689}
+.g79-cod>svg{flex:none;width:20px;height:20px;color:#e8590c}
+.g79-vazio{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;background:#fff;border:1.5px solid #dde4ee;border-radius:20px;padding:22px 18px}
+.g79-vazio>span{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;color:#f3d58a;background:linear-gradient(150deg,#1b3157,#14233d);box-shadow:inset 0 -3px 0 #e2b65a}.g79-vazio>span svg{width:30px;height:30px}
+.g79-vazio b{font-size:18px;color:#14233d}.g79-vazio p{margin:0;font-size:13px;color:#56637a;line-height:1.4}
+#v26CSug .v26-sug{border-radius:18px;background:#fff;border:1.5px solid #dde4ee}
+.v26-car .v26-prt{background:#fff;border:1.5px solid #dde4ee;border-radius:14px;padding:4px}
+.v26-car .v26-prt button.on{background:linear-gradient(180deg,#1b3157,#14233d);color:#fff;box-shadow:inset 0 -3px 0 #e2b65a}
+
+.zp{margin-top:10px;border:1.5px solid #dde4ee;border-radius:20px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:12px;box-shadow:0 8px 18px -14px rgba(20,35,61,.45)}
+.zp-hd{display:flex;align-items:center;gap:12px}.zp-hd img{width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #14233d;padding:2px;object-fit:contain}
+.zp-hd>div{flex:1;min-width:0}.zp-hd em{font-style:normal;display:block;font:800 11px var(--f-display,inherit);letter-spacing:.12em;text-transform:uppercase;color:#8a6410}.zp-hd b{font-size:18px;color:#14233d}
+.zp-sal{display:flex;flex-direction:column;align-items:center;border-radius:14px;padding:6px 10px;background:#eef2f8;color:#14233d;font:900 22px var(--f-num,inherit)}.zp-sal small{font:800 9.5px var(--f-body,inherit);letter-spacing:.06em;text-transform:uppercase;color:#56637a}
+.zp-sal.up{background:#e4f5eb;color:#178a4c}.zp-sal.dn{background:#fdecea;color:#b3261e}
+.zp-tb{border-radius:16px;overflow:hidden;border:1px solid #e1e7f0}
+.zp-tb>div{display:grid;grid-template-columns:minmax(0,1fr) 78px 78px;align-items:center;border-top:1px solid #eef2f8}
+.zp-tb>div.h{border-top:0;background:#14233d}.zp-tb .h span{padding:7px 4px;text-align:center;font:800 11px var(--f-body,inherit);letter-spacing:.06em;text-transform:uppercase;color:#dfe6f0}
+.zp-tb .h .d{color:#7fe0a8}.zp-tb .h .t{color:#ffb1ab}
+.zp-tb>div:not(.h)>span:first-child{display:grid;grid-template-columns:32px minmax(0,1fr);column-gap:8px;align-items:center;padding:8px 10px}
+.zp-tb>div:not(.h)>span:first-child img{grid-row:span 2;width:30px;height:30px;object-fit:contain}.zp-tb b{color:#14233d;font-size:14.5px}.zp-tb small{font-size:11px;color:#6b7689}
+.zp-tb>div:not(.h)>span.d,.zp-tb>div:not(.h)>span.t{text-align:center;padding:8px 0;height:100%;display:grid;place-items:center}
+.zp-tb span.d b{font:900 26px var(--f-num,inherit);color:#178a4c}.zp-tb span.t b{font:900 26px var(--f-num,inherit);color:#b3261e}.zp-tb span.d{background:#f3fbf6}.zp-tb span.t{background:#fdf5f4}
+.zp-trs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.zp-tr{display:flex;flex-direction:column;align-items:center;text-align:center;border-radius:14px;padding:9px 4px;background:linear-gradient(150deg,#1b3157,#14233d);color:#fff;box-shadow:inset 0 -3px 0 #e2b65a}
+.zp-tr b{font:900 22px var(--f-num,inherit)}.zp-tr span{font-size:11.5px;font-weight:800;line-height:1.2}.zp-tr small{display:block;font-size:10px;font-weight:600;color:#b9c6d8;margin-top:2px}
+.zp-vc{display:grid;grid-template-columns:1fr 1fr;gap:8px}.zp-vc>div{border-radius:14px;padding:9px 11px;border:1.5px solid #c7ead5;background:#fff;display:flex;flex-direction:column;min-width:0}
+.zp-vc>div.t{border-color:#f3c7c2}.zp-vc small{font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#178a4c}.zp-vc .t small{color:#b3261e}
+.zp-vc b{font-size:16px;color:#14233d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.zp-vc i{font-style:normal;font-size:11.5px;color:#6b7689}
+.zp-sec h4{display:flex;align-items:center;gap:8px;margin:2px 0 4px;font-size:15px;color:#14233d}.zp-sec h4 i{width:10px;height:10px;border-radius:50%;background:#178a4c}.zp-sec h4 i.t{background:#b3261e}
+.zp-l{display:flex;align-items:flex-start;gap:10px;padding:8px 0 8px 10px;border-top:1px solid #eef2f8;border-left:3px solid #178a4c;margin:4px 0;border-radius:2px;font-size:14px;color:#14233d}.zp-l.t{border-left-color:#b3261e}
+.zp-l img{width:28px;height:28px;object-fit:contain;flex:none;margin-top:2px}.zp-l em{display:block;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#178a4c}.zp-l.t em{color:#b3261e}
+.zp-l b{font:800 16px var(--f-num,inherit)}.zp-l small{display:block;color:#6b7689;font-size:12px}
+.zp-lg{margin:0;font-size:11.5px;line-height:1.4;color:#56637a}
+/* Minha carreira · Raio-X */
+.zpc .zp-tb{margin-top:6px}
+.zp-tb .h span.d,.zp-tb .h span.t{background:transparent}
+
+</style>
+<script id="s8v10278">// ================= V10.27.8 · indicador "Atualizado há X" para quem entrou por convite (atleta/mesário) =================
+(()=>{const W=window.S8_WS&&window.S8_WS();if(!W)return;const $=id=>document.getElementById(id);
+ const K="s8-nv-last@"+W.papel+"-"+W.org;
+ const ICR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>';
+ const quando=t=>{if(!t)return "ainda não";const s=Math.max(0,Math.round((Date.now()-t)/1000));if(s<45)return "agora mesmo";const m=Math.round(s/60);if(m<60)return "há "+m+" min";const h=Math.round(m/60);if(h<24)return "há "+h+" h";return "há "+Math.round(h/24)+" dia"+(Math.round(h/24)>1?"s":"")};
+ let rodando=false;
+ const aviso=m=>{const el=$("toast");if(!el)return;el.textContent=m;el.classList.add("on");clearTimeout(aviso.t);aviso.t=setTimeout(()=>el.classList.remove("on"),2200)};
+ function texto(){const N=window.__nv||{},s=N.stat?N.stat():"";const t=+localStorage.getItem(K)||0;
+   if(rodando||s==="sync")return ["run","Buscando o que o organizador mudou…"];
+   if(s==="offline"||!navigator.onLine)return ["off","Sem internet · mostrando o que chegou "+quando(t)];
+   if(s==="semacesso")return ["bad","Seu acesso a este grupo está pausado"];
+   if(s==="erro"||s==="login")return ["off","Não consegui atualizar agora · último "+quando(t)];
+   return ["ok","Atualizado "+quando(t)]}
+ function linha(id){const d=document.createElement("div");d.className="v278-sync";d.id=id;
+   d.innerHTML='<span class="dt"></span><span class="tx"><b></b><small>Sozinho, ao abrir e a cada 20 s</small></span><button type="button" class="v278-bt" data-v278atu="1">'+ICR+'<span>Atualizar<small>Buscar agora</small></span></button>';return d}
+ function poe(){const h=$("v-home");if(h&&!$("v278Home")){const ac=h.querySelector(".atl-card");const d=linha("v278Home");if(ac)ac.after(d);else h.prepend(d)}
+   const r=$("v-rank");if(r&&!$("v278Rank")){r.prepend(linha("v278Rank"))}}
+ function pinta(){try{poe();const [c,t]=texto();document.querySelectorAll(".v278-sync").forEach(d=>{d.dataset.st=c;const b=d.querySelector(".tx b");if(b.textContent!==t)b.textContent=t;const bt=d.querySelector(".v278-bt");bt.disabled=c==="run"})}catch(e){}}
+ document.addEventListener("click",async e=>{const b=e.target.closest&&e.target.closest("[data-v278atu]");if(!b)return;e.preventDefault();e.stopPropagation();if(rodando)return;
+   rodando=true;pinta();try{await (window.__nv&&window.__nv.sync&&window.__nv.sync("manual"))}catch(_){}rodando=false;pinta();
+   const s=window.__nv&&window.__nv.stat&&window.__nv.stat();aviso(s==="ok"||s==="pend"?"Tudo atualizado":"Sem conexão agora. Tento de novo sozinho.")},true);
+ const prev=window.__nvStatEv;window.__nvStatEv=(s,er)=>{try{prev&&prev(s,er)}catch(_){}pinta()};
+ setTimeout(pinta,800);setInterval(pinta,15000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pinta()});
+ new MutationObserver(()=>{if(!$("v278Home")||!$("v278Rank"))pinta()}).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+<script id="v12779irJs">/* V10.27.9: depois de abrir outro grupo pela carreira, cai direto no Ranking ou na Temporada */
+(function(){try{const x=JSON.parse(localStorage.getItem("s8-v79-ir")||"null");if(!x)return;const w=JSON.parse(localStorage.getItem("s8-ws")||"null");localStorage.removeItem("s8-v79-ir");
+  if(!w||w.org!==x.org)return;let n=0;const t=setInterval(()=>{const g=document.querySelector('[data-go="'+x.v+'"]');if(g&&!document.querySelector("#msheet.on")){clearInterval(t);g.click()}else if(++n>40)clearInterval(t)},250)}catch(e){}})();
+</script>
+<style id="v102710">/* V10.27.10 · Minha conta como central (azul-marinho = dados, laranja = ação) */
+#msheet.c10-sheet{max-height:94vh}
+.c10-m{padding-bottom:6px}
+.c10-hero{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;border-radius:22px;padding:18px 16px;color:#fff;background:linear-gradient(150deg,#1d3a5c 0%,#14233d 55%,#0d1828 100%);box-shadow:0 14px 30px -14px rgba(13,24,40,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.c10-hero:after{content:"";position:absolute;right:-60px;top:-70px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(255,138,36,.2),rgba(255,138,36,0) 70%);pointer-events:none}
+.c10-av{position:relative;z-index:1;flex:0 0 72px;width:72px;height:72px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:#0f1d31;border:2px solid rgba(255,255,255,.25);color:#c9d6e8}
+.c10-av img{width:100%;height:100%;object-fit:cover}
+.c10-av svg{width:36px;height:36px}
+.c10-who{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.c10-eb{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#ff9a3c}
+.c10-nome{font-size:23px;line-height:1.15;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c10-who small{font-size:13.5px;color:#c9d6e8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c10-who .c10-mail{color:#9fb2cb}
+.c10-edit{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:12px 14px;border-radius:16px;border:1.5px solid #c9d3e1;background:#fff;color:#14233d;text-align:left;box-shadow:0 3px 0 #e3e9f2}
+.c10-edit svg{flex:0 0 22px;width:22px;height:22px}
+.c10-edit b{display:block;font-size:15.5px}
+.c10-edit small,.c10-ln small,.c10-sair small{display:block;font-size:12.5px;color:#5b6779;font-weight:500;line-height:1.3}
+.c10-sec{margin:20px 2px 8px;display:flex;align-items:center;gap:10px}
+.c10-sec span{font-size:11.5px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:#14233d;white-space:nowrap}
+.c10-sec:after{content:"";flex:1;height:1px;background:#d6dde8}
+.c10-seg{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border-radius:16px;background:#e9eef5}
+.c10-seg button{display:flex;align-items:center;justify-content:center;gap:8px;height:44px;border:0;border-radius:12px;background:transparent;color:#5b6779;font-weight:800;font-size:15px}
+.c10-seg button svg{width:18px;height:18px}
+.c10-seg button.on{background:#14233d;color:#fff;box-shadow:0 4px 10px -4px rgba(13,24,40,.6)}
+.c10-leg{margin:8px 2px 0;font-size:12.5px;line-height:1.4;color:#5b6779}
+.c10-leg b{color:#14233d}
+.c10-two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.c10-tile{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:14px 12px;border-radius:18px;border:1.5px solid #d6dde8;background:#fff;color:#14233d;text-align:left;box-shadow:0 3px 0 #e3e9f2;min-height:128px}
+.c10-tile i{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#14233d;color:#fff;margin-bottom:4px}
+.c10-tile i svg{width:21px;height:21px}
+.c10-tile b{font-size:15.5px}
+.c10-tile small{font-size:12.5px;line-height:1.3;color:#5b6779}
+.c10-info{padding:12px 14px;border-radius:14px;background:#eef2f8;border-left:4px solid #14233d;font-size:13px;line-height:1.45;color:#3c4a5e}
+.c10-info b{color:#14233d}
+.c10-agora{display:flex;align-items:center;gap:12px;margin-top:10px;padding:12px 14px;border-radius:14px;background:#14233d;color:#fff}
+.c10-agora small{display:block;font-size:11.5px;color:#b8c6d9;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+.c10-agora b{font-size:16px}
+.c10-chip{flex:0 0 auto;padding:4px 10px;border-radius:999px;background:#1d9a5b;color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.c10-lst{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.c10-ln{display:flex;align-items:center;gap:12px;width:100%;padding:11px 12px;border-radius:16px;border:1.5px solid #e0e6ef;background:#fff;color:#14233d;text-align:left}
+.c10-ln i{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#14233d;color:#fff}
+.c10-ln i svg{width:20px;height:20px}
+.c10-ln span{flex:1;min-width:0}
+.c10-ln b{display:block;font-size:15px}
+.c10-ln em{flex:0 0 18px;color:#e0560b}
+.c10-ln em svg{width:18px;height:18px}
+.c10-plano{padding:16px 14px 14px;border-radius:20px;background:#fff;border:1.5px solid #d6dde8;box-shadow:0 3px 0 #e3e9f2}
+.c10-pt{display:flex;align-items:center;justify-content:space-between}
+.c10-tag{padding:4px 11px;border-radius:999px;background:#14233d;color:#fff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.c10-tag.venc{background:#a3241b}.c10-tag.fim{background:#b4470b}.c10-tag.ilim{background:#1d9a5b}
+.c10-mini{border:1.5px solid #c9d3e1;background:#fff;color:#14233d;border-radius:999px;padding:5px 12px;font-weight:700;font-size:12.5px}
+.c10-pd{display:block;margin-top:10px;font-size:24px;color:#14233d;line-height:1.1}
+.c10-ps{display:block;margin-top:2px;font-size:13px;color:#5b6779}
+.c10-bar{height:8px;border-radius:99px;background:#e3e9f2;margin-top:10px;overflow:hidden}
+.c10-bar i{display:block;height:100%;border-radius:99px;background:#14233d}
+.c10-bar.fim i{background:#b4470b}.c10-bar.venc i{background:#a3241b}
+.c10-id{display:flex;align-items:center;gap:10px;margin-top:12px;padding:9px 12px;border-radius:12px;border:1.5px dashed #b8c6d9;background:#f6f8fb}
+.c10-id span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#5b6779}
+.c10-id b{flex:1;font-family:var(--f-num);font-size:18px;letter-spacing:.06em;color:#14233d}
+.c10-id button{border:0;background:#14233d;color:#fff;border-radius:10px;padding:6px 12px;font-weight:700;font-size:12.5px}
+.c10-pay{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.c10-btn{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;padding:8px 10px;border-radius:14px;font-weight:800;font-size:14.5px;line-height:1.15}
+.c10-btn svg{flex:0 0 18px;width:18px;height:18px}
+.c10-btn.act{border:0;color:#fff;background:linear-gradient(180deg,#ff8a24,#e0560b);box-shadow:0 4px 0 #b4470b}
+.c10-btn.wh{border:1.5px solid #c9d3e1;background:#fff;color:#14233d;box-shadow:0 4px 0 #e3e9f2}
+.c10-cobre{margin-top:14px;padding-top:12px;border-top:1px solid #e3e9f2}
+.c10-cl{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#14233d;margin-bottom:6px}
+.c10-ck{display:flex;gap:10px;align-items:flex-start;margin-top:6px}
+.c10-ck i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#14233d;color:#fff}
+.c10-ck i svg{width:13px;height:13px}
+.c10-ck p{margin:0;font-size:13px;line-height:1.4;color:#3c4a5e}
+.c10-ck b{color:#14233d}
+.c10-dep{margin:10px 0 0;font-size:12.5px;line-height:1.4;color:#5b6779}
+.c10-sair{display:flex;align-items:center;gap:12px;width:100%;margin-top:22px;padding:12px 14px;border-radius:16px;border:1.5px solid #e9c3bf;background:#fff;color:#a3241b;text-align:left}
+.c10-sair svg{flex:0 0 22px;width:22px;height:22px}
+.c10-sair b{display:block;font-size:15px}
+.c10-fechar{margin-top:10px}
+.c10-danger{background:#a3241b!important;color:#fff!important}
+/* organizador */
+#acctCard.c10-org #c10OrgHero{margin-bottom:12px}
+#c10OrgPlano .c10-sec{margin-top:16px}
+.c10-id span{white-space:nowrap}
+.c10-id b{white-space:nowrap;font-size:17px;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.c10-btn.act{white-space:nowrap}
+.c10-pay+.c10-leg{margin-top:12px}
+#acctCard.c10-org .c10-btn{font-size:13.5px;padding:8px 8px}
+#acctCard.c10-org .c10-id{padding:9px 10px;gap:8px}
+#acctCard.c10-org .c10-id span{font-size:10px}
+#msheet .cta.c10-danger{background:#a3241b!important;background-image:none!important;color:#fff!important;box-shadow:0 4px 0 #6e1712!important}
 </style>
 </body>
 </html>
