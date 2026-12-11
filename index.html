@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.13";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.14";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -9911,7 +9911,7 @@ const ICv={
 const SEC=[
   ["conta","Minha conta",["acctCard"]],
   ["conv","Convites e acessos",["eqCard","wsCard"]],
-  ["plano","Plano e nuvem",["v27Plano","v12Plano","nvCard"]],
+  ["plano","Plano e nuvem",["v14Plano","v27Plano","v12Plano","nvCard"]],
   ["torneio","Torneio aberto",[".needT"]],
   ["dados","Dados e backup",["protCard","consentRev"]],
   ["ajuda","Ajuda",["contactCard","installCard","v26TutIns","learnCard","v11TutCard","demoCard"]]];
@@ -9933,13 +9933,13 @@ function organiza(){const m=$("v-more");if(!m||WSx)return;
   const r2=m.querySelector(":scope > .row2");if(r2&&/Jogos/.test(r2.textContent)&&/Atletas/.test(r2.textContent))r2.classList.add("v27-off");
   // QR antigo do torneio (local, ninguém escaneia): sai de Configurações
   m.querySelectorAll(":scope > .needT").forEach(x=>{if(x.querySelector(".qrbox"))x.classList.add("v27-off")});
-  const join=$("s8aJoin");const titleW=($("moreTitle")||{}).parentElement;if(join&&titleW&&titleW.parentElement===m)titleW.after(join);
-  let after=join&&join.parentElement===m?join:titleW;
+  const join=$("s8aJoin");const titleW=($("moreTitle")||{}).parentElement;const idx=$("v14Idx");if(idx&&titleW&&titleW.parentElement===m)titleW.after(idx);
+  let after=idx&&idx.parentElement===m?idx:titleW;
   SEC.forEach(([k,t,ids])=>{const els=[];ids.forEach(id=>{if(id[0]===".")m.querySelectorAll(":scope > "+id).forEach(x=>{if(!x.classList.contains("v27-off"))els.push(x)});else{const e=$(id);if(e&&e.parentElement===m)els.push(e)}});
     const vis=els.filter(e=>!e.hidden&&getComputedStyle(e).display!=="none");const h=sec(k,t);
     if(!vis.length){h.hidden=true}else h.hidden=false;
     if(after)after.after(h);else m.prepend(h);after=h;els.forEach(e=>{after.after(e);after=e})});
-  const foot=m.querySelector(":scope > .s8a-foot"),ter=$("v26Termos");if(foot)m.appendChild(foot);if(ter)m.appendChild(ter)}
+  if(join&&join.parentElement===m)m.appendChild(join);const foot=m.querySelector(":scope > .s8a-foot"),ter=$("v26Termos");if(foot)m.appendChild(foot);if(ter)m.appendChild(ter)}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v27c]");if(!b)return;e.preventDefault();const k=b.dataset.v27c;
   if(k==="rec")return window.__s8Convite&&window.__s8Convite(LS.get("s8-convite")||"");
   if(k==="inv"){const c=$("eqCard");if(c&&!c.hidden){c.scrollIntoView({behavior:"smooth",block:"start"});c.classList.add("v27-pisca");setTimeout(()=>c.classList.remove("v27-pisca"),1600)}else toast("Ligue a nuvem em Plano e nuvem para convidar atletas e mesários.");return}
@@ -10276,7 +10276,7 @@ window.addEventListener("popstate",()=>{const J=document.getElementById("v26J");
 function plCard(){const J=document.getElementById("v26J");if(!J||J.hidden||!J.classList.contains("v273"))return;const In=J.querySelector(".v26-scr-in");if(!In)return;
   const old=In.querySelector("#v10272Area");const S=plano();let c=In.querySelector("#v273Pl");
   if(!c){if(!old)return;c=document.createElement("div");c.id="v273Pl";c.className="v273-pl";old.before(c)}
-  const sig=S?[S.dias,S.venc,S.ilim,S.teste].join("|"):"-";if(c.dataset.sig===sig)return;c.dataset.sig=sig;
+  const sig=S?[S.dias,S.venc,S.ilim,S.teste].join("|"):"-";if(c.dataset.sig===sig)return;c.dataset.sig=sig;if(window.__s8PlanoDark){c.className="v273-pl v14-in";c.innerHTML=window.__s8PlanoDark(true);return}
   let tag,big,sub,bar="";
   if(!S){tag='<span class="v273-tag">Plano</span>';big='<b class="v273-big sm">Super 8 Arena Completo</b>';sub="Cortesia, pagamento e código"}
   else if(S.ilim){tag='<span class="v273-tag ok">Parceiro · ilimitado</span>';big='<b class="v273-big sm">Sua conta não vence</b>';sub="Obrigado pela parceria!"}
@@ -10359,7 +10359,7 @@ function meuAtl(){const W=WSc();if(!W||W.papel!=="atleta"||!W.aid)return null;co
   const g=(st.groups||[]).find(x=>x.id===gid);const a=g&&(g.athletes||[]).find(x=>x.id===aid);return a?{g,a}:null}
 
 // ---- plano ----
-function planoBloco(compacto){let S=null;try{S=window.__s8Plano&&window.__s8Plano()}catch(e){}
+function planoBloco(compacto){if(window.__s8PlanoDark)return window.__s8PlanoDark(compacto);let S=null;try{S=window.__s8Plano&&window.__s8Plano()}catch(e){}
   let tag,tit,sub,cls="",pct=0;
   if(!S){tag="Plano";tit="Ainda carregando";sub="Toque em Atualizar agora se não aparecer.";}
   else if(S.ilim){tag="Parceiro";tit="Ilimitado";sub="Plano de parceiro, sem vencimento.";cls=" ilim";pct=1}
@@ -10432,12 +10432,12 @@ function org(){const c=$("acctCard");if(!c||WSc())return;const a=acct();if(!a)re
   let p=$("c10OrgPlano");const S=(()=>{try{return window.__s8Plano&&window.__s8Plano()}catch(e){return null}})();
   if(!S){if(p)p.remove();return}
   if(!p){p=document.createElement("div");p.id="c10OrgPlano";const ref=c.querySelector(".v27-modo");(ref||h).after(p)}
-  const sig2=JSON.stringify([S.dias,S.venc,S.ilim,S.teste,meuId()]);if(p.dataset.sig!==sig2){p.dataset.sig=sig2;p.innerHTML=sec('Meu plano e pagamento')+planoBloco(false)}
+  const sig2=JSON.stringify([S.dias,S.venc,S.ilim,S.teste,meuId()]);if(p.dataset.sig!==sig2){p.dataset.sig=sig2;p.innerHTML=window.__s8PlAtalho?window.__s8PlAtalho(S):(sec('Meu plano e pagamento')+planoBloco(false))}
   // Sair separado, no fim do cartão
   const o=$("acOut");if(o&&!o.dataset.c10){o.dataset.c10="1"}}
 let t0=0;new MutationObserver(()=>{if(t0)return;t0=setTimeout(()=>{t0=0;try{org()}catch(e){console.warn("c10",e)}},60)}).observe(document.body,{childList:true,subtree:true});
 setTimeout(()=>{try{org()}catch(e){}},900);
-window.__s8C10={montaAtleta,org,PLANO_TX};
+window.__s8C10={montaAtleta,org,PLANO_TX,planoBloco};
 })();
 
 
@@ -12392,6 +12392,107 @@ body.v26-jog #eqCard,body.v26-jog #v9EqPerm,body.ws-atl #bkBanner{display:none!i
   setTimeout(()=>{try{ajuda();atalho()}catch(e){}},800);
 })();
 
+
+// ================= V10.27.14 · Plano em UM lugar e num visual só (cartão escuro premium) =================
+// Antes: "Meu plano e pagamento" (bloco claro, em Minha conta) + "Plano e nuvem" (cartão escuro) repetiam tudo em Configurações.
+// Agora: um cartão escuro só (__s8PlanoDark) usado em Configurações › Plano e nuvem, na Minha conta do atleta e na Minha área do Jogador.
+// Minha conta do organizador mostra só um atalho escuro de uma linha que leva até Plano e nuvem.
+(function(){
+const PRECO="R$ 29,90",PER="30 dias";
+const ICp='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/></svg>';
+const PIX='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.6 6.3 7.3h1.1c.9 0 1.7.3 2.3 1l2.3 2.3 2.3-2.3c.6-.6 1.4-1 2.3-1h1.1zm-8 8L1.6 12l2.4 2.4h3.4c.5 0 .9-.2 1.3-.5L11 11.6 8.7 9.3a1.8 1.8 0 0 0-1.3-.5zm9.7 0-2.4 2.4 2.4 2.4c.3.3.8.5 1.3.5h3.4l2.4-2.4L20 9.6h-3.4c-.5 0-.9.2-1.3.5zM12 13.4l-2.3 2.3c-.6.6-1.4 1-2.3 1H6.3L12 22.4l5.7-5.7h-1.1c-.9 0-1.7-.4-2.3-1z"/></svg>';
+const TAG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>';
+const es=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const dt=d=>{try{return new Date(d).toLocaleDateString("pt-BR")}catch(e){return ""}};
+const dm=d=>{try{return new Date(d).toLocaleDateString("pt-BR",{day:"2-digit",month:"2-digit"})}catch(e){return ""}};
+const est=()=>{try{return window.__s8Plano&&window.__s8Plano()}catch(e){return null}};
+const mid=()=>{try{return window.__s8MeuId||localStorage.getItem("s8-meu-id")||""}catch(e){return ""}};
+const WSq=()=>{try{return !!(window.__nv&&window.__nv.WS)}catch(e){return false}};
+const INC=[["🎾","Modo Jogador","grupos, rankings e carreira"],["📋","Modo Organizador","torneios, temporadas, Day Use"],["🏆","Minha carreira","todos os grupos juntos"],["✉️","Convites","atletas, mesários, torcida"],["☁️","Nuvem","qualquer celular, sem perder nada"],["📄","PDFs e imagens","Instagram e WhatsApp"]];
+// ---- o cartão escuro, igual em todas as telas
+window.__s8PlanoDark=function(compacto){const S=est();
+  if(!S)return '<div class="v14d"><div class="v27p-hero"><div class="v14-top"><span class="v27p-tag">Plano</span></div><div class="h1">Super 8 Arena <em>Completo</em></div><div class="sub">Carregando o seu plano… Se não aparecer, toque em Atualizar agora.</div></div></div>';
+  const al=!S.venc&&!S.ilim&&S.dias<=5;
+  const tag=S.ilim?'<span class="v27p-tag ok">♾️ Parceiro · ilimitado</span>':S.venc?'<span class="v27p-tag off">⛔ Plano vencido</span>':al?'<span class="v27p-tag warn">⏳ Faltam '+S.dias+(S.dias===1?' dia':' dias')+'</span>':S.teste?'<span class="v27p-tag">🎁 Cortesia · dias grátis</span>':'<span class="v27p-tag ok">✅ Plano ativo · mensal</span>';
+  const det=S.local?'':'<button type="button" class="v14-det" data-c10="plano">Detalhes</button>';
+  const sub=S.ilim?"Sua conta não vence. Obrigado pela parceria!":S.venc?"Venceu em "+dt(S.ate)+". Nada foi apagado: pague para liberar tudo de novo.":S.teste?"Tudo liberado enquanto a cortesia durar.":"Obrigado por apoiar o Super 8 Arena!";
+  const big=(S.ilim||S.venc)?'':'<div class="v27p-big"><b>'+S.dias+'</b><span>'+(S.teste?(S.dias===1?"dia grátis<br>restante":"dias grátis<br>restantes"):(S.dias===1?"dia até<br>renovar":"dias até<br>renovar"))+'</span></div>'+
+    '<div class="v27p-bar'+(S.teste?"":" g")+(al?" r":"")+'"><i style="width:'+Math.round(Math.min(1,Math.max(.04,S.pct||0))*100)+'%"></i></div>'+
+    '<div class="v27p-barl"><span>'+(S.teste?"Começou ":"Pago em ")+dm(S.ini)+'</span><span>'+(S.teste?"Termina ":"Vale até ")+dt(S.ate)+'</span></div>';
+  let ac="";
+  if(S.local)ac='<button type="button" class="cta v14-pay" data-v27nuvem="1">Ligar a conta online para assinar</button><p class="v14-leg">O plano fica na sua conta online: assim vale em qualquer celular, com o mesmo e-mail e senha.</p>';
+  else if(!S.ilim){const rot=(S.venc||S.teste||al)?"Pagar com Pix":"Renovar com Pix";
+    ac='<button type="button" class="cta v14-pay" data-c10="pix">'+PIX+rot+' · '+PRECO+'</button><button type="button" class="cta v14-cod" data-c10="cod">'+TAG+'Já tenho um código</button>'+
+      '<p class="v14-leg"><b>'+rot+'</b> abre o QR e o copia e cola de '+PRECO+' ('+PER+'). <b>Já tenho um código</b> é para colar o código que você recebe depois de pagar.</p>'}
+  const id=mid()?'<div class="v27p-id"><span>ID da conta</span><b>'+es(mid())+'</b><button type="button" data-c10="cpid">Copiar</button></div>':'';
+  const hero='<div class="v27p-hero'+(S.venc?" vc":"")+'"><div class="v14-top">'+tag+det+'</div><div class="h1">Super 8 Arena <em>Completo</em></div><div class="sub">'+sub+'</div>'+big+ac+id+'</div>';
+  const inc=compacto?'':'<div class="card v27p-inc v14-inc"><h3>O que está incluído</h3><div class="v27p-grid">'+INC.map(x=>'<div><i>'+x[0]+'</i><span>'+x[1]+'<small>'+x[2]+'</small></span></div>').join("")+'</div>'+
+    '<p class="v14-dep"><b>Uma conta só</b> vale para todos os grupos e arenas em que você joga ou organiza. Depois da cortesia, '+PRECO+' a cada '+PER+'. Não renova sozinho: nada para cancelar, você paga só se quiser continuar.</p></div>';
+  return '<div class="v14d">'+hero+inc+'</div>'};
+// ---- atalho escuro em Minha conta do organizador (chamado pelo org() da V10.27.10)
+window.__s8PlAtalho=function(S){if(!S)return "";let st,cls="";
+  if(S.ilim)st="Parceiro · ilimitado";
+  else if(S.venc){st="Vencido em "+dt(S.ate);cls=" alerta"}
+  else{st=(S.teste?"Cortesia":"Plano ativo")+" · "+(S.dias===1?"falta 1 dia":"faltam "+S.dias+" dias")+" · vence "+dt(S.ate);if(S.dias<=5)cls=" alerta"}
+  return '<button type="button" class="v14-at'+cls+'" data-v14pl="1"><i>'+ICp+'</i><span><b>Meu plano</b><small>'+st+'</small><s>Pagar, código e ID da conta ficam em Plano e nuvem, logo abaixo.</s></span><u>Ver ›</u></button>'};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v14pl]");if(!b)return;e.preventDefault();
+  const h=document.getElementById("v27s-plano"),c=document.getElementById("v14Plano");const alvo=(c&&!c.hidden)?c:document.getElementById("v27Plano")||h;if(!alvo)return;
+  (h||alvo).scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>{alvo.classList.add("v27-pisca");setTimeout(()=>alvo.classList.remove("v27-pisca"),1600)},350)});
+// ---- Configurações › Plano e nuvem: o cartão único no lugar do antigo
+function bloco(){const m=document.getElementById("v-more");if(!m||WSq())return;const S=est();const old=document.getElementById("v27Plano");
+  let c=document.getElementById("v14Plano");
+  if(!S){if(c)c.hidden=true;if(old)old.classList.remove("v14-off");return}
+  if(!c){c=document.createElement("div");c.id="v14Plano";const ref=old||document.getElementById("nvCard");if(ref&&ref.parentNode)ref.parentNode.insertBefore(c,ref);else return}
+  c.hidden=false;if(old)old.classList.add("v14-off");
+  const sig=JSON.stringify([S.dias,S.venc,S.ilim,S.teste,S.local,mid()]);
+  if(c.dataset.sig!==sig){c.dataset.sig=sig;c.innerHTML=window.__s8PlanoDark(false)}}
+function tudo(){try{bloco()}catch(e){console.warn("v102714",e)}}
+let t0=0;new MutationObserver(()=>{if(t0)return;t0=setTimeout(()=>{t0=0;tudo()},80)}).observe(document.body,{childList:true,subtree:true});
+setTimeout(tudo,900);setTimeout(tudo,3000);
+})();
+
+// ================= V10.27.14 · Configurações do Organizador: índice no topo + seções numeradas com legenda =================
+(function(){
+const SV=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
+const S=[
+ ["conta","Minha conta","Seu perfil, senha e o modo Jogador ou Organizador",SV('<circle cx="12" cy="8" r="4"/><path d="M4 21c1.3-4.3 4.5-6.5 8-6.5s6.7 2.2 8 6.5"/>')],
+ ["conv","Convites e acessos","Chamar atletas e mesários e ver os grupos em que você entrou",SV('<circle cx="9" cy="8.5" r="3.6"/><path d="M2.5 20c.9-3.6 3.5-5.6 6.5-5.6s5.6 2 6.5 5.6"/><path d="M18.5 8v6M15.5 11h6"/>')],
+ ["plano","Plano e nuvem","Dias do plano, pagar com Pix e seus dados guardados na nuvem",SV('<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19M6.5 15h4"/>')],
+ ["torneio","Torneio aberto","Prêmios, apoiadores e regras do torneio que está rolando",SV('<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>')],
+ ["dados","Dados e backup","Cópia de segurança, restaurar e o termo que você aceitou",SV('<path d="M12 3 4 6v6c0 4.5 3.4 8.2 8 9 4.6-.8 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>')],
+ ["ajuda","Ajuda","Fale conosco, instalar o app, tour, tutoriais e demonstração",SV('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 0 1 5 .9c0 1.8-2.5 2.2-2.5 3.9"/><circle cx="12" cy="17.2" r=".6" fill="currentColor"/>')]];
+const WSq=()=>{try{return !!(window.__nv&&window.__nv.WS)}catch(e){return false}};
+function cab(){S.forEach(([k,t,l,ic],i)=>{const h=document.getElementById("v27s-"+k);if(!h||h.dataset.v14)return;h.dataset.v14="1";h.classList.add("v14-sh");
+  h.innerHTML='<i>'+ic+'</i><span><b>'+t+'</b><small>'+l+'</small></span><button type="button" class="v14-up" data-v14idx="1" aria-label="Voltar ao índice">Índice ↑</button>'})}
+function indice(){const m=document.getElementById("v-more");if(!m||WSq())return;let x=document.getElementById("v14Idx");
+  if(!x){x=document.createElement("div");x.id="v14Idx";x.className="v14-idx";const tw=(document.getElementById("moreTitle")||{}).parentElement;if(tw&&tw.parentElement===m)tw.after(x);else m.prepend(x)}
+  const vis=S.filter(([k])=>{const h=document.getElementById("v27s-"+k);return h&&!h.hidden});
+  const sig=vis.map(v=>v[0]).join(",");if(x.dataset.sig===sig)return;x.dataset.sig=sig;
+  x.innerHTML='<div class="v14-ih"><span class="v14-ie">Configurações</span><b>Tudo da sua conta, em '+vis.length+' partes</b><small>Toque numa parte para ir direto. Em cada uma, o botão <u>Índice ↑</u> volta para cá.</small></div>'+
+    '<div class="v14-ig">'+vis.map(([k,t,l,ic])=>'<button type="button" data-v14go="'+k+'"><i>'+ic+'</i><span><b>'+t+'</b><small>'+l+'</small></span></button>').join("")+'</div>'}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-v14go],[data-v14idx]");if(!b)return;e.preventDefault();
+  const alvo=b.dataset.v14go?document.getElementById("v27s-"+b.dataset.v14go):document.getElementById("v14Idx");if(!alvo)return;
+  const y=alvo.getBoundingClientRect().top+window.scrollY-((document.querySelector(".top")||{}).offsetHeight||70)-8;window.scrollTo({top:y,behavior:"smooth"})});
+function tudo(){try{cab();indice()}catch(e){console.warn("v14cfg",e)}}
+let t0=0;new MutationObserver(()=>{if(t0)return;t0=setTimeout(()=>{t0=0;tudo()},90)}).observe(document.body,{childList:true,subtree:true});
+setTimeout(tudo,1000);setTimeout(tudo,3000);
+})();
+
+// ================= V10.27.14 · Atleta: faixa do grupo (com Minha conta) sempre à vista, presa no topo =================
+(function(){
+const WS=(()=>{try{return window.__nv&&window.__nv.WS}catch(e){return null}})();if(!WS)return;
+const ICu='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.3-4.3 4.5-6.5 8-6.5s6.7 2.2 8 6.5"/></svg>';
+function faixa(){const b=document.getElementById("wsBar"),t=document.querySelector(".app > header.top");if(!b||!t)return;
+  if(b.parentElement!==t){t.insertBefore(b,t.firstChild);b.classList.add("v14-fix")}
+  const bt=b.querySelector("[data-wsconta]");if(bt&&!bt.dataset.v14){bt.dataset.v14="1";bt.innerHTML=ICu+'<span>Minha conta</span>'}}
+function cartao(){if(WS.papel!=="atleta")return;document.querySelectorAll(".atl-card").forEach(c=>{const ab=c.querySelector(".atl-b");if(!ab||c.querySelector(".v14-mc"))return;
+  const x=document.createElement("button");x.type="button";x.className="v14-mc";x.dataset.wsconta="1";
+  x.innerHTML='<i>'+ICu+'</i><span><b>Minha conta</b><small>Plano e Pix, meus grupos, convites, senha e modo Organizador</small></span><em>›</em>';ab.after(x)})}
+function tudo(){try{faixa()}catch(e){console.warn("v14atl",e)}}
+let t0=0;new MutationObserver(()=>{if(t0)return;t0=setTimeout(()=>{t0=0;tudo()},80)}).observe(document.body,{childList:true,subtree:true});
+setTimeout(tudo,600);setTimeout(tudo,2500);
+})();
+
 </script>
 <style id="v102711">/* ===== V10.27.11 · tutorial do atleta ===== */
 .jt-boas{position:fixed;inset:0;z-index:110;background:rgba(8,16,28,.62);display:flex;align-items:flex-end;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom))}
@@ -12621,5 +12722,73 @@ html body .v12tres button.v12b.v12b.v12b.v12b{flex-direction:column!important;ju
 html body button.cta.v26-wa.v26-wa.v26-wa,html body button.cta.eq-wa.eq-wa.eq-wa,html body button.eq-wa.eq-wa.eq-wa.eq-wa{background:#25D366!important;background-image:none!important;border-color:#25D366!important;color:#fff!important}
 </style>
 <style id="v102713">.s974cnt .s8and{color:#1d4f91;font-weight:700}.s8leg{margin:0 0 8px;padding:8px 12px;border-left:3px solid #0f2a44;background:#eef2f7;border-radius:8px;font-size:12.5px;line-height:1.4;color:#33475b}.s8leg b{color:#0f2a44}#pfKpis .s8leg.pf strong{color:#0f2a44;font-weight:800}#pfKpis .s8leg.pf{text-align:left;grid-column:1/-1;flex-basis:100%;width:100%;margin:6px 0 0;box-sizing:border-box}.tb-rate.tb-none{flex-direction:column;gap:2px;align-items:flex-start}.tb-rate.tb-none>b{font-size:18px;color:#0f2a44}</style>
+<style id="v102714">
+/* V10.27.14 · cartão escuro único do plano */
+#v27Plano.v14-off{display:none!important}
+#v14Plano{margin:0 0 14px}
+.v14d{display:flex;flex-direction:column;gap:12px;text-align:left}
+.v14d .v14-top{display:flex;align-items:center;justify-content:space-between;gap:8px;position:relative;z-index:1}
+.v14d .v14-det{all:unset;cursor:pointer;font:800 12.5px var(--f-body);color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.v14d .v27p-hero .cta{width:100%;margin-top:12px;display:flex;align-items:center;justify-content:center;gap:8px}
+.v14d .v27p-hero .cta svg{width:20px;height:20px;flex:none}
+html body .v14d .v27p-hero .cta.v14-pay{background:linear-gradient(180deg,#ff8a3d,#e8590c)!important;border:0!important;color:#fff!important;box-shadow:0 4px 0 #a8400a,0 12px 22px -12px rgba(232,89,12,.9)!important}
+html body .v14d .v27p-hero .cta.v14-cod{background:#fff!important;border:0!important;color:#14233d!important;box-shadow:0 4px 0 #b9c4d6!important;margin-top:10px}
+.v14d .v14-leg{position:relative;z-index:1;margin:10px 0 0;font-size:12.5px;line-height:1.4;color:#c9d3e3}
+.v14d .v14-leg b{color:#fff}
+.v14d .v27p-id button{position:relative;z-index:1}
+.v14d .v14-inc{margin:0}
+.v14d .v14-dep{margin:12px 0 0;padding-top:10px;border-top:1px solid #e3e9f2;font-size:12.5px;line-height:1.45;color:#56637a}
+.v14d .v14-dep b{color:#14233d}
+/* atalho escuro em Minha conta do organizador */
+.v14-at{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 4px;padding:13px 14px;border:0;border-radius:18px;text-align:left;font:inherit;color:#fff;cursor:pointer;background:radial-gradient(120% 90% at 100% 0%,#2b4a7a 0%,#14233d 55%,#0b1526 100%);box-shadow:0 12px 24px -14px rgba(11,21,38,.8)}
+.v14-at>i{flex:0 0 40px;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);color:#ff9a4d;display:flex;align-items:center;justify-content:center}
+.v14-at>i svg{width:22px;height:22px}
+.v14-at>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v14-at b{font-size:15px;font-weight:900;color:#fff}.v14-at b em{font-style:normal;color:#ff9a4d}
+.v14-at small{font-size:13px;font-weight:800;color:#7fe0a5}
+.v14-at s{text-decoration:none;font-size:12px;line-height:1.35;color:#aab6c8}
+.v14-at>u{text-decoration:none;flex:0 0 auto;font-weight:800;font-size:13.5px;color:#fff;padding:7px 12px;border:1.5px solid rgba(255,255,255,.4);border-radius:999px}
+.v14-at.alerta small{color:#ffc08f}.v14-at.alerta>u{background:#e8590c;border-color:#e8590c}
+/* dentro de Minha conta do atleta e da Minha área do Jogador */
+.ws-conta .v14d,.v14-in .v14d{margin:4px 0}
+.v273-pl.v14-in,#v273Pl.v14-in{background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
+/* Configurações: índice e seções numeradas */
+.v14-idx{margin:6px 0 18px;padding:16px 14px 14px;border-radius:22px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#2b4a7a 0%,#14233d 55%,#0b1526 100%);box-shadow:0 18px 34px -18px rgba(11,21,38,.8)}
+.v14-ih{display:flex;flex-direction:column;gap:3px;margin-bottom:12px}
+.v14-ie{font:900 10.5px var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#ff9a4d}
+.v14-ih b{font:900 20px/1.15 var(--f-body);color:#fff}
+.v14-ih small{font-size:12.5px;line-height:1.35;color:#c9d3e3}.v14-ih u{text-decoration:none;font-weight:800;color:#fff}
+.v14-ig{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.v14-ig button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;gap:9px;align-items:flex-start;padding:10px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.v14-ig button i{flex:0 0 30px;width:30px;height:30px;border-radius:9px;background:#fff;color:#14233d;display:flex;align-items:center;justify-content:center}
+.v14-ig button i svg{width:18px;height:18px}
+.v14-ig button span{display:flex;flex-direction:column;gap:2px;min-width:0}
+.v14-ig button b{font:800 13.5px/1.15 var(--f-body);color:#fff}
+.v14-ig button small{font-size:11px;line-height:1.3;color:#aab6c8}
+#v-more .v27-sec.v14-sh{display:flex!important;align-items:center;gap:10px;margin:26px 0 12px;padding:0}
+#v-more .v27-sec.v14-sh[hidden]{display:none!important}
+#v-more .v27-sec.v14-sh:after,#v-more .v27-sec.v14-sh:before{display:none!important}
+.v14-sh>i{flex:0 0 38px;width:38px;height:38px;border-radius:12px;background:#14233d;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 #0b1526}
+.v14-sh>i svg{width:20px;height:20px}
+.v14-sh>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.v14-sh>span b{font:900 17px/1.15 var(--f-body);color:#14233d;letter-spacing:0;text-transform:none}
+.v14-sh>span small{font:600 12px/1.3 var(--f-body);color:#5b6b7d;letter-spacing:0;text-transform:none}
+.v14-up{all:unset;cursor:pointer;flex:0 0 auto;font:800 11.5px var(--f-body);color:#14233d;border:1.5px solid #c9d3e0;border-radius:999px;padding:5px 9px;background:#fff;letter-spacing:0;text-transform:none}
+/* atleta: faixa do grupo presa no topo + Minha conta no cartão */
+.top .ws-bar.v14-fix{margin:0;padding:7px 12px;font-size:13px}
+.top .ws-bar.v14-fix [data-wsconta]{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.top .ws-bar.v14-fix [data-wsconta] svg{width:16px;height:16px}
+.v14-mc{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:11px 12px;border-radius:16px;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.22);color:#fff;text-align:left;font:inherit;cursor:pointer}
+.v14-mc>i{flex:0 0 36px;width:36px;height:36px;border-radius:11px;background:#fff;color:#14233d;display:flex;align-items:center;justify-content:center}
+.v14-mc>i svg{width:20px;height:20px}
+.v14-mc>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.v14-mc b{font-size:15.5px;font-weight:900;color:#fff}
+.v14-mc small{font-size:12px;line-height:1.3;color:#c9d3e3}
+.v14-mc>em{font-style:normal;font-size:24px;font-weight:800;color:#ff9a4d}
+html body .v14d p.v14-leg{margin:16px 0 0!important}
+html body .v14d .v27p-hero .cta.v14-cod{margin-bottom:0!important}
+.atl-card .v14-mc{grid-column:1/-1;margin-top:2px}
+</style>
+
 </body>
 </html>
