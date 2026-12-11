@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.15";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.16";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -3500,8 +3500,6 @@ body.duo-premium .kom[data-duo-phase=final] .kt{box-shadow:inset 0 1px 0 #fff,0 
 #tvTable .trow>span{min-width:0}
 /* Temporada: cabeçalho fixo opaco, acima das colunas presas, com sombra; linhas param inteiras embaixo dele */
 #seTable .srow.head{z-index:6!important;background:linear-gradient(180deg,#fff,#f8efe4)!important;box-shadow:0 1px 0 var(--line),0 6px 10px -8px rgba(16,40,60,.45)!important}
-#seTable{scroll-snap-type:y proximity;scroll-padding-top:var(--s15h,46px)}
-#seTable .srow:not(.head){scroll-snap-align:start}
 /* Finals: avisos e selo SEM PÓDIO */
 .s975t.s5x{background:#fde8e6!important;color:#b3261e!important;border-color:#f3b4ad!important}
 .s15w{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:#fff7e6;border:1px solid #f1d28a;color:#3d2c05;display:flex;flex-direction:column;gap:3px}
@@ -3520,6 +3518,24 @@ body.duo-premium .kom[data-duo-phase=final] .kt{box-shadow:inset 0 1px 0 #fff,0 
 @media (max-width:560px){#tvTable .trow .p .s8av,#tvTable .trow .p>img,#tvTable .trow .p .s8duo{display:none!important}#tvTable .trow .ptxt b{font-size:15px}}
 
 </style>
+<style id="v102716css">
+/* V10.27.16 · Temporada: caixa de rolagem da tabela continua, sem encaixe; ao chegar no 1º/último a tela inteira rola */
+#seTable,#seTable.v11-se,#seTable.v12n.v12n.v12n{overscroll-behavior-y:auto!important;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scroll-snap-type:none!important}
+#seTable.v11-se{max-height:calc(100dvh - 210px)!important;min-height:300px}
+#seTable .srow{scroll-snap-align:none!important}
+</style>
+<script id="v102716js">(function(){
+/* passa o arrasto para a tela quando a tabela já está no 1º (dedo descendo) ou no último (dedo subindo).
+   Não usa preventDefault: só complementa o encadeamento nativo do navegador. */
+let T=null,y0=0,yL=0,top0=false,bot0=false,ativo=false;
+const noTopo=t=>t.scrollTop<=0.5,noFim=t=>t.scrollTop+t.clientHeight>=t.scrollHeight-0.5;
+document.addEventListener("touchstart",e=>{const t=e.target.closest&&e.target.closest("#seTable");T=t;ativo=!!t&&e.touches.length===1;if(!ativo)return;y0=yL=e.touches[0].clientY;top0=noTopo(t);bot0=noFim(t)},{passive:true,capture:true});
+document.addEventListener("touchmove",e=>{if(!ativo||!T||e.touches.length!==1)return;const y=e.touches[0].clientY,dy=y-yL;yL=y;if(!dy)return;
+ /* dedo descendo = conteúdo sobe; se a caixa já estava no topo quando o toque começou, o navegador já passa para a tela sozinho */
+ if(dy>0&&noTopo(T)&&!top0)window.scrollBy(0,-dy);
+ else if(dy<0&&noFim(T)&&!bot0)window.scrollBy(0,-dy)},{passive:true,capture:true});
+document.addEventListener("touchend",()=>{ativo=false;T=null},{passive:true,capture:true});
+})();</script>
 </head>
 <body>
 <div class="app" id="app">
@@ -12305,7 +12321,6 @@ body.v26-jog #eqCard,body.v26-jog #v9EqPerm,body.ws-atl #bkBanner{display:none!i
   new MutationObserver(function(){poe()}).observe(document.documentElement,{childList:true,subtree:true});poe();
 })();
 </script>
-<script id="v102715js">(function(){const f=()=>{const T=document.getElementById("seTable");if(!T)return;const H=T.querySelector(".srow.head");if(H)T.style.setProperty("--s15h",H.offsetHeight+"px")};const T=document.getElementById("seTable");if(T)new MutationObserver(()=>requestAnimationFrame(f)).observe(T,{childList:true});addEventListener("resize",f);setTimeout(f,600)})();</script>
 <script id="v102711js">
 // ================= V10.27.11 · Tutorial do atleta (modo Jogador) =================
 // Primeiro acesso guiado e pulável + Ajuda em Minha conta. Sem SQL. Não mexe em nada do organizador.
