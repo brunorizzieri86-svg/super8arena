@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.14";</script>
+<script>window.S8_JSPDF="vendor/jspdf.umd.min.js";window.S8_PDFJS="vendor/pdfjs/";window.S8_VERSION="10.27.15";</script>
 <script src="nuvem-config.js"></script>
 <title>Super 8 Arena</title>
 <meta name="author" content="Bruno Rizzieri">
@@ -3491,6 +3491,35 @@ body.duo-premium .kom[data-duo-phase=final] .kt{box-shadow:inset 0 1px 0 #fff,0 
 .s8c-ch em{font-style:normal;color:#5b6f80}
 .s8c-ch b{font-size:14px!important;font-weight:800;color:#1c3a55!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-family:inherit!important;letter-spacing:0!important;min-width:0}
 </style>
+<style id="v102715css">
+/* V10.27.15 · selo ▲▼ do ranking e do painel: pequeno, ao lado do nome, sem pílula */
+.trow .ptxt .mv{display:inline-block;margin:0 0 0 5px;padding:0;border:0;background:none;box-shadow:none;border-radius:0;font:800 11px/1 var(--f-num);vertical-align:middle;white-space:nowrap;flex:none}
+.trow .p,.trow .ptxt{min-width:0}
+.trow .ptxt{display:flex;align-items:center;flex-wrap:nowrap;overflow:hidden}
+.trow .ptxt b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tvTable .trow>span{min-width:0}
+/* Temporada: cabeçalho fixo opaco, acima das colunas presas, com sombra; linhas param inteiras embaixo dele */
+#seTable .srow.head{z-index:6!important;background:linear-gradient(180deg,#fff,#f8efe4)!important;box-shadow:0 1px 0 var(--line),0 6px 10px -8px rgba(16,40,60,.45)!important}
+#seTable{scroll-snap-type:y proximity;scroll-padding-top:var(--s15h,46px)}
+#seTable .srow:not(.head){scroll-snap-align:start}
+/* Finals: avisos e selo SEM PÓDIO */
+.s975t.s5x{background:#fde8e6!important;color:#b3261e!important;border-color:#f3b4ad!important}
+.s15w{margin:8px 0 10px;padding:10px 12px;border-radius:12px;background:#fff7e6;border:1px solid #f1d28a;color:#3d2c05;display:flex;flex-direction:column;gap:3px}
+.s15w b{font:800 13.5px/1.25 var(--f-body);color:#5a3d00}.s15w small{font:500 12.5px/1.35 var(--f-body);color:#5c4a22}
+.s15w.r{background:#fff1ef;border-color:#f3b4ad}.s15w.r b{color:#8f1d16}
+/* nomes em UMA linha no Ranking e na Temporada: primeiro diminui a letra, depois tira a foto; reticências só em último caso */
+#rankTable.v12n.v12n.v12n.v12n .trow .p .v12nm:not(.v12duo),#seTable.v12n.v12n.v12n.v12n .srow .p .v12nm:not(.v12duo){display:block!important;white-space:nowrap!important;-webkit-line-clamp:unset!important;overflow:hidden;text-overflow:ellipsis}
+/* painel ao vivo: selo embaixo da posição, nome com a largura toda */
+#tvTable .trow{position:relative}
+#tvTable .trow .ptxt .mv{position:absolute;left:0;width:30px;text-align:center;top:calc(50% + 11px);margin:0;font-size:10px}
+#tvTable .trow>.n{align-self:center}
+/* Finals: o detalhe do pódio pode ir para 2 linhas, nunca corta */
+.s975sl .s5t{min-width:0}
+.s975sl .s5t small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.35}
+.s975sl .s5t small .s975t{margin-right:6px}
+@media (max-width:560px){#tvTable .trow .p .s8av,#tvTable .trow .p>img,#tvTable .trow .p .s8duo{display:none!important}#tvTable .trow .ptxt b{font-size:15px}}
+
+</style>
 </head>
 <body>
 <div class="app" id="app">
@@ -5361,11 +5390,12 @@ function rsDayHLItems(t,D){const it=[];const maxJ=Math.max(0,...D.pl.map(x=>x.j)
 // ---- legenda
 var RS_LG={"#":"colocação","J":"jogos disputados","V":"vitórias","E":"empates (só no placar por soma de games)","D":"derrotas","GF":"games a favor: games que fez","GC":"games contra: games que sofreu","SG":"saldo de games: GF menos GC","APROV.":"aproveitamento: vitórias ÷ jogos (empate vale meio)","GF/J":"média de games feitos por jogo","PNEU":"perdeu de 7 x 0 (duplas: 6 x 0)","SABORR":"Saborr Pneu: perdeu de 6 x 1","TOTAL":"pneus + Saborr Pneus","TÍT.":"títulos: etapas vencidas","ETAPAS":"torneios disputados no período","MÉDIA":"colocação média nas etapas","PTS":"pontos no ranking do grupo","Q":"quadra do jogo","PLACAR":"games de cada lado","V-E-D":"vitórias, empates e derrotas","COLOC.":"colocação no torneio","V/J":"vitórias sobre jogos","SALDO":"saldo de games no torneio"};
 function s973TieExtra(t){return (critOn(t).includes("h2h")?'<p><b>3 ou mais empatados no confronto direto?</b> Contam só os jogos entre eles: quem ganhou mais desses jogos fica na frente.</p>':'')+'<p><b>Ao vivo:</b> cada placar lançado já muda a classificação. A vitória conta quando o jogo termina; a temporada soma quando o torneio é encerrado.</p>'}
-function rsLegend(P,keys,title){const doc=P.doc,M=14,W=210;const L=keys.map(k=>Array.isArray(k)?k:[k,RS_LG[k]||""]);const rows=Math.ceil(L.length/2),h=rows*5.4+11;P.need(h+4);const y=P.y;
+function rsLegend(P,keys,title){const doc=P.doc,M=14,W=210;const L=keys.map(k=>Array.isArray(k)?k:[k,RS_LG[k]||""]);const cw=(W-2*M-8)/2,lh=3.5;doc.setFont("S8Report","normal");doc.setFontSize(8);
+  doc.setFont("S8Report","bold");const KO=L.map(([k])=>Math.max(17,doc.getTextWidth(pdfTxt(k))+2.5));doc.setFont("S8Report","normal");const TX=L.map(([k,v],i)=>doc.splitTextToSize(pdfTxt(v),cw-4-KO[i]));const RH=[];for(let i=0;i<L.length;i+=2)RH.push(Math.max(TX[i].length,(TX[i+1]||[""]).length));const h=11+RH.reduce((a,n)=>a+(n-1)*lh+5.4,0);P.need(h+4);const y=P.y;
   doc.setFillColor(248,246,242);doc.setDrawColor(226,218,206);doc.setLineWidth(.3);doc.roundedRect(M,y,W-2*M,h,2.4,2.4,"FD");
   doc.setFont("S8Report","bold");doc.setFontSize(8.5);doc.setTextColor(12,32,51);doc.text(pdfTxt(title||"Legenda das siglas"),M+4,y+5.6);
-  const cw=(W-2*M-8)/2;L.forEach(([k,v],i)=>{const x=M+4+(i%2)*cw,yy=y+11+Math.floor(i/2)*5.4;doc.setFont("S8Report","bold");doc.setFontSize(8);doc.setTextColor(242,96,15);doc.text(pdfTxt(k),x,yy);
-    doc.setFont("S8Report","normal");doc.setTextColor(70,84,92);let s=pdfTxt(v);while(s.length>4&&doc.getTextWidth(s)>cw-20)s=s.slice(0,-1);doc.text(s,x+17,yy)});
+  const RY=[];RH.reduce((a,n)=>{RY.push(a);return a+(n-1)*lh+5.4},y+11);L.forEach(([k,v],i)=>{const x=M+4+(i%2)*cw,yy=RY[Math.floor(i/2)];doc.setFont("S8Report","bold");doc.setFontSize(8);doc.setTextColor(242,96,15);doc.text(pdfTxt(k),x,yy);
+    doc.setFont("S8Report","normal");doc.setTextColor(70,84,92);TX[i].forEach((s,j)=>doc.text(s,x+KO[i],yy+j*lh))});
   doc.setTextColor(16,34,44);P.y=y+h+6}
 // ---- súmula (texto explicativo da seção)
 function rsNote(P,t){const doc=P.doc;doc.setFont("S8Report","italic");doc.setFontSize(8.8);doc.setTextColor(96,108,116);doc.splitTextToSize(pdfTxt(t),182).forEach(l=>{P.need(5);doc.text(l,14,P.y);P.y+=4.2});P.y+=2.2;doc.setTextColor(16,34,44);doc.setFont("S8Report","normal")}
@@ -5462,8 +5492,9 @@ function rsPnImg(o){const W=1820,H=o.duo?740:1170,cv=document.createElement("can
   cards.forEach((k,i)=>drawCard(k,i*(cw+36),cw,cy,ch));
   if(!o.duo)drawCard({m:"silver",sc:true,tot:o.nA,l:"Carrasco do Pneu",p:o.exec,d:"quem mais aplicou pneu nos adversários",u:"aplicados",e:"Ninguém aplicou pneu",bg:["#ffffff","#eef1f4"],lc:"#4f5b66"},0,W,cy0,420);
   return {src:cv.toDataURL("image/png"),h:H}}
-function rsPneuZone(P,o){const doc=P.doc,M=14,W=210;P.need(92);P.h2(o.title||"Zona do Pneu");
-  try{const im=rsPnImg(o);const hh=(W-2*M)*im.h/1820;doc.addImage(im.src,"PNG",M,P.y,W-2*M,hh);P.y+=hh+6}catch(e){console.warn(e);P.y+=4}}
+function rsPneuZone(P,o){const doc=P.doc,M=14,W=210;let im=null;try{im=rsPnImg(o)}catch(e){console.warn(e)}
+  let w=W-2*M,hh=im?w*im.h/1820:0;const max=282-40-16;if(hh>max){w=w*max/hh;hh=max}
+  P.need(hh+16);P.h2(o.title||"Zona do Pneu");if(im){try{doc.addImage(im.src,"PNG",M+(W-2*M-w)/2,P.y,w,hh);P.y+=hh+6}catch(e){console.warn(e);P.y+=4}}else P.y+=4}
 function rsPnLegend(P,duo){const doc=P.doc,M=14,W=210,h=duo?20:27;P.need(h+4);const y=P.y;doc.setFillColor(248,246,242);doc.setDrawColor(226,218,206);doc.setLineWidth(.3);doc.roundedRect(M,y,W-2*M,h,2.4,2.4,"FD");
   doc.setFont("S8Report","bold");doc.setFontSize(8.5);doc.setTextColor(12,32,51);doc.text("O que conta na Zona do Pneu",M+4,y+5.6);
   const L=[["pn","PNEU","perdeu de 7 x 0 (nas duplas, 6 x 0): perder sem fazer nenhum game."]].concat(duo?[]:[["sp","SABORR PNEU","perdeu de 6 x 1: foi quase um pneu."]]);
@@ -6129,7 +6160,7 @@ function pdfProfile(id){const A=athFull(id);if(!A)return;const g=curG(),per=perL
   buildPDF("Rendimento_"+A.a.n.replace(/\s+/g,"_")+".pdf",A.a.n,g.name+" · "+per,P=>{
     P.p(A.a.n+" está em "+A.pos+"º no ranking do grupo "+g.name+" ("+per+"), com "+A.a.pts+" pontos em "+A.a.cnt+(A.a.cnt===1?" etapa":" etapas")+".");
     pdfCards(P,[[A.a.pts,"Pontos"],[A.pos+"º","No ranking"],[A.a.cnt,"Etapas"],[A.a.titles,"Títulos"],[s974F1(s974S8(A.a).s8),"Média por Super 8"],[A.j,"Jogos"],[A.v,"Vitórias"],[A.apr+"%","Aproveitamento"],[(A.sg>0?"+":"")+A.sg,"Saldo de games"],[A.v+"-"+A.e+"-"+A.d,"V-E-D"],[A.j?(A.gf/A.j).toFixed(1):"0","Games feitos/jogo"],[A.j?(A.gc/A.j).toFixed(1):"0","Games sofridos/jogo"],[bestStreak(A),"Seq. de vitórias"]].concat((()=>{const L=pnAth(id,etapas());return (()=>{const T=pnTrofAth(id,etapas());const q=(l,k)=>L.filter(x=>x.lado===l&&x.k===k).length;return [[q("deu","pn"),"Pneus aplicados (7x0)"],[q("tomou","pn"),"Pneus tomados (7x0)"],[q("deu","sp"),"Saborr aplicados (6x1)"],[q("tomou","sp"),"Saborr tomados (6x1)"],[T.ca+"x","Carrasco do torneio"],[T.rei+"x","Rei do Pneu"]]})()})()));
-    s97PdfProfile(P,id);if(A.R.length){P.h2("Colocação torneio a torneio");pdfEvo(P,[{R:A.R,rgb:[255,106,31]}]);P.h2("Pontos acumulados na temporada");pdfAcc(P,A.R)}
+    s97PdfProfile(P,id);if(A.R.length){P.need(80);P.h2("Colocação torneio a torneio");pdfEvo(P,[{R:A.R,rgb:[255,106,31]}]);P.need(70);P.h2("Pontos acumulados na temporada");pdfAcc(P,A.R)}
     {const T=[{h:"#",w:10,r:1},{h:"ATLETA",w:62},{h:"J",w:18,r:1},{h:"V",w:18,r:1},{h:"D",w:18,r:1},{h:"SALDO",w:24,r:1},{h:"APROV.",w:24,r:1}];
      const rw=(o,i)=>[i+1,athName(g,o.id),o.j,o.w,o.l,(o.s>0?"+":"")+o.s,o.ap+"%"];
      const Pp=V128.stats(A,"mates").sort((x,y)=>y.w-x.w||y.ap-x.ap||y.s-x.s);if(Pp.length){P.h2("Parceiros (todos, do que mais ganhou ao que menos)");P.table(T,Pp.map(rw))}
@@ -6139,7 +6170,7 @@ function pdfCompare(ia,ib){const A=athFull(ia),B=athFull(ib);if(!A||!B)return;co
   buildPDF("Comparativo_"+A.a.n.replace(/\s+/g,"_")+"_x_"+B.a.n.replace(/\s+/g,"_")+".pdf",A.a.n+" x "+B.a.n,g.name+" · "+per,P=>{
     P.p("Comparativo de rendimento no grupo "+g.name+" ("+per+").");
     P.table([{h:"",w:70},{h:A.a.n.toUpperCase(),w:56,r:1},{h:B.a.n.toUpperCase(),w:56,r:1}],[["Posição no ranking",A.pos+"º",B.pos+"º"],["Pontos",A.a.pts,B.a.pts],["Etapas",A.a.cnt,B.a.cnt],["Títulos",A.a.titles,B.a.titles],["Jogos",A.j,B.j],["Vitórias",A.v,B.v],["Empates",A.e,B.e],["Derrotas",A.d,B.d],["Aproveitamento",A.apr+"%",B.apr+"%"],["Saldo de games",(A.sg>0?"+":"")+A.sg,(B.sg>0?"+":"")+B.sg],["Média de colocação",A.a.avg.toFixed(1)+"º",B.a.avg.toFixed(1)+"º"]]);
-    P.h2("Evolução torneio a torneio");P.p("Laranja: "+A.a.n+"   ·   Azul: "+B.a.n,9);pdfEvo(P,[{R:A.R,rgb:[255,106,31]},{R:B.R,rgb:[31,154,160]}]);
+    P.need(88);P.h2("Evolução torneio a torneio");P.p("Laranja: "+A.a.n+"   ·   Azul: "+B.a.n,9);pdfEvo(P,[{R:A.R,rgb:[255,106,31]},{R:B.R,rgb:[31,154,160]}]);
     P.h2("Confronto direto");P.p(H.vs?"Um contra o outro: "+plJ(H.vs)+". "+A.a.n+" venceu "+H.aw+", "+B.a.n+" venceu "+H.bw+(H.dr?", "+H.dr+(H.dr===1?" empate":" empates"):"")+".":"Ainda não se enfrentaram em torneio encerrado.");
     P.p(H.tg?"Jogando juntos: "+plJ(H.tg)+", com "+H.tw+(H.tw===1?" vitória":" vitórias")+" ("+Math.round(H.tw/H.tg*100)+"%).":"Ainda não jogaram juntos.");rsLegend(P,[["Pontos","pontos no ranking do grupo"],["Etapas","torneios disputados"],["Aproveit.","vitórias ÷ jogos (empate vale meio)"],["Saldo","games feitos menos sofridos"],["Média","colocação média nas etapas"],["Confronto","jogos de um contra o outro"]])})}
 document.addEventListener("click",e=>{let el;
@@ -6645,27 +6676,40 @@ function s974PdfS8(P,tab){if(!tab.length)return;tab.forEach(s974S8);const o=s974
   rsLegend(P,[["MÉDIA S8","pontos ÷ (jogos ÷ "+b+")"],["EX.","495 pts em 42 jogos = 495 ÷ 6 = 82,5"],["SUPER 8","jogos ÷ "+b],["RANKING","posição oficial, pelos pontos"],["*","poucos jogos: menos de "+m+" Super 8"]])}
 
 /* ===== V9.7.5 · Finals a qualquer momento, com o critério escolhido pelo organizador ===== */
-function s975CrList(){const S=s975St(curG()),Fp=S.from&&st.ts.find(t=>t.id===S.from);return (Fp?[["fase","Fase anterior","Pela classificação de "+Fp.name]]:[]).concat([["pts","Só pontos","Os 8 com mais pontos"],["s8","Só média","Melhor CLASS. S8 (mín. "+s974Min()+" Super 8)"],["camp","Campeões + ranking","Título garante vaga; resto pela média"],["pod","Pódios","Campeão 3, vice 2, 3º lugar 1"],["man","Escolha manual","As vagas começam em branco"]])}
+function s975CrList(){const S=s975St(curG()),Fp=S.from&&st.ts.find(t=>t.id===S.from);return (Fp?[["fase","Fase anterior","Pela classificação de "+Fp.name]]:[]).concat([["pts","Só pontos","Os 8 com mais pontos"],["s8","Só média","Melhor CLASS. S8 (mín. "+s974Min()+" Super 8)"],["camp","Campeões + ranking","Título garante vaga; resto pela média"],["pod","Pódios","Só quem subiu ao pódio: campeão 3, vice 2, 3º 1"],["man","Escolha manual","As vagas começam em branco"]])}
 function s975N(S){return S.fmt==="duo"?2*S.nd:(+S.fmt||8)}
 function s975St(g){if(!g.fin5||typeof g.fin5!=="object")g.fin5={fmt:null,nd:4,dk:"rr",pair:"bw",cat:"male",cr:null,cv:4,pk:[]};const S=g.fin5;if(S.nd==null)S.nd=4;if(!S.pair)S.pair="bw";if(!S.cat)S.cat="male";if(!S.dk)S.dk="rr";if(S.fmt==="duo"&&S.dk==="ko"&&S.nd!==4&&S.nd!==8)S.nd=S.nd<=5?4:8;const N=s975N(S);if(!Array.isArray(S.pk))S.pk=[];while(S.pk.length<N)S.pk.push(null);if(S.pk.length>N)S.pk=S.pk.slice(0,N);return S}
 function s975Stats(g){const E=etapas(),tab=seasonTable(E);tab.forEach(s974S8);const o8=s974ByAvg(tab.slice());const M={};
   tab.forEach((a,k)=>{M[a.id]={a,pos:k+1,s8:a.s8,s8k:o8.indexOf(a)+1,low:a.s8low,tit:a.titles,vic:a.res.filter(r=>r.pos===2).length,ter:a.res.filter(r=>r.pos===3).length,tor:a.cnt,pts:a.pts}});
   const T=E.map(t=>{if(!t.pids)linkPids(t);const O=finalOrder(t),id=p=>p?((t.pids[p.i]||[])[0]):null;return {t,c:id(O[0]),v:id(O[1]),b:id(O[2])}});return {M,tab,o8,T}}
-function s975Fill(g,cr){const S=s975St(g),D=s975Stats(g),M=D.M,pk=[],N=s975N(S);const has=id=>pk.some(x=>x&&x.id===id);const put=(id,w,s)=>{if(pk.length<N&&id&&!has(id))pk.push({id,w,s})};
+function s975Calc(g,cr){const S=s975St(g),D=s975Stats(g),M=D.M,pk=[],N=s975N(S);const has=id=>pk.some(x=>x&&x.id===id);const put=(id,w,s)=>{if(pk.length<N&&id&&!has(id))pk.push({id,w,s})};
   if(cr==="fase"){const Fp=st.ts.find(t=>t.id===S.from);if(Fp){if(!Fp.pids)linkPids(Fp);finalOrder(Fp).forEach(p=>(Fp.pids[p.i]||[]).forEach(id=>put(id,"fase",p.pos+"º na fase anterior")))}}
   else if(cr==="pts")D.tab.forEach(a=>put(a.id,"rank",M[a.id].pos+"º nos pontos"));
   else if(cr==="s8")D.o8.forEach(a=>put(a.id,"rank",M[a.id].s8k+"º na média"+(a.s8low?" (poucos jogos)":"")));
-  else if(cr==="pod"){const L=D.tab.map(a=>({a,m:M[a.id],sc:3*M[a.id].tit+2*M[a.id].vic+M[a.id].ter})).filter(x=>x.sc>0).sort((x,y)=>y.sc-x.sc||y.m.tit-x.m.tit||y.m.vic-x.m.vic||x.m.s8k-y.m.s8k);
-    L.forEach(x=>put(x.a.id,"pod",x.sc+" pts de pódio"));D.o8.forEach(a=>put(a.id,"rank",M[a.id].s8k+"º na média"))}
+  else if(cr==="pod"){s975PodL(D).forEach(x=>put(x.a.id,"pod",s975PodTxt(x.m)))}
   else if(cr==="camp"){const cv=Math.max(0,Math.min(N,S.cv));const C=[...new Set(D.T.map(x=>x.c).filter(Boolean))].filter(id=>M[id]).sort((x,y)=>M[y].tit-M[x].tit||M[y].vic-M[x].vic||M[x].s8k-M[y].s8k);
     C.slice(0,cv).forEach(id=>put(id,"camp",M[id].tit>1?M[id].tit+" títulos":"dia "+dm(((D.T.find(x=>x.c===id)||{}).t||{}).date||"")));
     let n=pk.length;if(n<cv){const cand=[];D.T.forEach(x=>{if(x.c&&has(x.c)){const nx=[x.v,x.b].find(id=>id&&M[id]&&!has(id));if(nx&&!cand.some(c=>c.id===nx))cand.push({id:nx,t:x.t,pos:nx===x.v?2:3})}});
       cand.sort((p,q)=>p.pos-q.pos||M[p.id].s8k-M[q.id].s8k);cand.forEach(c=>{if(pk.length<cv)put(c.id,"desc",(c.pos===2?"vice":"3º")+" · dia "+dm(c.t.date||""))})}
     D.o8.forEach(a=>put(a.id,"rank",M[a.id].s8k+"º na média"))}
-  while(pk.length<N)pk.push(null);S.cr=cr;S.pk=pk;save()}
-function S975_Wf(){return {camp:["s5c","CAMPEÃO"],desc:["s5v","VAGA DESCEU"],rank:["s5r","RANKING"],pod:["s5c","PÓDIO"],fase:["s5v","FASE"],man:["s5m","MANUAL"]}}
-function s975Sub(m){if(!m)return 'sem torneio na temporada';const p=[];if(m.tit)p.push(m.tit+(m.tit>1?' títulos':' título'));if(m.vic)p.push(m.vic+(m.vic>1?' vices':' vice'));p.push(m.pts+' pts');p.push('S8 '+s974F1(m.s8)+(m.low?'*':''));return p.join(' · ')}
-function s975Card(g){const S=s975St(g),n=S.pk.filter(Boolean).length,N=s975N(S),duo=S.fmt==="duo";const A=id=>g.athletes.find(x=>x.id===id);
+  while(pk.length<N)pk.push(null);return pk}
+function s975Fill(g,cr){const S=s975St(g);S.pk=s975Calc(g,cr);S.cr=cr;S.ed=0;save()}
+/* V10.27.15 · pódio = só 1º, 2º e 3º de cada torneio ENCERRADO da temporada (mesma conta da tela Temporada) */
+function s975PodSc(m){return m?3*m.tit+2*m.vic+m.ter:0}
+function s975PodL(D){return D.tab.map(a=>({a,m:D.M[a.id],sc:s975PodSc(D.M[a.id])})).filter(x=>x.sc>0).sort((x,y)=>y.sc-x.sc||y.m.tit-x.m.tit||y.m.vic-x.m.vic||x.m.s8k-y.m.s8k)}
+function s975PodTxt(m){const p=[];if(m.tit)p.push(m.tit+(m.tit>1?" títulos":" título"));if(m.vic)p.push(m.vic+(m.vic>1?" vices":" vice"));if(m.ter)p.push(m.ter+"× 3º");return p.join(" + ")+" = "+s975PodSc(m)+(s975PodSc(m)===1?" pt":" pts")}
+/* a lista acompanha a temporada: enquanto ninguém mexeu à mão, é recalculada a cada vez que a tela abre */
+function s975Live(g,S){S._dif=0;if(!S.cr||S.cr==="man")return;let F=null;try{F=s975Calc(g,S.cr)}catch(e){console.warn(e);return}
+  if(!S.ed){S.pk=F;return}
+  const D=s975Stats(g);S.pk.forEach(x=>{if(!x)return;const m=D.M[x.id];if(x.w==="pod"||x.w==="nopod"){if(s975PodSc(m)>0){x.w="pod";x.s=s975PodTxt(m)}else{x.w="nopod";x.s="sem pódio nesta temporada"}}});
+  const a=S.pk.filter(Boolean).map(x=>x.id).sort().join(),b=F.filter(Boolean).map(x=>x.id).sort().join();S._dif=a!==b}
+function s975Warn(g,S,N){let h="";if(S.cr==="pod"){const np=s975PodL(s975Stats(g)).length;if(np<N)h+='<div class="s15w"><b>'+(np?'Só '+np+(np>1?' atletas subiram':' atleta subiu')+' ao pódio nesta temporada':'Ninguém subiu ao pódio ainda nesta temporada')+'</b><small>'+(N-np)+(N-np>1?' vagas ficam':' vaga fica')+' em branco para você escolher em <b>Escolher</b>. Pódio = 1º, 2º e 3º lugar de cada torneio encerrado da temporada.</small></div>'}
+  if(S.ed&&S._dif)h+='<div class="s15w"><b>A temporada mudou desde que esta lista foi montada</b><small>Você trocou vagas à mão, então a lista não muda sozinha. Toque em <b>Voltar à sugestão</b> para refazer pelo critério com os torneios de agora.</small></div>';
+  if(S.pk.some(x=>x&&x.w==="nopod"))h+='<div class="s15w r"><b>Tem atleta sem pódio numa vaga de pódio</b><small>Marcado com <i class="s975t s5x">SEM PÓDIO</i>. Troque ou mantenha, se foi de propósito.</small></div>';
+  return h}
+function S975_Wf(){return {camp:["s5c","CAMPEÃO"],desc:["s5v","VAGA DESCEU"],rank:["s5r","RANKING"],pod:["s5c","PÓDIO"],fase:["s5v","FASE"],man:["s5m","MANUAL"],nopod:["s5x","SEM PÓDIO"]}}
+function s975Sub(m){if(!m)return 'sem torneio na temporada';const p=[];if(m.tit)p.push(m.tit+(m.tit>1?' títulos':' título'));if(m.vic)p.push(m.vic+(m.vic>1?' vices':' vice'));if(m.ter)p.push(m.ter+'× 3º');p.push(m.pts+' pts');p.push('S8 '+s974F1(m.s8)+(m.low?'*':''));return p.join(' · ')}
+function s975Card(g){const S=s975St(g);s975Live(g,S);const n=S.pk.filter(Boolean).length,N=s975N(S),duo=S.fmt==="duo";const A=id=>g.athletes.find(x=>x.id===id);
   const na=g.athletes.length,warn=S.fmt&&na<N?'<div class="s975w"><b>Faltam '+(N-na)+' atleta'+(N-na>1?'s':'')+' no grupo</b><small>O grupo tem '+na+' atleta'+(na===1?'':'s')+'. Este formato precisa de '+N+'.</small><button data-s975addath="1">Cadastrar atletas</button></div>':'';
   const ne=etapas().length;
   const FM=[["8","Super 8","8 atletas · 7 rodadas"],["10","Super 10","10 atletas"],["12","Super 12","12 atletas"],["duo","Duplas fixas","todos contra todos ou mata-mata"]];const FMsoon='<button class="s975soon" data-s975soon="1"><span class="s5rd"></span><span><b>Duplas em grupos + semi e final <i>V9.8</i></b><small>Grupo A e B, passam 1º e 2º, cruza 1ºA x 2ºB e 1ºB x 2ºA, depois semi e final. Chega com as duplas em grupos (V9.8).</small></span></button>';
@@ -6680,7 +6724,7 @@ function s975Card(g){const S=s975St(g),n=S.pk.filter(Boolean).length,N=s975N(S),
   if(!S.cr)return h+'<p class="s975i">Escolha um critério acima para ver as vagas.</p>';
   const rows=S.pk.map((x,i)=>{const a=x&&A(x.id);if(!a)return '<button class="s975sl empty" data-s975slot="'+i+'"><span class="s5n">'+(i+1)+'</span><span class="s5t"><b>Vaga '+(i+1)+'</b><small>toque para escolher</small></span><span class="s5go">Escolher</span></button>';
     const W5=S975_Wf(),w=W5[x.w]||W5.man;return '<div class="s975sl'+(i<3?' g':'')+'"><span class="s5n">'+(i+1)+'</span><span class="s5t"><b>'+esc(a.n)+'</b><small><i class="s975t '+w[0]+'">'+w[1]+'</i>'+esc(x.s||"")+'</small></span><span class="s5a"><button data-s975slot="'+i+'">Trocar</button><button class="s5xx" data-s975rm="'+i+'" aria-label="Tirar da vaga">✕</button></span></div>'}).join("");
-  return h+'<div class="s975h"><b>3. Os '+N+' classificados</b><small>'+(duo?'As duplas são formadas na hora de gerar ('+({bw:"melhor com pior",rand:"sorteio",order:"na ordem das vagas"})[S.pair]+'). ':'')+'Toque em Trocar para mudar qualquer vaga.</small><span class="s975c">'+n+' de '+N+'</span></div><div class="s975g">'+rows+'</div>'+
+  return h+'<div class="s975h"><b>3. Os '+N+' classificados</b><small>'+(duo?'As duplas são formadas na hora de gerar ('+({bw:"melhor com pior",rand:"sorteio",order:"na ordem das vagas"})[S.pair]+'). ':'')+'Toque em Trocar para mudar qualquer vaga.</small><span class="s975c">'+n+' de '+N+'</span></div>'+s975Warn(g,S,N)+'<div class="s975g">'+rows+'</div>'+
    '<button class="s974gold" data-s975gen="1"'+(n<N?' disabled':'')+'>'+(n<N?'Gerar as Finals (falta'+(N-n>1?'m ':' ')+(N-n)+')':'Gerar as Finals')+'</button>'+
    '<div class="s975two">'+(S.cr!=="man"?'<button class="s974ghost" data-s975cr="'+S.cr+'">Voltar à sugestão</button>':'')+'<button class="s974ghost" data-s975clr="1">Lista em branco</button></div>'+
    '<div class="s975how dk"><b>O que cada botão faz</b><span><i class="s5demo t">Trocar</i> abre a lista para escolher outro atleta nesta vaga</span><span><i class="s5demo x">✕</i> tira o atleta e deixa a vaga em branco</span><span><i class="s5demo g">Voltar à sugestão</i> preenche de novo pelo critério escolhido</span><span><i class="s5demo g">Lista em branco</i> esvazia as vagas para você escolher todas</span><span><i class="s5demo y">Gerar as Finals</i> abre o Novo torneio com todos já escalados</span></div>'}
@@ -6695,7 +6739,7 @@ function s974After(tab,E){const on=s974Top(),bar=$("s974Bar"),fin=$("s974Fin");i
     body+='<button class="s974ghost" data-s975next="'+F.id+'">Montar a próxima fase</button><p class="s975i">Ex.: um Super 12 e depois um mata-mata de duplas com os melhores dele. Você escolhe o formato e quantos passam.</p><button class="s974ghost" data-s975new="1">Montar outra Finals</button>'}
   fin.innerHTML='<div class="s974fx" id="s975Fx"><div class="fxh"><span class="fxk">Grande final</span><h3>FINALS</h3><b>'+esc(g.name)+'</b><small>Temporada '+dm(g.start)+' a '+dm(g.end)+'</small></div>'+body+
    (F&&s974PzHas(F.prize)?s974PzShow(F.prize,"Premiação das Finals",true,""):'')+'<ul class="fxr"><li><b>Quando:</b> a qualquer momento da temporada, quantas vezes quiser.</li><li><b>Formato:</b> Super 8, 10 ou 12 (pontos corridos) ou duplas fixas (todos contra todos ou mata-mata). Pode ter mais de uma fase.</li><li><b>Campeão:</b> nos pontos corridos, quem vencer mais jogos (empatou, valem os desempates); no mata-mata, quem vence a final.</li><li><b>Temporada:</b> torneios de formatos diferentes (Super 8, 10, 12 ou duplas) somam na mesma temporada.</li><li><b>À parte:</b> as Finals não somam pontos no ranking da temporada.</li></ul>'+
-   (!F?'<div class="s973leg s975leg"><b>Legenda</b><span><i class="s975t s5c">CAMPEÃO</i> vaga por título na temporada</span><span><i class="s975t s5v">VAGA DESCEU</i> o campeão já estava dentro; a vaga foi para o vice (ou o 3º) daquele torneio</span><span><i class="s975t s5c">PÓDIO</i> pontos de pódio: campeão 3, vice 2, 3º lugar 1</span><span><i class="s975t s5r">RANKING</i> vaga pelos pontos ou pela média</span><span><i class="s975t s5v">FASE</i> posição na fase anterior das Finals</span><span><i class="s975t s5m">MANUAL</i> escolhido por você</span><span><i class="s975t s5r">S8</i> CLASS. S8: pontos ÷ (jogos ÷ 7); * = poucos jogos</span><span><b style="font-size:12px">Desempate:</b> títulos, vices, média S8 e pontos</span></div>':'')+'</div>'}
+   (!F?'<div class="s973leg s975leg"><b>Legenda</b><span><i class="s975t s5c">CAMPEÃO</i> vaga por título na temporada</span><span><i class="s975t s5v">VAGA DESCEU</i> o campeão já estava dentro; a vaga foi para o vice (ou o 3º) daquele torneio</span><span><i class="s975t s5c">PÓDIO</i> só 1º, 2º e 3º lugar de cada torneio encerrado da temporada (a mesma conta da tela Temporada): campeão 3, vice 2, 3º 1. Ex.: 1 título + 1× 3º = 4 pts. Quem não tem pódio não entra por este critério</span><span><i class="s975t s5x">SEM PÓDIO</i> estava numa vaga de pódio, mas não tem pódio na temporada de agora</span><span><i class="s975t s5r">RANKING</i> vaga pelos pontos ou pela média</span><span><i class="s975t s5v">FASE</i> posição na fase anterior das Finals</span><span><i class="s975t s5m">MANUAL</i> escolhido por você</span><span><i class="s975t s5r">S8</i> CLASS. S8: pontos ÷ (jogos ÷ 7); * = poucos jogos</span><span><b style="font-size:12px">Desempate:</b> títulos, vices, média S8 e pontos</span></div>':'')+'</div>'}
 function s974Cut(tab,k,SF){if(SF||s974Ord()||s974Top()||k!==8||tab.length<=8)return "";return '<div class="s974cut"><b>Linha dos 8 · só referência</b><small>Os 8 de cima pelos pontos. Os classificados das Finals você escolhe no card das Finals.</small></div>'}
 window.s975F=window.s975F||{slot:0,f:"sug",q:""};
 function s975Tags(m){if(!m)return '<span class="s975t s5g">SEM TORNEIO</span>';let h='';if(m.tit)h+='<span class="s975t s5c">'+(m.tit>1?m.tit+'x ':'')+'CAMPEÃO</span>';else if(m.vic)h+='<span class="s975t s5v">'+(m.vic>1?m.vic+'x ':'')+'VICE</span>';
@@ -6724,9 +6768,9 @@ document.addEventListener("click",e=>{let el;
   if((el=e.target.closest("[data-s975cat]"))){const g=curG(),S=s975St(g);S.cat=el.dataset.s975cat;save();renderSeason();return}
   if((el=e.target.closest("[data-s975slot]"))){s975Open(+el.dataset.s975slot);return}
   if((el=e.target.closest("[data-s975f]"))){s975F.f=el.dataset.s975f;document.querySelectorAll("#s975Ch button").forEach(b=>b.classList.toggle("on",b===el));s975List();return}
-  if((el=e.target.closest("[data-s975put]"))){const g=curG(),S=s975St(g);S.pk[s975F.slot]={id:el.dataset.s975put,w:"man",s:"escolhido por você"};save();closeM();renderSeason();return}
-  if((el=e.target.closest("[data-s975rm]"))){const g=curG(),S=s975St(g);S.pk[+el.dataset.s975rm]=null;save();renderSeason();return}
-  if((el=e.target.closest("[data-s975clr]"))){const g=curG(),S=s975St(g);S.pk=Array(s975N(S)).fill(null);save();renderSeason();return}
+  if((el=e.target.closest("[data-s975put]"))){const g=curG(),S=s975St(g);S.pk[s975F.slot]={id:el.dataset.s975put,w:"man",s:"escolhido por você"};S.ed=1;save();closeM();renderSeason();return}
+  if((el=e.target.closest("[data-s975rm]"))){const g=curG(),S=s975St(g);S.pk[+el.dataset.s975rm]=null;S.ed=1;save();renderSeason();return}
+  if((el=e.target.closest("[data-s975clr]"))){const g=curG(),S=s975St(g);S.pk=Array(s975N(S)).fill(null);S.ed=1;save();renderSeason();return}
   if((el=e.target.closest("[data-s975tofin]"))){const nw=el.dataset.s975tofin==="new";if(nw)go("v-season");setTimeout(()=>{const f=$("s974Fin");if(f)f.scrollIntoView({behavior:"smooth",block:"start"})},nw?350:0);return}
   if((el=e.target.closest("[data-s975next]"))){const g=curG(),Fp=st.ts.find(t=>t.id===el.dataset.s975next);const m=/Finals (\d+)ª fase/.exec(Fp&&Fp.name||"");g.finNew=1;g.fin5={fmt:null,nd:4,dk:"ko",pair:"bw",cat:"male",cr:"fase",cv:4,pk:[],from:el.dataset.s975next,ph:m?+m[1]+1:2};save();renderSeason();setTimeout(()=>{const f=$("s974Fin");if(f)f.scrollIntoView({block:"start"})},50);return}
   if((el=e.target.closest("[data-s975new]"))){const g=curG();g.finNew=1;g.fin5=null;save();renderSeason();return}
@@ -9218,7 +9262,7 @@ function showEnded(t,ri,before){const m=t.du.meta[ri],g=t.du.rounds[ri][0],w=gam
   const P=standings(t),after=P.map(p=>p.i);let h='<div class="dm"><span class="eyebrow">Day Use · '+(t.du.kind==="duplas"?"Duplas":"Simples 1x1")+' · Quadra '+esc(m.q)+'</span><h3>Jogo encerrado</h3><div class="rs2">';
   if(m.kind==="x1"){const s=x1Sets(t,ri);h+='<div class="top"><small>RESULTADO</small><b>'+esc(nm[w])+' venceu · '+s[w]+' sets a '+s[1-w]+'</b></div>'+t.scores[ri].map((sc,i)=>{const tb=tbRound(t,ri,i),sw=sc[0]>sc[1]?0:1;return '<div class="r'+(tb?' istb':'')+'"><small>SET '+(i+1)+'</small><span class="sc">'+sc[0]+'x'+sc[1]+'</span><span>'+esc(nm[sw])+(tb?'<span class="tb">TIE-BREAK '+tb[0]+'-'+tb[1]+'</span>':'')+'</span></div>'}).join("")}
   else{const sc=t.scores[ri][0],tb=tbRound(t,ri,0);h+='<div class="top"><small>RESULTADO</small><b>'+esc(nm[w])+' venceu</b></div><div class="r'+(tb?' istb':'')+'"><small>PLACAR</small><span class="sc">'+sc[0]+'x'+sc[1]+'</span><span>'+(tb?'<span class="tb">TIE-BREAK '+tb[0]+'-'+tb[1]+'</span>':'Set de '+t.target+' games')+'</span></div>'}
-  h+='</div><div class="mv"><span class="eyebrow">Já entrou no ranking '+(t.du.kind==="duplas"?"do dia":"1x1 do dia")+'</span>'+g.flat().map(p=>{const id=t.order[p],b=before.indexOf(id),a=after.indexOf(id),won=g[w].includes(p),d=b-a;const pr=P[a];
+  h+='</div><div class="du-mv"><span class="eyebrow">Já entrou no ranking '+(t.du.kind==="duplas"?"do dia":"1x1 do dia")+'</span>'+g.flat().map(p=>{const id=t.order[p],b=before.indexOf(id),a=after.indexOf(id),won=g[w].includes(p),d=b-a;const pr=P[a];
     const x1=m.kind==="x1",ss=x1?x1Sets(t,ri):null,side=g[0].includes(p)?0:1,first=!t.du.rounds.some((r_,k)=>k!==ri&&gameDone(t,k)&&r_[0].flat().includes(p));
     return '<div><span>'+esc(t.names[id])+'<small>'+(x1?(won?'venceu o X1':'perdeu o X1')+' · +'+ss[side]+(ss[side]===1?' set vencido':' sets vencidos'):(won?'+1 vitória':'+1 derrota'))+' · '+ord(a+1)+' no dia</small></span><b class="'+(first?'eq':d>0?'up':d<0?'dn':'eq')+'">'+(first?'estreia':d>0?'▲'+d:d<0?'▼'+(-d):'=')+'</b></div>'}).join("")+'</div>';
   h+='<div class="du-band" style="margin-top:10px"><span class="du-ic">☀</span><span><b>O dia continua aberto</b><small>'+(n=>n+(n===1?' jogo':' jogos'))(t.du.rounds.filter((_,i)=>gameDone(t,i)).length)+' até agora. O ranking só fecha em Encerrar o dia.</small></span></div>';
@@ -10592,13 +10636,13 @@ window.__s8C10={montaAtleta,org,PLANO_TX,planoBloco};
     T.querySelectorAll(o.row+":not(.head)").forEach(r=>{
       const b=r.querySelector(".p .ptxt>b, .p>b");if(!b)return;
       // selo de subida/descida sai de dentro do nome e vai para baixo da posição
-      b.querySelectorAll(".mv,.badge-new").forEach(m=>{const s=document.createElement("span");s.className="v12mv "+(m.classList.contains("up")?"up":m.classList.contains("dn")?"dn":"novo");s.textContent=m.textContent.trim();m.remove();
+      r.querySelectorAll(".p .mv,.p .badge-new").forEach(m=>{const s=document.createElement("span");s.className="v12mv "+(m.classList.contains("up")?"up":m.classList.contains("dn")?"dn":"novo");s.textContent=m.textContent.trim();m.remove();
         const old=r.querySelector(":scope>.v12mv");if(old)old.remove();r.appendChild(s)});
       // nome: até 2 linhas por palavra; se não couber, letra menor; por último, tira a foto desta linha
       // dupla: cada parceiro numa linha ("Fulano /" em cima, "Beltrano" embaixo)
       if(!b.children.length&&/ \/ /.test(b.textContent)){const ps=b.textContent.split(" / ");b.title=b.textContent;b.innerHTML=ps.map((x,i)=>'<span class="v12dn">'+escH(x)+(i<ps.length-1?" /":"")+'</span>').join("");b.classList.add("v12duo")}
       b.classList.add("v12nm");b.classList.remove("v12s1","v12s2","v12s3");r.classList.remove("v12sf");
-      if(estoura(b)){b.classList.add("v12s1");if(estoura(b)){b.classList.replace("v12s1","v12s2");if(estoura(b)){b.classList.replace("v12s2","v12s3");if(estoura(b))r.classList.add("v12sf")}}}
+      if(estoura(b)){b.classList.add("v12s1");if(estoura(b)){r.classList.add("v12sf");if(estoura(b)){b.classList.replace("v12s1","v12s2");if(estoura(b))b.classList.replace("v12s2","v12s3")}}}
       if(!b.title)b.title=b.textContent.trim()});
     // linha V · D · jogos: sempre uma linha; se apertar em alguma, a letra diminui igual em todas
     const mins=[...T.querySelectorAll(o.row+" .v11-mini")].filter(vis);
@@ -11101,12 +11145,12 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 .rs2 .r .sc{font:800 20px var(--f-num)}
 .rs2 .r .tb{display:block;color:var(--sun,#d84900);font:800 11px var(--f-body);letter-spacing:.06em}
 .rs2 .r.istb{background:#fff8f2}
-.mv{margin-top:10px;border:1.5px solid #eadbcf;border-radius:14px;background:#fff;padding:4px 12px}
-.mv .eyebrow{display:block;margin:8px 0 2px;color:#775038}
-.mv div{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #eadbcf;font:700 14px var(--f-body);color:#14283a}
-.mv div:first-of-type{border-top:0}
-.mv div small{display:block;font-weight:500;color:#526375;font-size:12.5px}
-.mv .up{color:var(--win,#1d9a5b)}.mv .dn{color:var(--loss,#e03e3e)}.mv .eq{color:#8a96a3}
+.du-mv{margin-top:10px;border:1.5px solid #eadbcf;border-radius:14px;background:#fff;padding:4px 12px}
+.du-mv .eyebrow{display:block;margin:8px 0 2px;color:#775038}
+.du-mv div{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #eadbcf;font:700 14px var(--f-body);color:#14283a}
+.du-mv div:first-of-type{border-top:0}
+.du-mv div small{display:block;font-weight:500;color:#526375;font-size:12.5px}
+.du-mv .up{color:var(--win,#1d9a5b)}.du-mv .dn{color:var(--loss,#e03e3e)}.du-mv .eq{color:#8a96a3}
 #msBody a.cta.btn-wa,#msBody .btn-wa,.btn-wa{background:#25D366!important;background-image:none!important;color:#fff!important;box-shadow:0 4px 0 #128c4a!important;border:0!important}
 /* ranking Day Use */
 .du-rank-strip{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin:0 0 10px;border-radius:12px;padding:8px 12px;background:linear-gradient(135deg,#127079,var(--du));color:#fff;font:800 12px var(--f-body);letter-spacing:.12em;text-transform:uppercase}
@@ -12261,6 +12305,7 @@ body.v26-jog #eqCard,body.v26-jog #v9EqPerm,body.ws-atl #bkBanner{display:none!i
   new MutationObserver(function(){poe()}).observe(document.documentElement,{childList:true,subtree:true});poe();
 })();
 </script>
+<script id="v102715js">(function(){const f=()=>{const T=document.getElementById("seTable");if(!T)return;const H=T.querySelector(".srow.head");if(H)T.style.setProperty("--s15h",H.offsetHeight+"px")};const T=document.getElementById("seTable");if(T)new MutationObserver(()=>requestAnimationFrame(f)).observe(T,{childList:true});addEventListener("resize",f);setTimeout(f,600)})();</script>
 <script id="v102711js">
 // ================= V10.27.11 · Tutorial do atleta (modo Jogador) =================
 // Primeiro acesso guiado e pulável + Ajuda em Minha conta. Sem SQL. Não mexe em nada do organizador.
